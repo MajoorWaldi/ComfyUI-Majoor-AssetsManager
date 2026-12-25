@@ -102,11 +102,13 @@ jobs:
       - name: Build frontend bundle
         run: npm run build
 
-      - name: Report generated frontend bundle drift
+      - name: Fail if committed frontend bundle is stale
         run: |
-          if ! git diff --quiet -- dist; then
-            echo "::notice::Frontend bundle differs after the Linux CI build; verify dist before release."
+          if [ -n "$(git status --porcelain --untracked-files=all -- dist)" ]; then
+            echo "::error::Frontend bundle differs after the CI build. Run 'npm run build' and commit the result."
+            git status --short -- dist
             git diff --stat -- dist
+            exit 1
           fi
 
       - name: Run JS tests (vitest)

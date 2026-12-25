@@ -1,5 +1,5 @@
-import { a as e, n as t, r as n, s as r } from "./graphTraversal-DTdQWkn5.js";
-import { KnownNodesAdapter as i, t as a } from "./KnownNodesAdapter-ByQUkk5S.js";
+import { KnownNodesAdapter as e, t } from "./KnownNodesAdapter-ByQUkk5S.js";
+import { a as n, n as r, r as i, s as a } from "./graphTraversal-DTdQWkn5.js";
 // ui/features/viewer/nodeStream/NodeStreamRegistry.ts
 var o = [], s = !1;
 function c() {
@@ -37,7 +37,7 @@ function f(e) {
 	let t = String(e).lastIndexOf(".");
 	return t >= 0 && d.has(String(e).slice(t).toLowerCase());
 }
-var p = a({
+var p = t({
 	name: "default-image",
 	priority: 0,
 	description: "Standard image output (images: [{filename, subfolder, type}])",
@@ -77,7 +77,7 @@ function h(e) {
 	let n = e?.videos;
 	return Array.isArray(n) && n.length && n[0]?.filename ? n : null;
 }
-var te = a({
+var te = t({
 	name: "video-output",
 	priority: 10,
 	description: "Video output (gifs/videos: [{filename, subfolder, type}])",
@@ -228,7 +228,7 @@ function me(e) {
 		_signature: n
 	};
 }
-l(p), l(i), l(te);
+l(p), l(e), l(te);
 var C = "selected", w = null, T = null, E = !1, D = null, O = null, k = null, A = null, j = null, M = null, N = /* @__PURE__ */ new Set([
 	".png",
 	".jpg",
@@ -294,42 +294,42 @@ function U() {
 	return e ? Array.isArray(e) ? e.filter(Boolean) : e instanceof Map ? Array.from(e.values()).filter(Boolean) : typeof e == "object" ? Object.values(e).filter(Boolean) : [] : [];
 }
 function W() {
-	return e(k);
+	return n(k);
 }
 function G(e) {
-	let n = W();
-	if (e == null || !n) return null;
+	let t = W();
+	if (e == null || !t) return null;
 	try {
-		return n.getNodeById?.(Number(e)) || t(n, e);
+		return t.getNodeById?.(Number(e)) || r(t, e);
 	} catch {
-		return t(n, e);
+		return r(t, e);
 	}
 }
 function he() {
 	let e = W();
 	if (!e) return [];
 	let t = [];
-	return r(e, ({ node: e }) => t.push(e)), t;
+	return a(e, ({ node: e }) => t.push(e)), t;
 }
 function K(e, t = W()) {
 	if (e == null) return null;
-	let n = String(e), i = t ? [] : he();
-	t && r(t, ({ node: e }) => i.push(e));
-	for (let e of i) if (Array.isArray(e?.inputs)) {
+	let n = String(e), r = t ? [] : he();
+	t && a(t, ({ node: e }) => r.push(e));
+	for (let e of r) if (Array.isArray(e?.inputs)) {
 		for (let t of e.inputs) if (t?.link != null && String(t.link) === n) return String(e.id ?? "");
 	}
 	return null;
 }
 function ge(e, t = W()) {
 	if (e == null) return null;
-	let r = n(t);
-	if (!r) return null;
-	let i = Number(e), a = String(e);
-	if (r instanceof Map) return r.get(e) || r.get(i) || r.get(a) || null;
-	if (Array.isArray(r)) {
-		let e = r[i];
+	let n = i(t);
+	if (!n) return null;
+	let r = Number(e), a = String(e);
+	if (n instanceof Map) return n.get(e) || n.get(r) || n.get(a) || null;
+	if (Array.isArray(n)) {
+		let e = n[r];
 		if (e) return e;
-		for (let e of r) {
+		for (let e of n) {
 			if (!e) continue;
 			if (Array.isArray(e) && String(e[0]) === a) return e;
 			let t = e.id ?? e.link_id ?? e.linkId ?? null;
@@ -337,7 +337,7 @@ function ge(e, t = W()) {
 		}
 		return null;
 	}
-	return typeof r == "object" && (r[e] || r[i] || r[a]) || null;
+	return typeof n == "object" && (n[e] || n[r] || n[a]) || null;
 }
 function _e(e, t = W()) {
 	let n = ge(e, t);

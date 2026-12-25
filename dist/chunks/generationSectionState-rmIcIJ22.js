@@ -3010,7 +3010,7 @@ function In(e, t, n) {
 		app: e,
 		definitions: t,
 		defaultValues: new Map(n.filter((e) => e?.id && e.id !== mn).map((e) => [e.id, e.defaultValue]))
-	}, Fn(), !gn && (gn = new MutationObserver(() => Fn()), gn.observe(document.body, {
+	}, Fn(), gn || (gn = new MutationObserver(() => Fn()), gn.observe(document.body, {
 		childList: !0,
 		subtree: !0
 	})));
