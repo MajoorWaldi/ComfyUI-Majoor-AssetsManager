@@ -62,6 +62,18 @@ When adding or changing a dependency:
 - Runtime security auditing targets `requirements.txt`.
 - Contributor tooling is installed from `requirements-dev.txt` for local development and quality workflows.
 - Optional AI/vector installs remain opt-in and must not become implicit in the default setup.
+- The `js-beautify` development dependency is overridden to a fixed `glob` 14 release
+  because its declared `glob` 13 range contains a known vulnerability. Remove the
+  override once an upstream compatible fix is available and tested.
+
+### Known upstream issue
+
+As of 2026-12-25, Pillow has no published release fixing
+[CVE-2026-137940](https://github.com/advisories/GHSA-rr9w-vmjp-9cg9).
+The affected operation is integer division or modulo through `PIL.ImageMath`;
+this repository does not directly use that API. Other extensions in the same
+Python environment may still use it. The runtime audit remains enabled and will
+report the vulnerability until a fixed release is available.
 
 ## Non-Goals
 

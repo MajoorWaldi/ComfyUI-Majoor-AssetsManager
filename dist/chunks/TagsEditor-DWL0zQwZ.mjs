@@ -1,9 +1,9 @@
 import { C as e, Dn as t, En as n, Fn as r, Gn as i, Gt as a, Lt as o, Nn as s, O as c, On as l, Rt as u, T as d, an as f, c as p, cn as m, ct as h, f as g, fr as _, h as v, ln as y, m as b, r as x, un as S, v as C, w, y as T } from "./client-D4e1ehEI.mjs";
-import { t as E } from "./floatingViewerManager-RmLmFzhH.mjs";
-import { A as D, N as O, a as k, d as A, i as ee, k as te, m as j, n as M, o as N, p as P, r as ne, t as re, v as ie, y as ae } from "./generationSectionState-DJgtADw0.mjs";
+import { t as E } from "./floatingViewerManager-BgoDVBQr.mjs";
+import { A as D, N as O, a as k, d as A, i as ee, k as te, m as j, n as M, o as N, p as P, r as ne, t as re, v as ie, y as ae } from "./generationSectionState-DFzOrGgc.mjs";
 import { n as oe, t as se } from "./events-1iwo5blr.mjs";
-import { $ as ce, B as le, C as F, D as ue, E as I, H as de, J as fe, K as L, M as R, O as z, P as pe, Q as B, S as me, T as V, V as he, W as H, X as U, b as ge, gt as W, ht as G, j as K, k as q, mt as _e, ot as ve, pt as J, st as Y, y as ye } from "./mjr-primevue-C07IsEdU.mjs";
-import { n as X, r as be } from "./mjr-vue-vendor-D8RN6_Nj.mjs";
+import { $ as ce, B as le, C as F, D as ue, E as I, H as de, J as fe, K as L, M as R, O as z, P as pe, Q as B, S as me, T as V, V as he, W as H, X as U, b as ge, gt as W, ht as G, j as K, k as q, mt as _e, ot as ve, pt as J, st as Y, y as ye } from "./mjr-primevue-DsQqTbK4.mjs";
+import { n as X, r as be } from "./mjr-vue-vendor-A1Iry7-T.mjs";
 import { t as xe } from "./viewerOpenRequest-DXmC9c73.mjs";
 // ui/features/status/AssetStatusDotTheme.ts
 function Se(e) {
@@ -1606,7 +1606,7 @@ var Bn = {
 	setup(e) {
 		let t = e, n = Y(0), r = Y(!1), o = null;
 		function s() {
-			return o ||= import("./floatingViewerManager-RmLmFzhH.mjs").then((e) => e.n), o;
+			return o ||= import("./floatingViewerManager-BgoDVBQr.mjs").then((e) => e.n), o;
 		}
 		function c() {
 			return (Array.isArray(t.inputFile?.previewCandidates) ? t.inputFile.previewCandidates : [])[n.value] || "";

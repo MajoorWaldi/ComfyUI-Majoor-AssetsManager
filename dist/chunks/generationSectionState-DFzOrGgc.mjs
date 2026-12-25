@@ -2992,7 +2992,7 @@ function Ln(e, t, n) {
 		app: e,
 		definitions: t,
 		defaultValues: new Map(n.filter((e) => e?.id && e.id !== mn).map((e) => [e.id, e.defaultValue]))
-	}, In(), !gn && (gn = new MutationObserver(() => In()), gn.observe(document.body, {
+	}, In(), gn || (gn = new MutationObserver(() => In()), gn.observe(document.body, {
 		childList: !0,
 		subtree: !0
 	})));
