@@ -143,9 +143,13 @@ describe("SettingsPanel", () => {
 
         const settings = mod.buildMajoorSettings(app);
         settings[1].onChange(true);
+        expect(setSettingValue).not.toHaveBeenCalled();
+        mod.registerMajoorSettings(app);
+        settings[1].onChange(false);
+        settings[1].onChange(false);
 
+        expect(setSettingValue).toHaveBeenCalledTimes(1);
         expect(setSettingValue).toHaveBeenCalledWith("Majoor.Grid.Sample", false);
-        expect(setSettingValue).toHaveBeenCalledWith("Majoor.Grid.Sample", true);
     });
 
     it("rebuilds definitions from the latest persisted settings on each open", async () => {
@@ -184,7 +188,7 @@ describe("SettingsPanel", () => {
         expect(startRuntimeStatusDashboard).toHaveBeenCalledTimes(1);
         expect(syncBackendSecuritySettings).toHaveBeenCalledTimes(1);
         expect(syncBackendVectorSearchSettings).toHaveBeenCalledTimes(1);
-        expect(toggleWatcher).toHaveBeenCalledTimes(1);
+        expect(toggleWatcher).not.toHaveBeenCalled();
     });
 
     it("separates native ComfyUI settings into clear Majoor sections without changing ids", async () => {

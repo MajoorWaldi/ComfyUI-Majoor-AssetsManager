@@ -157,7 +157,7 @@ def _operation_static_gates() -> tuple[tuple[tuple[str, ...], str, str, str], ..
             ("open_in_folder", "open-in-folder"),
             "allow_open_in_folder",
             "MAJOOR_ALLOW_OPEN_IN_FOLDER",
-            "Open-in-folder is disabled by default. Set MAJOOR_ALLOW_OPEN_IN_FOLDER=1 to enable it.",
+            "Open in Folder is disabled. Check Allow Open in Folder in Security settings.",
         ),
     )
 

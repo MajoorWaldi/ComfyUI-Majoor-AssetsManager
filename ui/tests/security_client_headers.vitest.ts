@@ -100,6 +100,47 @@ describe("api client security headers", () => {
         expect(cookie).toBeNull();
     });
 
+    it.each([
+        "https://other.invalid/mjr/am/assets",
+        "//other.invalid/mjr/am/assets",
+        "/mjr/am/../outside",
+        "/mjr/am/%2e%2e/outside",
+        "/other/path",
+    ])("keeps Majoor credentials out of %s", async (url) => {
+        client.setRuntimeSecurityToken("mjr_test_token_abc123");
+        await client.get(url);
+        const [, options] = (globalThis.fetch as any).mock.calls[0];
+        expect(readHeader(options.headers, "X-MJR-Token")).toBeNull();
+        expect(readHeader(options.headers, "Authorization")).toBeNull();
+    });
+
+    it("locks same-origin API requests against redirects, including absolute URLs", async () => {
+        client.setRuntimeSecurityToken("mjr_test_token_abc123");
+        await client.get("http://localhost/mjr/am/tags", { redirect: "follow" });
+        const [, options] = (globalThis.fetch as any).mock.calls[0];
+        expect(options.mode).toBe("same-origin");
+        expect(options.redirect).toBe("error");
+        expect(readHeader(options.headers, "X-MJR-Token")).toBe("mjr_test_token_abc123");
+    });
+
+    it("reuses a cookie-only session across writes without exposing a token", async () => {
+        await client.post("/mjr/am/test", {});
+        await client.post("/mjr/am/test", {});
+        const calls = (globalThis.fetch as any).mock.calls;
+        expect(calls.map(([url]) => url)).toEqual([
+            "/mjr/am/settings/security/bootstrap-token",
+            "/mjr/am/test",
+            "/mjr/am/test",
+        ]);
+        for (const [, options] of calls) {
+            expect(options.credentials).toBe("same-origin");
+            expect(options.redirect).toBe("error");
+            expect(readHeader(options.headers, "X-MJR-Token")).toBeNull();
+            expect(readHeader(options.headers, "Authorization")).toBeNull();
+        }
+        expect(client.hasRuntimeSecurityToken()).toBe(true);
+    });
+
     it("never sends credentials in URL query parameters", async () => {
         const token = "mjr_secret_99999";
         client.setRuntimeSecurityToken(token);

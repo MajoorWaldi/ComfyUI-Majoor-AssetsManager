@@ -81,7 +81,7 @@ Cache Location: ~/.cache/huggingface/hub/
 Models:
   - google/siglip-so400m-patch14-384 (SigLIP2)
   - microsoft/xclip-base-patch32 (X-CLIP)
-  - microsoft/Florence-2-base (Florence-2)
+  - florence-community/Florence-2-base (native Florence-2, Transformers 4.57.1 or later). The first use may download new weights. Models that require executing repository code are unsupported.
 ```
 
 **Initial Download Sizes:**
@@ -598,7 +598,7 @@ CREATE TABLE asset_embeddings (
 | `MJR_AM_VECTOR_UNLOAD_AFTER_USE` | `0` | Unload Majoor AI models after heavy vector actions and clear torch CUDA cache |
 | `MJR_AM_VECTOR_MODEL` | `google/siglip-so400m-patch14-384` | Image/text model |
 | `MJR_AM_VECTOR_VIDEO_MODEL` | `microsoft/xclip-base-patch32` | Video model |
-| `MJR_AM_PROMPT_MODEL` | `microsoft/Florence-2-base` | Caption model |
+| `MJR_AM_PROMPT_MODEL` | `florence-community/Florence-2-base` | Caption model |
 | `MJR_AM_VECTOR_DIM` | `1152` | Embedding dimension |
 | `MJR_AM_VECTOR_AUTOTAG_THRESHOLD` | `0.06` | Auto-tag sensitivity |
 | `MJR_AM_VECTOR_SIMILAR_TOPK` | `20` | Default similar results |
@@ -627,8 +627,8 @@ CREATE TABLE asset_embeddings (
 
 | Model | Size | Speed | Quality |
 |-------|------|-------|---------|
-| `microsoft/Florence-2-base` | ~230M | Fast | Good |
-| `microsoft/Florence-2-large` | ~580M | Medium | Better |
+| `florence-community/Florence-2-base` | ~230M | Fast | Good |
+| `florence-community/Florence-2-large` | ~580M | Medium | Better |
 
 ### Tuning Examples
 
@@ -644,7 +644,7 @@ export MJR_AM_VECTOR_DIM=768
 
 ```bash
 export MJR_AM_VECTOR_MODEL="google/siglip-large-patch16-384"
-export MJR_AM_PROMPT_MODEL="microsoft/Florence-2-large"
+export MJR_AM_PROMPT_MODEL="florence-community/Florence-2-large"
 export MJR_AM_VECTOR_AUTOTAG_THRESHOLD=0.30
 ```
 
@@ -1101,7 +1101,7 @@ pip install -r requirements.txt -r requirements-vector.txt
 - **Architecture**: Vision-Language Model
 - **Training**: Image-caption pairs
 - **License**: MIT
-- **HuggingFace**: https://huggingface.co/microsoft/Florence-2-base
+- **HuggingFace**: https://huggingface.co/florence-community/Florence-2-base
 
 ---
 

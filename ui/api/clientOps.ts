@@ -12,8 +12,8 @@ import {
     VECTOR_BACKFILL_DEFAULT_POLL_TIMEOUT_MS,
     VECTOR_BACKFILL_MAX_POLL_TIMEOUT_MS,
 } from "./client.js";
-import { _persistAuthToken } from "./clientAuth.js";
-import { normalizeAssetId, pickRootId } from "../utils/ids.js";
+import { _persistAuthToken, rememberCookieSession } from "./clientAuth.js";
+import { normalizeAssetId } from "../utils/ids.js";
 
 export async function setProbeBackendMode(mode: any) {
     if (!mode || typeof mode !== "string") {
@@ -177,6 +177,7 @@ export async function bootstrapSecurityToken() {
         try {
             const token = String(res?.data?.token || "").trim();
             if (token) _persistAuthToken(token);
+            else rememberCookieSession();
         } catch (e) {
             console.debug?.(e);
         }

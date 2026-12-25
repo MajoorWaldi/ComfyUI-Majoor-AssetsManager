@@ -750,9 +750,9 @@ VECTOR_PROMPT_MODEL_NAME = str(
     _env_raw(
         "MJR_AM_PROMPT_MODEL",
         "MJR_PROMPT_MODEL",
-        default="microsoft/Florence-2-base",
+        default="florence-community/Florence-2-base",
     )
-    or "microsoft/Florence-2-base"
+    or "florence-community/Florence-2-base"
 )
 
 # Florence-2 caption task prompt (kept configurable for variants).

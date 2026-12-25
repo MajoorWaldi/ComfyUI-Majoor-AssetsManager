@@ -1,16 +1,16 @@
-import { $ as e, A as t, B as n, C as r, D as i, E as a, H as o, J as s, K as c, M as l, O as u, P as d, Q as f, S as p, T as m, U as h, V as ee, W as g, X as _, Y as v, b as y, gt as b, ht as x, j as S, k as C, lt as w, mt as T, ot as E, pt as D, q as te, rt as O, st as k, w as ne, z as A } from "./mjr-primevue-DsQqTbK4.js";
-import { i as j, r as M, t as N } from "./events-1iwo5blr.js";
-import { a as P, i as F, r as I } from "./floatingViewerManager-BESp-s1V.js";
-import { Gt as L, Xn as R, an as z, ar as re, d as ie, l as ae, o as oe, w as se } from "./client-ClvOFaLi.js";
-import { C as B, _ as V, a as ce, b as le, c as H, d as ue, f as de, g as fe, h as pe, i as me, l as he, m as ge, n as _e, o as U, p as ve, r as ye, s as W, t as be, u as xe, v as G, x as Se, y as Ce } from "./genInfo-DfgxTOHe.js";
-import { a as we, i as Te, n as Ee, r as De, t as Oe } from "./TagsEditor-BFeySTgS.js";
+import { $ as e, A as t, B as n, C as r, D as i, E as a, H as o, J as s, K as c, M as l, O as u, P as d, Q as f, S as p, T as m, U as h, V as ee, W as g, X as _, Y as v, b as y, gt as b, ht as x, j as S, k as C, lt as w, mt as T, ot as E, pt as D, q as O, rt as k, st as A, w as te, z as j } from "./mjr-primevue-DsQqTbK4.mjs";
+import { i as M, r as N, t as P } from "./events-1iwo5blr.mjs";
+import { a as F, i as I, r as L } from "./floatingViewerManager-BhglpwvG.mjs";
+import { Gt as R, an as z, bn as ne, d as re, dn as ie, l as ae, o as oe, w as se } from "./client-CjER9Taz.mjs";
+import { a as ce, d as le, f as ue, i as de, n as fe, p as pe, r as me, t as he } from "./TagsEditor-C4quFkmR.mjs";
+import { C as B, _ as V, a as ge, b as _e, c as H, d as U, f as W, g as ve, h as ye, i as be, l as xe, m as Se, n as Ce, o as G, p as we, r as Te, s as Ee, t as De, u as Oe, v as ke, x as Ae, y as je } from "./genInfo-Cfj5mlOa.mjs";
 // ui/vue/components/viewer/FloatingViewerHost.vue
-var ke = /* @__PURE__ */ d({
+var K = /* @__PURE__ */ d({
 	__name: "FloatingViewerHost",
 	setup(e) {
-		let t = k(null), n = null;
+		let t = A(null), n = null;
 		return o(() => {
-			n = P(t.value);
+			n = F(t.value);
 		}), h(() => {
 			n?.(), n = null;
 		}), (e, n) => (g(), C("div", {
@@ -25,8 +25,8 @@ var ke = /* @__PURE__ */ d({
 			}
 		}, null, 512));
 	}
-}), Ae = null, K = null;
-function q(e, t, n) {
+}), Me = null, q = null;
+function Ne(e, t, n) {
 	let r = e || document.createElement("canvas");
 	return r.width !== t && (r.width = t), r.height !== n && (r.height = n), {
 		c: r,
@@ -53,11 +53,11 @@ function Y(e) {
 }
 function X(e, t = 256) {
 	if (!Y(e)) return null;
-	let { w: n, h: r } = J(e), i = Se(n, r, t);
+	let { w: n, h: r } = J(e), i = Ae(n, r, t);
 	if (!i.w || !i.h) return null;
 	try {
-		let { c: t, ctx: n } = q(Ae, i.w, i.h);
-		return Ae = t, n ? (n.clearRect(0, 0, i.w, i.h), n.drawImage(e, 0, 0, i.w, i.h), {
+		let { c: t, ctx: n } = Ne(Me, i.w, i.h);
+		return Me = t, n ? (n.clearRect(0, 0, i.w, i.h), n.drawImage(e, 0, 0, i.w, i.h), {
 			data: n.getImageData(0, 0, i.w, i.h).data,
 			width: i.w,
 			height: i.h
@@ -66,13 +66,13 @@ function X(e, t = 256) {
 		return null;
 	}
 }
-function je(e, t, n) {
+function Pe(e, t, n) {
 	if (!Y(e)) return null;
 	let { w: r, h: i } = J(e), a = Math.floor(t), o = Math.floor(n);
 	if (a < 0 || o < 0 || a >= r || o >= i) return null;
 	try {
-		let { c: t, ctx: n } = q(K, 1, 1);
-		if (K = t, !n) return null;
+		let { c: t, ctx: n } = Ne(q, 1, 1);
+		if (q = t, !n) return null;
 		n.clearRect(0, 0, 1, 1), n.drawImage(e, a, o, 1, 1, 0, 0, 1, 1);
 		let r = n.getImageData(0, 0, 1, 1).data;
 		return [
@@ -85,7 +85,7 @@ function je(e, t, n) {
 		return null;
 	}
 }
-function Me(e, t, n, r, i) {
+function Fe(e, t, n, r, i) {
 	if (!Y(t)) return !1;
 	let a = e.getContext("2d");
 	if (!a) return !1;
@@ -96,7 +96,7 @@ function Me(e, t, n, r, i) {
 		return !1;
 	}
 }
-async function Ne(e) {
+async function Ie(e) {
 	if (!Y(e)) return null;
 	let { w: t, h: n } = J(e), r = document.createElement("canvas");
 	r.width = t, r.height = n;
@@ -114,35 +114,35 @@ var Z = E({
 	session: 0,
 	compare: ""
 });
-function Pe(e = "") {
+function Le(e = "") {
 	let t = String(e || "").trim().toLowerCase();
 	return t === "ab" ? "wipe" : t === "sidebyside" ? "side" : "";
 }
-function Fe(e, t = 0, n = "") {
+function Re(e, t = 0, n = "") {
 	let r = (Array.isArray(e) ? e : []).filter(Boolean);
-	return r.length ? (Z.assets = r, Z.index = Math.max(0, Math.min(Number(t) || 0, r.length - 1)), Z.compare = r.length > 1 ? Pe(n) : "", Z.session += 1, Z.open = !0, !0) : !1;
+	return r.length ? (Z.assets = r, Z.index = Math.max(0, Math.min(Number(t) || 0, r.length - 1)), Z.compare = r.length > 1 ? Le(n) : "", Z.session += 1, Z.open = !0, !0) : !1;
 }
-function Ie() {
+function ze() {
 	Z.open = !1;
 }
-function Le(e) {
+function Be(e) {
 	let t = Z.assets.length;
 	t && (Z.index = (Math.floor(e) % t + t) % t);
 }
-function Re(e) {
-	Le(Z.index + e);
+function Ve(e) {
+	Be(Z.index + e);
 }
 // ui/vue/components/viewer/studio/StudioFxDefs.vue?vue&type=script&setup=true&lang.ts
-var Q = {
+var He = {
 	class: "mjr-studio-fx-defs",
 	width: "0",
 	height: "0",
 	"aria-hidden": "true",
 	focusable: "false"
-}, ze = ["id"], Be = ["href"], Ve = ["in"], He = ["slope"], Ue = ["slope"], We = ["slope"], Ge = {
+}, Ue = ["id"], We = ["href"], Ge = ["in"], Q = ["slope"], Ke = ["slope"], qe = ["slope"], Je = {
 	in: "mjrExposed",
 	result: "mjrGamma"
-}, Ke = ["exponent"], qe = ["exponent"], Je = ["exponent"], Ye = ["values"], Xe = /* @__PURE__ */ d({
+}, Ye = ["exponent"], Xe = ["exponent"], Ze = ["exponent"], Qe = ["values"], $e = /* @__PURE__ */ d({
 	__name: "StudioFxDefs",
 	props: {
 		filterId: {},
@@ -152,8 +152,8 @@ var Q = {
 		subtractSrc: {}
 	},
 	setup(e) {
-		let n = e, i = m(() => he(n.channel)), o = m(() => pe(n.exposure)), s = m(() => V(n.gamma));
-		return (n, c) => (g(), C("svg", Q, [a("defs", null, [a("filter", {
+		let n = e, i = m(() => xe(n.channel)), o = m(() => ye(n.exposure)), s = m(() => V(n.gamma));
+		return (n, c) => (g(), C("svg", He, [a("defs", null, [a("filter", {
 			id: e.filterId,
 			x: "0",
 			y: "0",
@@ -171,7 +171,7 @@ var Q = {
 				height: "1",
 				preserveAspectRatio: "none",
 				result: "mjrB"
-			}, null, 8, Be), c[0] ||= t("<feComponentTransfer in=\"mjrB\" result=\"mjrInvB\"><feFuncR type=\"table\" tableValues=\"1 0\"></feFuncR><feFuncG type=\"table\" tableValues=\"1 0\"></feFuncG><feFuncB type=\"table\" tableValues=\"1 0\"></feFuncB></feComponentTransfer><feComposite in=\"SourceGraphic\" in2=\"mjrInvB\" operator=\"arithmetic\" k1=\"0\" k2=\"1\" k3=\"1\" k4=\"-1\" result=\"mjrBase\"></feComposite>", 2)], 64)) : u("", !0),
+			}, null, 8, We), c[0] ||= t("<feComponentTransfer in=\"mjrB\" result=\"mjrInvB\"><feFuncR type=\"table\" tableValues=\"1 0\"></feFuncR><feFuncG type=\"table\" tableValues=\"1 0\"></feFuncG><feFuncB type=\"table\" tableValues=\"1 0\"></feFuncB></feComponentTransfer><feComposite in=\"SourceGraphic\" in2=\"mjrInvB\" operator=\"arithmetic\" k1=\"0\" k2=\"1\" k3=\"1\" k4=\"-1\" result=\"mjrBase\"></feComposite>", 2)], 64)) : u("", !0),
 			a("feComponentTransfer", {
 				in: e.subtractSrc ? "mjrBase" : "SourceGraphic",
 				result: "mjrExposed"
@@ -179,60 +179,60 @@ var Q = {
 				a("feFuncR", {
 					type: "linear",
 					slope: o.value
-				}, null, 8, He),
+				}, null, 8, Q),
 				a("feFuncG", {
 					type: "linear",
 					slope: o.value
-				}, null, 8, Ue),
+				}, null, 8, Ke),
 				a("feFuncB", {
 					type: "linear",
 					slope: o.value
-				}, null, 8, We)
-			], 8, Ve),
-			a("feComponentTransfer", Ge, [
+				}, null, 8, qe)
+			], 8, Ge),
+			a("feComponentTransfer", Je, [
 				a("feFuncR", {
 					type: "gamma",
 					amplitude: "1",
 					exponent: s.value,
 					offset: "0"
-				}, null, 8, Ke),
+				}, null, 8, Ye),
 				a("feFuncG", {
 					type: "gamma",
 					amplitude: "1",
 					exponent: s.value,
 					offset: "0"
-				}, null, 8, qe),
+				}, null, 8, Xe),
 				a("feFuncB", {
 					type: "gamma",
 					amplitude: "1",
 					exponent: s.value,
 					offset: "0"
-				}, null, 8, Je)
+				}, null, 8, Ze)
 			]),
 			i.value ? (g(), C("feColorMatrix", {
 				key: 1,
 				in: "mjrGamma",
 				type: "matrix",
 				values: i.value
-			}, null, 8, Ye)) : u("", !0)
-		], 8, ze)])]));
+			}, null, 8, Qe)) : u("", !0)
+		], 8, Ue)])]));
 	}
-}), Ze = ["viewBox"], Qe = ["d", "fill"], $e = [
+}), et = ["viewBox"], tt = ["d", "fill"], nt = [
 	"x",
 	"y",
 	"width",
 	"height"
-], et = [
+], rt = [
 	"x1",
 	"y1",
 	"x2",
 	"y2"
-], tt = [
+], it = [
 	"x",
 	"y",
 	"width",
 	"height"
-], nt = /* @__PURE__ */ d({
+], at = /* @__PURE__ */ d({
 	__name: "StudioGuides",
 	props: {
 		width: {},
@@ -242,7 +242,7 @@ var Q = {
 		maskOpacity: {}
 	},
 	setup(e) {
-		let t = e, n = m(() => G(t.width, t.height, t.grid)), i = m(() => H(t.width, t.height, t.aspect)), a = m(() => {
+		let t = e, n = m(() => ke(t.width, t.height, t.grid)), i = m(() => H(t.width, t.height, t.aspect)), a = m(() => {
 			let e = i.value;
 			if (!e) return "";
 			let { width: n, height: r } = t;
@@ -260,7 +260,7 @@ var Q = {
 				d: a.value,
 				"fill-rule": "evenodd",
 				fill: `rgba(0,0,0,${e.maskOpacity})`
-			}, null, 8, Qe)) : u("", !0),
+			}, null, 8, tt)) : u("", !0),
 			i.value ? (g(), C("rect", {
 				key: 1,
 				x: i.value.x,
@@ -270,7 +270,7 @@ var Q = {
 				fill: "none",
 				class: "mjr-studio-guides__mask-edge",
 				"vector-effect": "non-scaling-stroke"
-			}, null, 8, $e)) : u("", !0),
+			}, null, 8, nt)) : u("", !0),
 			(g(!0), C(r, null, c(n.value.lines, (e, t) => (g(), C("line", {
 				key: `l${t}`,
 				x1: e.x1,
@@ -279,7 +279,7 @@ var Q = {
 				y2: e.y2,
 				class: "mjr-studio-guides__line",
 				"vector-effect": "non-scaling-stroke"
-			}, null, 8, et))), 128)),
+			}, null, 8, rt))), 128)),
 			(g(!0), C(r, null, c(n.value.rects, (e, t) => (g(), C("rect", {
 				key: `r${t}`,
 				x: e.x,
@@ -289,16 +289,16 @@ var Q = {
 				fill: "none",
 				class: "mjr-studio-guides__safe",
 				"vector-effect": "non-scaling-stroke"
-			}, null, 8, tt))), 128))
-		], 8, Ze)) : u("", !0);
+			}, null, 8, it))), 128))
+		], 8, et)) : u("", !0);
 	}
-}), rt = ["src", "alt"], it = ["src"], at = ["src"], ot = {
+}), ot = ["src", "alt"], st = ["src"], ct = ["src"], lt = {
 	key: 0,
 	class: "mjr-studio-stage__ab"
-}, st = { class: "is-sep" }, ct = {
+}, ut = { class: "is-sep" }, dt = {
 	key: 1,
 	class: "mjr-studio-stage__error"
-}, lt = .05, ut = 32, dt = 16, ft = /* @__PURE__ */ d({
+}, ft = .05, pt = 32, mt = 16, ht = /* @__PURE__ */ d({
 	__name: "StudioImageStage",
 	props: {
 		src: {},
@@ -319,62 +319,62 @@ var Q = {
 		"dismiss"
 	],
 	setup(t, { expose: n, emit: r }) {
-		let i = t, s = r, c = k(null), l = k(null), d = k(null), f = k({
+		let i = t, s = r, c = A(null), l = A(null), d = A(null), f = A({
 			w: 0,
 			h: 0
-		}), h = k(1), v = k({
+		}), h = A(1), v = A({
 			x: 0,
 			y: 0
-		}), S = k(!0), w = k(!1), E = k(!1), D = k(!1), O = null, ne = null, A = m(() => !!i.compareSrc && i.compare !== "off"), j = m(() => A.value && i.compare === "side"), M = m(() => A.value && (i.compare === "wipe" || i.compare === "wipeV")), N = m(() => A.value ? xe(i.compare) : null), P = m(() => A.value && i.compare !== "subtract");
-		function F() {
-			return j.value ? f.value.w * 2 + dt : f.value.w;
-		}
+		}), S = A(!0), w = A(!1), E = A(!1), D = A(!1), k = null, te = null, j = m(() => !!i.compareSrc && i.compare !== "off"), M = m(() => j.value && i.compare === "side"), N = m(() => j.value && (i.compare === "wipe" || i.compare === "wipeV")), P = m(() => j.value ? Oe(i.compare) : null), F = m(() => j.value && i.compare !== "subtract");
 		function I() {
+			return M.value ? f.value.w * 2 + mt : f.value.w;
+		}
+		function L() {
 			let e = c.value?.getBoundingClientRect();
 			return {
 				w: e?.width || 0,
 				h: e?.height || 0
 			};
 		}
-		function L() {
-			let { w: e, h: t } = I();
-			return !f.value.w || !f.value.h || !e || !t ? 1 : Math.min(e / F(), t / f.value.h);
-		}
 		function R() {
-			S.value = !0, h.value = L(), v.value = {
-				x: j.value ? -((f.value.w + dt) / 2) * h.value : 0,
+			let { w: e, h: t } = L();
+			return !f.value.w || !f.value.h || !e || !t ? 1 : Math.min(e / I(), t / f.value.h);
+		}
+		function z() {
+			S.value = !0, h.value = R(), v.value = {
+				x: M.value ? -((f.value.w + mt) / 2) * h.value : 0,
 				y: 0
 			}, s("zoom", h.value);
 		}
-		function z(e, t) {
-			let n = Math.max(lt, Math.min(ut, e)), { w: r, h: i } = I(), a = t ? t.x - r / 2 : 0, o = t ? t.y - i / 2 : 0, c = n / h.value;
+		function ne(e, t) {
+			let n = Math.max(ft, Math.min(pt, e)), { w: r, h: i } = L(), a = t ? t.x - r / 2 : 0, o = t ? t.y - i / 2 : 0, c = n / h.value;
 			v.value = {
 				x: a - (a - v.value.x) * c,
 				y: o - (o - v.value.y) * c
 			}, h.value = n, S.value = !1, s("zoom", h.value);
 		}
 		function re(e) {
-			z(h.value * e);
+			ne(h.value * e);
 		}
 		function ie() {
-			z(1), v.value = {
+			ne(1), v.value = {
 				x: 0,
 				y: 0
 			};
 		}
 		function ae() {
-			S.value ? ie() : R();
+			S.value ? ie() : z();
 		}
 		function oe(e) {
 			e.preventDefault();
 			let t = c.value?.getBoundingClientRect(), n = Math.exp(-e.deltaY * .0015);
-			z(h.value * n, t ? {
+			ne(h.value * n, t ? {
 				x: e.clientX - t.left,
 				y: e.clientY - t.top
 			} : void 0);
 		}
 		function se(e) {
-			e.button === 0 && (O = {
+			e.button === 0 && (k = {
 				x: e.clientX,
 				y: e.clientY,
 				ox: v.value.x,
@@ -383,32 +383,32 @@ var Q = {
 				t: Date.now()
 			}, E.value = !0, e.currentTarget?.setPointerCapture?.(e.pointerId));
 		}
-		function B(e) {
-			O && (v.value = {
-				x: O.ox + e.clientX - O.x,
-				y: O.oy + e.clientY - O.y
-			}, Math.abs(e.clientX - O.x) + Math.abs(e.clientY - O.y) > 2 && (S.value = !1));
-		}
-		function V(e) {
-			let t = O;
-			t && e.currentTarget?.releasePointerCapture?.(t.id), O = null, E.value = !1, t && e.type === "pointerup" && e.button === 0 && Math.hypot(e.clientX - t.x, e.clientY - t.y) <= 6 && Date.now() - t.t <= 600 && document.elementFromPoint(e.clientX, e.clientY) === c.value && s("dismiss");
-		}
 		function ce(e) {
+			k && (v.value = {
+				x: k.ox + e.clientX - k.x,
+				y: k.oy + e.clientY - k.y
+			}, Math.abs(e.clientX - k.x) + Math.abs(e.clientY - k.y) > 2 && (S.value = !1));
+		}
+		function le(e) {
+			let t = k;
+			t && e.currentTarget?.releasePointerCapture?.(t.id), k = null, E.value = !1, t && e.type === "pointerup" && e.button === 0 && Math.hypot(e.clientX - t.x, e.clientY - t.y) <= 6 && Date.now() - t.t <= 600 && document.elementFromPoint(e.clientX, e.clientY) === c.value && s("dismiss");
+		}
+		function ue(e) {
 			let t = l.value?.getBoundingClientRect();
 			if (!t || t.width <= 0 || t.height <= 0) return;
 			let n = i.compare === "wipeV" ? (e.clientY - t.top) / t.height : (e.clientX - t.left) / t.width;
 			s("update:wipe", Math.round(Math.max(0, Math.min(1, n)) * 1e3) / 10);
 		}
-		function le(e) {
-			D.value = !0, e.currentTarget?.setPointerCapture?.(e.pointerId), ce(e);
+		function de(e) {
+			D.value = !0, e.currentTarget?.setPointerCapture?.(e.pointerId), ue(e);
 		}
-		function H(e) {
-			D.value && ce(e);
+		function fe(e) {
+			D.value && ue(e);
 		}
-		function ue() {
+		function pe() {
 			D.value = !1;
 		}
-		function de(e) {
+		function me(e) {
 			let t = e.target;
 			f.value = {
 				w: t.naturalWidth,
@@ -416,40 +416,40 @@ var Q = {
 			}, w.value = !1, s("loaded", {
 				width: t.naturalWidth,
 				height: t.naturalHeight
-			}), R();
+			}), z();
 		}
-		let fe = m(() => ({
+		let he = m(() => ({
 			width: `${f.value.w}px`,
 			height: `${f.value.h}px`,
 			transform: `translate(-50%, -50%) translate(${v.value.x}px, ${v.value.y}px) scale(${h.value})`,
 			imageRendering: h.value >= 2 ? "pixelated" : "auto",
 			"--mjr-inv-scale": String(1 / (h.value || 1))
-		})), pe = m(() => i.mediaFilter ? { filter: i.mediaFilter } : {}), me = m(() => {
-			if (N.value) return { mixBlendMode: N.value };
-			if (M.value) {
+		})), B = m(() => i.mediaFilter ? { filter: i.mediaFilter } : {}), V = m(() => {
+			if (P.value) return { mixBlendMode: P.value };
+			if (N.value) {
 				let e = Math.max(0, Math.min(100, i.wipe));
 				return { clipPath: i.compare === "wipeV" ? `inset(${e}% 0 0 0)` : `inset(0 0 0 ${e}%)` };
 			}
 			return {};
-		}), he = m(() => i.compare === "wipeV" ? { top: `${i.wipe}%` } : { left: `${i.wipe}%` });
+		}), ge = m(() => i.compare === "wipeV" ? { top: `${i.wipe}%` } : { left: `${i.wipe}%` });
 		return _(() => i.src, () => {
 			f.value = {
 				w: 0,
 				h: 0
 			}, w.value = !1;
-		}), _(j, () => {
-			S.value && R();
+		}), _(M, () => {
+			S.value && z();
 		}), o(() => {
 			try {
-				ne = new ResizeObserver(() => {
-					S.value && R();
-				}), c.value && ne.observe(c.value);
+				te = new ResizeObserver(() => {
+					S.value && z();
+				}), c.value && te.observe(c.value);
 			} catch (e) {
 				console.debug?.(e);
 			}
-		}), ee(() => ne?.disconnect()), n({
+		}), ee(() => te?.disconnect()), n({
 			zoomBy: re,
-			fit: R,
+			fit: z,
 			actualSize: ie,
 			toggleFitActual: ae,
 			getSource: () => d.value && !w.value ? d.value : null,
@@ -464,20 +464,20 @@ var Q = {
 			}]),
 			onWheel: oe,
 			onPointerdown: se,
-			onPointermove: B,
-			onPointerup: V,
-			onPointercancel: V,
+			onPointermove: ce,
+			onPointerup: le,
+			onPointercancel: le,
 			onDblclick: ae
 		}, [
 			e(a("div", {
 				class: "mjr-studio-stage__box",
-				style: x(fe.value)
+				style: x(he.value)
 			}, [
 				a("div", {
 					ref_key: "box",
 					ref: l,
 					class: "mjr-studio-stage__layers",
-					style: x(pe.value)
+					style: x(B.value)
 				}, [(g(), C("img", {
 					ref_key: "img",
 					ref: d,
@@ -486,38 +486,38 @@ var Q = {
 					src: t.src,
 					alt: t.alt,
 					draggable: "false",
-					onLoad: de,
+					onLoad: me,
 					onError: r[0] ||= (e) => w.value = !0
-				}, null, 40, rt)), P.value && !j.value ? (g(), C("img", {
+				}, null, 40, ot)), F.value && !M.value ? (g(), C("img", {
 					key: `b:${t.compareSrc}`,
 					class: "mjr-studio-stage__img is-b",
 					src: t.compareSrc || "",
 					alt: "",
 					draggable: "false",
-					style: x(me.value)
-				}, null, 12, it)) : u("", !0)], 4),
-				te(n.$slots, "overlay", {
+					style: x(V.value)
+				}, null, 12, st)) : u("", !0)], 4),
+				O(n.$slots, "overlay", {
 					width: f.value.w,
 					height: f.value.h
 				}),
-				M.value ? (g(), C("div", {
+				N.value ? (g(), C("div", {
 					key: 0,
 					class: T(["mjr-studio-stage__divider", {
 						"is-vertical": t.compare === "wipeV",
 						"is-active": D.value
 					}]),
-					style: x(he.value),
-					onPointerdown: p(le, ["stop"]),
-					onPointermove: H,
-					onPointerup: ue,
-					onPointercancel: ue,
+					style: x(ge.value),
+					onPointerdown: p(de, ["stop"]),
+					onPointermove: fe,
+					onPointerup: pe,
+					onPointercancel: pe,
 					onDblclick: r[1] ||= p((e) => s("update:wipe", 50), ["stop"])
 				}, [...r[2] ||= [a("span", { class: "mjr-studio-stage__divider-grip" }, null, -1)]], 38)) : u("", !0),
-				P.value && j.value ? (g(), C("div", {
+				F.value && M.value ? (g(), C("div", {
 					key: 1,
 					class: "mjr-studio-stage__side",
 					style: x({
-						left: `calc(100% + ${dt}px)`,
+						left: `calc(100% + ${mt}px)`,
 						filter: t.mediaFilter || void 0
 					})
 				}, [(g(), C("img", {
@@ -526,27 +526,27 @@ var Q = {
 					src: t.compareSrc || "",
 					alt: "",
 					draggable: "false"
-				}, null, 8, at))], 4)) : u("", !0)
+				}, null, 8, ct))], 4)) : u("", !0)
 			], 4), [[y, !w.value]]),
-			A.value ? (g(), C("div", ot, [
+			j.value ? (g(), C("div", lt, [
 				r[3] ||= a("span", null, "A", -1),
-				a("span", st, b(t.compare === "wipeV" ? "/" : "|"), 1),
+				a("span", ut, b(t.compare === "wipeV" ? "/" : "|"), 1),
 				r[4] ||= a("span", null, "B", -1)
 			])) : u("", !0),
-			w.value ? (g(), C("div", ct, [r[5] ||= a("i", {
+			w.value ? (g(), C("div", dt, [r[5] ||= a("i", {
 				class: "pi pi-image",
 				"aria-hidden": "true"
 			}, null, -1), a("span", null, b(t.alt), 1)])) : u("", !0)
 		], 34));
 	}
-}), pt = /* @__PURE__ */ d({
+}), gt = /* @__PURE__ */ d({
 	__name: "StudioModel3D",
 	props: {
 		asset: {},
 		src: {}
 	},
 	setup(e) {
-		let t = e, n = k(null), r = null;
+		let t = e, n = A(null), r = null;
 		function i() {
 			try {
 				r?.querySelectorAll?.("canvas").forEach((e) => {
@@ -577,11 +577,11 @@ var Q = {
 			onContextmenu: t[2] ||= p(() => {}, ["prevent"])
 		}, null, 544));
 	}
-}), mt = {
+}), _t = {
 	key: 0,
 	class: "mjr-studio-probe",
 	"aria-hidden": "true"
-}, ht = ["width", "height"], gt = { class: "is-dim" }, _t = { class: "is-dim" }, vt = /* @__PURE__ */ d({
+}, vt = ["width", "height"], yt = { class: "is-dim" }, bt = { class: "is-dim" }, xt = /* @__PURE__ */ d({
 	__name: "StudioProbe",
 	props: {
 		getSource: { type: Function },
@@ -593,7 +593,7 @@ var Q = {
 		mediaFilter: {}
 	},
 	setup(e) {
-		let t = e, n = k(null), r = k(null), i = w(null), s = 0, c = null;
+		let t = e, n = A(null), r = A(null), i = w(null), s = 0, c = null;
 		function l() {
 			s = 0;
 			let e = c;
@@ -609,12 +609,12 @@ var Q = {
 			if (r.value = {
 				x: e.clientX,
 				y: e.clientY
-			}, t.loupe && n.value && Me(n.value, o, f, p, t.loupeZoom), t.probe) {
-				let e = je(o, f, p);
+			}, t.loupe && n.value && Fe(n.value, o, f, p, t.loupeZoom), t.probe) {
+				let e = Pe(o, f, p);
 				i.value = e ? {
 					x: Math.floor(f),
 					y: Math.floor(p),
-					...fe(e[0], e[1], e[2], e[3])
+					...ve(e[0], e[1], e[2], e[3])
 				} : null;
 			}
 		}
@@ -623,7 +623,7 @@ var Q = {
 		}
 		return o(() => window.addEventListener("pointermove", d, { passive: !0 })), ee(() => {
 			window.removeEventListener("pointermove", d), s && cancelAnimationFrame(s);
-		}), (t, o) => r.value ? (g(), C("div", mt, [e.loupe ? (g(), C("div", {
+		}), (t, o) => r.value ? (g(), C("div", _t, [e.loupe ? (g(), C("div", {
 			key: 0,
 			class: "mjr-studio-probe__loupe",
 			style: x({
@@ -638,7 +638,7 @@ var Q = {
 			width: e.loupeSize,
 			height: e.loupeSize,
 			style: x(e.mediaFilter ? { filter: e.mediaFilter } : void 0)
-		}, null, 12, ht), o[0] ||= a("span", { class: "mjr-studio-probe__cross" }, null, -1)], 4)) : u("", !0), e.probe && i.value ? (g(), C("div", {
+		}, null, 12, vt), o[0] ||= a("span", { class: "mjr-studio-probe__cross" }, null, -1)], 4)) : u("", !0), e.probe && i.value ? (g(), C("div", {
 			key: 1,
 			class: "mjr-studio-probe__chip",
 			style: x({
@@ -651,20 +651,20 @@ var Q = {
 				style: x({ background: i.value.hex })
 			}, null, 4),
 			a("span", null, b(i.value.hex), 1),
-			a("span", gt, b(i.value.rgb), 1),
-			a("span", _t, "L " + b(i.value.luma) + " · " + b(i.value.x) + "," + b(i.value.y), 1)
+			a("span", yt, b(i.value.rgb), 1),
+			a("span", bt, "L " + b(i.value.luma) + " · " + b(i.value.x) + "," + b(i.value.y), 1)
 		], 4)) : u("", !0)])) : u("", !0);
 	}
-}), yt = {
+}), St = {
 	class: "mjr-studio-scopes",
 	"aria-label": "Scopes"
-}, bt = {
+}, Ct = {
 	key: 0,
 	class: "mjr-studio-scopes__panel"
-}, xt = { class: "mjr-studio-scopes__label" }, St = {
+}, wt = { class: "mjr-studio-scopes__label" }, Tt = {
 	key: 1,
 	class: "mjr-studio-scopes__panel"
-}, Ct = { class: "mjr-studio-scopes__label" }, wt = /* @__PURE__ */ d({
+}, Et = { class: "mjr-studio-scopes__label" }, Dt = /* @__PURE__ */ d({
 	__name: "StudioScopes",
 	props: {
 		getSource: { type: Function },
@@ -672,11 +672,11 @@ var Q = {
 		tick: {}
 	},
 	setup(e) {
-		let t = e, n = k(null), r = k(null);
+		let t = e, n = A(null), r = A(null);
 		function i(e) {
 			let t = n.value, r = t?.getContext("2d");
 			if (!t || !r) return;
-			let i = ue(e);
+			let i = U(e);
 			r.clearRect(0, 0, t.width, t.height), r.globalCompositeOperation = "lighter";
 			let a = (e, n) => {
 				r.fillStyle = n;
@@ -695,7 +695,7 @@ var Q = {
 		function s(e, t, n) {
 			let i = r.value, a = i?.getContext("2d");
 			if (!i || !a) return;
-			let o = de(e, t, n, 256), s = a.createImageData(o.columns, 256);
+			let o = W(e, t, n, 256), s = a.createImageData(o.columns, 256);
 			for (let e = 0; e < o.columns; e++) for (let t = 0; t < 256; t++) {
 				let n = o.bins[e * 256 + t];
 				if (!n) continue;
@@ -709,12 +709,12 @@ var Q = {
 			let e = X(t.getSource(), 256);
 			e && ((t.mode === "hist" || t.mode === "both") && i(e.data), (t.mode === "wave" || t.mode === "both") && s(e.data, e.width, e.height));
 		}
-		return _(() => [t.tick, t.mode], () => requestAnimationFrame(c)), o(c), (t, i) => (g(), C("div", yt, [e.mode === "hist" || e.mode === "both" ? (g(), C("div", bt, [a("span", xt, b(D(z)("viewer.studio.histogram", "Histogram")), 1), a("canvas", {
+		return _(() => [t.tick, t.mode], () => requestAnimationFrame(c)), o(c), (t, i) => (g(), C("div", St, [e.mode === "hist" || e.mode === "both" ? (g(), C("div", Ct, [a("span", wt, b(D(z)("viewer.studio.histogram", "Histogram")), 1), a("canvas", {
 			ref_key: "hist",
 			ref: n,
 			width: "256",
 			height: "110"
-		}, null, 512)])) : u("", !0), e.mode === "wave" || e.mode === "both" ? (g(), C("div", St, [a("span", Ct, b(D(z)("viewer.studio.waveform", "Waveform")), 1), a("canvas", {
+		}, null, 512)])) : u("", !0), e.mode === "wave" || e.mode === "both" ? (g(), C("div", Tt, [a("span", Et, b(D(z)("viewer.studio.waveform", "Waveform")), 1), a("canvas", {
 			ref_key: "wave",
 			ref: r,
 			width: "256",
@@ -722,14 +722,14 @@ var Q = {
 			class: "is-wave"
 		}, null, 512)])) : u("", !0)]));
 	}
-}), Tt = ["title"], Et = { class: "mjr-studio-slider__head" }, Dt = { class: "mjr-studio-slider__value" }, Ot = [
+}), Ot = ["title"], kt = { class: "mjr-studio-slider__head" }, At = { class: "mjr-studio-slider__value" }, jt = [
 	"aria-label",
 	"aria-valuemin",
 	"aria-valuemax",
 	"aria-valuenow"
 ], $ = /* @__PURE__ */ d({
 	__name: "StudioSlider",
-	props: /*@__PURE__*/ A({
+	props: /*@__PURE__*/ j({
 		label: {},
 		min: {},
 		max: {},
@@ -745,7 +745,7 @@ var Q = {
 	}),
 	emits: ["update:modelValue"],
 	setup(e) {
-		let t = e, n = v(e, "modelValue"), r = k(null), i = k(!1), o = m(() => (n.value - t.min) / (t.max - t.min) * 100), s = m(() => t.format ? t.format(n.value) : String(n.value));
+		let t = e, n = v(e, "modelValue"), r = A(null), i = A(!1), o = m(() => (n.value - t.min) / (t.max - t.min) * 100), s = m(() => t.format ? t.format(n.value) : String(n.value));
 		function c(e) {
 			let n = Math.round((e - t.min) / t.step) * t.step + t.min;
 			return Number(Math.max(t.min, Math.min(t.max, n)).toFixed(4));
@@ -779,7 +779,7 @@ var Q = {
 			class: "mjr-studio-slider",
 			title: e.defaultValue == null ? void 0 : "Double-click to reset",
 			onDblclick: h
-		}, [a("div", Et, [a("span", null, b(e.label), 1), a("span", Dt, b(s.value), 1)]), a("div", {
+		}, [a("div", kt, [a("span", null, b(e.label), 1), a("span", At, b(s.value), 1)]), a("div", {
 			ref_key: "track",
 			ref: r,
 			class: "mjr-studio-slider__track",
@@ -800,14 +800,14 @@ var Q = {
 		}, null, 4), a("div", {
 			class: "mjr-studio-slider__knob",
 			style: x({ left: `${o.value}%` })
-		}, null, 4)], 40, Ot)], 40, Tt));
+		}, null, 4)], 40, jt)], 40, Ot));
 	}
-}), kt = ["aria-label"], At = {
+}), Mt = ["aria-label"], Nt = {
 	key: 0,
 	class: "mjr-studio-rail__tag"
-}, jt = { class: "mjr-studio-rail__title" }, Mt = { class: "mjr-studio-seg" }, Nt = { class: "mjr-studio-rail__title" }, Pt = { class: "mjr-studio-rail__title" }, Ft = { class: "mjr-studio-seg" }, It = { class: "mjr-studio-rail__title" }, Lt = { class: "mjr-studio-seg is-wrap" }, Rt = { class: "mjr-studio-rail__title" }, zt = { class: "mjr-studio-seg is-wrap" }, Bt = { class: "mjr-studio-rail__title" }, Vt = { class: "mjr-studio-seg is-wrap" }, Ht = { class: "mjr-studio-rail__title" }, Ut = { class: "mjr-studio-rail__title" }, Wt = { class: "mjr-studio-seg is-wrap" }, Gt = { class: "mjr-studio-rail__b" }, Kt = ["title"], qt = { class: "mjr-studio-seg" }, Jt = /* @__PURE__ */ d({
+}, Pt = { class: "mjr-studio-rail__title" }, Ft = { class: "mjr-studio-seg" }, It = { class: "mjr-studio-rail__title" }, Lt = { class: "mjr-studio-rail__title" }, Rt = { class: "mjr-studio-seg" }, zt = { class: "mjr-studio-rail__title" }, Bt = { class: "mjr-studio-seg is-wrap" }, Vt = { class: "mjr-studio-rail__title" }, Ht = { class: "mjr-studio-seg is-wrap" }, Ut = { class: "mjr-studio-rail__title" }, Wt = { class: "mjr-studio-seg is-wrap" }, Gt = { class: "mjr-studio-rail__title" }, Kt = { class: "mjr-studio-rail__title" }, qt = { class: "mjr-studio-seg is-wrap" }, Jt = { class: "mjr-studio-rail__b" }, Yt = ["title"], Xt = { class: "mjr-studio-seg" }, Zt = /* @__PURE__ */ d({
 	__name: "StudioToolRail",
-	props: /*@__PURE__*/ A({
+	props: /*@__PURE__*/ j({
 		isVideo: { type: Boolean },
 		canAnalyse: { type: Boolean },
 		canCompare: { type: Boolean },
@@ -816,14 +816,14 @@ var Q = {
 		tools: { required: !0 },
 		toolsModifiers: {}
 	}),
-	emits: /*@__PURE__*/ A([
+	emits: /*@__PURE__*/ j([
 		"cycle-b",
 		"pin-b",
 		"swap",
 		"copy"
 	], ["update:tools"]),
 	setup(e, { expose: t, emit: n }) {
-		let d = v(e, "tools"), h = e, _ = n, y = k(null), w = k(0), E = k(null), te = [
+		let d = v(e, "tools"), h = e, _ = n, y = A(null), w = A(0), E = A(null), O = [
 			{
 				value: "rgb",
 				label: "RGB"
@@ -848,7 +848,7 @@ var Q = {
 				value: "l",
 				label: "Luma"
 			}
-		], O = [
+		], k = [
 			{
 				value: "off",
 				label: "Off"
@@ -865,7 +865,7 @@ var Q = {
 				value: "both",
 				label: "Both"
 			}
-		], ne = [
+		], te = [
 			{
 				value: "off",
 				label: "Off"
@@ -886,7 +886,7 @@ var Q = {
 				value: "safe",
 				label: "Safe areas"
 			}
-		], A = [
+		], j = [
 			{
 				value: "off",
 				label: "Off"
@@ -911,8 +911,8 @@ var Q = {
 				value: "2.39",
 				label: "2.39"
 			}
-		], j = m(() => W.filter((e) => !(h.isVideo && e.imageOnly))), M = m(() => Math.abs(d.value.exposure) > .001 || Math.abs(d.value.gamma - 1) > .001);
-		function N(e, t) {
+		], M = m(() => Ee.filter((e) => !(h.isVideo && e.imageOnly))), N = m(() => Math.abs(d.value.exposure) > .001 || Math.abs(d.value.gamma - 1) > .001);
+		function P(e, t) {
 			if (y.value === e) {
 				y.value = null;
 				return;
@@ -920,30 +920,30 @@ var Q = {
 			let n = t.currentTarget, r = E.value?.getBoundingClientRect().top ?? 0;
 			w.value = Math.max(0, (n?.getBoundingClientRect().top ?? r) - r), y.value = e;
 		}
-		function P() {
-			let e = ge();
+		function F() {
+			let e = Se();
 			d.value.exposure = e.exposure, d.value.gamma = e.gamma;
 		}
-		function F() {
-			let e = ge();
+		function I() {
+			let e = Se();
 			Object.assign(d.value, {
 				...e,
 				loupeSize: d.value.loupeSize,
 				loupeZoom: d.value.loupeZoom
 			}), y.value = null;
 		}
-		function I(e) {
+		function L(e) {
 			d.value.compare = d.value.compare === e ? "off" : e;
 		}
-		function L(e) {
+		function R(e) {
 			y.value && (E.value?.contains(e.target) || (y.value = null));
 		}
 		o(() => {
-			document.addEventListener("pointerdown", L, !0);
+			document.addEventListener("pointerdown", R, !0);
 		}), ee(() => {
-			document.removeEventListener("pointerdown", L, !0);
+			document.removeEventListener("pointerdown", R, !0);
 		});
-		let R = (e) => `${e > 0 ? "+" : ""}${e.toFixed(2)} EV`, re = (e) => e.toFixed(2), ie = (e) => `${Math.round(e * 100)}%`, ae = (e) => `${e}×`, oe = (e) => `${e}px`;
+		let ne = (e) => `${e > 0 ? "+" : ""}${e.toFixed(2)} EV`, re = (e) => e.toFixed(2), ie = (e) => `${Math.round(e * 100)}%`, ae = (e) => `${e}×`, oe = (e) => `${e}px`;
 		function se() {
 			return y.value ? (y.value = null, !0) : !1;
 		}
@@ -969,22 +969,22 @@ var Q = {
 							"is-open": y.value === "channels"
 						}]),
 						title: D(z)("viewer.studio.channels", "Channels"),
-						onClick: n[0] ||= (e) => N("channels", e)
+						onClick: n[0] ||= (e) => P("channels", e)
 					}, {
 						default: f(() => [n[27] ||= a("i", {
 							class: "pi pi-palette",
 							"aria-hidden": "true"
-						}, null, -1), d.value.channel === "rgb" ? u("", !0) : (g(), C("span", At, b(d.value.channel.toUpperCase()), 1))]),
+						}, null, -1), d.value.channel === "rgb" ? u("", !0) : (g(), C("span", Nt, b(d.value.channel.toUpperCase()), 1))]),
 						_: 1
 					}, 8, ["class", "title"]),
 					l(o, {
 						type: "button",
 						class: T(["mjr-studio-rail__btn", {
-							"is-on": M.value,
+							"is-on": N.value,
 							"is-open": y.value === "exposure"
 						}]),
 						title: D(z)("viewer.studio.exposure", "Exposure / gamma"),
-						onClick: n[1] ||= (e) => N("exposure", e)
+						onClick: n[1] ||= (e) => P("exposure", e)
 					}, {
 						default: f(() => [...n[28] ||= [a("i", {
 							class: "pi pi-bolt",
@@ -999,7 +999,7 @@ var Q = {
 							"is-open": y.value === "zebra"
 						}]),
 						title: D(z)("viewer.studio.zebra", "Zebra highlights (Z)"),
-						onClick: n[2] ||= (e) => N("zebra", e)
+						onClick: n[2] ||= (e) => P("zebra", e)
 					}, {
 						default: f(() => [...n[29] ||= [a("i", {
 							class: "pi pi-exclamation-triangle",
@@ -1014,7 +1014,7 @@ var Q = {
 							"is-open": y.value === "scopes"
 						}]),
 						title: D(z)("viewer.studio.scopes", "Scopes (S)"),
-						onClick: n[3] ||= (e) => N("scopes", e)
+						onClick: n[3] ||= (e) => P("scopes", e)
 					}, {
 						default: f(() => [...n[30] ||= [a("i", {
 							class: "pi pi-chart-bar",
@@ -1031,7 +1031,7 @@ var Q = {
 						"is-open": y.value === "grid"
 					}]),
 					title: D(z)("viewer.studio.grid", "Guides (G)"),
-					onClick: n[4] ||= (e) => N("grid", e)
+					onClick: n[4] ||= (e) => P("grid", e)
 				}, {
 					default: f(() => [...n[32] ||= [a("i", {
 						class: "pi pi-th-large",
@@ -1046,7 +1046,7 @@ var Q = {
 						"is-open": y.value === "aspect"
 					}]),
 					title: D(z)("viewer.studio.aspect", "Aspect ratio mask"),
-					onClick: n[5] ||= (e) => N("aspect", e)
+					onClick: n[5] ||= (e) => P("aspect", e)
 				}, {
 					default: f(() => [...n[33] ||= [a("i", {
 						class: "pi pi-stop",
@@ -1076,7 +1076,7 @@ var Q = {
 						}]),
 						title: D(z)("viewer.studio.loupe", "Loupe (L) - right-click for settings"),
 						onClick: n[7] ||= (e) => d.value.loupe = !d.value.loupe,
-						onContextmenu: n[8] ||= p((e) => N("loupe", e), ["prevent"])
+						onContextmenu: n[8] ||= p((e) => P("loupe", e), ["prevent"])
 					}, {
 						default: f(() => [...n[35] ||= [a("i", {
 							class: "pi pi-search-plus",
@@ -1092,7 +1092,7 @@ var Q = {
 						"is-open": y.value === "compare"
 					}]),
 					title: D(z)("viewer.studio.compareTool", "Compare A/B (C)"),
-					onClick: n[9] ||= (e) => N("compare", e)
+					onClick: n[9] ||= (e) => P("compare", e)
 				}, {
 					default: f(() => [...n[37] ||= [a("i", {
 						class: "pi pi-clone",
@@ -1118,7 +1118,7 @@ var Q = {
 					type: "button",
 					class: "mjr-studio-rail__btn",
 					title: D(z)("viewer.studio.resetTools", "Reset all tools (R)"),
-					onClick: F
+					onClick: I
 				}, {
 					default: f(() => [...n[40] ||= [a("i", {
 						class: "pi pi-refresh",
@@ -1126,12 +1126,12 @@ var Q = {
 					}, null, -1)]]),
 					_: 1
 				}, 8, ["title"])
-			], 8, kt), y.value ? (g(), C("div", {
+			], 8, Mt), y.value ? (g(), C("div", {
 				key: 0,
 				class: "mjr-studio-rail__panel",
 				style: x({ top: `${w.value}px` }),
 				role: "dialog"
-			}, [y.value === "channels" ? (g(), C(r, { key: 0 }, [a("div", jt, b(D(z)("viewer.studio.channels", "Channels")), 1), a("div", Mt, [(g(), C(r, null, c(te, (e) => l(o, {
+			}, [y.value === "channels" ? (g(), C(r, { key: 0 }, [a("div", Pt, b(D(z)("viewer.studio.channels", "Channels")), 1), a("div", Ft, [(g(), C(r, null, c(O, (e) => l(o, {
 				key: e.value,
 				type: "button",
 				class: T({ "is-on": d.value.channel === e.value }),
@@ -1140,7 +1140,7 @@ var Q = {
 				default: f(() => [S(b(e.label), 1)]),
 				_: 2
 			}, 1032, ["class", "onClick"])), 64))])], 64)) : y.value === "exposure" ? (g(), C(r, { key: 1 }, [
-				a("div", Nt, b(D(z)("viewer.studio.exposure", "Exposure / gamma")), 1),
+				a("div", It, b(D(z)("viewer.studio.exposure", "Exposure / gamma")), 1),
 				l($, {
 					modelValue: d.value.exposure,
 					"onUpdate:modelValue": n[11] ||= (e) => d.value.exposure = e,
@@ -1149,7 +1149,7 @@ var Q = {
 					max: 5,
 					step: .05,
 					"default-value": 0,
-					format: R
+					format: ne
 				}, null, 8, ["modelValue", "label"]),
 				l($, {
 					modelValue: d.value.gamma,
@@ -1164,14 +1164,14 @@ var Q = {
 				l(o, {
 					type: "button",
 					class: "mjr-studio-btn is-text",
-					onClick: P
+					onClick: F
 				}, {
 					default: f(() => [S(b(D(z)("viewer.studio.reset", "Reset")), 1)]),
 					_: 1
 				})
 			], 64)) : y.value === "zebra" ? (g(), C(r, { key: 2 }, [
-				a("div", Pt, b(D(z)("viewer.studio.zebra", "Zebra highlights (Z)")), 1),
-				a("div", Ft, [l(o, {
+				a("div", Lt, b(D(z)("viewer.studio.zebra", "Zebra highlights (Z)")), 1),
+				a("div", Rt, [l(o, {
 					type: "button",
 					class: T({ "is-on": !d.value.zebra }),
 					onClick: n[13] ||= (e) => d.value.zebra = !1
@@ -1196,7 +1196,7 @@ var Q = {
 					"default-value": .95,
 					format: ie
 				}, null, 8, ["modelValue", "label"])
-			], 64)) : y.value === "scopes" ? (g(), C(r, { key: 3 }, [a("div", It, b(D(z)("viewer.studio.scopes", "Scopes (S)")), 1), a("div", Lt, [(g(), C(r, null, c(O, (e) => l(o, {
+			], 64)) : y.value === "scopes" ? (g(), C(r, { key: 3 }, [a("div", zt, b(D(z)("viewer.studio.scopes", "Scopes (S)")), 1), a("div", Bt, [(g(), C(r, null, c(k, (e) => l(o, {
 				key: e.value,
 				type: "button",
 				class: T({ "is-on": d.value.scopes === e.value }),
@@ -1204,7 +1204,7 @@ var Q = {
 			}, {
 				default: f(() => [S(b(e.label), 1)]),
 				_: 2
-			}, 1032, ["class", "onClick"])), 64))])], 64)) : y.value === "grid" ? (g(), C(r, { key: 4 }, [a("div", Rt, b(D(z)("viewer.studio.grid", "Guides (G)")), 1), a("div", zt, [(g(), C(r, null, c(ne, (e) => l(o, {
+			}, 1032, ["class", "onClick"])), 64))])], 64)) : y.value === "grid" ? (g(), C(r, { key: 4 }, [a("div", Vt, b(D(z)("viewer.studio.grid", "Guides (G)")), 1), a("div", Ht, [(g(), C(r, null, c(te, (e) => l(o, {
 				key: e.value,
 				type: "button",
 				class: T({ "is-on": d.value.grid === e.value }),
@@ -1213,8 +1213,8 @@ var Q = {
 				default: f(() => [S(b(e.label), 1)]),
 				_: 2
 			}, 1032, ["class", "onClick"])), 64))])], 64)) : y.value === "aspect" ? (g(), C(r, { key: 5 }, [
-				a("div", Bt, b(D(z)("viewer.studio.aspect", "Aspect ratio mask")), 1),
-				a("div", Vt, [(g(), C(r, null, c(A, (e) => l(o, {
+				a("div", Ut, b(D(z)("viewer.studio.aspect", "Aspect ratio mask")), 1),
+				a("div", Wt, [(g(), C(r, null, c(j, (e) => l(o, {
 					key: e.value,
 					type: "button",
 					class: T({ "is-on": d.value.aspect === e.value }),
@@ -1234,7 +1234,7 @@ var Q = {
 					format: ie
 				}, null, 8, ["modelValue", "label"])
 			], 64)) : y.value === "loupe" ? (g(), C(r, { key: 6 }, [
-				a("div", Ht, b(D(z)("viewer.studio.loupeTitle", "Loupe")), 1),
+				a("div", Gt, b(D(z)("viewer.studio.loupeTitle", "Loupe")), 1),
 				l($, {
 					modelValue: d.value.loupeZoom,
 					"onUpdate:modelValue": n[17] ||= (e) => d.value.loupeZoom = e,
@@ -1256,17 +1256,17 @@ var Q = {
 					format: oe
 				}, null, 8, ["modelValue", "label"])
 			], 64)) : y.value === "compare" ? (g(), C(r, { key: 7 }, [
-				a("div", Ut, b(D(z)("viewer.studio.compareTool", "Compare A/B (C)")), 1),
-				a("div", Wt, [(g(!0), C(r, null, c(j.value, (e) => (g(), i(o, {
+				a("div", Kt, b(D(z)("viewer.studio.compareTool", "Compare A/B (C)")), 1),
+				a("div", qt, [(g(!0), C(r, null, c(M.value, (e) => (g(), i(o, {
 					key: e.value,
 					type: "button",
 					class: T({ "is-on": d.value.compare === e.value }),
-					onClick: (t) => I(e.value)
+					onClick: (t) => L(e.value)
 				}, {
 					default: f(() => [S(b(e.label), 1)]),
 					_: 2
 				}, 1032, ["class", "onClick"]))), 128))]),
-				a("div", Gt, [
+				a("div", Jt, [
 					n[46] ||= a("span", { class: "mjr-studio-rail__b-label" }, "B", -1),
 					l(o, {
 						type: "button",
@@ -1283,7 +1283,7 @@ var Q = {
 					a("span", {
 						class: "mjr-studio-rail__b-name",
 						title: e.compareName
-					}, b(e.compareName || "—"), 9, Kt),
+					}, b(e.compareName || "—"), 9, Yt),
 					l(o, {
 						type: "button",
 						class: "mjr-studio-btn",
@@ -1297,7 +1297,7 @@ var Q = {
 						_: 1
 					}, 8, ["title"])
 				]),
-				a("div", qt, [l(o, {
+				a("div", Xt, [l(o, {
 					type: "button",
 					title: D(z)("viewer.studio.pinB", "Use the current asset as B (B)"),
 					onClick: n[21] ||= (e) => _("pin-b")
@@ -1336,7 +1336,7 @@ var Q = {
 			], 64)) : u("", !0)], 4)) : u("", !0)], 544);
 		};
 	}
-}), Yt = /* @__PURE__ */ d({
+}), Qt = /* @__PURE__ */ d({
 	__name: "StudioZebra",
 	props: {
 		getSource: { type: Function },
@@ -1344,12 +1344,12 @@ var Q = {
 		tick: {}
 	},
 	setup(e) {
-		let t = e, n = k(null), r = 0;
+		let t = e, n = A(null), r = 0;
 		function i() {
 			let e = n.value, i = X(t.getSource(), 480);
 			if (!e || !i) return;
 			e.width = i.width, e.height = i.height, r = (r + 1) % 8;
-			let a = ve(i.data, i.width, i.height, t.threshold, r);
+			let a = we(i.data, i.width, i.height, t.threshold, r);
 			e.getContext("2d")?.putImageData(new ImageData(a, i.width, i.height), 0, 0);
 		}
 		return _(() => [t.tick, t.threshold], i), o(i), (e, t) => (g(), C("canvas", {
@@ -1359,193 +1359,213 @@ var Q = {
 			"aria-hidden": "true"
 		}, null, 512));
 	}
-}), Xt = ["aria-label"], Zt = { class: "mjr-studio__header" }, Qt = { class: "mjr-studio__nav" }, $t = { class: "mjr-studio__counter" }, en = { class: "mjr-studio__title" }, tn = ["title"], nn = { class: "mjr-studio__summary" }, rn = { class: "mjr-studio__actions" }, an = ["title"], on = { class: "mjr-studio__body" }, sn = {
+}), $t = ["aria-label"], en = { class: "mjr-studio__header" }, tn = { class: "mjr-studio__nav" }, nn = { class: "mjr-studio__counter" }, rn = { class: "mjr-studio__title" }, an = ["title"], on = { class: "mjr-studio__summary" }, sn = { class: "mjr-studio__actions" }, cn = ["title"], ln = { class: "mjr-studio__body" }, un = {
 	key: 4,
 	class: "mjr-studio__unsupported"
-}, cn = { class: "mjr-studio__review" }, ln = { class: "mjr-studio__review-row" }, un = { class: "mjr-studio__label" }, dn = {
+}, dn = { class: "mjr-studio__review" }, fn = { class: "mjr-studio__review-row" }, pn = { class: "mjr-studio__label" }, mn = {
 	class: "mjr-studio__tabs",
 	role: "tablist"
-}, fn = { class: "mjr-studio__tab-body" }, pn = ["aria-label"], mn = ["src"], hn = {
+}, hn = { class: "mjr-studio__tab-body" }, gn = ["aria-label"], _n = {
+	key: 0,
+	alt: "",
+	loading: "lazy",
+	draggable: "false"
+}, vn = {
 	key: 1,
 	class: "pi pi-file",
 	"aria-hidden": "true"
-}, gn = {
+}, yn = {
 	key: 2,
 	class: "pi pi-play mjr-studio__thumb-badge",
 	"aria-hidden": "true"
-}, _n = /* @__PURE__ */ d({
+}, bn = /* @__PURE__ */ d({
 	__name: "StudioViewer",
-	setup(e) {
-		let t = k(null), o = k(null), d = k(null), h = k(null), v = k(!0), y = k("generation"), x = k(!1), te = k(1), A = w(null), M = w(null), P = null, F = m(() => Z.assets[Z.index] ?? null), I = m(() => A.value ?? F.value), B = m(() => U(F.value)), V = m(() => F.value ? R(F.value) : ""), H = m(() => Z.assets.length), ue = m(() => ye(I.value)), de = m(() => ce(I.value, M.value)), fe = m(() => Number(M.value?.frame_count) || null), pe = m(() => Number(I.value?.rating) || 0), he = m(() => Array.isArray(I.value?.tags) ? I.value.tags : []), ve = m(() => {
-			let { start: e, end: t } = me(H.value, Z.index);
-			return Z.assets.slice(e, t).map((t, n) => ({
-				asset: t,
-				index: e + n
+	setup(t) {
+		let d = A(null), h = A(null), v = A(null), y = A(null), x = A(!0), O = A("generation"), j = A(!1), N = A(1), F = w(null), I = w(null), L = null, B = m(() => Z.assets[Z.index] ?? null), V = m(() => F.value ?? B.value), H = m(() => G(B.value)), U = le(() => B.value ? ie(B.value) : ""), W = m(() => Z.assets.length), ve = m(() => Te(V.value)), ye = m(() => ge(V.value, I.value)), xe = m(() => Number(I.value?.frame_count) || null), we = m(() => Number(V.value?.rating) || 0), Ee = m(() => Array.isArray(V.value?.tags) ? V.value.tags : []), Oe = A(0), ke = () => {
+			Oe.value = d.value?.clientWidth || window.innerWidth;
+		};
+		o(() => {
+			ke(), window.addEventListener("resize", ke);
+		}), ee(() => window.removeEventListener("resize", ke));
+		let Ae = m(() => {
+			let e = Math.max(3, Math.ceil(Oe.value / 140) + 2), { start: t, end: n } = be(W.value, Z.index, e);
+			return Z.assets.slice(t, n).map((e, n) => ({
+				asset: e,
+				index: t + n
 			}));
-		}), W = E(ge()), xe = `mjr-studio-fx-${Math.random().toString(36).slice(2, 9)}`, G = k(null), Se = k(0), ke = null, Ae = -1, K = m(() => B.value === "image" || B.value === "video"), q = m(() => {
-			if (!K.value) return null;
-			let e = G.value, t = Z.assets, n = Z.index;
-			return e != null && e !== n && t[e] && U(t[e]) === B.value ? e : le(t, n, 1, (e) => U(e) === B.value);
-		}), J = m(() => q.value != null), Y = m(() => q.value == null ? null : Z.assets[q.value]), X = m(() => W.compare !== "off" && !!Y.value), je = m(() => X.value && Y.value ? R(Y.value) : null), Me = m(() => X.value && W.compare === "subtract" && B.value === "image" ? je.value : null), Pe = m(() => K.value && (Ce(W) || Me.value) ? `url(#${xe})` : ""), Fe = m(() => K.value && (W.zebra || W.scopes !== "off"));
+		}), K = E(Se()), Me = `mjr-studio-fx-${Math.random().toString(36).slice(2, 9)}`, q = A(null), Ne = A(0), J = null, Y = -1, X = m(() => H.value === "image" || H.value === "video"), Pe = m(() => {
+			if (!X.value) return null;
+			let e = q.value, t = Z.assets, n = Z.index;
+			return e != null && e !== n && t[e] && G(t[e]) === H.value ? e : _e(t, n, 1, (e) => G(e) === H.value);
+		}), Fe = m(() => Pe.value != null), Le = m(() => Pe.value == null ? null : Z.assets[Pe.value]), Re = m(() => K.compare !== "off" && !!Le.value), He = le(() => Re.value && Le.value ? ie(Le.value) : ""), Ue = m(() => Re.value && K.compare === "subtract" && H.value === "image" ? He.value : null), We = m(() => X.value && (je(K) || Ue.value) ? `url(#${Me})` : ""), Ge = m(() => X.value && (K.zebra || K.scopes !== "off"));
 		function Q() {
-			return B.value === "image" ? o.value?.getSource?.() ?? null : B.value === "video" ? d.value?.getSource?.() ?? null : null;
+			return H.value === "image" ? h.value?.getSource?.() ?? null : H.value === "video" ? v.value?.getSource?.() ?? null : null;
 		}
-		function ze() {
-			return B.value === "image" ? o.value?.getBox?.() ?? null : B.value === "video" ? d.value?.getBox?.() ?? null : null;
+		function Ke() {
+			return H.value === "image" ? h.value?.getBox?.() ?? null : H.value === "video" ? v.value?.getBox?.() ?? null : null;
 		}
-		function Be() {
-			Se.value += 1;
+		function qe() {
+			Ne.value += 1;
 		}
-		function Ve() {
-			ke && clearInterval(ke), ke = null;
+		function Je() {
+			J && clearInterval(J), J = null;
 		}
 		_([
-			Fe,
-			B,
+			Ge,
+			H,
 			() => Z.open
 		], ([e, t, n]) => {
-			Ve(), e && n && t === "video" && (Ae = -1, ke = setInterval(() => {
+			Je(), e && n && t === "video" && (Y = -1, J = setInterval(() => {
 				let e = Q()?.currentTime ?? -1;
-				e !== Ae && (Ae = e, Be());
+				e !== Y && (Y = e, qe());
 			}, 120));
-		}, { immediate: !0 }), _(Fe, (e) => {
-			e && n(Be);
+		}, { immediate: !0 }), _(Ge, (e) => {
+			e && n(qe);
 		});
-		function He(e) {
-			let t = q.value ?? Z.index, n = le(Z.assets, t, e, (e, t) => t !== Z.index && U(e) === B.value);
-			n != null && (G.value = n);
+		function Ye(e) {
+			let t = Pe.value ?? Z.index, n = _e(Z.assets, t, e, (e, t) => t !== Z.index && G(e) === H.value);
+			n != null && (q.value = n);
 		}
-		function Ue() {
-			G.value = Z.index;
-			let e = le(Z.assets, Z.index, 1, (e) => U(e) === B.value);
-			e != null && Le(e), W.compare === "off" && (W.compare = "wipe");
+		function Xe() {
+			q.value = Z.index;
+			let e = _e(Z.assets, Z.index, 1, (e) => G(e) === H.value);
+			e != null && Be(e), K.compare === "off" && (K.compare = "wipe");
 		}
-		function We() {
-			let e = q.value;
-			e != null && (G.value = Z.index, Le(e));
+		function Ze() {
+			let e = Pe.value;
+			e != null && (q.value = Z.index, Be(e));
 		}
-		function Ge() {
-			J.value && (W.compare = W.compare === "off" ? "wipe" : "off");
+		function Qe() {
+			Fe.value && (K.compare = K.compare === "off" ? "wipe" : "off");
 		}
-		async function Ke() {
-			let e = await Ne(Q()), t = window.ClipboardItem;
-			if (!e || !t || !navigator.clipboard?.write) L(z("viewer.studio.copyFailed", "Could not copy this image"), "error");
+		async function et() {
+			let e = await Ie(Q()), t = window.ClipboardItem;
+			if (!e || !t || !navigator.clipboard?.write) R(z("viewer.studio.copyFailed", "Could not copy this image"), "error");
 			else try {
-				await navigator.clipboard.write([new t({ "image/png": e })]), L(z("viewer.studio.copied", "Copied to clipboard"), "success");
+				await navigator.clipboard.write([new t({ "image/png": e })]), R(z("viewer.studio.copied", "Copied to clipboard"), "success");
 			} catch (e) {
-				console.debug?.(e), L(z("viewer.studio.copyFailed", "Could not copy this image"), "error");
+				console.debug?.(e), R(z("viewer.studio.copyFailed", "Could not copy this image"), "error");
 			}
 		}
-		let qe = [
+		let tt = [
 			"off",
 			"hist",
 			"wave",
 			"both"
-		], Je = [
+		], nt = [
 			"off",
 			"thirds",
 			"golden",
 			"center",
 			"safe"
 		];
-		function Ye(e, t) {
+		function rt(e, t) {
 			return e[(e.indexOf(t) + 1) % e.length];
 		}
 		_(() => Z.session, () => {
-			G.value = null, W.compare = Z.compare || "off", n(() => {
+			q.value = null, K.compare = Z.compare || "off", n(() => {
 				let e = document.activeElement;
-				e && t.value?.contains(e) && rt(e) && e.blur(), t.value?.focus?.({ preventScroll: !0 });
+				e && d.value?.contains(e) && ft(e) && e.blur(), d.value?.focus?.({ preventScroll: !0 });
 			});
 		}, { immediate: !0 });
-		async function Ze(e) {
-			if (P?.abort(), A.value = null, M.value = null, !e) return;
+		async function it(e) {
+			if (L?.abort(), F.value = null, I.value = null, !e) return;
 			let t = typeof AbortController < "u" ? new AbortController() : null;
-			P = t;
+			L = t;
 			try {
-				let n = await be(e, {
+				let n = await De(e, {
 					getAssetMetadata: oe,
 					getFileMetadataScoped: ae,
 					signal: t?.signal
 				});
-				P === t && F.value === e && (A.value = n && typeof n == "object" ? n : e);
+				L === t && B.value === e && (F.value = n && typeof n == "object" ? n : e);
 			} catch (e) {
 				console.debug?.(e);
 			}
-			let n = U(e);
+			let n = G(e);
 			if ((n === "video" || n === "audio") && e?.id != null) try {
-				let n = await ie(e.id, t ? { signal: t.signal } : {});
-				P === t && n?.ok && (M.value = n.data || null);
+				let n = await re(e.id, t ? { signal: t.signal } : {});
+				L === t && n?.ok && (I.value = n.data || null);
 			} catch (e) {
 				console.debug?.(e);
 			}
 		}
-		_(F, (e) => void Ze(e), { immediate: !0 }), _(() => Z.open, async (e) => {
-			e ? (await n(), t.value?.focus?.(), window.addEventListener("keydown", it, !0)) : (window.removeEventListener("keydown", it, !0), Ve(), d.value?.release?.(), P?.abort(), document.fullscreenElement && t.value?.contains(document.fullscreenElement) && document.exitFullscreen?.());
+		_(B, (e) => void it(e), { immediate: !0 });
+		let ot = null;
+		function st() {
+			ot?.isConnected && ot.focus({ preventScroll: !0 }), ot = null;
+		}
+		_(() => Z.open, async (e) => {
+			if (e) {
+				if (ot = document.activeElement instanceof HTMLElement ? document.activeElement : null, await n(), !Z.open) return;
+				d.value?.focus?.(), window.addEventListener("keydown", pt, !0);
+			} else st(), window.removeEventListener("keydown", pt, !0), Je(), v.value?.release?.(), L?.abort(), document.fullscreenElement && d.value?.contains(document.fullscreenElement) && document.exitFullscreen?.();
 		}, { immediate: !0 }), ee(() => {
-			window.removeEventListener("keydown", it, !0), Ve(), P?.abort();
+			st(), window.removeEventListener("keydown", pt, !0), Je(), L?.abort();
 		});
-		function Qe() {
-			let e = F.value;
-			Ie(), e?.id != null && window.dispatchEvent(new CustomEvent(j, { detail: { assetId: String(e.id) } }));
+		function ct() {
+			let e = B.value;
+			ze(), e?.id != null && window.dispatchEvent(new CustomEvent(M, { detail: { assetId: String(e.id) } }));
 		}
-		function $e() {
-			document.fullscreenElement ? document.exitFullscreen?.() : t.value?.requestFullscreen?.();
+		function lt() {
+			document.fullscreenElement ? document.exitFullscreen?.() : d.value?.requestFullscreen?.();
 		}
-		function et() {
-			if (!V.value) return;
+		function ut() {
+			if (!U.value) return;
 			let e = document.createElement("a");
-			e.href = V.value, e.download = String(F.value?.filename || ""), e.click();
+			e.href = U.value, e.download = String(B.value?.filename || ""), e.click();
 		}
-		async function tt(e) {
-			let t = F.value;
+		async function dt(e) {
+			let t = B.value;
 			if (!t) return;
 			let n = Math.max(0, Math.min(5, e)), r = await se(t, n);
-			r?.ok ? (t.rating = n, A.value = A.value ? {
-				...A.value,
+			r?.ok ? (t.rating = n, F.value = F.value ? {
+				...F.value,
 				rating: n
-			} : t, window.dispatchEvent(new CustomEvent(N, { detail: {
+			} : t, window.dispatchEvent(new CustomEvent(P, { detail: {
 				assetId: t.id == null ? "" : String(t.id),
 				rating: n
-			} }))) : L(r?.error || z("toast.ratingUpdateFailed", "Rating update failed"), "error");
+			} }))) : R(r?.error || z("toast.ratingUpdateFailed", "Rating update failed"), "error");
 		}
-		function rt(e) {
+		function ft(e) {
 			return !!e?.closest?.("input, textarea, select, [contenteditable='true']");
 		}
-		function it(e) {
+		function pt(e) {
 			if (!Z.open) return;
-			if (rt(e.target)) {
+			if (ft(e.target)) {
 				e.key === "Escape" && e.target?.blur?.();
 				return;
 			}
-			let t = B.value === "video" || B.value === "audio", n = e.key, r = n.length === 1 ? n.toLowerCase() : n, i = !e.ctrlKey && !e.metaKey && !e.altKey, a = K.value && i, s = !0;
-			n === "Escape" && h.value?.closePanel?.() || (n === "Escape" ? Qe() : r === "c" && (e.ctrlKey || e.metaKey) && K.value ? Ke() : n === "ArrowLeft" && !e.shiftKey ? Re(-1) : n === "ArrowRight" && !e.shiftKey ? Re(1) : n === "ArrowLeft" && e.shiftKey && t ? d.value?.seekBy?.(-5) : n === "ArrowRight" && e.shiftKey && t ? d.value?.seekBy?.(5) : n === "Home" ? Le(0) : n === "End" ? Le(H.value - 1) : n === " " && t ? d.value?.togglePlay?.() : n === "," && t ? d.value?.stepFrame?.(-1) : n === "." && t ? d.value?.stepFrame?.(1) : (n === "i" || n === "I") && t ? d.value?.setLoopA?.() : (n === "o" || n === "O") && t ? d.value?.setLoopB?.() : (n === "u" || n === "U") && t ? d.value?.clearLoop?.() : (n === "m" || n === "M") && t ? d.value?.toggleMute?.() : n === "]" && t ? d.value?.cycleRate?.(1) : n === "[" && t ? d.value?.cycleRate?.(-1) : n === "Tab" ? v.value = !v.value : n === "f" || n === "F" ? $e() : (n === "+" || n === "=") && B.value === "image" ? o.value?.zoomBy?.(1.25) : n === "-" && B.value === "image" ? o.value?.zoomBy?.(.8) : n === "0" && B.value === "image" && e.altKey ? o.value?.fit?.() : /^[0-5]$/.test(n) && !e.ctrlKey && !e.metaKey && !e.altKey ? tt(Number(n)) : r === "c" && i && J.value ? Ge() : r === "b" && i && J.value ? Ue() : r === "x" && i && X.value ? We() : r === "z" && a ? W.zebra = !W.zebra : r === "s" && a ? W.scopes = Ye(qe, W.scopes) : r === "g" && i && K.value ? W.grid = Ye(Je, W.grid) : r === "p" && a ? W.probe = !W.probe : r === "l" && a ? W.loupe = !W.loupe : r === "r" && a ? Object.assign(W, ge(), {
-				loupeSize: W.loupeSize,
-				loupeZoom: W.loupeZoom
-			}) : s = !1), s && (e.preventDefault(), e.stopPropagation(), e.stopImmediatePropagation?.());
+			let t = H.value === "video" || H.value === "audio", n = e.key, r = n.length === 1 ? n.toLowerCase() : n, i = !e.ctrlKey && !e.metaKey && !e.altKey, a = X.value && i, o = !0;
+			n === "Escape" && y.value?.closePanel?.() || (n === "Escape" ? ct() : r === "c" && (e.ctrlKey || e.metaKey) && X.value ? et() : n === "ArrowLeft" && !e.shiftKey ? Ve(-1) : n === "ArrowRight" && !e.shiftKey ? Ve(1) : n === "ArrowLeft" && e.shiftKey && t ? v.value?.seekBy?.(-5) : n === "ArrowRight" && e.shiftKey && t ? v.value?.seekBy?.(5) : n === "Home" ? Be(0) : n === "End" ? Be(W.value - 1) : n === " " && t ? v.value?.togglePlay?.() : n === "," && t ? v.value?.stepFrame?.(-1) : n === "." && t ? v.value?.stepFrame?.(1) : (n === "i" || n === "I") && t ? v.value?.setLoopA?.() : (n === "o" || n === "O") && t ? v.value?.setLoopB?.() : (n === "u" || n === "U") && t ? v.value?.clearLoop?.() : (n === "m" || n === "M") && t ? v.value?.toggleMute?.() : n === "]" && t ? v.value?.cycleRate?.(1) : n === "[" && t ? v.value?.cycleRate?.(-1) : n === "Tab" ? x.value = !x.value : n === "f" || n === "F" ? lt() : (n === "+" || n === "=") && H.value === "image" ? h.value?.zoomBy?.(1.25) : n === "-" && H.value === "image" ? h.value?.zoomBy?.(.8) : n === "0" && H.value === "image" && e.altKey ? h.value?.fit?.() : /^[0-5]$/.test(n) && !e.ctrlKey && !e.metaKey && !e.altKey ? dt(Number(n)) : r === "c" && i && Fe.value ? Qe() : r === "b" && i && Fe.value ? Xe() : r === "x" && i && Re.value ? Ze() : r === "z" && a ? K.zebra = !K.zebra : r === "s" && a ? K.scopes = rt(tt, K.scopes) : r === "g" && i && X.value ? K.grid = rt(nt, K.grid) : r === "p" && a ? K.probe = !K.probe : r === "l" && a ? K.loupe = !K.loupe : r === "r" && a ? Object.assign(K, Se(), {
+				loupeSize: K.loupeSize,
+				loupeZoom: K.loupeZoom
+			}) : o = !1), o && (e.preventDefault(), e.stopPropagation(), e.stopImmediatePropagation?.());
 		}
-		function at(e) {
-			return re(e, 192) || "";
+		function mt(e) {
+			let t = Math.min(768, Math.round(320 * (globalThis.devicePixelRatio || 1))), n = ne(e, t);
+			return n && pe.hasBlob?.(n) ? n : ne(e, 192) || "";
 		}
-		return (e, n) => {
-			let m = s("MButton");
-			return g(), i(ne, { to: "body" }, [D(Z).open ? (g(), C("div", {
+		return (t, n) => {
+			let o = s("MButton");
+			return g(), i(te, { to: "body" }, [D(Z).open ? (g(), C("div", {
 				key: 0,
 				ref_key: "overlay",
-				ref: t,
-				class: T(["mjr-assets-manager mjr-studio", { "is-inspector-closed": !v.value }]),
+				ref: d,
+				class: T(["mjr-assets-manager mjr-studio", { "is-inspector-closed": !x.value }]),
 				role: "dialog",
 				"aria-modal": "true",
 				"aria-label": D(z)("viewer.studio.title", "Viewer"),
 				tabindex: "-1"
 			}, [
-				a("header", Zt, [
-					a("div", Qt, [
-						l(m, {
+				a("header", en, [
+					a("div", tn, [
+						l(o, {
 							type: "button",
 							class: "mjr-studio-btn",
 							title: D(z)("viewer.studio.prev", "Previous (←)"),
-							disabled: H.value < 2,
-							onClick: n[0] ||= (e) => D(Re)(-1)
+							disabled: W.value < 2,
+							onClick: n[0] ||= (e) => D(Ve)(-1)
 						}, {
 							default: f(() => [...n[14] ||= [a("i", {
 								class: "pi pi-chevron-left",
@@ -1553,13 +1573,13 @@ var Q = {
 							}, null, -1)]]),
 							_: 1
 						}, 8, ["title", "disabled"]),
-						a("span", $t, b(D(Z).index + 1) + " / " + b(H.value), 1),
-						l(m, {
+						a("span", nn, b(D(Z).index + 1) + " / " + b(W.value), 1),
+						l(o, {
 							type: "button",
 							class: "mjr-studio-btn",
 							title: D(z)("viewer.studio.next", "Next (→)"),
-							disabled: H.value < 2,
-							onClick: n[1] ||= (e) => D(Re)(1)
+							disabled: W.value < 2,
+							onClick: n[1] ||= (e) => D(Ve)(1)
 						}, {
 							default: f(() => [...n[15] ||= [a("i", {
 								class: "pi pi-chevron-right",
@@ -1568,21 +1588,21 @@ var Q = {
 							_: 1
 						}, 8, ["title", "disabled"])
 					]),
-					a("div", en, [a("span", {
+					a("div", rn, [a("span", {
 						class: "mjr-studio__filename",
-						title: I.value?.filepath || I.value?.filename
-					}, b(I.value?.filename), 9, tn), a("span", nn, b(ue.value), 1)]),
-					a("div", rn, [
-						B.value === "image" ? (g(), C(r, { key: 0 }, [
+						title: V.value?.filepath || V.value?.filename
+					}, b(V.value?.filename), 9, an), a("span", on, b(ve.value), 1)]),
+					a("div", sn, [
+						H.value === "image" ? (g(), C(r, { key: 0 }, [
 							a("span", {
 								class: "mjr-studio-chip",
 								title: D(z)("viewer.studio.zoomHint", "Wheel to zoom, double-click for fit / 100 %")
-							}, b(Math.round(te.value * 100)) + "%", 9, an),
-							l(m, {
+							}, b(Math.round(N.value * 100)) + "%", 9, cn),
+							l(o, {
 								type: "button",
 								class: "mjr-studio-btn",
 								title: D(z)("viewer.studio.fit", "Fit"),
-								onClick: n[2] ||= (e) => o.value?.fit()
+								onClick: n[2] ||= (e) => h.value?.fit()
 							}, {
 								default: f(() => [...n[16] ||= [a("i", {
 									class: "pi pi-arrows-alt",
@@ -1590,20 +1610,20 @@ var Q = {
 								}, null, -1)]]),
 								_: 1
 							}, 8, ["title"]),
-							l(m, {
+							l(o, {
 								type: "button",
 								class: "mjr-studio-btn is-text",
 								title: D(z)("viewer.studio.actualSize", "Actual size"),
-								onClick: n[3] ||= (e) => o.value?.actualSize()
+								onClick: n[3] ||= (e) => h.value?.actualSize()
 							}, {
 								default: f(() => [...n[17] ||= [S("1:1", -1)]]),
 								_: 1
 							}, 8, ["title"]),
-							l(m, {
+							l(o, {
 								type: "button",
-								class: T(["mjr-studio-btn", { "is-on": x.value }]),
+								class: T(["mjr-studio-btn", { "is-on": j.value }]),
 								title: D(z)("viewer.studio.checker", "Transparency checkerboard"),
-								onClick: n[4] ||= (e) => x.value = !x.value
+								onClick: n[4] ||= (e) => j.value = !j.value
 							}, {
 								default: f(() => [...n[18] ||= [a("i", {
 									class: "pi pi-th-large",
@@ -1612,12 +1632,12 @@ var Q = {
 								_: 1
 							}, 8, ["class", "title"])
 						], 64)) : u("", !0),
-						J.value ? (g(), i(m, {
+						Fe.value ? (g(), i(o, {
 							key: 1,
 							type: "button",
-							class: T(["mjr-studio-btn", { "is-on": X.value }]),
+							class: T(["mjr-studio-btn", { "is-on": Re.value }]),
 							title: D(z)("viewer.studio.compare", "Compare A/B (C)"),
-							onClick: Ge
+							onClick: Qe
 						}, {
 							default: f(() => [...n[19] ||= [a("i", {
 								class: "pi pi-clone",
@@ -1625,11 +1645,11 @@ var Q = {
 							}, null, -1)]]),
 							_: 1
 						}, 8, ["class", "title"])) : u("", !0),
-						l(m, {
+						l(o, {
 							type: "button",
 							class: "mjr-studio-btn",
 							title: D(z)("viewer.studio.download", "Download"),
-							onClick: et
+							onClick: ut
 						}, {
 							default: f(() => [...n[20] ||= [a("i", {
 								class: "pi pi-download",
@@ -1637,11 +1657,11 @@ var Q = {
 							}, null, -1)]]),
 							_: 1
 						}, 8, ["title"]),
-						l(m, {
+						l(o, {
 							type: "button",
-							class: T(["mjr-studio-btn", { "is-on": v.value }]),
+							class: T(["mjr-studio-btn", { "is-on": x.value }]),
 							title: D(z)("viewer.studio.inspector", "Generation info (Tab)"),
-							onClick: n[5] ||= (e) => v.value = !v.value
+							onClick: n[5] ||= (e) => x.value = !x.value
 						}, {
 							default: f(() => [...n[21] ||= [a("i", {
 								class: "pi pi-info-circle",
@@ -1649,11 +1669,11 @@ var Q = {
 							}, null, -1)]]),
 							_: 1
 						}, 8, ["class", "title"]),
-						l(m, {
+						l(o, {
 							type: "button",
 							class: "mjr-studio-btn",
 							title: D(z)("viewer.studio.fullscreen", "Fullscreen (F)"),
-							onClick: $e
+							onClick: lt
 						}, {
 							default: f(() => [...n[22] ||= [a("i", {
 								class: "pi pi-window-maximize",
@@ -1661,11 +1681,11 @@ var Q = {
 							}, null, -1)]]),
 							_: 1
 						}, 8, ["title"]),
-						l(m, {
+						l(o, {
 							type: "button",
 							class: "mjr-studio-btn is-close",
 							title: D(z)("viewer.studio.close", "Close (Esc)"),
-							onClick: Qe
+							onClick: ct
 						}, {
 							default: f(() => [...n[23] ||= [a("i", {
 								class: "pi pi-times",
@@ -1675,48 +1695,48 @@ var Q = {
 						}, 8, ["title"])
 					])
 				]),
-				a("main", on, [a("section", { class: T(["mjr-studio__stage", { "has-rail": K.value }]) }, [
-					Pe.value ? (g(), i(Xe, {
+				a("main", ln, [a("section", { class: T(["mjr-studio__stage", { "has-rail": X.value }]) }, [
+					We.value ? (g(), i($e, {
 						key: 0,
-						"filter-id": xe,
-						channel: D(W).channel,
-						exposure: D(W).exposure,
-						gamma: D(W).gamma,
-						"subtract-src": Me.value
+						"filter-id": Me,
+						channel: D(K).channel,
+						exposure: D(K).exposure,
+						gamma: D(K).gamma,
+						"subtract-src": Ue.value
 					}, null, 8, [
 						"channel",
 						"exposure",
 						"gamma",
 						"subtract-src"
 					])) : u("", !0),
-					B.value === "image" ? (g(), i(ft, {
+					H.value === "image" ? (g(), i(ht, {
 						ref_key: "imageStage",
-						ref: o,
-						key: `img:${V.value}`,
-						wipe: D(W).wipe,
-						"onUpdate:wipe": n[6] ||= (e) => D(W).wipe = e,
-						src: V.value,
-						alt: F.value?.filename,
-						checker: x.value,
-						"media-filter": Pe.value,
-						"compare-src": je.value,
-						compare: D(W).compare,
-						class: T({ "is-probing": D(W).probe || D(W).loupe }),
-						onZoom: n[7] ||= (e) => te.value = e,
-						onLoaded: Be,
-						onDismiss: Qe
+						ref: h,
+						key: `img:${D(U)}`,
+						wipe: D(K).wipe,
+						"onUpdate:wipe": n[6] ||= (e) => D(K).wipe = e,
+						src: D(U),
+						alt: B.value?.filename,
+						checker: j.value,
+						"media-filter": We.value,
+						"compare-src": D(He),
+						compare: D(K).compare,
+						class: T({ "is-probing": D(K).probe || D(K).loupe }),
+						onZoom: n[7] ||= (e) => N.value = e,
+						onLoaded: qe,
+						onDismiss: ct
 					}, {
-						overlay: f(({ width: e, height: t }) => [D(W).zebra ? (g(), i(Yt, {
+						overlay: f(({ width: e, height: t }) => [D(K).zebra ? (g(), i(Qt, {
 							key: 0,
 							"get-source": Q,
-							threshold: D(W).zebraThreshold,
-							tick: Se.value
-						}, null, 8, ["threshold", "tick"])) : u("", !0), l(nt, {
+							threshold: D(K).zebraThreshold,
+							tick: Ne.value
+						}, null, 8, ["threshold", "tick"])) : u("", !0), l(at, {
 							width: e,
 							height: t,
-							grid: D(W).grid,
-							aspect: D(W).aspect,
-							"mask-opacity": D(W).maskOpacity
+							grid: D(K).grid,
+							aspect: D(K).aspect,
+							"mask-opacity": D(K).maskOpacity
 						}, null, 8, [
 							"width",
 							"height",
@@ -1734,35 +1754,35 @@ var Q = {
 						"compare-src",
 						"compare",
 						"class"
-					])) : B.value === "video" || B.value === "audio" ? (g(), i(_e, {
+					])) : H.value === "video" || H.value === "audio" ? (g(), i(Ce, {
 						ref_key: "player",
-						ref: d,
-						key: `media:${V.value}`,
-						wipe: D(W).wipe,
-						"onUpdate:wipe": n[8] ||= (e) => D(W).wipe = e,
-						src: V.value,
-						kind: B.value,
-						fps: de.value,
-						"frame-count": fe.value,
-						filename: F.value?.filename,
-						"media-filter": Pe.value,
-						"compare-src": je.value,
-						compare: D(W).compare,
-						class: T({ "is-probing": D(W).probe || D(W).loupe }),
+						ref: v,
+						key: `media:${D(U)}`,
+						wipe: D(K).wipe,
+						"onUpdate:wipe": n[8] ||= (e) => D(K).wipe = e,
+						src: D(U),
+						kind: H.value,
+						fps: ye.value,
+						"frame-count": xe.value,
+						filename: B.value?.filename,
+						"media-filter": We.value,
+						"compare-src": D(He),
+						compare: D(K).compare,
+						class: T({ "is-probing": D(K).probe || D(K).loupe }),
 						"light-dismiss": "",
-						onDismiss: Qe
+						onDismiss: ct
 					}, {
-						overlay: f(({ width: e, height: t }) => [D(W).zebra ? (g(), i(Yt, {
+						overlay: f(({ width: e, height: t }) => [D(K).zebra ? (g(), i(Qt, {
 							key: 0,
 							"get-source": Q,
-							threshold: D(W).zebraThreshold,
-							tick: Se.value
-						}, null, 8, ["threshold", "tick"])) : u("", !0), l(nt, {
+							threshold: D(K).zebraThreshold,
+							tick: Ne.value
+						}, null, 8, ["threshold", "tick"])) : u("", !0), l(at, {
 							width: e,
 							height: t,
-							grid: D(W).grid,
-							aspect: D(W).aspect,
-							"mask-opacity": D(W).maskOpacity
+							grid: D(K).grid,
+							aspect: D(K).aspect,
+							"mask-opacity": D(K).maskOpacity
 						}, null, 8, [
 							"width",
 							"height",
@@ -1782,28 +1802,28 @@ var Q = {
 						"compare-src",
 						"compare",
 						"class"
-					])) : B.value === "model3d" ? (g(), i(pt, {
-						key: `3d:${V.value}`,
-						asset: F.value,
-						src: V.value
-					}, null, 8, ["asset", "src"])) : (g(), C("div", sn, [n[24] ||= a("i", {
+					])) : H.value === "model3d" ? (g(), i(gt, {
+						key: `3d:${D(U)}`,
+						asset: B.value,
+						src: D(U)
+					}, null, 8, ["asset", "src"])) : (g(), C("div", un, [n[24] ||= a("i", {
 						class: "pi pi-file",
 						"aria-hidden": "true"
 					}, null, -1), a("span", null, b(D(z)("viewer.studio.unsupported", "No preview for this file type.")), 1)])),
-					K.value ? (g(), i(Jt, {
+					X.value ? (g(), i(Zt, {
 						key: 5,
 						ref_key: "toolRail",
-						ref: h,
-						tools: D(W),
-						"onUpdate:tools": n[9] ||= (e) => O(W) ? W.value = e : W = e,
-						"is-video": B.value === "video",
-						"can-analyse": K.value,
-						"can-compare": J.value,
-						"compare-name": Y.value?.filename,
-						onCycleB: He,
-						onPinB: Ue,
-						onSwap: We,
-						onCopy: Ke
+						ref: y,
+						tools: D(K),
+						"onUpdate:tools": n[9] ||= (e) => k(K) ? K.value = e : K = e,
+						"is-video": H.value === "video",
+						"can-analyse": X.value,
+						"can-compare": Fe.value,
+						"compare-name": Le.value?.filename,
+						onCycleB: Ye,
+						onPinB: Xe,
+						onSwap: Ze,
+						onCopy: et
 					}, null, 8, [
 						"tools",
 						"is-video",
@@ -1811,21 +1831,21 @@ var Q = {
 						"can-compare",
 						"compare-name"
 					])) : u("", !0),
-					K.value && D(W).scopes !== "off" ? (g(), i(wt, {
+					X.value && D(K).scopes !== "off" ? (g(), i(Dt, {
 						key: 6,
 						"get-source": Q,
-						mode: D(W).scopes,
-						tick: Se.value
+						mode: D(K).scopes,
+						tick: Ne.value
 					}, null, 8, ["mode", "tick"])) : u("", !0),
-					K.value && (D(W).probe || D(W).loupe) ? (g(), i(vt, {
+					X.value && (D(K).probe || D(K).loupe) ? (g(), i(xt, {
 						key: 7,
 						"get-source": Q,
-						"get-box": ze,
-						probe: D(W).probe,
-						loupe: D(W).loupe,
-						"loupe-size": D(W).loupeSize,
-						"loupe-zoom": D(W).loupeZoom,
-						"media-filter": Me.value ? "" : Pe.value
+						"get-box": Ke,
+						probe: D(K).probe,
+						loupe: D(K).loupe,
+						"loupe-size": D(K).loupeSize,
+						"loupe-zoom": D(K).loupeZoom,
+						"media-filter": Ue.value ? "" : We.value
 					}, null, 8, [
 						"probe",
 						"loupe",
@@ -1833,126 +1853,120 @@ var Q = {
 						"loupe-zoom",
 						"media-filter"
 					])) : u("", !0)
-				], 2), v.value && I.value ? (g(), C("aside", {
+				], 2), x.value && V.value ? (g(), C("aside", {
 					key: 0,
 					class: "mjr-studio__inspector",
 					onKeydown: n[13] ||= p(() => {}, ["stop"])
 				}, [
-					a("div", cn, [a("div", ln, [a("span", un, b(D(z)("sidebar.rating", "Rating")), 1), (g(), i(Ee, {
-						key: `r:${I.value.id}`,
-						asset: I.value,
-						"model-value": pe.value,
+					a("div", dn, [a("div", fn, [a("span", pn, b(D(z)("sidebar.rating", "Rating")), 1), (g(), i(fe, {
+						key: `r:${V.value.id}`,
+						asset: V.value,
+						"model-value": we.value,
 						size: 40
-					}, null, 8, ["asset", "model-value"]))]), (g(), i(Oe, {
-						key: `t:${I.value.id}`,
-						asset: I.value,
-						"model-value": he.value,
+					}, null, 8, ["asset", "model-value"]))]), (g(), i(he, {
+						key: `t:${V.value.id}`,
+						asset: V.value,
+						"model-value": Ee.value,
 						autofocus: !1
 					}, null, 8, ["asset", "model-value"]))]),
-					a("nav", dn, [
-						l(m, {
+					a("nav", mn, [
+						l(o, {
 							type: "button",
 							role: "tab",
-							class: T({ "is-active": y.value === "generation" }),
-							onClick: n[10] ||= (e) => y.value = "generation"
+							class: T({ "is-active": O.value === "generation" }),
+							onClick: n[10] ||= (e) => O.value = "generation"
 						}, {
 							default: f(() => [S(b(D(z)("viewer.studio.tabGeneration", "Generation")), 1)]),
 							_: 1
 						}, 8, ["class"]),
-						l(m, {
+						l(o, {
 							type: "button",
 							role: "tab",
-							class: T({ "is-active": y.value === "workflow" }),
-							onClick: n[11] ||= (e) => y.value = "workflow"
+							class: T({ "is-active": O.value === "workflow" }),
+							onClick: n[11] ||= (e) => O.value = "workflow"
 						}, {
 							default: f(() => [S(b(D(z)("viewer.studio.tabWorkflow", "Workflow")), 1)]),
 							_: 1
 						}, 8, ["class"]),
-						l(m, {
+						l(o, {
 							type: "button",
 							role: "tab",
-							class: T({ "is-active": y.value === "file" }),
-							onClick: n[12] ||= (e) => y.value = "file"
+							class: T({ "is-active": O.value === "file" }),
+							onClick: n[12] ||= (e) => O.value = "file"
 						}, {
 							default: f(() => [S(b(D(z)("viewer.studio.tabFile", "File")), 1)]),
 							_: 1
 						}, 8, ["class"])
 					]),
-					a("div", fn, [y.value === "generation" ? (g(), i(Te, {
-						key: `g:${I.value.id}`,
-						asset: I.value
-					}, null, 8, ["asset"])) : y.value === "workflow" ? (g(), i(De, {
-						key: `w:${I.value.id}`,
-						asset: I.value
-					}, null, 8, ["asset"])) : (g(), i(we, {
-						key: `f:${I.value.id}`,
-						asset: I.value
+					a("div", hn, [O.value === "generation" ? (g(), i(de, {
+						key: `g:${V.value.id}`,
+						asset: V.value
+					}, null, 8, ["asset"])) : O.value === "workflow" ? (g(), i(me, {
+						key: `w:${V.value.id}`,
+						asset: V.value
+					}, null, 8, ["asset"])) : (g(), i(ce, {
+						key: `f:${V.value.id}`,
+						asset: V.value
 					}, null, 8, ["asset"]))])
 				], 32)) : u("", !0)]),
-				H.value > 1 ? (g(), C("footer", {
+				W.value > 1 ? (g(), C("footer", {
 					key: 0,
 					class: "mjr-studio__filmstrip",
 					role: "listbox",
 					"aria-label": D(z)("viewer.studio.filmstrip", "Filmstrip")
-				}, [(g(!0), C(r, null, c(ve.value, (e) => (g(), i(m, {
-					key: `${e.index}:${e.asset?.id ?? e.asset?.filename}`,
+				}, [(g(!0), C(r, null, c(Ae.value, (t) => (g(), i(o, {
+					key: `${t.index}:${t.asset?.id ?? t.asset?.filename}`,
 					type: "button",
 					role: "option",
-					class: T(["mjr-studio__thumb", { "is-current": e.index === D(Z).index }]),
-					"aria-selected": e.index === D(Z).index,
-					title: e.asset?.filename,
-					onClick: (t) => D(Le)(e.index)
+					class: T(["mjr-studio__thumb", { "is-current": t.index === D(Z).index }]),
+					"aria-selected": t.index === D(Z).index,
+					title: t.asset?.filename,
+					onClick: (e) => D(Be)(t.index)
 				}, {
-					default: f(() => [at(e.asset) ? (g(), C("img", {
-						key: 0,
-						src: at(e.asset),
-						alt: "",
-						loading: "lazy",
-						draggable: "false"
-					}, null, 8, mn)) : (g(), C("i", hn)), D(U)(e.asset) === "video" ? (g(), C("i", gn)) : u("", !0)]),
+					default: f(() => [mt(t.asset) ? e((g(), C("img", _n, null, 512)), [[D(ue), mt(t.asset)]]) : (g(), C("i", vn)), D(G)(t.asset) === "video" ? (g(), C("i", yn)) : u("", !0)]),
 					_: 2
 				}, 1032, [
 					"class",
 					"aria-selected",
 					"title",
 					"onClick"
-				]))), 128))], 8, pn)) : u("", !0)
-			], 10, Xt)) : u("", !0)]);
+				]))), 128))], 8, gn)) : u("", !0)
+			], 10, $t)) : u("", !0)]);
 		};
 	}
-}), vn = /* @__PURE__ */ d({
+}), xn = /* @__PURE__ */ d({
 	__name: "ViewerPortal",
 	emits: ["ready"],
 	setup(e, { emit: t }) {
 		let n = t;
 		function i(e) {
 			let t = e?.detail || {}, n = Array.isArray(t?.assets) ? t.assets.filter(Boolean) : t?.asset ? [t.asset] : [];
-			n.length && Fe(n, Math.max(0, Math.min(Number(t?.index) || 0, n.length - 1)), String(t?.mode || "").trim().toLowerCase()) && (t.handled = !0);
+			n.length && Re(n, Math.max(0, Math.min(Number(t?.index) || 0, n.length - 1)), String(t?.mode || "").trim().toLowerCase()) && (t.handled = !0);
 		}
 		return o(() => {
 			try {
-				I();
+				L();
 			} catch (e) {
 				console.debug?.(e);
 			}
 			try {
-				window.addEventListener(M.OPEN_VIEWER, i);
+				window.addEventListener(N.OPEN_VIEWER, i);
 			} catch (e) {
 				console.debug?.(e);
 			}
 			n("ready");
 		}), h(() => {
 			try {
-				window.removeEventListener(M.OPEN_VIEWER, i);
+				window.removeEventListener(N.OPEN_VIEWER, i);
 			} catch (e) {
 				console.debug?.(e);
 			}
 			try {
-				F();
+				I();
 			} catch (e) {
 				console.debug?.(e);
 			}
-		}), (e, t) => (g(), C(r, null, [l(_n), l(ke)], 64));
+		}), (e, t) => (g(), C(r, null, [l(bn), l(K)], 64));
 	}
 });
-export { vn as default };
+export { xn as default };

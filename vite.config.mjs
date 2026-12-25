@@ -33,7 +33,7 @@ function stripNodeEnvForBrowser() {
 }
 
 function emitStaticRuntimeAssets() {
-    const assets = [];
+    const assets = ["theme-comfy.css"];
     return {
         name: "mjr-emit-static-runtime-assets",
         generateBundle() {
@@ -41,7 +41,7 @@ function emitStaticRuntimeAssets() {
                 this.emitFile({
                     type: "asset",
                     fileName: `assets/${name}`,
-                    source: readFileSync(resolve(__dirname, "ui", "assets", name)),
+                    source: readFileSync(resolve(__dirname, "ui", "theme", name)),
                 });
             }
         },
@@ -91,7 +91,7 @@ export default defineConfig({
                 entryFileNames: "entry.js",
                 // Lazy-loaded modules (LiveStreamTracker, NodeStreamController…)
                 // become separate chunks so they don't bloat the initial load.
-                chunkFileNames: "chunks/[name]-[hash].js",
+                chunkFileNames: "chunks/[name]-[hash].mjs",
                 assetFileNames: "assets/[name].[ext]",
                 // Keep framework and UI-library costs visible as shared chunks.
                 // Full externalization stays deferred until ComfyUI host runtime

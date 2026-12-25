@@ -1,3 +1,4 @@
+import { activeProfile, fetchProfileResource } from "./profile.js";
 /**
  * Auth token management - bootstrap, retain, invalidate.
  *
@@ -5,10 +6,8 @@
  *
  * Security boundary - memory vs localStorage
  * ==========================================
- * Write-auth tokens are retained in module memory only:
- *   - Cleared on reload/navigation instead of being written to browser storage.
- *   - Not sent automatically in HTTP requests: injected explicitly per write
- *     call via the `X-MJR-Token` header.
+ * The default session uses a scoped HttpOnly cookie. Explicit API tokens stay
+ * in module memory and are attached only to same-origin Majoor API requests.
  *
  * **localStorage** is used only for user-facing settings (never for secrets).
  * If a legacy `security.apiToken` value is found in localStorage it is loaded
@@ -29,6 +28,7 @@ let _authTokenRefreshInFlight: any = null;
 let _lastAuthBootstrapFailure: any = null;
 let _lastWriteAuthToast: any = null;
 let _runtimeAuthToken = "";
+let _cookieSessionReady = false;
 
 const _authTokenCache = createTTLCache({ ttlMs: AUTH_TOKEN_CACHE_TTL_MS, maxSize: 1 });
 
@@ -65,6 +65,7 @@ function _clearLocalSettingsAuthToken() {
 }
 
 function _clearAuthToken() {
+    _cookieSessionReady = false;
     try {
         _authTokenCache.delete(AUTH_TOKEN_CACHE_KEY);
     } catch (e) {
@@ -78,7 +79,17 @@ function _clearAuthToken() {
 // Read / persist
 // ---------------------------------------------------------------------------
 
+let tokenProfile: string | undefined;
 export function readAuthToken() {
+    const profile = activeProfile();
+    if (tokenProfile !== undefined && profile !== tokenProfile) {
+        _authTokenCache.clear();
+        _authTokenRefreshInFlight = null;
+        _runtimeAuthToken = "";
+        _cookieSessionReady = false;
+        _lastAuthBootstrapFailure = null;
+    }
+    tokenProfile = profile;
     const cached = _authTokenCache.get(AUTH_TOKEN_CACHE_KEY);
     if (cached !== undefined) {
         return cached;
@@ -159,8 +170,13 @@ export function setRuntimeSecurityToken(token: any) {
     return _persistAuthToken(normalized);
 }
 
+export function rememberCookieSession() {
+    _cookieSessionReady = true;
+    _lastAuthBootstrapFailure = null;
+}
+
 export function hasRuntimeSecurityToken() {
-    return !!readAuthToken();
+    return !!readAuthToken() || _cookieSessionReady;
 }
 
 // ---------------------------------------------------------------------------
@@ -307,10 +323,13 @@ export function normalizeWriteAuthFailure(result: any) {
 // Server bootstrap
 // ---------------------------------------------------------------------------
 
-async function _refreshAuthTokenFromServer() {
+async function _refreshAuthTokenFromServer(owner: string) {
     try {
-        const response = await fetch("/mjr/am/settings/security/bootstrap-token", {
+        const response = await fetchProfileResource("/mjr/am/settings/security/bootstrap-token", {
             method: "POST",
+            mode: "same-origin",
+            redirect: "error",
+            credentials: "same-origin",
             headers: {
                 "Content-Type": "application/json",
                 "X-Requested-With": "XMLHttpRequest",
@@ -346,6 +365,7 @@ async function _refreshAuthTokenFromServer() {
             });
             return { ok: false, token: false };
         }
+        if (owner !== activeProfile()) return { ok: false, token: false };
         const token = String(payload?.data?.token || "").trim();
         if (token) return { ok: _persistAuthToken(token), token: true };
         _lastAuthBootstrapFailure = null;
@@ -361,15 +381,16 @@ async function _refreshAuthTokenFromServer() {
 }
 
 export async function ensureWriteAuthToken({ force = false, allowCookieRefresh = false } = {}) {
+    const owner = activeProfile();
     const existing = readAuthToken();
-    if (existing && !force) return existing;
+    if (!force && (existing || _cookieSessionReady)) return existing;
     let refreshResult = { ok: false, token: false };
     if (!_authTokenRefreshInFlight) {
         _authTokenRefreshInFlight = (async () => {
             try {
-                return await _refreshAuthTokenFromServer();
+                return await _refreshAuthTokenFromServer(owner);
             } finally {
-                _authTokenRefreshInFlight = null;
+                if (tokenProfile === owner) _authTokenRefreshInFlight = null;
             }
         })();
     }
@@ -378,6 +399,7 @@ export async function ensureWriteAuthToken({ force = false, allowCookieRefresh =
     } catch (e) {
         console.debug?.(e);
     }
+    if (owner !== activeProfile()) return "";
     if (force && refreshResult?.ok && !refreshResult?.token && existing) {
         _clearAuthToken();
     } else if (force && !refreshResult?.ok) {
@@ -389,6 +411,7 @@ export async function ensureWriteAuthToken({ force = false, allowCookieRefresh =
             _clearAuthToken();
         }
     }
+    _cookieSessionReady = refreshResult.ok && !refreshResult.token;
     const nextToken = readAuthToken();
     if (!nextToken && allowCookieRefresh && refreshResult?.ok) {
         return true;
@@ -397,5 +420,6 @@ export async function ensureWriteAuthToken({ force = false, allowCookieRefresh =
 }
 
 export function invalidateAuthTokenCache() {
+    _cookieSessionReady = false;
     _authTokenCache.clear();
 }

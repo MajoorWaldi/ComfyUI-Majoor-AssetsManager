@@ -4,6 +4,12 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+### Security
+- Opening media and workflow folders is enabled by default for direct local connections with write access. File downloads and ZIP exports accept supported library media. Workflow reads validate the resolved file against the configured roots.
+- Browser sessions use a scoped HttpOnly cookie by default. Majoor credentials stay on the same-origin API and authenticated API requests reject redirects.
+- Majoor no longer exports its saved Hugging Face token into the host environment. Enhanced captions use native Florence-2 with Transformers 4.57.1 or newer. The first caption may download the compatible weights.
+- The release workflow checks Registry activation before making a GitHub draft public and skips versions already uploaded.
+
 ## [2.5.4] - 2026-11-09
 
 ### New Features

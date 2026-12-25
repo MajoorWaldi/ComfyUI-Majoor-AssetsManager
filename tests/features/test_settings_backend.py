@@ -125,6 +125,7 @@ async def test_security_prefs_defaults_and_set(monkeypatch):
     db = _DB()
     s = AppSettings(db)
     monkeypatch.setenv("MAJOOR_ALLOW_DELETE", "0")
+    monkeypatch.delenv("MAJOOR_ALLOW_OPEN_IN_FOLDER", raising=False)
 
     prefs = await s.get_security_prefs()
     assert prefs["safe_mode"] is False
@@ -151,6 +152,16 @@ async def test_security_prefs_defaults_and_set(monkeypatch):
     assert os.environ.get("MAJOOR_ALLOW_INSECURE_TOKEN_TRANSPORT") == "1"
     assert db.store.get(_SECURITY_API_TOKEN_KEY) == "abc"
     assert db.store.get(_SECURITY_API_TOKEN_HASH_KEY)
+
+
+@pytest.mark.asyncio
+async def test_open_in_folder_respects_explicit_opt_out(monkeypatch):
+    db = _DB()
+    monkeypatch.setenv("MAJOOR_ALLOW_OPEN_IN_FOLDER", "0")
+    assert (await AppSettings(db).get_security_prefs())["allow_open_in_folder"] is False
+    monkeypatch.setenv("MAJOOR_ALLOW_OPEN_IN_FOLDER", "1")
+    db.store["allow_open_in_folder"] = "0"
+    assert (await AppSettings(db).get_security_prefs())["allow_open_in_folder"] is False
 
 
 @pytest.mark.asyncio
@@ -464,7 +475,13 @@ async def test_input_directory_persistence_restart_clear(tmp_path, monkeypatch, 
     assert paths._is_path_allowed(custom / "a.png")
     assert not paths._is_path_allowed(default / "a.png")
     assert not paths._is_path_allowed(tmp_path / "outside.png")
-    (custom / "escape").symlink_to(default, target_is_directory=True)
+    if sys.platform == "win32":
+        # Junctions exercise real Windows reparse points without administrator rights.
+        import _winapi
+
+        _winapi.CreateJunction(str(default), str(custom / "escape"))
+    else:
+        (custom / "escape").symlink_to(default, target_is_directory=True)
     assert not paths._is_path_allowed(custom / "escape" / "a.png")
 
     for name in ("MJR_AM_INPUT_DIRECTORY", "MAJOOR_INPUT_DIRECTORY"):
@@ -540,7 +557,13 @@ async def test_workflow_roots_set_get_clear(tmp_path: Path, monkeypatch):
 
 
 @pytest.mark.asyncio
-async def test_huggingface_token_rejects_reused_security_api_token():
+async def test_huggingface_token_rejects_reused_security_api_token(monkeypatch):
+    from mjr_am_backend import model_credentials
+
+    monkeypatch.setattr(model_credentials, "_model_token", "")
+    monkeypatch.delenv("HF_ENDPOINT", raising=False)
+    monkeypatch.setenv("HF_TOKEN", "host-managed")
+    monkeypatch.delenv("MAJOOR_HF_TOKEN", raising=False)
     db = _DB()
     s = AppSettings(db)
     s._runtime_api_token = "mjr_api_secret_123"
@@ -552,6 +575,13 @@ async def test_huggingface_token_rejects_reused_security_api_token():
     ok = await s.set_huggingface_token("hf_abcdefghijklmnopqrstuvwxyz")
     assert ok.ok is True
     assert db.store.get("huggingface_token") == "hf_abcdefghijklmnopqrstuvwxyz"
+    assert os.environ["HF_TOKEN"] == "host-managed"
+    assert "MAJOOR_HF_TOKEN" not in os.environ
+    assert model_credentials.model_auth_kwargs("example/model") == {"token": db.store["huggingface_token"]}
+    monkeypatch.setenv("HF_ENDPOINT", "https://mirror.invalid")
+    assert model_credentials.model_auth_kwargs("example/model") == {"token": False}
+    await s.set_huggingface_token("")
+    assert os.environ["HF_TOKEN"] == "host-managed"
 
 
 @pytest.mark.asyncio

@@ -12,6 +12,7 @@ from typing import Any
 
 from aiohttp import web
 from mjr_am_backend.features.assets.request_context_service import PrepareAssetPathContext
+from mjr_am_backend.routes.core.paths import _is_allowed_view_media_file
 from mjr_am_backend.shared import Result
 from mjr_am_backend.shared import sanitize_error_message as _safe_error_message
 
@@ -129,6 +130,7 @@ async def handle_open_in_folder(
     request: web.Request,
     *,
     prepare_asset_path_context: PrepareAssetPathContext,
+    is_resolved_path_allowed: Callable[[Path], bool],
     resolve_body_filepath: Callable[[dict[str, Any] | None], Path | None],
     load_asset_filepath_by_id: Callable[[dict[str, Any], int], Awaitable[Result[str]]],
     normalize_path: Callable[[str], Path | None],
@@ -170,6 +172,11 @@ async def handle_open_in_folder(
         resolved = candidate.resolve(strict=True)
     except Exception:
         return json_response(Result.Err("NOT_FOUND", "File does not exist"))
+
+    if not is_resolved_path_allowed(resolved) or not _is_allowed_view_media_file(resolved):
+        return json_response(Result.Err("FORBIDDEN", "Choose a media file inside an allowed library"))
+    if not resolved.is_file() or not is_resolved_path_allowed(resolved.parent):
+        return json_response(Result.Err("FORBIDDEN", "Invalid media folder"))
 
     def _execute_command(command: list[str]) -> None:
         if not shutil.which(command[0]):

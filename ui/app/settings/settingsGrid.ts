@@ -39,8 +39,21 @@ export function registerGridSettings(safeAddSetting: (def: any) => void, setting
     if (!settings.grid?.minSizePreset) {
         settings.grid = settings.grid || {};
         settings.grid.minSizePreset = detectGridSizePreset(settings.grid.minSize);
-        saveMajoorSettings(settings);
     }
+
+    safeAddSetting({
+        id: `${SETTINGS_PREFIX}.Cards.Contain`,
+        category: cardCat(t("setting.grid.contain")),
+        name: t("setting.grid.contain"),
+        type: "boolean",
+        defaultValue: !!settings.grid?.contain,
+        onChange(value: boolean) {
+            settings.grid.contain = value;
+            saveMajoorSettings(settings);
+            applySettingsToConfig(settings);
+            notifyApplied("grid.contain");
+        },
+    });
 
     // ----------------------------------------------
     // Section: Cards

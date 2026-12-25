@@ -42,7 +42,7 @@ from ..core import (
     _safe_rel_path,
     audit_log_write,
 )
-from ..core.security import _check_rate_limit
+from ..core.security import _check_rate_limit, _is_direct_local_request
 from .filesystem import _invalidate_fs_list_cache, _kickoff_background_scan
 
 # Import tkinter only when needed to avoid startup issues
@@ -550,7 +550,7 @@ def register_custom_roots_routes(routes: web.RouteTableDef) -> None:
             candidate = _normalize_path(filepath)
             if not candidate:
                 return _json_response(Result.Err("INVALID_INPUT", "Invalid filepath"))
-            allow_browser_mode = browser_mode and _is_loopback_request(request)
+            allow_browser_mode = browser_mode and _is_direct_local_request(request)
             if not (_is_path_allowed(candidate, must_exist=True) or _is_path_allowed_custom(candidate) or allow_browser_mode):
                 return _json_response(Result.Err("FORBIDDEN", "Path is not within allowed roots"))
             root_dir = None
@@ -617,6 +617,10 @@ def register_custom_roots_routes(routes: web.RouteTableDef) -> None:
             # Prevent symlink/junction escapes for rooted mode.
             if root_dir is not None and not _is_within_root(resolved_path, root_dir):
                 return _json_response(Result.Err("FORBIDDEN", "Path escapes root"))
+            if root_dir is None and not (
+                allow_browser_mode or _is_path_allowed(resolved_path, must_exist=True) or _is_path_allowed_custom(resolved_path)
+            ):
+                return _json_response(Result.Err("FORBIDDEN", "Path is not within allowed roots"))
             if not resolved_path.is_file():
                 return _json_response(Result.Err("NOT_FOUND", "File not found or not a regular file"))
             symlink_status = _validate_no_symlink_open(resolved_path)
@@ -654,7 +658,7 @@ def register_custom_roots_routes(routes: web.RouteTableDef) -> None:
                 resp.headers["Content-Type"] = content_type
                 resp.headers["Cache-Control"] = "no-cache"
                 resp.headers["X-Content-Type-Options"] = "nosniff"
-                resp.headers["Content-Security-Policy"] = "default-src 'none'"
+                resp.headers["Content-Security-Policy"] = "sandbox; default-src 'none'"
                 resp.headers["X-Frame-Options"] = "DENY"
             except Exception:
                 logger.debug("_validate_no_symlink_open: suppressed exception", exc_info=True)
@@ -688,7 +692,7 @@ def register_custom_roots_routes(routes: web.RouteTableDef) -> None:
                 normalized = _normalize_path(filepath)
                 if not normalized:
                     return _json_response(Result.Err("INVALID_INPUT", "Invalid filepath"))
-                allow_browser_mode = browser_mode and _is_loopback_request(request)
+                allow_browser_mode = browser_mode and _is_direct_local_request(request)
                 if not (_is_path_allowed(normalized, must_exist=True) or _is_path_allowed_custom(normalized) or allow_browser_mode):
                     return _json_response(Result.Err("FORBIDDEN", "Path is not within allowed roots"))
                 target = normalized.resolve(strict=True)

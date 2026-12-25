@@ -113,14 +113,17 @@ Safe Mode adds an explicit opt-in layer for operations that modify files or user
   - Also gates emptying the freedesktop trash (`POST /mjr/am/trash/empty`), which permanently removes trashed files.
 - `MAJOOR_ALLOW_RENAME=1`
   - Enables asset rename (disabled by default).
-- `MAJOOR_ALLOW_OPEN_IN_FOLDER=1`
-  - Enables `/mjr/am/open-in-folder` (disabled by default).
-  - This route may reveal any existing local file path in the OS file manager. It does not read, write, delete, download, or index that file.
+- `MAJOOR_ALLOW_OPEN_IN_FOLDER=0`
+  - Disables the default behavior of opening media and workflow folders. A saved Security preference takes precedence.
+  - Both media reveal and workflow folder opening require a direct local browser with write access.
+
+### Session credentials
+The browser uses an HttpOnly, SameSite Strict cookie scoped to the Majoor API. The server omits the token from JSON by default. MAJOOR_EXPOSE_TOKEN_IN_RESPONSE=1 permits an explicit direct loopback client to receive it in the bootstrap or rotation response. Remote clients still receive only a masked hint in JSON.
 
 ### Access Control
 - File access limited to ComfyUI's allowed directories
 - No direct read/write access to system files outside allowed paths
-- Exception: `/mjr/am/open-in-folder` can reveal an existing path in the OS file manager when explicitly enabled, because it is an OS launch action rather than file content access.
+- The file manager can reveal only supported media inside configured libraries and open the managed workflow folder.
 - Permission inheritance from ComfyUI's file system access
 - No elevation of privileges possible
 

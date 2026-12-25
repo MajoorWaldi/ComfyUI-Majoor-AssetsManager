@@ -291,7 +291,7 @@ If the Majoor nodes are **not** used, the asset manager falls back to its standa
 - **Add to Collection**: Save to existing or new collection
 - **Rename**: Change filename
 - **Delete**: Remove asset (with confirmation)
-- **Open in Folder**: Show in file explorer
+- **Open in Folder** reveals library media in the local file manager. It is enabled by default for direct local connections and can be disabled under Security.
 - **Collect Files**: Bundle the asset, its workflow, traced prompt text, and all referenced media inputs into a ZIP created next to the file (see [`docs/COLLECT_FILES.md`](docs/COLLECT_FILES.md))
 - **Copy Path**: Copy full file path to clipboard
 - **Stage to Input**: Copy to ComfyUI input directory

@@ -1,7 +1,5 @@
 # This workflow builds the frontend, packs the node, publishes it to the Comfy
-# registry, and mirrors that version as a GitHub Release. Same shape as
-# ComfyUI-Majoor-OmniCam's publish_action.yml, without the OmniCam-only
-# adapter-contract and registry-status-polling steps this repo has no use for.
+# registry, and finalizes the GitHub release only after Registry activation.
 name: Publish to Comfy registry
 
 on:
@@ -21,6 +19,8 @@ jobs:
   quality:
     name: Quality Gate
     runs-on: ubuntu-latest
+    outputs:
+      unpublished: ${{ steps.registry.outputs.unpublished }}
     permissions:
       contents: read
     steps:
@@ -46,6 +46,8 @@ jobs:
         run: npm ci --ignore-scripts
       - name: Typecheck frontend
         run: npx tsc -p tsconfig.json --noEmit --pretty false
+      - name: Test browser credentials and security settings
+        run: npm run test:js -- ui/tests/security_client_headers.vitest.ts ui/tests/settings_security.vitest.ts ui/tests/auth_refresh_race.vitest.ts
       - name: Build frontend bundle
         run: npm run build
       - name: Fail if committed dist/ is stale
@@ -55,6 +57,13 @@ jobs:
             git diff --stat -- dist
             exit 1
           fi
+      - name: Skip already published versions
+        id: registry
+        run: |
+          version=$(python -c 'import tomllib; print(tomllib.load(open("pyproject.toml", "rb"))["project"]["version"])')
+          versions=$(curl -fsS --retry 3 --max-time 30 https://api.comfy.org/nodes/majoor-assetsmanager/versions)
+          jq -e 'type == "array" and length > 0' <<<"$versions" >/dev/null
+          jq -r --arg version "$version" '"unpublished=\(all(.[]; .version != $version))"' <<<"$versions" >> "$GITHUB_OUTPUT"
 
   release-build:
     name: Build release artifacts
@@ -62,7 +71,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
-    if: ${{ github.repository_owner == 'MajoorWaldi' }}
+    if: ${{ github.repository_owner == 'MajoorWaldi' && needs.quality.outputs.unpublished == 'true' }}
     outputs:
       version: ${{ steps.release.outputs.version }}
       tag: ${{ steps.release.outputs.tag }}
@@ -151,6 +160,22 @@ jobs:
       contents: write
     if: ${{ github.repository_owner == 'MajoorWaldi' }}
     steps:
+      - name: Check Registry activation for this exact version
+        env:
+          VERSION: ${{ needs.release-build.outputs.version }}
+        run: |
+          for attempt in {1..10}; do
+            versions=$(curl -fsS --retry 2 --max-time 20 https://api.comfy.org/nodes/majoor-assetsmanager/versions)
+            status=$(jq -r --arg v "$VERSION" '[.[] | select(.version == $v)][0].status // "NotVisible"' <<<"$versions")
+            echo "Registry version $VERSION — $status"
+            case "$status" in
+              NodeVersionStatusActive) exit 0 ;;
+              NodeVersionStatusPending|NotVisible) sleep 30 ;;
+              *) break ;;
+            esac
+          done
+          echo "::error::Registry has not activated $VERSION ($status). The release stays a draft. Re-run this job after approval."
+          exit 1
       - name: Publish the draft release
         env:
           GH_TOKEN: ${{ github.token }}

@@ -8,6 +8,31 @@ import os
 from pathlib import Path, PureWindowsPath
 
 from mjr_am_shared.runtime_env import get_env
+from mjr_am_shared.types import classify_file
+
+
+def is_library_media(path: Path) -> bool:
+    """Only indexed media formats may be served or revealed as assets."""
+    return (
+        not any(":" in part for part in path.parts[1:])
+        and classify_file(path.name) in {"image", "video", "audio", "model3d"}
+    )
+
+
+def resolve_under_roots(path: Path, roots: list[Path]) -> Path | None:
+    """Check lexical scope before touching a candidate, then verify its actual target."""
+    if not path.is_absolute() or ".." in path.parts or any(":" in part for part in path.parts[1:]):
+        return None
+    for root in roots:
+        if not path.is_relative_to(root):
+            continue
+        try:
+            resolved = path.resolve(strict=True)
+            if resolved.is_relative_to(root.resolve(strict=True)):
+                return resolved
+        except (ValueError, RuntimeError, OSError):
+            continue
+    return None
 
 # Cap on the number of path segments accepted in a subfolder argument.
 # Override via ``MJR_MAX_SUBFOLDER_DEPTH`` if you legitimately have deeply

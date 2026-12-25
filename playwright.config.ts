@@ -14,9 +14,10 @@ export default defineConfig({
     reporter: process.env.CI ? [["github"], ["html", { open: "never" }]] : "list",
     use: {
         baseURL,
+        launchOptions: { executablePath: process.env.MAJOOR_CHROMIUM_PATH },
         trace: "retain-on-failure",
         screenshot: "only-on-failure",
-        video: "retain-on-failure",
+        video: process.env.MAJOOR_CHROMIUM_PATH ? "off" : "retain-on-failure",
     },
     projects: [
         {

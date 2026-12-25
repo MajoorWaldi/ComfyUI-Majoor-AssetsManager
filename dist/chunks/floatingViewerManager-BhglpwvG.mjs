@@ -1,7 +1,7 @@
-import { t as e } from "./rolldown-runtime-CGnMp29N.js";
-import { r as t } from "./events-1iwo5blr.js";
-import { t as n } from "./config-BFDzOF1N.js";
-import { Gt as r, jn as i, s as a } from "./client-ClvOFaLi.js";
+import { t as e } from "./rolldown-runtime-CGnMp29N.mjs";
+import { r as t } from "./events-1iwo5blr.mjs";
+import { t as n } from "./config-BFDzOF1N.mjs";
+import { Gt as r, s as i, tr as a } from "./client-CjER9Taz.mjs";
 // ui/utils/logging.ts
 function o(e, ...t) {
 	try {
@@ -202,11 +202,11 @@ var he = /* @__PURE__ */ e({
 	teardownFloatingViewerManager: () => Ue
 }), S = null, ge = null;
 async function _e() {
-	return S || (ge ||= import("./FloatingViewer-CzpkG0W7.js").then((e) => (S = e.FloatingViewer, S)), ge);
+	return S || (ge ||= import("./FloatingViewer-TOOk-HYu.mjs").then((e) => (S = e.FloatingViewer, S)), ge);
 }
 var C = null, ve = null;
 async function ye() {
-	if (!C) return ve ||= import("./NodeStreamController-_5XR95-_.js").then((e) => {
+	if (!C) return ve ||= import("./NodeStreamController-CgXvXp6z.mjs").then((e) => {
 		C = e.setNodeStreamActive;
 	}), ve;
 }
@@ -338,15 +338,15 @@ async function H(e, t = []) {
 	let n = ++P, r = typeof AbortController < "u" ? new AbortController() : null;
 	N = r;
 	try {
-		let i = T.getPinnedSlots(), o = i.size > 0, s = T._mode, c = s === w.GRID, l = s === w.AB || s === w.SIDE, u = c ? 4 : 2, d = e.slice(0, u);
+		let a = T.getPinnedSlots(), o = a.size > 0, s = T._mode, c = s === w.GRID, l = s === w.AB || s === w.SIDE, u = c ? 4 : 2, d = e.slice(0, u);
 		if (o && (l || c)) {
-			let e = u - i.size;
+			let e = u - a.size;
 			d = d.slice(0, Math.max(1, e));
 		} else if (d.length === 1 && l) {
 			let e = Ce(d[0]);
 			e && (d = [d[0], e]);
 		}
-		let f = L(), p = f?._mjrGetAssets?.() || f?._mjrGetSelectedAssets?.() || [], m = new Map([...p, ...t].filter((e) => e && e.kind !== "folder").map((e) => [String(e.id), e])), h = d.filter((e) => Number.isSafeInteger(Number(e)) && Number(e) > 0), g = h.length ? await a(h, r ? { signal: r.signal } : {}) : {
+		let f = L(), p = f?._mjrGetAssets?.() || f?._mjrGetSelectedAssets?.() || [], m = new Map([...p, ...t].filter((e) => e && e.kind !== "folder").map((e) => [String(e.id), e])), h = d.filter((e) => Number.isSafeInteger(Number(e)) && Number(e) > 0), g = h.length ? await i(h, r ? { signal: r.signal } : {}) : {
 			ok: !0,
 			data: []
 		};
@@ -365,14 +365,14 @@ async function H(e, t = []) {
 					"B",
 					"C",
 					"D"
-				].filter((e) => !i.has(e)), n = 0;
+				].filter((e) => !a.has(e)), n = 0;
 				for (let r of t) n < v.length && (e[r] = v[n++]);
 				T.loadMediaQuad(e.A, e.B, e.C, e.D);
 			} else v.length >= 3 ? T.loadMediaQuad(v[0], v[1], v[2], v[3] || null) : v.length >= 2 ? T.loadMediaPair(v[0], v[1]) : T.loadMediaA(v[0], { autoMode: !0 });
 			return;
 		}
-		if (i.has("A") && i.has("B") && T._mediaA && T._mediaB) return;
-		i.has("A") && T._mediaA ? T.loadMediaPair(T._mediaA, v[0]) : i.has("B") && T._mediaB ? T.loadMediaPair(v[0], T._mediaB) : d.length >= 2 && v.length >= 2 ? T.loadMediaPair(v[0], v[1]) : T.loadMediaA(v[0], { autoMode: !0 });
+		if (a.has("A") && a.has("B") && T._mediaA && T._mediaB) return;
+		a.has("A") && T._mediaA ? T.loadMediaPair(T._mediaA, v[0]) : a.has("B") && T._mediaB ? T.loadMediaPair(v[0], T._mediaB) : d.length >= 2 && v.length >= 2 ? T.loadMediaPair(v[0], v[1]) : T.loadMediaA(v[0], { autoMode: !0 });
 	} catch (e) {
 		e?.name !== "AbortError" && s(e, "floatingViewerManager._loadFromIds");
 	} finally {
@@ -435,7 +435,7 @@ function Oe() {
 }
 function Y() {
 	if (!G) try {
-		K = i(De, { includePointerFallback: !0 }), G = typeof K == "function";
+		K = a(De, { includePointerFallback: !0 }), G = typeof K == "function";
 	} catch (e) {
 		console.debug?.("[MFV] _bindNodeSelectionListener error", e);
 	}

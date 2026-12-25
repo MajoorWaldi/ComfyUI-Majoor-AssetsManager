@@ -26,7 +26,7 @@ const SETTINGS_CATEGORY = "Majoor Assets Manager";
  * @param {object}   settings       - Live settings object (mutated on change).
  * @param {Function} notifyApplied  - Callback(key) to schedule change notifications.
  */
-export function registerScanningSettings(safeAddSetting: (def: any) => void, settings: Record<string, any>, notifyApplied: (..._args: any[]) => void): void {
+export function registerScanningSettings(safeAddSetting: (def: any) => void, settings: Record<string, any>, notifyApplied: (..._args: any[]) => void, defer: (load: () => void) => void = (load) => load()): void {
     const cat = (section: any, label: any) => [SETTINGS_CATEGORY, section, label];
 
     safeAddSetting({
@@ -130,7 +130,7 @@ export function registerScanningSettings(safeAddSetting: (def: any) => void, set
         },
     });
 
-    getJxlSettings()
+    defer(() => getJxlSettings()
         .then((res) => {
             if (!res?.ok) return;
             settings.scan = settings.scan || {};
@@ -138,7 +138,7 @@ export function registerScanningSettings(safeAddSetting: (def: any) => void, set
             saveMajoorSettings(settings);
             notifyApplied("scan.jxlEnabled");
         })
-        .catch(() => {});
+        .catch(() => {}));
 
     safeAddSetting({
         id: `${SETTINGS_PREFIX}.RtHydrate.Concurrency`,
@@ -368,11 +368,9 @@ export function registerScanningSettings(safeAddSetting: (def: any) => void, set
         },
     });
 
-    try {
+    defer(() => {
         syncWatcherRuntimeSettings().catch(() => {});
-    } catch (e) {
-        console.debug?.(e);
-    }
+    });
 
     safeAddSetting({
         id: `${SETTINGS_PREFIX}.RatingTagsSync.Enabled`,

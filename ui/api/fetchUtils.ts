@@ -1,3 +1,4 @@
+import { activeProfile, fetchProfileResource } from "./profile.js";
 const WRITE_METHODS = new Set(["POST", "PUT", "DELETE", "PATCH"]);
 const DEFAULT_FETCH_TIMEOUT_MS = 20_000;
 const MAX_FETCH_TIMEOUT_MS = 300_000;
@@ -24,14 +25,14 @@ function _normalizeUrlPath(url: any) {
     try {
         const raw = String(url || "").trim();
         if (!raw) return "";
-        if (raw.startsWith("http://") || raw.startsWith("https://")) {
-            const base =
-                typeof globalThis !== "undefined" && globalThis?.location?.origin
-                    ? String(globalThis.location.origin)
-                    : "http://localhost";
-            return new URL(raw, base).pathname || "";
-        }
-        return raw.split("?")[0] || "";
+        const origin = globalThis.location?.origin || globalThis.window?.location?.origin;
+        // Outside a browser, only root-relative API paths can be trusted.
+        if (!origin && !/^\/(?![/\\])/.test(raw)) return "";
+        const base = origin || "http://localhost";
+        const target = new URL(raw, base);
+        if (target.origin !== base || target.username || target.password) return "";
+        if (!/^https?:$/.test(target.protocol) || /%2f|%5c/i.test(target.pathname)) return "";
+        return target.pathname;
     } catch {
         return "";
     }
@@ -182,7 +183,7 @@ function _buildPendingRequestKey(method: any, url: any, options: Record<string, 
     const normalizedUrl = String(url || "").trim();
     if (!normalizedMethod || !normalizedUrl) return "";
     const timeoutMs = _resolveFetchTimeoutMs(options);
-    return `${normalizedMethod}:${normalizedUrl}:timeout=${timeoutMs}`;
+    return `${activeProfile()}:${normalizedMethod}:${normalizedUrl}:timeout=${timeoutMs}`;
 }
 
 function _deduplicatedFetch(key: any, fetcher: any) {
@@ -377,6 +378,7 @@ async function _handleResponse(
     const shouldTryAuthRefresh =
         !authRetryDone &&
         _methodIsWrite(method) &&
+        _isMajoorApiUrl(url) &&
         !_isBootstrapTokenUrl(url) &&
         !result?.ok &&
         (String(result?.code || "").toUpperCase() === "AUTH_REQUIRED" ||
@@ -428,14 +430,10 @@ export function createApiFetchClient({
                     : { ...options.headers };
             _injectBaseHeaders(headers, method, !!readObsEnabled());
 
-            // Bootstrap auth token for write requests only when missing.
-            let authToken = readAuthToken();
-            if (
-                !authToken &&
-                _methodIsWrite(method) &&
-                _isMajoorApiUrl(url) &&
-                !_isBootstrapTokenUrl(url)
-            ) {
+            const majoor = _isMajoorApiUrl(url);
+            const needsToken = majoor && !_isBootstrapTokenUrl(url);
+            let authToken = needsToken ? readAuthToken() : "";
+            if (needsToken && !authToken && _methodIsWrite(method)) {
                 try {
                     await ensureWriteAuthToken();
                 } catch (e) {
@@ -443,9 +441,14 @@ export function createApiFetchClient({
                 }
                 authToken = readAuthToken();
             }
-            _injectAuthToken(headers, authToken);
+            if (needsToken) _injectAuthToken(headers, authToken);
 
             const fetchOptions: Record<string, any> = { ...options, headers, signal: timed.signal };
+            if (majoor) {
+                fetchOptions.mode = "same-origin";
+                fetchOptions.redirect = "error";
+                fetchOptions.credentials = "same-origin";
+            }
             try {
                 delete fetchOptions._authRetryDone;
                 delete fetchOptions.timeoutMs;
@@ -453,7 +456,7 @@ export function createApiFetchClient({
                 console.debug?.(e);
             }
 
-            const response = await fetch(url, fetchOptions);
+            const response = await fetchProfileResource(url, fetchOptions);
             result = await _handleResponse(response, url, method, authRetryDone, {
                 ensureWriteAuthToken,
                 normalizeWriteAuthFailure,

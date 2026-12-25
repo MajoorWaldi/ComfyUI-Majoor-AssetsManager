@@ -577,7 +577,10 @@ defineExpose({
         <div class="mjr-am-header-row">
             <div class="mjr-am-header-left">
                 <i class="mjr-am-header-icon pi pi-folder" aria-hidden="true" />
-                <div class="mjr-am-header-title">{{ t("manager.title") }}</div>
+                <div class="mjr-am-header-title" :title="t('manager.title')">
+                    <span class="mjr-title-full">{{ t("manager.title") }}</span>
+                    <span class="mjr-title-short">{{ t("manager.compactTitle", "Assets") }}</span>
+                </div>
                 <a
                     href="https://ko-fi.com/majoorwaldi"
                     target="_blank"

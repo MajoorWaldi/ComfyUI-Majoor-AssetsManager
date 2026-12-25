@@ -23,7 +23,7 @@ const SETTINGS_CATEGORY = "Majoor Assets Manager";
  * @param {object}   settings       - Live settings object (mutated on change).
  * @param {Function} notifyApplied  - Callback(key) to schedule change notifications.
  */
-export function registerViewerSettings(safeAddSetting: (def: any) => void, settings: Record<string, any>, notifyApplied: (..._args: any[]) => void): void {
+export function registerViewerSettings(safeAddSetting: (def: any) => void, settings: Record<string, any>, notifyApplied: (..._args: any[]) => void, defer: (load: () => void) => void = (load) => load()): void {
     const cat = (section: any, label: any) => [SETTINGS_CATEGORY, section, label];
     const viewerCat = (label: any) => cat(t("cat.viewer", "Viewer"), label);
     const floatingViewerCat = (label: any) => cat(t("cat.floatingViewer", "Floating Viewer"), label);
@@ -255,7 +255,7 @@ export function registerViewerSettings(safeAddSetting: (def: any) => void, setti
         },
     });
 
-    try {
+    defer(() => {
         getLtxavRgbFallbackSettings()
             .then((res) => {
                 if (!res?.ok) return;
@@ -271,9 +271,7 @@ export function registerViewerSettings(safeAddSetting: (def: any) => void, setti
                 }
             })
             .catch(() => {});
-    } catch (e) {
-        console.debug?.(e);
-    }
+    });
 
     const registerMinimapToggle = (idKey: any, stateKey: any, nameKey: any, descKey: any) => {
         safeAddSetting({

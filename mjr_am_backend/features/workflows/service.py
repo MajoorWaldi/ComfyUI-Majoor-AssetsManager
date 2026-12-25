@@ -24,6 +24,7 @@ from mjr_am_backend.adapters.comfy_core import (
 )
 from mjr_am_backend.adapters.tools import external_tools
 from mjr_am_backend.config import FFPROBE_BIN, OUTPUT_ROOT, get_runtime_index_db_path
+from mjr_am_backend.path_utils import resolve_under_roots
 from mjr_am_shared import Result, get_logger
 from mjr_am_shared.runtime_env import get_env
 
@@ -322,20 +323,25 @@ def _iter_workflow_json_files(root: Path):
 
 
 def _safe_read_workflow_json(path: Path) -> dict[str, Any] | None:
-    try:
-        candidate = os.path.normcase(os.path.normpath(os.path.abspath(str(path))))
-        for root in workflow_roots():
-            prefix = os.path.normcase(os.path.normpath(str(root)))
-            if candidate.startswith(prefix + os.sep):
-                if os.stat(candidate).st_size > MAX_WORKFLOW_JSON_BYTES:
-                    return None
-                # utf-8-sig: workflows saved by Windows editors often start with a BOM,
-                # which plain utf-8 rejects (the file then silently vanished).
-                with open(candidate, encoding="utf-8-sig") as handle:
-                    data = json.load(handle)
-                return data if workflow_json_format(data) else None
+    roots = workflow_roots()
+    candidate = resolve_under_roots(path, roots)
+    if candidate is None or candidate.suffix.lower() != ".json" or not candidate.is_file():
         return None
-    except Exception:
+    try:
+        # Validate the opened file and cap the bytes read, even if it changed after stat.
+        with candidate.open("rb") as handle:
+            current = resolve_under_roots(candidate, roots)
+            opened = os.fstat(handle.fileno())
+            if current is None or not os.path.samestat(opened, current.stat()):
+                return None
+            if opened.st_size > MAX_WORKFLOW_JSON_BYTES:
+                return None
+            raw = handle.read(MAX_WORKFLOW_JSON_BYTES + 1)
+        if len(raw) > MAX_WORKFLOW_JSON_BYTES:
+            return None
+        data = json.loads(raw.decode("utf-8-sig"))
+        return data if workflow_json_format(data) else None
+    except (OSError, ValueError, RecursionError):
         return None
 
 
@@ -1087,17 +1093,8 @@ def is_workflow_thumbnail_path(path: Path) -> bool:
 
 
 def is_workflow_json_path(path: Path) -> bool:
-    try:
-        resolved = path.resolve(strict=True)
-        if resolved.suffix.lower() != ".json":
-            return False
-        for root in workflow_roots():
-            root_resolved = root.resolve(strict=False)
-            if resolved == root_resolved or root_resolved in resolved.parents:
-                return True
-    except Exception:
-        return False
-    return False
+    resolved = resolve_under_roots(path, workflow_roots())
+    return resolved is not None and resolved.suffix.lower() == ".json" and resolved.is_file()
 
 
 def is_managed_workflow_json_path(path: Path) -> bool:

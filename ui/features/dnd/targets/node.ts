@@ -25,7 +25,7 @@ const getHighlightState = (app: any) => {
 
 export const getNodeUnderClientXY = (app: any, clientX: any, clientY: any) => {
     const canvasEl = app?.canvas?.canvas || document.querySelector("canvas");
-    const graph = app?.canvas?.graph;
+    const graph = app?.canvas?.subgraph ?? app?.canvas?.graph ?? app?.graph ?? null;
     const ds = app?.canvas?.ds;
     if (!canvasEl || !graph || !ds) return null;
 
@@ -41,8 +41,8 @@ export const getNodeUnderClientXY = (app: any, clientX: any, clientY: any) => {
 
     const scale = Number(ds.scale) || 1;
     const off = ds.offset || [0, 0];
-    const offX = Array.isArray(off) ? Number(off[0]) || 0 : Number(off?.x) || 0;
-    const offY = Array.isArray(off) ? Number(off[1]) || 0 : Number(off?.y) || 0;
+    const offX = Number(off?.[0] ?? off?.x) || 0;
+    const offY = Number(off?.[1] ?? off?.y) || 0;
     const x = (clientX - rect.left) / scale - offX;
     const y = (clientY - rect.top) / scale - offY;
 
@@ -368,8 +368,8 @@ export const getInputSlotUnderClientXY = (app: any, node: any, clientX: any, cli
     const rect = canvasEl.getBoundingClientRect();
     const scale = Number(ds.scale) || 1;
     const off = ds.offset || [0, 0];
-    const offX = Array.isArray(off) ? Number(off[0]) || 0 : Number(off?.x) || 0;
-    const offY = Array.isArray(off) ? Number(off[1]) || 0 : Number(off?.y) || 0;
+    const offX = Number(off?.[0] ?? off?.x) || 0;
+    const offY = Number(off?.[1] ?? off?.y) || 0;
 
     const x = (clientX - rect.left) / scale - offX;
     const y = (clientY - rect.top) / scale - offY;

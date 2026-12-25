@@ -36,6 +36,7 @@ from .config import (
     is_vector_search_enabled,
     is_vector_unload_after_use_enabled,
 )
+from .model_credentials import set_model_token
 from .shared import Result, get_logger
 from .startup_logging import startup_log_info
 from .utils import env_bool, parse_bool
@@ -401,25 +402,6 @@ class AppSettings:
     @staticmethod
     def _env_jxl_enabled() -> bool:
         return parse_bool(get_env("MAJOOR_ENABLE_JXL", ""), False)
-
-    @staticmethod
-    def _set_huggingface_token_env(token: str) -> None:
-        normalized = str(token or "").strip()
-        try:
-            if normalized:
-                set_env("HF_TOKEN", normalized)
-                set_env("HUGGING_FACE_HUB_TOKEN", normalized)
-                set_env("HUGGINGFACEHUB_API_TOKEN", normalized)
-                set_env("MAJOOR_HF_TOKEN", normalized)
-                set_env("MJR_AM_HF_TOKEN", normalized)
-            else:
-                unset_env("HF_TOKEN")
-                unset_env("HUGGING_FACE_HUB_TOKEN")
-                unset_env("HUGGINGFACEHUB_API_TOKEN")
-                unset_env("MAJOOR_HF_TOKEN")
-                unset_env("MJR_AM_HF_TOKEN")
-        except Exception:
-            return
 
     @staticmethod
     def _token_hint(token: str) -> str:
@@ -1124,11 +1106,7 @@ class AppSettings:
 
     async def get_huggingface_token_info(self) -> dict[str, Any]:
         async with self._lock:
-            token = self._env_huggingface_token()
-            if not token:
-                token = str(await self._read_setting(_HUGGINGFACE_TOKEN_KEY) or "").strip()
-                if token:
-                    self._set_huggingface_token_env(token)
+            token = str(await self._read_setting(_HUGGINGFACE_TOKEN_KEY) or "").strip() or self._env_huggingface_token()
             return {
                 "has_token": bool(token),
                 "token_hint": self._token_hint(token),
@@ -1163,12 +1141,12 @@ class AppSettings:
                 write_res = await self._write_setting(_HUGGINGFACE_TOKEN_KEY, token)
                 if not write_res.ok:
                     return Result.Err("DB_ERROR", write_res.error or "Failed to persist huggingface_token")
-                self._set_huggingface_token_env(token)
+                set_model_token(token)
             else:
                 delete_res = await self._delete_setting(_HUGGINGFACE_TOKEN_KEY)
                 if not delete_res.ok:
                     return Result.Err("DB_ERROR", delete_res.error or "Failed to clear huggingface_token")
-                self._set_huggingface_token_env("")
+                set_model_token(self._env_huggingface_token())
 
             bump = await self._bump_settings_version_locked()
             if not bump.ok:
@@ -1912,16 +1890,10 @@ class AppSettings:
     async def apply_huggingface_token_on_startup(self) -> None:
         try:
             async with self._lock:
-                token = self._env_huggingface_token()
-                if not token:
-                    token = str(await self._read_setting(_HUGGINGFACE_TOKEN_KEY) or "").strip()
+                token = str(await self._read_setting(_HUGGINGFACE_TOKEN_KEY) or "").strip() or self._env_huggingface_token()
+                set_model_token(token)
                 if token:
-                    self._set_huggingface_token_env(token)
-                    startup_log_info(
-                        logger,
-                        "Restored HuggingFace token on startup: %s",
-                        self._token_hint(token),
-                    )
+                    startup_log_info(logger, "Restored HuggingFace credentials for model loading")
         except Exception as exc:
             logger.warning("Failed to restore HuggingFace token on startup: %s", exc)
 

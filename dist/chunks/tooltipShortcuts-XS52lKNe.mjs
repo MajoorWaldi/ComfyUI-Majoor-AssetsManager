@@ -1,8 +1,8 @@
-import { An as e, Hn as t, Sn as n, _n as r, an as i, dn as a, pn as o, xn as s } from "./client-ClvOFaLi.js";
-import { a as c, n as l } from "./graphTraversal-DTdQWkn5.js";
-import { C as u, S as d, b as f, x as p, y as m } from "./generationSectionState-rmIcIJ22.js";
-import { _ as ee, a as te, c as ne, d as re, f as ie, g as ae, h as oe, i as se, l as ce, m as le, n as ue, o as de, p as fe, r as pe, s as me, t as he, u as ge } from "./mjr-primevue-DsQqTbK4.js";
-import { t as _e } from "./mjr-vue-vendor-HEDJfgEq.js";
+import { Gn as e, In as t, Kn as n, Pn as r, Vn as i, an as a, er as o, fr as s } from "./client-CjER9Taz.mjs";
+import { a as c, n as l } from "./graphTraversal-DTdQWkn5.mjs";
+import { C as u, S as d, b as f, x as p, y as m } from "./generationSectionState-BrKEjsNQ.mjs";
+import { _ as ee, a as te, c as ne, d as re, f as ie, g as ae, h as oe, i as se, l as ce, m as le, n as ue, o as de, p as fe, r as pe, s as me, t as he, u as ge } from "./mjr-primevue-DsQqTbK4.mjs";
+import { t as _e } from "./mjr-vue-vendor-A1Iry7-T.mjs";
 // ui/features/viewer/floatingViewerProgress.ts
 var h = "progress-update", g = "__MJR_MFV_PROGRESS_SERVICE__";
 function ve() {
@@ -63,8 +63,8 @@ var be = class {
 		this.errorDetails = e || null;
 	}
 }, xe = class extends EventTarget {
-	constructor({ getApi: e = (e) => s(e), getApp: r = () => n(), waitForApi: i = (e) => t(e) } = {}) {
-		super(), this._getApi = e, this._getApp = r, this._waitForApi = i, this.promptsMap = /* @__PURE__ */ new Map(), this.currentExecution = null, this.lastQueueRemaining = 0, this._api = null, this._listenerEntries = [], this._initPromise = null, this._hydrations = /* @__PURE__ */ new Map();
+	constructor({ getApi: t = (t) => e(t), getApp: r = () => n(), needsDetails: i = () => !0, waitForApi: a = (e) => s(e) } = {}) {
+		super(), this.needsDetails = i, this._getApi = t, this._getApp = r, this._waitForApi = a, this.promptsMap = /* @__PURE__ */ new Map(), this.currentExecution = null, this.lastQueueRemaining = 0, this._api = null, this._listenerEntries = [], this._initPromise = null, this._hydrations = /* @__PURE__ */ new Map();
 	}
 	getSnapshot() {
 		return {
@@ -78,7 +78,7 @@ var be = class {
 	}
 	getOrMakePrompt(e) {
 		let t = String(e || "").trim() || "unknown", n = this.promptsMap.get(t);
-		return n || (n = new be(t, this._getApp), this.promptsMap.set(t, n)), n;
+		return n || (n = new be(t, this._getApp), this.promptsMap.clear(), this.promptsMap.set(t, n)), n;
 	}
 	async ensureInitialized({ api: e = null, app: t = null, timeoutMs: n = 0 } = {}) {
 		return e && this._api === e ? e : !e && this._api ? this._api : (this._initPromise ||= this._ensureInitializedInternal({
@@ -106,12 +106,12 @@ var be = class {
 	}
 	async _hydratePrompt(e, t) {
 		let n = String(t?.id || "").trim();
-		if (!n || n === "unknown" || t.promptApi || !e) return;
+		if (!n || n === "unknown" || t.promptApi || !e || !this.needsDetails()) return;
 		if (this._hydrations.has(n)) return this._hydrations.get(n);
 		let r = (async () => {
-			let r = await this._findPromptInJob(e, n) || await this._findPromptInQueue(e, n) || await this._findPromptInHistory(e, n);
-			if (r && !t.promptApi) {
-				t.setPrompt({ output: r });
+			let r = () => this.promptsMap.get(n) === t && this.needsDetails(), i = await this._findPromptInJob(e, n);
+			if (!i && r() && (i = await this._findPromptInQueue(e, n)), !i && r() && (i = await this._findPromptInHistory(e, n)), i && r() && !t.promptApi) {
+				t.setPrompt({ output: i });
 				let e = t.currentlyExecuting;
 				e?.nodeId && (e.nodeLabel = t.getNodeLabel(e.nodeId) || e.nodeLabel), this.promptsMap.get(n) === t && this.dispatchProgressUpdate();
 			}
@@ -148,7 +148,7 @@ var be = class {
 			let n = String(t?.detail?.prompt_id || t?.detail?.promptId || "").trim();
 			n && (this.currentExecution = this.getOrMakePrompt(n), this.dispatchProgressUpdate(), this._hydratePrompt(e, this.currentExecution));
 		}), this._attachListener(e, "executing", (e) => {
-			this.currentExecution ||= this.getOrMakePrompt("unknown"), this.currentExecution.executing(e?.detail), e?.detail ?? (this.currentExecution = null), this.dispatchProgressUpdate();
+			this.currentExecution ||= this.getOrMakePrompt("unknown"), this.currentExecution.executing(e?.detail), e?.detail ?? (this.currentExecution = null, this.promptsMap.clear()), this.dispatchProgressUpdate();
 		}), this._attachListener(e, "progress", (e) => {
 			let t = e?.detail || {};
 			this.currentExecution ||= this.getOrMakePrompt(t.prompt_id || t.promptId), this.currentExecution.executing(t.node, t.value, t.max), this.dispatchProgressUpdate();
@@ -165,10 +165,11 @@ var be = class {
 			}
 		}), this._attachListener(e, "execution_error", (e) => {
 			let t = e?.detail || {};
-			this.currentExecution ||= this.getOrMakePrompt(t.prompt_id || t.promptId), this.currentExecution?.error(t), this.dispatchProgressUpdate();
+			this.currentExecution ||= this.getOrMakePrompt(t.prompt_id || t.promptId), this.currentExecution?.error(t), this.promptsMap.clear(), this.currentExecution && (this.currentExecution.promptApi = null), this.dispatchProgressUpdate();
 		});
-		let t = () => {
-			this.currentExecution && this.currentExecution.executing(null), this.currentExecution = null, this.dispatchProgressUpdate();
+		let t = (e) => {
+			let t = e.detail?.prompt_id;
+			t && this.currentExecution && this.currentExecution.id !== String(t) || (this.promptsMap.clear(), this.currentExecution && this.currentExecution.executing(null), this.currentExecution = null, this.dispatchProgressUpdate());
 		};
 		this._attachListener(e, "execution_success", t), this._attachListener(e, "execution_interrupted", t);
 	}
@@ -190,10 +191,10 @@ var be = class {
 		}
 		this._api = null, e || (this.promptsMap.clear(), this.currentExecution = null, this.lastQueueRemaining = 0);
 	}
-}, _ = ve(), v = _[g] || new xe();
-_[g] || (_[g] = v);
-function y(e = {}) {
-	return v.ensureInitialized(e);
+}, _ = ve(), v = /* @__PURE__ */ new Set(), y = _[g] || new xe({ needsDetails: () => v.size > 0 });
+_[g] || (_[g] = y);
+function b(e = {}) {
+	return y.ensureInitialized(e).then((e) => (v.size && y.currentExecution && y._hydratePrompt(e, y.currentExecution), e));
 }
 function Se(e) {
 	let t = Math.max(0, Number(e?.queue) || 0), n = e?.prompt || null;
@@ -230,7 +231,7 @@ function Ce(e) {
 	let r = String(n.nodeLabel || n.nodeId || "Node").trim(), i = Number(n.step), a = Number(n.maxSteps);
 	return Number.isFinite(i) && Number.isFinite(a) && a > 0 ? n.pass > 1 ? `${r} #${n.pass} - ${i}/${a}` : `${r} - ${i}/${a}` : r;
 }
-function b(e, t) {
+function x(e, t) {
 	if (!e?._progressEl && !e?._mediaProgressEl) return;
 	let n = t?.prompt || null, r = String(n?.errorDetails?.node_id || n?.currentlyExecuting?.nodeId || "").trim(), i = "0%", a = "0%", o = !!n?.errorDetails;
 	if (n?.currentlyExecuting) {
@@ -247,10 +248,10 @@ function b(e, t) {
 	}
 }
 function we(e, t) {
-	let r = String(t || "").trim();
-	if (!r) return !1;
+	let i = String(t || "").trim();
+	if (!i) return !1;
 	try {
-		return a(r, n());
+		return r(i, n());
 	} catch (e) {
 		return console.debug?.(e), !1;
 	}
@@ -267,25 +268,25 @@ function Te(e) {
 	let a = document.createElement("span");
 	return a.className = "mjr-mfv-progress-text", a.textContent = "Idle", t.appendChild(n), t.appendChild(r), t.appendChild(i), t.appendChild(a), t.addEventListener("pointerdown", (t) => {
 		t.button === 0 && we(e, e._progressCurrentNodeId) && (t.preventDefault(), t.stopPropagation());
-	}), e._progressEl = t, e._progressNodesEl = n, e._progressStepsEl = r, e._progressTextEl = a, e._progressUpdateHandler && v.removeEventListener(h, e._progressUpdateHandler), e._progressUpdateHandler = (t) => {
-		b(e, t?.detail || v.getSnapshot());
-	}, v.addEventListener(h, e._progressUpdateHandler), y({ timeoutMs: 4e3 }).catch((e) => {
+	}), v.add(e), e._progressEl = t, e._progressNodesEl = n, e._progressStepsEl = r, e._progressTextEl = a, e._progressUpdateHandler && y.removeEventListener(h, e._progressUpdateHandler), e._progressUpdateHandler = (t) => {
+		x(e, t?.detail || y.getSnapshot());
+	}, y.addEventListener(h, e._progressUpdateHandler), b({ timeoutMs: 4e3 }).catch((e) => {
 		console.debug?.(e);
-	}), b(e, v.getSnapshot()), t;
+	}), x(e, y.getSnapshot()), t;
 }
 function Ee(e) {
 	let t = document.createElement("div");
 	t.className = "mjr-mfv-media-progress", t.setAttribute("aria-hidden", "true");
 	let n = document.createElement("span");
-	return n.className = "mjr-mfv-media-progress-text", t.appendChild(n), e._mediaProgressEl = t, e._mediaProgressTextEl = n, b(e, v.getSnapshot()), t;
+	return n.className = "mjr-mfv-media-progress-text", t.appendChild(n), e._mediaProgressEl = t, e._mediaProgressTextEl = n, x(e, y.getSnapshot()), t;
 }
 function De(e) {
 	if (e?._progressUpdateHandler) try {
-		v.removeEventListener(h, e._progressUpdateHandler);
+		y.removeEventListener(h, e._progressUpdateHandler);
 	} catch (e) {
 		console.debug?.(e);
 	}
-	e._progressUpdateHandler = null, e._progressCurrentNodeId = null, e._progressEl = null, e._progressNodesEl = null, e._progressStepsEl = null, e._progressTextEl = null, e._mediaProgressEl = null, e._mediaProgressTextEl = null;
+	v.delete(e), e._progressUpdateHandler = null, e._progressCurrentNodeId = null, e._progressEl = null, e._progressNodesEl = null, e._progressStepsEl = null, e._progressTextEl = null, e._mediaProgressEl = null, e._mediaProgressTextEl = null;
 }
 // ui/utils/dom.ts
 function Oe(e, t) {
@@ -317,21 +318,21 @@ async function Ae(e) {
 	}
 }
 // ui/features/viewer/workflowGraphMap/workflowGraphMapData.ts
-var x = /* @__PURE__ */ new Map(), S = null;
-async function C(e) {
-	let t = Array.from(new Set(w(e).map((e) => D(e)).filter(Boolean)));
-	if (t.length && t.filter((e) => !x.has(e)).length) try {
-		S ||= o("/object_info").then((e) => e?.ok ? e.json() : null).then((e) => {
-			if (e && typeof e == "object") for (let [t, n] of Object.entries(e)) x.set(String(t), n);
+var S = /* @__PURE__ */ new Map(), C = null;
+async function je(e) {
+	let n = Array.from(new Set(w(e).map((e) => D(e)).filter(Boolean)));
+	if (n.length && n.filter((e) => !S.has(e)).length) try {
+		C ||= t("/object_info").then((e) => e?.ok ? e.json() : null).then((e) => {
+			if (e && typeof e == "object") for (let [t, n] of Object.entries(e)) S.set(String(t), n);
 			return e;
-		}).catch(() => null), await S;
+		}).catch(() => null), await C;
 	} catch {}
 }
-function je(e) {
-	let t = Ue(e), n = We(e);
+function Me(e) {
+	let t = We(e), n = Ge(e);
 	for (let e of t) {
-		let t = Ge(P(e));
-		if (t) return qe(t, n), F(t), t;
+		let t = Ke(P(e));
+		if (t) return Je(t, n), F(t), t;
 	}
 	return null;
 }
@@ -349,7 +350,7 @@ function T(e, t, n = null) {
 	let r = n?.includeSubgraphs !== !1, i = String(t ?? "");
 	if (!i) return null;
 	if (!r) return (Array.isArray(e?.nodes) ? e.nodes : []).find((e) => String(e?.id ?? e?.ID ?? "") === i) || null;
-	if (i.includes("::")) return nt(e, i.split("::").filter(Boolean));
+	if (i.includes("::")) return rt(e, i.split("::").filter(Boolean));
 	let a = (Array.isArray(e?.nodes) ? e.nodes : []).find((e) => String(e?.id ?? e?.ID ?? "") === i) || null;
 	if (a) return a;
 	for (let t of Array.isArray(e?.nodes) ? e.nodes : []) {
@@ -364,19 +365,19 @@ function E(e) {
 function D(e) {
 	return p(e);
 }
-function Me(e) {
+function Ne(e) {
 	return d(e);
 }
 function O(e) {
-	let t = Ne(e), n = e?.properties && typeof e.properties == "object" ? e.properties : null;
+	let t = Pe(e), n = e?.properties && typeof e.properties == "object" ? e.properties : null;
 	if (Array.isArray(e?._mjrSubgraphProxyParams)) for (let n of e._mjrSubgraphProxyParams) {
 		let e = String(n?.label || n?.key || "").trim();
 		e && !t.some(([t]) => String(t) === e) && t.push([e, n?.value]);
 	}
-	if (n) for (let [e, r] of Object.entries(n)) Le(e) || r != null && typeof r != "object" && t.push([e, r]);
+	if (n) for (let [e, r] of Object.entries(n)) Re(e) || r != null && typeof r != "object" && t.push([e, r]);
 	return t.slice(0, 160);
 }
-function Ne(e) {
+function Pe(e) {
 	let t = [], n = e?._mjrPromptInputs && typeof e._mjrPromptInputs == "object" ? e._mjrPromptInputs : null, r = e?.inputs && typeof e.inputs == "object" ? e.inputs : null;
 	if (n && !Array.isArray(n)) for (let [e, r] of Object.entries(n)) j(r) || t.push([e, r]);
 	if (r && !Array.isArray(r)) for (let [e, n] of Object.entries(r)) j(n) || t.some(([t]) => String(t) === String(e)) || t.push([e, n]);
@@ -385,14 +386,14 @@ function Ne(e) {
 }
 function k(e) {
 	let t = e?.widgets_values;
-	if (Pe(t)) return Object.entries(t).map(([e, t], n) => ({
+	if (Fe(t)) return Object.entries(t).map(([e, t], n) => ({
 		label: e,
 		value: t,
 		index: n
 	}));
-	let n = Fe(t), r = Array.isArray(e?.widgets) ? e.widgets : [], i = ze(Re(e)), a = Ie(e);
+	let n = Ie(t), r = Array.isArray(e?.widgets) ? e.widgets : [], i = Be(ze(e)), a = Le(e);
 	return n.map((t, n) => {
-		let o = He(e, n, t);
+		let o = Ue(e, n, t);
 		return {
 			label: a[n] || r[n]?.name || r[n]?.label || i[n] || o || `param ${n + 1}`,
 			value: t,
@@ -400,10 +401,10 @@ function k(e) {
 		};
 	});
 }
-function Pe(e) {
+function Fe(e) {
 	return !(!e || typeof e != "object" || Array.isArray(e) || A(e));
 }
-function Fe(e) {
+function Ie(e) {
 	if (Array.isArray(e)) return e;
 	if (!A(e)) return [];
 	let t = Math.max(0, Math.floor(Number(e.length) || 0)), n = [];
@@ -415,7 +416,7 @@ function A(e) {
 	let t = Number(e.length);
 	return !(!Number.isFinite(t) || t < 0);
 }
-function Ie(e) {
+function Le(e) {
 	let t = (Array.isArray(e?.inputs) ? e.inputs : []).filter(N), n = [], r = /* @__PURE__ */ new Set(), i = (e) => {
 		let t = `${String(e?.name || "")}\u0000${String(e?.label || "")}\u0000${String(e?.link ?? "")}`;
 		r.has(t) || (r.add(t), n.push(e));
@@ -426,13 +427,13 @@ function Ie(e) {
 function j(e) {
 	return Array.isArray(e) && e.length === 2 && String(e[0] ?? "").trim() !== "" && Number.isFinite(Number(e[1]));
 }
-function Le(e) {
+function Re(e) {
 	let t = z(String(e ?? "").trim());
 	return !t || t === "cnr_id" || t === "ver" || t === "node_name_for_s&r" || t === "subgraph_name" || t === "subgraph_id" || t === "enabletabs" || t === "tabwidth" || t === "tabxoffset" || t === "hassecondtab" || t === "secondtabtext" || t === "secondtaboffset" || t === "secondtabwidth" || t.startsWith("ue_");
 }
-function Re(e) {
+function ze(e) {
 	let t = D(e);
-	return t && x.get(t) || null;
+	return t && S.get(t) || null;
 }
 function M(e) {
 	let t = e?.input_order;
@@ -440,29 +441,29 @@ function M(e) {
 	let n = e?.input;
 	return n && typeof n == "object" ? ["required", "optional"].flatMap((e) => n[e] && typeof n[e] == "object" ? Object.keys(n[e]) : []).filter(Boolean) : [];
 }
-function ze(e) {
+function Be(e) {
 	let t = e?.input;
 	if (!t || typeof t != "object") return M(e);
 	let n = [];
 	for (let e of ["required", "optional"]) {
 		let r = t[e];
-		if (r && typeof r == "object") for (let [e, t] of Object.entries(r)) Be(t) && n.push(e);
+		if (r && typeof r == "object") for (let [e, t] of Object.entries(r)) Ve(t) && n.push(e);
 	}
 	return n.length ? n : M(e);
 }
 function N(e) {
 	return !e || typeof e != "object" ? !1 : !!(e.widget === !0 || e.widget && typeof e.widget == "object" || typeof e.widget == "string" && e.widget.trim() || e.widget_index != null || e.widgetIndex != null);
 }
-function Be(e) {
-	let t = Array.isArray(e) ? e : [], n = t[0], r = t[1] && typeof t[1] == "object" && !Array.isArray(t[1]) ? t[1] : null;
-	return r?.forceInput === !0 || r?.rawLink === !0 ? !1 : r?.widgetType && String(r.widgetType).trim() ? !0 : Ve(n);
-}
 function Ve(e) {
+	let t = Array.isArray(e) ? e : [], n = t[0], r = t[1] && typeof t[1] == "object" && !Array.isArray(t[1]) ? t[1] : null;
+	return r?.forceInput === !0 || r?.rawLink === !0 ? !1 : r?.widgetType && String(r.widgetType).trim() ? !0 : He(n);
+}
+function He(e) {
 	if (Array.isArray(e)) return !0;
 	let t = String(e || "").trim().toUpperCase();
 	return t ? t === "INT" || t === "FLOAT" || t === "STRING" || t === "BOOLEAN" || t === "BOOL" || t === "COMBO" || t === "ENUM" : !1;
 }
-function He(e, t, n) {
+function Ue(e, t, n) {
 	let r = D(e), i = E(e), a = `${r} ${i}`.toLowerCase(), o = String(n ?? "").toLowerCase();
 	if (a.includes("ksamplerselect")) return "sampler_name";
 	if (a.includes("ksampler")) return [
@@ -504,7 +505,7 @@ function He(e, t, n) {
 	}
 	return null;
 }
-function Ue(e) {
+function We(e) {
 	let t = P(e?.metadata_raw), n = P(e?.metadata);
 	return [
 		e?.workflow,
@@ -546,7 +547,7 @@ function Ue(e) {
 		n?.Prompt
 	].filter((e) => e != null);
 }
-function We(e) {
+function Ge(e) {
 	let t = P(e?.metadata_raw), n = P(e?.metadata), r = [
 		e?.prompt,
 		e?.Prompt,
@@ -573,16 +574,16 @@ function P(e) {
 		return null;
 	}
 }
-function Ge(e) {
+function Ke(e) {
 	if (!e || typeof e != "object") return null;
 	if (Array.isArray(e.nodes)) return e;
-	let t = Ke(e);
+	let t = qe(e);
 	if (t) return t;
 	if (e.prompt && typeof e.prompt == "object") return m(e.prompt);
 	let n = m(e);
 	return n && Array.isArray(n.nodes) ? n : null;
 }
-function Ke(e) {
+function qe(e) {
 	for (let t of [
 		"workflow",
 		"Workflow",
@@ -603,14 +604,14 @@ function F(e, t = /* @__PURE__ */ new WeakSet()) {
 	t.add(e);
 	let n = B(e);
 	for (let r of Array.isArray(e?.nodes) ? e.nodes : []) {
-		Xe(r, n);
+		Ze(r, n);
 		let i = H(e, r, n);
-		i && (Ze(r, i), F(i, t));
+		i && (Qe(r, i), F(i, t));
 	}
 }
-function qe(e, t) {
+function Je(e, t) {
 	if (!e || typeof e != "object" || !t || typeof t != "object") return;
-	let n = Je(t);
+	let n = Ye(t);
 	n.length && I(e, n, /* @__PURE__ */ new WeakSet());
 }
 function I(e, t, n) {
@@ -618,13 +619,13 @@ function I(e, t, n) {
 	n.add(e);
 	let r = B(e);
 	for (let i of Array.isArray(e?.nodes) ? e.nodes : []) {
-		let a = Ye(i, t);
+		let a = Xe(i, t);
 		a?.inputs && typeof a.inputs == "object" && !Array.isArray(a.inputs) && (i._mjrPromptInputs = a.inputs);
 		let o = H(e, i, r);
 		o && I(o, t, n);
 	}
 }
-function Je(e) {
+function Ye(e) {
 	if (!e || typeof e != "object" || Array.isArray(e)) return [];
 	let t = [];
 	for (let [n, r] of Object.entries(e)) {
@@ -641,7 +642,7 @@ function Je(e) {
 	}
 	return t;
 }
-function Ye(e, t) {
+function Xe(e, t) {
 	let n = String(e?.id ?? e?.ID ?? "").trim(), r = L(D(e));
 	if (!n || !r) return null;
 	let i = t.find((e) => e.id === n && L(e.classType) === r);
@@ -652,7 +653,7 @@ function Ye(e, t) {
 function L(e) {
 	return String(e || "").trim().toLowerCase();
 }
-function Xe(e, t) {
+function Ze(e, t) {
 	if (!e || typeof e != "object") return;
 	let n = V(e).find((e) => t.has(String(e)));
 	if (!n) return;
@@ -661,10 +662,10 @@ function Xe(e, t) {
 	let a = e?.properties && typeof e.properties == "object" ? e.properties : e.properties = {};
 	String(a.subgraph_name || "").trim() || (a.subgraph_name = i), String(a.subgraph_id || "").trim() || (a.subgraph_id = n);
 }
-function Ze(e, t) {
+function Qe(e, t) {
 	let n = Array.isArray(e?.properties?.proxyWidgets) ? e.properties.proxyWidgets : [];
 	if (!n.length || !Array.isArray(t?.nodes)) return;
-	let r = new Map(t.nodes.filter(Boolean).map((e) => [String(e?.id ?? e?.ID ?? ""), e])), i = Qe(e), a = R(t), o = [];
+	let r = new Map(t.nodes.filter(Boolean).map((e) => [String(e?.id ?? e?.ID ?? ""), e])), i = $e(e), a = R(t), o = [];
 	for (let e = 0; e < n.length; e += 1) {
 		let t = n[e], s = Array.isArray(t) ? t[0] : t?.nodeId ?? t?.node_id ?? t?.id, c = Array.isArray(t) ? t[1] : t?.widget ?? t?.name ?? t?.widgetName, l = r.get(String(s ?? ""));
 		if (!l) continue;
@@ -672,7 +673,7 @@ function Ze(e, t) {
 		if (!u.length) continue;
 		let d = u.find(([e]) => z(e) === z(c)) || u.find(([e]) => z(e) === "value") || (u.length === 1 ? u[0] : null);
 		if (!d) continue;
-		let f = `${String(s)}:${$e(t, c, d[0])}`, p = a.get(f) || a.get(String(s)) || et(l, d[0], c);
+		let f = `${String(s)}:${et(t, c, d[0])}`, p = a.get(f) || a.get(String(s)) || tt(l, d[0], c);
 		(!i.size || i.has(z(p))) && o.push({
 			label: p,
 			value: d[1],
@@ -682,7 +683,7 @@ function Ze(e, t) {
 	}
 	o.length && (e._mjrSubgraphProxyParams = o);
 }
-function Qe(e) {
+function $e(e) {
 	let t = Array.isArray(e?.inputs) ? e.inputs : [], n = /* @__PURE__ */ new Set();
 	for (let e of t) {
 		if (!N(e)) continue;
@@ -701,14 +702,14 @@ function R(e) {
 	}
 	return r;
 }
-function $e(e, t, n) {
+function et(e, t, n) {
 	if (e && typeof e == "object" && !Array.isArray(e)) {
 		let t = e.target_slot ?? e.targetSlot ?? e.slot;
 		if (Number.isFinite(Number(t))) return Number(t);
 	}
 	return 0;
 }
-function et(e, t, n) {
+function tt(e, t, n) {
 	let r = String(E(e) || "").trim(), i = String(t || n || "").trim();
 	return r && i && z(i) !== "value" ? `${r} ${i}` : r || i || "param";
 }
@@ -721,10 +722,10 @@ function B(e) {
 		...Array.isArray(e?.subgraphs) ? e.subgraphs : [],
 		...Array.isArray(e?.rootGraph?.subgraphs) ? e.rootGraph.subgraphs : []
 	], n = /* @__PURE__ */ new Map();
-	for (let e of t) for (let t of tt(e)) t != null && n.set(String(t), e);
+	for (let e of t) for (let t of nt(e)) t != null && n.set(String(t), e);
 	return n;
 }
-function tt(e) {
+function nt(e) {
 	let t = e?.properties && typeof e.properties == "object" ? e.properties : {};
 	return [
 		e?.id,
@@ -766,7 +767,7 @@ function H(e, t, n = B(e)) {
 	for (let e of r) if (e && typeof e == "object" && Array.isArray(e.nodes)) return e;
 	return Array.isArray(t?.nodes) ? { nodes: t.nodes } : null;
 }
-function nt(e, t) {
+function rt(e, t) {
 	let n = e, r = null;
 	for (let e = 0; e < t.length; e += 1) {
 		let i = String(t[e] ?? "").trim();
@@ -779,7 +780,7 @@ function nt(e, t) {
 	return r;
 }
 // ui/vue/majoorPrimeVue.ts
-var rt = {
+var it = {
 	Button: ie,
 	Checkbox: re,
 	InputText: ge,
@@ -794,25 +795,25 @@ var rt = {
 	Tree: he,
 	VirtualScroller: ne
 };
-function it(e) {
+function at(e) {
 	return e.use(ae, {
 		ripple: !1,
 		unstyled: !0,
 		zIndex: { overlay: 10100 }
-	}), e.use(oe), e.use(le), Object.entries(rt).forEach(([t, n]) => {
+	}), e.use(oe), e.use(le), Object.entries(it).forEach(([t, n]) => {
 		e.component(`M${t}`, n);
 	}), e;
 }
 // ui/vue/createVueApp.ts
 function U(e, t = void 0) {
 	let n = _e(), r = ee(e, t);
-	return r.use(n), it(r), {
+	return r.use(n), at(r), {
 		app: r,
 		pinia: n
 	};
 }
 var W = /* @__PURE__ */ new Map();
-function at(e, t, n) {
+function ot(e, t, n) {
 	try {
 		window.dispatchEvent(new CustomEvent("mjr:keepalive-attached", { detail: {
 			mountKey: String(e || "_mjrVueApp"),
@@ -821,28 +822,25 @@ function at(e, t, n) {
 		} }));
 	} catch {}
 }
-function ot(e) {
+function st(e) {
 	let t = document.createElement("div");
 	return t.dataset.mjrKeepAliveHost = String(e || "_mjrVueApp"), t.style.height = "100%", t.style.width = "100%", t.style.minHeight = "0", t.style.display = "flex", t.style.flexDirection = "column", t.style.overflow = "hidden", t;
 }
-function st(e, t) {
-	e && t && (e.style.height = "100%", e.style.minHeight = "0", e.style.display = "flex", e.style.flexDirection = "column", e.style.overflow = "hidden", (e.firstChild !== t || e.childNodes.length !== 1) && (e.replaceChildren(t), at(t?.dataset?.mjrKeepAliveHost, t, e)));
+function ct(e, t) {
+	e && t && (e.style.height = "100%", e.style.minHeight = "0", e.style.display = "flex", e.style.flexDirection = "column", e.style.overflow = "hidden", (e.firstChild !== t || e.childNodes.length !== 1) && (e.replaceChildren(t), ot(t?.dataset?.mjrKeepAliveHost, t, e)));
 }
-function ct(e, t, n = "_mjrVueApp", { attachIfExists: r = !0 } = {}) {
+function lt(e, t, n = "_mjrVueApp", { attachIfExists: r = !0 } = {}) {
 	if (!e) return !1;
 	let i = W.get(n), a = !1;
 	if (!i) {
-		let e = ot(n), { app: r } = U(t);
+		let e = st(n), { app: r } = U(t);
 		r.mount(e), i = {
 			app: r,
 			host: e,
 			container: null
 		}, W.set(n, i), a = !0;
 	}
-	return (a || r) && (st(e, i.host), i.container = e), a;
-}
-function lt(e = "_mjrVueApp") {
-	return W.has(e);
+	return (a || r) && (ct(e, i.host), i.container = e), a;
 }
 function ut(e, t = "_mjrVueApp") {
 	let n = W.get(t);
@@ -871,18 +869,18 @@ function dt(e, t, n = null) {
 		default: return _t(e);
 	}
 }
-function G(t, n, i = null) {
-	if (!t) return !1;
-	let a = String(t.type || "").toLowerCase();
-	if (a === "number" || a === "int" || a === "float") {
-		let e = Number(n);
-		if (Number.isNaN(e)) return !1;
-		let r = t.options ?? {}, i = r.min ?? -Infinity, o = r.max ?? Infinity, s = Math.min(o, Math.max(i, e));
-		(a === "int" || r.precision === 0 || r.round === 1) && (s = Math.round(s)), t.value = s;
-	} else t.value = a === "toggle" || a === "boolean" ? !!n : n;
+function G(e, t, n = null) {
+	if (!e) return !1;
+	let r = String(e.type || "").toLowerCase();
+	if (r === "number" || r === "int" || r === "float") {
+		let n = Number(t);
+		if (Number.isNaN(n)) return !1;
+		let i = e.options ?? {}, a = i.min ?? -Infinity, o = i.max ?? Infinity, s = Math.min(o, Math.max(a, n));
+		(r === "int" || i.precision === 0 || i.round === 1) && (s = Math.round(s)), e.value = s;
+	} else e.value = r === "toggle" || r === "boolean" ? !!t : t;
 	try {
-		let n = r(), o = i ?? t?.parent ?? null, s = t.value;
-		t.callback?.(t.value, n, o, null, t), (a === "number" || a === "int" || a === "float") && (t.value = s), ft(t), e(o);
+		let t = i(), a = n ?? e?.parent ?? null, s = e.value;
+		e.callback?.(e.value, t, a, null, e), (r === "number" || r === "int" || r === "float") && (e.value = s), ft(e), o(a);
 	} catch (e) {
 		console.debug?.("[MFV] writeWidgetValue", e);
 	}
@@ -1301,13 +1299,13 @@ function Dt() {
 	let n = document.createElement("div");
 	n.className = "mjr-settings-head";
 	let r = document.createElement("div");
-	r.className = "mjr-settings-title", r.textContent = i("settings.majoor.title", "Majoor Assets Manager Settings");
-	let a = document.createElement("button");
-	a.type = "button", a.className = "mjr-settings-close", a.textContent = "X", a.setAttribute("aria-label", i("btn.close", "Close")), a.addEventListener("click", Z), n.append(r, a);
+	r.className = "mjr-settings-title", r.textContent = a("settings.majoor.title", "Majoor Assets Manager Settings");
+	let i = document.createElement("button");
+	i.type = "button", i.className = "mjr-settings-close", i.textContent = "X", i.setAttribute("aria-label", a("btn.close", "Close")), i.addEventListener("click", Z), n.append(r, i);
 	let o = document.createElement("div");
 	o.className = "mjr-settings-tools";
 	let s = document.createElement("input");
-	s.type = "search", s.className = "mjr-settings-search", s.placeholder = i("placeholder.searchSettings", "Search settings"), o.appendChild(s);
+	s.type = "search", s.className = "mjr-settings-search", s.placeholder = a("placeholder.searchSettings", "Search settings"), o.appendChild(s);
 	let c = document.createElement("div");
 	return c.className = "mjr-settings-body", t.append(n, o, c), e.appendChild(t), document.body.appendChild(e), {
 		body: c,
@@ -1366,4 +1364,4 @@ function kt(e, t, n, { setAriaLabel: r = !0, ariaLabel: i = null } = {}) {
 	}
 	return a;
 }
-export { Ee as C, v as D, y as E, ke as S, De as T, k as _, dt as a, Ae as b, lt as c, C as d, T as f, Me as g, D as h, J as i, ct as l, O as m, kt as n, G as o, E as p, Q as r, U as s, $ as t, ut as u, w as v, Te as w, Oe as x, je as y };
+export { Te as C, y as E, Ee as S, b as T, w as _, dt as a, Oe as b, lt as c, T as d, E as f, k as g, Ne as h, J as i, ut as l, D as m, kt as n, G as o, O as p, Q as r, U as s, $ as t, je as u, Me as v, De as w, ke as x, Ae as y };

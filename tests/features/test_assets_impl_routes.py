@@ -339,7 +339,10 @@ async def test_asset_tags_rate_limit_and_read_error(monkeypatch):
 
 
 @pytest.mark.asyncio
-async def test_open_in_folder_main_branches(monkeypatch, tmp_path: Path):
+@pytest.mark.parametrize("local,allowed,expected", [(False, True, "FORBIDDEN"), (True, False, "FORBIDDEN"), (True, True, "DEGRADED")])
+async def test_open_in_folder_main_branches(monkeypatch, tmp_path: Path, local, allowed, expected):
+    monkeypatch.setattr(m, "_is_direct_local_request", lambda _request: local)
+    monkeypatch.setattr(m, "library_path_candidate", Path)
     app = _app()
     f = tmp_path / "a.png"
     f.write_bytes(b"x")
@@ -363,15 +366,15 @@ async def test_open_in_folder_main_branches(monkeypatch, tmp_path: Path):
     monkeypatch.setattr(m, "_require_write_access", lambda _request: Result.Ok({}))
     monkeypatch.setattr(m, "_check_rate_limit", lambda *_args, **_kwargs: (True, None))
     monkeypatch.setattr(m, "_read_json", _read_json)
-    monkeypatch.setattr(m, "_is_resolved_path_allowed", lambda _p: False)
-    import shutil as _shutil_mod
-    monkeypatch.setattr(_shutil_mod, "which", lambda _cmd: None)
+    monkeypatch.setattr(m, "_is_resolved_path_allowed", lambda _p: allowed)
+    attempted = []
+    monkeypatch.setattr("shutil.which", lambda cmd: attempted.append(cmd))
 
     req1 = make_mocked_request("POST", "/mjr/am/open-in-folder", app=app)
     resp1 = await (await app.router.resolve(req1)).handler(req1)
     payload = _json(resp1)
-    assert payload.get("code") in {"DEGRADED", "OK", None}
-    assert payload.get("code") != "FORBIDDEN"
+    assert payload.get("code") == expected
+    assert bool(attempted) == (local and allowed)
 
 
 @pytest.mark.asyncio
@@ -992,6 +995,7 @@ async def test_assets_delete_partial_errors(monkeypatch, tmp_path: Path):
 
 @pytest.mark.asyncio
 async def test_open_in_folder_invalid_and_not_found(monkeypatch):
+    monkeypatch.setattr(m, "_is_direct_local_request", lambda _request: True)
     app = _app()
 
     async def _svc():
@@ -1014,6 +1018,8 @@ async def test_open_in_folder_invalid_and_not_found(monkeypatch):
     req1 = make_mocked_request("POST", "/mjr/am/open-in-folder", app=app)
     resp1 = await (await app.router.resolve(req1)).handler(req1)
     assert _json(resp1).get("code") == "INVALID_INPUT"
+
+    monkeypatch.setattr(m, "library_path_candidate", Path)
 
     async def _read_nf(_request):
         return Result.Ok({"filepath": "C:/not_there.png"})
@@ -1275,6 +1281,7 @@ async def test_delete_asset_db_error_and_delete_failure(monkeypatch, tmp_path: P
 
 @pytest.mark.asyncio
 async def test_open_in_folder_db_not_found(monkeypatch):
+    monkeypatch.setattr(m, "_is_direct_local_request", lambda _request: True)
     app = _app()
 
     class _DB4:

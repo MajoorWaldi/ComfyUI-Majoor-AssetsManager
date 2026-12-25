@@ -1,5 +1,5 @@
-import { KnownNodesAdapter as e, t } from "./KnownNodesAdapter-ByQUkk5S.js";
-import { a as n, n as r, r as i, s as a } from "./graphTraversal-DTdQWkn5.js";
+import { KnownNodesAdapter as e, t } from "./KnownNodesAdapter-ByQUkk5S.mjs";
+import { a as n, n as r, r as i, s as a } from "./graphTraversal-DTdQWkn5.mjs";
 // ui/features/viewer/nodeStream/NodeStreamRegistry.ts
 var o = [], s = !1;
 function c() {

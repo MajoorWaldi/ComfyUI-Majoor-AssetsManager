@@ -9,7 +9,7 @@
 import { safeDispatchCustomEvent } from "../../utils/events.js";
 import { initI18n, setFollowComfyLanguage, startComfyLanguageSync } from "../i18n.js";
 import { debounce } from "../../utils/debounce.js";
-import { getWatcherStatus, toggleWatcher } from "../../api/client.js";
+import { getWatcherStatus } from "../../api/client.js";
 import { getSettingForApp, setSettingForApp } from "../hostAdapter.js";
 
 import {
@@ -160,9 +160,14 @@ function syncComfySettingValue(app: any, definition: any, value: any) {
 function wrapSettingForComfySync(app: any, definition: any) {
     if (!definition || typeof definition !== "object") return definition;
     const wrapped = { ...definition };
-    syncComfySettingValue(app, wrapped, wrapped.defaultValue);
+    let current = wrapped.defaultValue;
     const originalOnChange = wrapped.onChange;
     wrapped.onChange = (value: any, ...args: any[]) => {
+        // Comfy replays preferences during registration. Never treat hydration
+        // or an echo from setSettingValue as an explicit user edit.
+        if (_syncingComfySettingIds.has(wrapped.id) || sameSettingValue(current, value)) return;
+        current = value;
+        if (!_settingsRuntimeInitialized) return;
         syncComfySettingValue(app, wrapped, value);
         if (typeof originalOnChange === "function") {
             return originalOnChange(value, ...args);
@@ -181,6 +186,8 @@ function cloneSettings(settings: any): Record<string, any> {
     }
 }
 
+const pendingSettingsReads: Array<() => void> = [];
+
 function buildSettingsDefinitionsFromSnapshot(
     settingsSnapshot: Record<string, any>,
     app: any,
@@ -188,6 +195,10 @@ function buildSettingsDefinitionsFromSnapshot(
     { wrapForComfy = true } = {},
 ) {
     const definitions: any[] = [];
+    // The reset snapshot must never perform I/O.
+    const defer = (load: () => void) => {
+        if (wrapForComfy) pendingSettingsReads.push(load);
+    };
     const addSetting = (payload: any) => {
         const normalized = normalizeSettingPayload(payload);
         if (normalized) {
@@ -196,10 +207,10 @@ function buildSettingsDefinitionsFromSnapshot(
     };
     registerGridSettings(addSetting, settingsSnapshot, notifyApplied);
     registerFeedSettings(addSetting, settingsSnapshot, notifyApplied);
-    registerViewerSettings(addSetting, settingsSnapshot, notifyApplied);
-    registerScanningSettings(addSetting, settingsSnapshot, notifyApplied);
+    registerViewerSettings(addSetting, settingsSnapshot, notifyApplied, defer);
+    registerScanningSettings(addSetting, settingsSnapshot, notifyApplied, defer);
     registerSecuritySettings(addSetting, settingsSnapshot, notifyApplied);
-    registerAdvancedSettings(addSetting, settingsSnapshot, notifyApplied, app);
+    registerAdvancedSettings(addSetting, settingsSnapshot, notifyApplied, app, defer);
     registerSearchSettings(addSetting, settingsSnapshot, notifyApplied);
     return definitions;
 }
@@ -262,6 +273,8 @@ function updateResetButtonState(button: HTMLButtonElement, definition: any, defa
 
 function injectSettingsResetButtons() {
     if (typeof document === "undefined" || !_settingsResetBindings) return;
+    if (!document.querySelector('[data-setting-id^="Majoor."]')) return;
+    for (const load of pendingSettingsReads.splice(0)) load();
     const { app, definitions, defaultValues } = _settingsResetBindings;
 
     const globalRow = document.querySelector(`[data-setting-id="${GLOBAL_RESET_SETTING_ID}"]`);
@@ -446,9 +459,7 @@ function ensureMajoorSettingsContext(app: any, onApplied: any, { initRuntime = f
         void syncBackendSecuritySettings();
         void syncBackendVectorSearchSettings();
         void syncBackendExecutionGroupingSettings();
-        if (settings?.watcher && typeof settings.watcher.enabled === "boolean") {
-            void toggleWatcher(!!settings.watcher.enabled).catch(() => {});
-        }
+        readWatcherStatus();
         startRuntimeStatusDashboard();
         _settingsRuntimeInitialized = true;
     }
@@ -465,6 +476,7 @@ export const buildMajoorSettings = (app: any | null | undefined, onApplied?: () 
     Object.assign(context.settings, loadMajoorSettings());
 
     const runtimeApp = app || context.app;
+    pendingSettingsReads.length = 0;
     const settingsDefinitions = buildSettingsDefinitionsFromSnapshot(
         context.settings,
         runtimeApp,
@@ -490,13 +502,14 @@ export const buildMajoorSettings = (app: any | null | undefined, onApplied?: () 
     return settingsDefinitions;
 };
 
-// Best-effort backend sync (watcher status) at startup.
+function readWatcherStatus() {
 try {
     const settings = loadMajoorSettings();
     if (settings?.watcher && typeof settings.watcher.enabled === "boolean") {
         getWatcherStatus()
             .then((res) => {
-                const enabled = !!res?.ok && !!res?.data?.enabled;
+                if (!res?.ok) return;
+                const enabled = res.data?.enabled;
                 const latest = loadMajoorSettings();
                 latest.watcher = latest.watcher || {};
                 if (typeof enabled === "boolean" && enabled !== !!latest.watcher.enabled) {
@@ -513,4 +526,5 @@ try {
     }
 } catch (e) {
     console.debug?.(e);
+}
 }

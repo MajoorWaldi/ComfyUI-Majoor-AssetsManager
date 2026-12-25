@@ -30,7 +30,7 @@ dependencies = [
   "numpy>=1.24,<3.0.0",
   "pillow>=13.0.0,<14.0.0; python_version >= \"3.11\"",
   "pillow>=12.3.0,<13.0.0; python_version < \"3.11\"",
-  "av>=12.0.0,<18.0.0",
+  "av>=12.0.0,<20.0.0",
   "hachoir>=3.3.0,<4.0.0",
   "send2trash>=1.8.0,<3.0.0",
   "watchdog>=3.0.0,<7.0.0",
@@ -43,7 +43,7 @@ dependencies = [
 [project.optional-dependencies]
 vector = [
   "sentence-transformers>=2.2.0,<7.0.0",
-  "transformers>=4.44.0,<6.0.0",
+  "transformers>=4.57.1,<6.0.0",
   "huggingface-hub>=0.24.0,<3.0.0",
   "safetensors>=0.4.0,<1.0.0",
   "protobuf>=3.20.0,<8.0.0",

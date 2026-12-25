@@ -120,9 +120,11 @@ export class FloatingViewerProgressService extends EventTarget {
     constructor({
         getApi = (app: any) => getRawHostApi(app),
         getApp = () => getRawHostApp(),
+        needsDetails = (): boolean => true,
         waitForApi = (options: any) => waitForRawHostApi(options),
     } = {}) {
         super();
+        this.needsDetails = needsDetails;
         this._getApi = getApi;
         this._getApp = getApp;
         this._waitForApi = waitForApi;
@@ -154,6 +156,8 @@ export class FloatingViewerProgressService extends EventTarget {
         let prompt = this.promptsMap.get(safeId);
         if (!prompt) {
             prompt = new FloatingViewerPromptExecution(safeId, this._getApp);
+            // Only the active execution is displayed.
+            this.promptsMap.clear();
             this.promptsMap.set(safeId, prompt);
         }
         return prompt;
@@ -206,15 +210,15 @@ export class FloatingViewerProgressService extends EventTarget {
     async _hydratePrompt(api: any, promptExecution: any) {
         const promptId = String(promptExecution?.id || "").trim();
         if (!promptId || promptId === "unknown" || promptExecution.promptApi) return;
-        if (!api) return;
+        if (!api || !this.needsDetails()) return;
         if (this._hydrations.has(promptId)) return this._hydrations.get(promptId);
 
         const task = (async () => {
-            const output =
-                (await this._findPromptInJob(api, promptId)) ||
-                (await this._findPromptInQueue(api, promptId)) ||
-                (await this._findPromptInHistory(api, promptId));
-            if (output && !promptExecution.promptApi) {
+            const currentPrompt = () => this.promptsMap.get(promptId) === promptExecution && this.needsDetails();
+            let output = await this._findPromptInJob(api, promptId);
+            if (!output && currentPrompt()) output = await this._findPromptInQueue(api, promptId);
+            if (!output && currentPrompt()) output = await this._findPromptInHistory(api, promptId);
+            if (output && currentPrompt() && !promptExecution.promptApi) {
                 promptExecution.setPrompt({ output });
                 const current = promptExecution.currentlyExecuting;
                 if (current?.nodeId) {
@@ -296,6 +300,7 @@ export class FloatingViewerProgressService extends EventTarget {
             this.currentExecution.executing(event?.detail);
             if (event?.detail == null) {
                 this.currentExecution = null;
+                this.promptsMap.clear();
             }
             this.dispatchProgressUpdate();
         });
@@ -336,10 +341,15 @@ export class FloatingViewerProgressService extends EventTarget {
                 this.currentExecution = this.getOrMakePrompt(detail.prompt_id || detail.promptId);
             }
             this.currentExecution?.error(detail);
+            this.promptsMap.clear();
+            if (this.currentExecution) this.currentExecution.promptApi = null;
             this.dispatchProgressUpdate();
         });
 
-        const clearCurrentExecution = () => {
+        const clearCurrentExecution = (event: CustomEvent) => {
+            const finished = event.detail?.prompt_id;
+            if (finished && this.currentExecution && this.currentExecution.id !== String(finished)) return;
+            this.promptsMap.clear();
             if (this.currentExecution) {
                 this.currentExecution.executing(null);
             }
@@ -379,15 +389,21 @@ export class FloatingViewerProgressService extends EventTarget {
 
 const globalHost = getGlobalHost() as Record<string, any>;
 
+const progressViews = new Set<object>();
 export const floatingViewerProgressService =
-    globalHost[GLOBAL_SERVICE_KEY] || new FloatingViewerProgressService();
+    globalHost[GLOBAL_SERVICE_KEY] || new FloatingViewerProgressService({ needsDetails: () => progressViews.size > 0 });
 
 if (!globalHost[GLOBAL_SERVICE_KEY]) {
     globalHost[GLOBAL_SERVICE_KEY] = floatingViewerProgressService;
 }
 
 export function ensureFloatingViewerProgressTracking(options: Record<string, any> = {}): Promise<any> {
-    return floatingViewerProgressService.ensureInitialized(options);
+    return floatingViewerProgressService.ensureInitialized(options).then((api: unknown) => {
+        if (progressViews.size && floatingViewerProgressService.currentExecution) {
+            void floatingViewerProgressService._hydratePrompt(api, floatingViewerProgressService.currentExecution);
+        }
+        return api;
+    });
 }
 
 function formatProgressText(detail: any) {
@@ -577,6 +593,7 @@ export function buildFloatingViewerProgressBar(viewer: any): HTMLElement {
         event.stopPropagation();
     });
 
+    progressViews.add(viewer);
     viewer._progressEl = root;
     viewer._progressNodesEl = nodesBar;
     viewer._progressStepsEl = stepsBar;
@@ -633,6 +650,7 @@ export function disposeFloatingViewerProgressBar(viewer: any) {
             console.debug?.(e);
         }
     }
+    progressViews.delete(viewer);
     viewer._progressUpdateHandler = null;
     viewer._progressCurrentNodeId = null;
     viewer._progressEl = null;

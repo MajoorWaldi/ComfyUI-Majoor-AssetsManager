@@ -1,0 +1,165 @@
+{
+  "date": "2026-12-23",
+  "source": "https://api.comfy.org/nodes/majoor-assetsmanager/versions?include_status_reason=true",
+  "status_counts": {
+    "NodeVersionStatusFlagged": 4,
+    "NodeVersionStatusActive": 24
+  },
+  "versions": [
+    {
+      "version": "2.5.4",
+      "id": "9d6d858a-0f99-4169-9eb3-a1d960da0e3e",
+      "createdAt": "2026-11-09T08:44:18.958174Z",
+      "status": "NodeVersionStatusFlagged",
+      "comfy_node_extract_status": "pending",
+      "downloadUrl": "https://cdn.comfy.org/majoor-waldi/majoor-assetsmanager/2.5.4/node.zip",
+      "message": "policy-v0.9: arbitrary-file-launch, arbitrary-file-read, path-traversal, credential-exfiltration",
+      "prior_message": "policy-v0.7: reflag-pending-review",
+      "zip_sha256": "1f24ab449b9ab7f337b4df1058f2395811662a22772fc1ccbf17eec6f8c632bc",
+      "file_count": 402,
+      "member_sha256": {
+        "mjr_am_backend/routes/assets/route_actions_basic.py": "e783c56595d794b7adc5a5645cba1bd501a43d216111d68f137e73fade5f002c",
+        "mjr_am_backend/features/assets/request_context_service.py": "fbf502ad656df8002dbad9de6bb94513c1c189dcb99549a39649a10e41f9155d",
+        "mjr_am_backend/features/assets/download_service.py": "035f87379f44adb463571f1fb580c84ac85fe90f5dd9e001f445dbbeffacc002",
+        "scripts/install-requirements.py": null
+      }
+    },
+    {
+      "version": "2.5.3",
+      "id": "18c11efb-a0b4-46dd-98f0-c8dcc0a4f945",
+      "createdAt": "2026-09-27T20:17:04.831342Z",
+      "status": "NodeVersionStatusFlagged",
+      "comfy_node_extract_status": "pending",
+      "downloadUrl": "https://cdn.comfy.org/majoor-waldi/majoor-assetsmanager/2.5.3/node.zip",
+      "message": "policy-v0.5: arbitrary-file-launch",
+      "prior_scan": {
+        "severity": {
+          "info": 81,
+          "low": 27
+        },
+        "scanner": {
+          "yara_scan": 81,
+          "provenance_scan": 27
+        },
+        "issue_type": {
+          "python_bytecode_manipulation": 2,
+          "contains_blacklisted_url": 1,
+          "python_command_injection_risk": 16,
+          "python_network_operations": 18,
+          "python_url_command_execution": 37,
+          "python_database_connections": 6,
+          "python_environment_manipulation": 1,
+          "vendored_unknown": 27
+        },
+        "truncation": []
+      },
+      "zip_sha256": "e9ff5274bd1cbfb5f17dbffd1929f3980adae2599851c626af1dd9c658defaef",
+      "file_count": 403,
+      "member_sha256": {
+        "mjr_am_backend/routes/assets/route_actions_basic.py": "e783c56595d794b7adc5a5645cba1bd501a43d216111d68f137e73fade5f002c",
+        "mjr_am_backend/features/assets/request_context_service.py": "fbf502ad656df8002dbad9de6bb94513c1c189dcb99549a39649a10e41f9155d",
+        "mjr_am_backend/features/assets/download_service.py": "035f87379f44adb463571f1fb580c84ac85fe90f5dd9e001f445dbbeffacc002",
+        "scripts/install-requirements.py": null
+      }
+    },
+    {
+      "version": "2.5.2",
+      "id": "7939d6d0-07f8-4cef-a261-44439e2dfa49",
+      "createdAt": "2026-09-27T18:30:43.413521Z",
+      "status": "NodeVersionStatusFlagged",
+      "comfy_node_extract_status": "pending",
+      "downloadUrl": "https://cdn.comfy.org/majoor-waldi/majoor-assetsmanager/2.5.2/node.zip",
+      "message": "policy-v0.5: rce-remote-code",
+      "prior_scan": {
+        "severity": {
+          "info": 62,
+          "low": 27
+        },
+        "scanner": {
+          "yara_scan": 62,
+          "provenance_scan": 27
+        },
+        "issue_type": {
+          "python_bytecode_manipulation": 2,
+          "contains_blacklisted_url": 1,
+          "python_command_injection_risk": 14,
+          "python_network_operations": 18,
+          "python_url_command_execution": 20,
+          "python_database_connections": 6,
+          "python_environment_manipulation": 1,
+          "vendored_unknown": 27
+        },
+        "truncation": []
+      },
+      "zip_sha256": "39022138bca2e165644eb18fa23879a7efc28180f078333b98998236b3ea6dc0",
+      "file_count": 398,
+      "member_sha256": {
+        "mjr_am_backend/routes/assets/route_actions_basic.py": "e783c56595d794b7adc5a5645cba1bd501a43d216111d68f137e73fade5f002c",
+        "mjr_am_backend/features/assets/request_context_service.py": "fbf502ad656df8002dbad9de6bb94513c1c189dcb99549a39649a10e41f9155d",
+        "mjr_am_backend/features/assets/download_service.py": "035f87379f44adb463571f1fb580c84ac85fe90f5dd9e001f445dbbeffacc002",
+        "scripts/install-requirements.py": null
+      }
+    },
+    {
+      "version": "2.5.1",
+      "id": "022b01a2-3669-4a9a-9eb5-2f2b99821e13",
+      "createdAt": "2026-09-04T19:27:46.224557Z",
+      "status": "NodeVersionStatusFlagged",
+      "comfy_node_extract_status": "pending",
+      "downloadUrl": "https://cdn.comfy.org/majoor-waldi/majoor-assetsmanager/2.5.1/node.zip",
+      "message": "policy-v0.6: arbitrary-file-launch",
+      "prior_scan": {
+        "severity": {
+          "high": 1,
+          "low": 28,
+          "info": 171
+        },
+        "scanner": {
+          "pylint-scanner": 1,
+          "provenance_scan": 27,
+          "yara_scan": 171,
+          "system": 1
+        },
+        "issue_type": {
+          "subprocess-pip-install": 1,
+          "vendored_unknown": 27,
+          "python_bytecode_manipulation": 9,
+          "python_environment_manipulation": 44,
+          "contains_blacklisted_url": 1,
+          "python_command_injection_risk": 36,
+          "python_network_operations": 47,
+          "python_url_command_execution": 34,
+          "results_truncated": 1
+        },
+        "truncation": [
+          "Scan produced 228 issues; only 199 issues plus this warning are returned."
+        ]
+      },
+      "zip_sha256": "e6afae7422c199dcb6a08ea80b6de61f0743aaa9ee21970b05ee1690cb29051d",
+      "file_count": 1117,
+      "member_sha256": {
+        "mjr_am_backend/routes/assets/route_actions_basic.py": "e783c56595d794b7adc5a5645cba1bd501a43d216111d68f137e73fade5f002c",
+        "mjr_am_backend/features/assets/request_context_service.py": "fbf502ad656df8002dbad9de6bb94513c1c189dcb99549a39649a10e41f9155d",
+        "mjr_am_backend/features/assets/download_service.py": "6ec3e75d3208c4800799b7034ac11661b352e70bdbe82bdeae5961e9b1cb444b",
+        "scripts/install-requirements.py": "5fbea0baa577c31e91769d33c04f1991d2acc660d5d91dbc3a1c581fab4571f4"
+      }
+    },
+    {
+      "version": "2.5.0",
+      "id": "17d89c29-6ca2-42e8-9342-05d1bfda39ba",
+      "createdAt": "2026-07-09T10:39:01.745664Z",
+      "status": "NodeVersionStatusActive",
+      "comfy_node_extract_status": "pending",
+      "downloadUrl": "https://cdn.comfy.org/majoor-waldi/majoor-assetsmanager/2.5.0/node.zip",
+      "message": "Passed automated checks",
+      "zip_sha256": "b4410c22ff1ccb0ff60e5b2d8e5829615acace465c8a5f2b27d5bc6bfc0d9112",
+      "file_count": 1086,
+      "member_sha256": {
+        "mjr_am_backend/routes/assets/route_actions_basic.py": "e783c56595d794b7adc5a5645cba1bd501a43d216111d68f137e73fade5f002c",
+        "mjr_am_backend/features/assets/request_context_service.py": "fbf502ad656df8002dbad9de6bb94513c1c189dcb99549a39649a10e41f9155d",
+        "mjr_am_backend/features/assets/download_service.py": "6ec3e75d3208c4800799b7034ac11661b352e70bdbe82bdeae5961e9b1cb444b",
+        "scripts/install-requirements.py": "5fbea0baa577c31e91769d33c04f1991d2acc660d5d91dbc3a1c581fab4571f4"
+      }
+    }
+  ]
+}

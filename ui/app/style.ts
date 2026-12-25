@@ -4,6 +4,9 @@ function ensureFeedSelectionOverrideStyle(): void {
     const style = document.createElement("style");
     style.id = overrideId;
     style.textContent = `
+        /* Preserve the virtualizer viewport if the external theme fails. */
+        .mjr-assets-manager.mjr-am-container {display:flex;flex-direction:column;height:100%;min-height:0;overflow:hidden}
+        .mjr-assets-manager .mjr-am-browse {min-height:0}
         .mjr-bottom-feed .mjr-asset-card.is-selected,
         .mjr-bottom-feed .mjr-card.is-selected {
             box-shadow: 0 0 0 3px color-mix(in srgb, var(--mjr-accent, #5fb3ff) 78%, #ffffff 22%), 0 0 0 6px color-mix(in srgb, var(--mjr-accent, #5fb3ff) 34%, transparent), 0 0 24px color-mix(in srgb, var(--mjr-accent, #5fb3ff) 52%, transparent), 0 10px 28px rgba(0, 0, 0, 0.32) !important;
@@ -27,13 +30,14 @@ export function ensureStyleLoaded({ enabled = true }: { enabled?: boolean } = {}
     }
 
     try {
-        const href = new URL("../theme/theme-comfy.css", import.meta.url).toString();
+        const href = new URL([".", "assets", "theme-comfy.css"].join("/"), import.meta.url).toString();
         const link = document.createElement("link");
         link.id = id;
         link.rel = "stylesheet";
         link.type = "text/css";
         link.href = href;
         link.onerror = () => {
+            console.warn("[Majoor] Unable to load theme-comfy.css", href);
             try {
                 link.remove();
             } catch (e) {
