@@ -187,7 +187,13 @@ def test_load_florence_model_with_compat_handles_language_config_init_access(mon
 
 @pytest.mark.parametrize("retry", [False, True])
 def test_florence_load_filters_only_optional_generate_probe(monkeypatch, caplog, retry):
+    monkeypatch.setattr(m, "model_auth_kwargs", lambda _name: {})
+    # Installed Transformers can disable propagation on its package logger.
+    monkeypatch.setattr(logging.getLogger("transformers"), "propagate", True)
     hf_logger = logging.getLogger("transformers.dynamic_module_utils")
+    # Capture once even when Transformers has installed parent handlers.
+    monkeypatch.setattr(hf_logger, "handlers", [caplog.handler])
+    monkeypatch.setattr(hf_logger, "propagate", False)
     original_filters = list(hf_logger.filters)
     model_name = "microsoft/Florence-2-base"
     probe_message = f"Could not locate the custom_generate/generate.py inside {model_name}."
@@ -225,7 +231,7 @@ def test_florence_load_filters_only_optional_generate_probe(monkeypatch, caplog,
 
     assert loaded_model is fake_model
     assert calls == [
-        (model_name, {"trust_remote_code": True, "attn_implementation": "eager"})
+        (model_name, {"trust_remote_code": False, "attn_implementation": "eager"})
     ] * (2 if retry else 1)
 
 
@@ -234,7 +240,13 @@ def test_florence_load_filters_only_optional_generate_probe(monkeypatch, caplog,
     [OSError("missing model weights"), AttributeError("unrelated attribute"), RuntimeError("load failed")],
 )
 def test_florence_load_preserves_failures_and_restores_log_filters(monkeypatch, caplog, error):
+    monkeypatch.setattr(m, "model_auth_kwargs", lambda _name: {})
+    # Installed Transformers can disable propagation on its package logger.
+    monkeypatch.setattr(logging.getLogger("transformers"), "propagate", True)
     hf_logger = logging.getLogger("transformers.dynamic_module_utils")
+    # Capture once even when Transformers has installed parent handlers.
+    monkeypatch.setattr(hf_logger, "handlers", [caplog.handler])
+    monkeypatch.setattr(hf_logger, "propagate", False)
     original_filters = list(hf_logger.filters)
     failure_message = "Could not locate the modeling_florence2.py inside microsoft/Florence-2-base."
 

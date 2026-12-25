@@ -7979,35 +7979,8 @@ body.mjr-mfv-popout-body {
 
 /* ============================================================
  * Light mode overrides (ComfyUI v1.42+ improved light theme)
- * Uses ComfyUI data-theme attribute when set, with
- * prefers-color-scheme as a fallback for older versions.
+ * Use the host palette even when the OS prefers a different scheme.
  * ============================================================ */
-
-/* ComfyUI sets data-theme="light" on <html> or <body> */
-:is([data-theme="light"], [data-color-scheme="light"]) .mjr-assets-manager,
-:is([data-theme="light"], [data-color-scheme="light"]) .mjr-popover {
-    --mjr-surface-0: var(--interface-panel-surface, #f0f0f0);
-    --mjr-surface-1: var(--interface-menu-surface, #fafafa);
-    --mjr-surface-2: var(--interface-panel-hover-surface, #e8e8e8);
-    --mjr-surface-3: var(--modal-card-background, #ffffff);
-    --mjr-border: var(--border-default, rgba(0, 0, 0, 0.14));
-    --mjr-muted: var(--muted-foreground, rgba(0, 0, 0, 0.55));
-    --mjr-card-hover-color: var(--interface-panel-hover-surface, #e0e0e0);
-}
-
-@media (prefers-color-scheme: light) {
-    /* Fallback: only apply if ComfyUI hasn't set an explicit data-theme */
-    .mjr-assets-manager:not([data-theme-applied]),
-    .mjr-popover:not([data-theme-applied]) {
-        --mjr-surface-0: var(--interface-panel-surface, #f0f0f0);
-        --mjr-surface-1: var(--interface-menu-surface, #fafafa);
-        --mjr-surface-2: var(--interface-panel-hover-surface, #e8e8e8);
-        --mjr-surface-3: var(--modal-card-background, #ffffff);
-        --mjr-border: var(--border-default, rgba(0, 0, 0, 0.14));
-        --mjr-muted: var(--muted-foreground, rgba(0, 0, 0, 0.55));
-        --mjr-card-hover-color: var(--interface-panel-hover-surface, #e0e0e0);
-    }
-}
 
 /* --- Skeleton loaders -------------------------------------------------------- */
 
@@ -9282,4 +9255,40 @@ body.mjr-mfv-popout-body {
 .mjr-studio-stage__img.is-b,
 .mjr-studio-stage__side .mjr-studio-stage__img {
     object-fit: contain;
+}
+
+/* Sidebar width is independent of the graph viewport. */
+.mjr-assets-manager{container-type:inline-size; container-name:majoor-panel}
+.mjr-am-header-title .mjr-title-short { display: none; }
+@container majoor-panel (max-width: 380px) {
+    .mjr-am-header-title .mjr-title-short { display: inline; }
+    .mjr-am-header-title .mjr-title-full { display: none; }
+}
+@container majoor-panel (max-width:550px){
+ .mjr-assets-manager .mjr-am-header{padding:10px 12px}
+ .mjr-assets-manager .mjr-am-header-row{display:grid; grid-template-columns:minmax(0,1fr) fit-content(45%); gap:8px 4px}
+ .mjr-assets-manager .mjr-am-header-left{overflow:hidden}
+ .mjr-assets-manager .mjr-am-header-actions{display:contents}
+ .mjr-assets-manager .mjr-am-header-tools{grid-area:1/2; gap:3px}
+ .mjr-assets-manager .mjr-tabs{grid-column:1/-1; gap:2px; flex-wrap:wrap; justify-content:space-between}
+ .mjr-assets-manager .mjr-tab{padding:5px 4px; font-size:12px}
+ .mjr-assets-manager .mjr-am-search{flex-wrap:wrap; gap:6px}
+ .mjr-assets-manager .mjr-am-search-pill{flex-basis:100%; height:34px}
+ .mjr-assets-manager .mjr-am-search-tools{justify-content:space-between; flex:1}
+ .mjr-assets-manager .mjr-am-header-title{white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+ .mjr-assets-manager .mjr-am-header-left{gap:4px}
+ .mjr-assets-manager .mjr-am-version-badge{flex-shrink:0}
+ .mjr-assets-manager .mjr-am-header-tools{flex-wrap:wrap}
+ .mjr-assets-manager .mjr-am-search-tools{flex-wrap:wrap}
+
+}
+
+.mjr-assets-manager [data-mjr-index-tone="success"] {
+    padding: 5px 9px !important;
+    margin-bottom: 8px !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+html[data-mjr-contain="1"] .mjr-assets-manager img.mjr-thumb-media {
+    object-fit: contain !important;
 }

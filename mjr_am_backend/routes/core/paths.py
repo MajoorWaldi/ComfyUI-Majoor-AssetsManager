@@ -10,6 +10,7 @@ from mjr_am_backend.adapters.comfy_core import get_input_directory
 from mjr_am_backend.config import get_runtime_output_root
 from mjr_am_backend.custom_roots import list_custom_roots
 from mjr_am_backend.features.audio import AUDIO_VIEW_MIME_TYPES
+from mjr_am_backend.path_utils import is_library_media
 from mjr_am_backend.path_utils import (
     is_within_root as shared_is_within_root,
 )
@@ -148,50 +149,6 @@ def _is_within_root(candidate: Path, root: Path) -> bool:
 # Media validation helpers (viewer hardening)
 # -----------------------------------------------------------------------------
 
-_ALLOWED_VIEW_EXTS = {
-    # Images
-    ".png",
-    ".jpg",
-    ".jpeg",
-    ".webp",
-    ".gif",
-    ".bmp",
-    ".tif",
-    ".tiff",
-    ".avif",
-    ".jxl",
-    ".exr",
-    ".svg",
-    # Videos
-    ".mp4",
-    ".webm",
-    ".mov",
-    ".mkv",
-    ".avi",
-    ".m4v",
-    # Audio
-    ".wav",
-    ".mp3",
-    ".flac",
-    ".ogg",
-    ".aiff",
-    ".aif",
-    ".m4a",
-    ".aac",
-    ".opus",
-    # 3D
-    ".obj",
-    ".fbx",
-    ".glb",
-    ".gltf",
-    ".stl",
-    ".ply",
-    ".splat",
-    ".ksplat",
-    ".spz",
-}
-
-
 def _guess_content_type_for_file(path: Path) -> str:
     """
     Best-effort content-type for media serving.
@@ -257,16 +214,6 @@ def _is_allowed_view_media_file(path: Path) -> bool:
     fetching arbitrary file types through /mjr/am/custom-view.
     """
     try:
-        ext = str(path.suffix or "").lower()
-        if ext in _ALLOWED_VIEW_EXTS:
-            return True
-        # Fallback: allow if mimetype is clearly media.
-        ct = _guess_content_type_for_file(path)
-        return (
-            ct.startswith("image/")
-            or ct.startswith("video/")
-            or ct.startswith("audio/")
-            or ct.startswith("model/")
-        )
+        return is_library_media(path)
     except Exception:
         return False

@@ -221,6 +221,7 @@ function setStatusWithHint(statusText: any, mainText: any, hintText: any) {
 
 function applyStatusHighlight(section: any, tone = "neutral", options: Record<string, any> = {}) {
     if (!section) return;
+    section.dataset.mjrIndexTone = tone;
     const notifyToast = options?.toast !== false;
     const map = {
         neutral: {

@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import Any
 
 from aiohttp import web
+from mjr_am_backend.path_utils import is_library_media
 from mjr_am_backend.shared import get_logger
 
 logger = get_logger(__name__)
@@ -91,6 +92,8 @@ def resolve_download_path(
     is_resolved_path_allowed: Callable[[Path], bool],
     logger: Any,
 ) -> Path | web.Response:
+    if ".." in Path(str(filepath)).parts:
+        return web.Response(status=403, text="Invalid library path")
     candidate = normalize_path(filepath)
     if not candidate:
         return web.Response(status=400, text="Invalid filepath")
@@ -103,7 +106,7 @@ def resolve_download_path(
         resolved = candidate.resolve(strict=True)
     except (OSError, RuntimeError, ValueError):
         return web.Response(status=404, text="File not found")
-    if not is_resolved_path_allowed(resolved):
+    if not is_library_media(resolved) or not is_resolved_path_allowed(resolved):
         return web.Response(status=403, text="Path is not within allowed roots")
     if not resolved.is_file():
         return web.Response(status=404, text="File not found")
@@ -132,6 +135,8 @@ def build_download_response(
     if is_resolved_path_allowed is not None and not is_resolved_path_allowed(safe_path):
         return web.Response(status=403, text="Path is not within allowed roots")
 
+    if not is_library_media(safe_path):
+        return web.Response(status=403, text="Unsupported media type")
     mime_type, _ = mimetypes.guess_type(str(safe_path))
     safe_mime = mime_type or "application/octet-stream"
     filename = safe_download_filename(safe_path.name)
@@ -140,6 +145,7 @@ def build_download_response(
     response = web.FileResponse(path=str(safe_path))
     try:
         response.headers["Content-Type"] = safe_mime
+        response.headers["Content-Security-Policy"] = "sandbox"
         response.headers["Content-Disposition"] = f'{disposition}; filename="{filename}"'
         response.headers["X-Content-Type-Options"] = "nosniff"
         response.headers["Cache-Control"] = "private, max-age=60" if preview else "private, no-cache"

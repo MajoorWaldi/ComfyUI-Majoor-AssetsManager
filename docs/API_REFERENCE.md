@@ -758,7 +758,7 @@ or:
 }
 ```
 
-**Note**: Requires `MAJOOR_ALLOW_OPEN_IN_FOLDER=1` if Safe Mode is enabled. This route only asks the OS file manager to reveal an existing local file; it does not read, write, delete, or download file contents. Because of that, `filepath` targets are not restricted to indexed or configured asset roots for this action.
+This action is on by default. To turn it off, clear **Allow Open in Folder** in Security. Only a direct local browser can reveal an existing media file inside an input, output or registered custom library.
 
 ---
 
@@ -1452,7 +1452,7 @@ When ComfyUI auth is enabled:
 When Safe Mode is enabled (default):
 - Delete operations require `MAJOOR_ALLOW_DELETE=1`
 - Rename operations require `MAJOOR_ALLOW_RENAME=1`
-- Open in folder requires `MAJOOR_ALLOW_OPEN_IN_FOLDER=1`; it may reveal any existing local path supplied to the route, but it does not grant file read/write access
+- Opening the media or workflow folder requires a direct local connection and write access. The **Allow Open in Folder** setting applies to both actions.
 
 ### Rate Limiting
 Expensive endpoints are rate-limited:

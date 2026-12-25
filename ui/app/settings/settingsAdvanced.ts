@@ -6,6 +6,7 @@
 import {
     setProbeBackendMode,
     getMetadataFallbackSettings,
+    vectorStats,
     setMetadataFallbackSettings,
     getIndexDirectorySetting,
     getOutputDirectorySetting,
@@ -15,7 +16,7 @@ import {
     setOutputDirectorySetting,
     setInputDirectorySetting,
     setWorkflowRootsSetting,
-    vectorStats,
+
     vectorBackfill,
     getHuggingFaceSettings,
     setHuggingFaceSettings,
@@ -50,7 +51,7 @@ const SETTINGS_CATEGORY = "Majoor Assets Manager";
  * @param {Function} notifyApplied  - Callback(key) to schedule change notifications.
  * @param {object}   app            - ComfyUI app reference (needed for initI18n).
  */
-export function registerAdvancedSettings(safeAddSetting: (def: any) => void, settings: Record<string, any>, notifyApplied: (..._args: any[]) => void, app?: any | null): void {
+export function registerAdvancedSettings(safeAddSetting: (def: any) => void, settings: Record<string, any>, notifyApplied: (..._args: any[]) => void, app?: any | null, defer: (load: () => void) => void = (load) => load()): void {
     const cat = (section: any, label: any) => [SETTINGS_CATEGORY, section, label];
 
     // -- OutputDirectory ---------------------------------------------------
@@ -87,9 +88,12 @@ export function registerAdvancedSettings(safeAddSetting: (def: any) => void, set
             } catch (e) {
                 console.debug?.(e);
             }
+            const seq = ++_outputDirSaveSeq;
+            _outputDirSaveAbort?.abort();
+            if (next === _outputDirCommittedValue) return;
             _outputDirSaveTimer = setTimeout(async () => {
                 _outputDirSaveTimer = null;
-                const seq = ++_outputDirSaveSeq;
+
                 try {
                     _outputDirSaveAbort?.abort?.();
                 } catch (e) {
@@ -136,9 +140,10 @@ export function registerAdvancedSettings(safeAddSetting: (def: any) => void, set
         },
     });
 
-    try {
+    defer(() => {
         getOutputDirectorySetting()
             .then((res) => {
+                if (_outputDirSaveSeq) return;
                 if (!res?.ok) return;
                 const serverValue = String(res?.data?.output_directory || "").trim();
                 settings.paths = settings.paths || {};
@@ -150,9 +155,7 @@ export function registerAdvancedSettings(safeAddSetting: (def: any) => void, set
                 }
             })
             .catch(() => {});
-    } catch (e) {
-        console.debug?.(e);
-    }
+    });
 
     // -- InputDirectory ----------------------------------------------------
 
@@ -212,7 +215,7 @@ export function registerAdvancedSettings(safeAddSetting: (def: any) => void, set
         },
     });
 
-    try {
+    defer(() => {
         getInputDirectorySetting()
             .then((res) => {
                 if (!res?.ok || inputDirSaveSeq !== 0) return;
@@ -221,9 +224,7 @@ export function registerAdvancedSettings(safeAddSetting: (def: any) => void, set
                 applyInputDirectoryValue(serverValue);
             })
             .catch(() => {});
-    } catch (e) {
-        console.debug?.(e);
-    }
+    });
 
     // -- IndexDirectory ----------------------------------------------------
 
@@ -258,9 +259,12 @@ export function registerAdvancedSettings(safeAddSetting: (def: any) => void, set
                 console.debug?.(e);
             }
 
+            const seq = ++_indexDirSaveSeq;
+            _indexDirSaveAbort?.abort();
+            if (next === _indexDirCommittedValue) return;
             _indexDirSaveTimer = setTimeout(async () => {
                 _indexDirSaveTimer = null;
-                const seq = ++_indexDirSaveSeq;
+
                 try {
                     _indexDirSaveAbort?.abort?.();
                 } catch (e) {
@@ -320,9 +324,10 @@ export function registerAdvancedSettings(safeAddSetting: (def: any) => void, set
         },
     });
 
-    try {
+    defer(() => {
         getIndexDirectorySetting()
             .then((res) => {
+                if (_indexDirSaveSeq) return;
                 if (!res?.ok) return;
                 const serverValue = String(res?.data?.index_directory || "").trim();
                 settings.paths = settings.paths || {};
@@ -334,9 +339,7 @@ export function registerAdvancedSettings(safeAddSetting: (def: any) => void, set
                 }
             })
             .catch(() => {});
-    } catch (e) {
-        console.debug?.(e);
-    }
+    });
 
     // -- WorkflowRoots -----------------------------------------------------
 
@@ -371,9 +374,12 @@ export function registerAdvancedSettings(safeAddSetting: (def: any) => void, set
                 console.debug?.(e);
             }
 
+            const seq = ++_workflowRootsSaveSeq;
+            _workflowRootsSaveAbort?.abort();
+            if (next === _workflowRootsCommittedValue) return;
             _workflowRootsSaveTimer = setTimeout(async () => {
                 _workflowRootsSaveTimer = null;
-                const seq = ++_workflowRootsSaveSeq;
+
                 try {
                     _workflowRootsSaveAbort?.abort?.();
                 } catch (e) {
@@ -424,9 +430,10 @@ export function registerAdvancedSettings(safeAddSetting: (def: any) => void, set
         },
     });
 
-    try {
+    defer(() => {
         getWorkflowRootsSetting()
             .then((res) => {
+                if (_workflowRootsSaveSeq) return;
                 if (!res?.ok) return;
                 const serverValue = String(res?.data?.workflow_roots_text || "").trim();
                 settings.paths = settings.paths || {};
@@ -438,9 +445,7 @@ export function registerAdvancedSettings(safeAddSetting: (def: any) => void, set
                 }
             })
             .catch(() => {});
-    } catch (e) {
-        console.debug?.(e);
-    }
+    });
 
     // -- Language ----------------------------------------------------------
 
@@ -594,7 +599,7 @@ export function registerAdvancedSettings(safeAddSetting: (def: any) => void, set
         },
     });
 
-    try {
+    defer(() => {
         getMetadataFallbackSettings()
             .then((res) => {
                 if (!res?.ok || !res?.data?.prefs) return;
@@ -617,9 +622,7 @@ export function registerAdvancedSettings(safeAddSetting: (def: any) => void, set
                 }
             })
             .catch(() => {});
-    } catch (e) {
-        console.debug?.(e);
-    }
+    });
 
     // -- Database ----------------------------------------------------------
 
@@ -778,7 +781,7 @@ export function registerAdvancedSettings(safeAddSetting: (def: any) => void, set
         },
     });
 
-    (async () => {
+    defer(async () => {
         try {
             const res = await getRouteLoggingSettings();
             const enabled = !!res?.data?.prefs?.enabled;
@@ -791,7 +794,7 @@ export function registerAdvancedSettings(safeAddSetting: (def: any) => void, set
         } catch (e) {
             console.debug?.(e);
         }
-    })();
+    });
 
     safeAddSetting({
         id: `${SETTINGS_PREFIX}.Observability.VerboseStartupLogs`,
@@ -830,7 +833,7 @@ export function registerAdvancedSettings(safeAddSetting: (def: any) => void, set
         },
     });
 
-    (async () => {
+    defer(async () => {
         try {
             const res = await getStartupLoggingSettings();
             const enabled = !!res?.data?.prefs?.enabled;
@@ -843,7 +846,7 @@ export function registerAdvancedSettings(safeAddSetting: (def: any) => void, set
         } catch (e) {
             console.debug?.(e);
         }
-    })();
+    });
 
     // -- AI / Vector Search ------------------------------------------------
 
@@ -966,9 +969,9 @@ export function registerAdvancedSettings(safeAddSetting: (def: any) => void, set
             },
         });
 
-        setTimeout(_applyHfTokenVisibility, 0);
+        defer(() => setTimeout(_applyHfTokenVisibility, 0));
 
-        (async () => {
+        defer(async () => {
             try {
                 const res = await getHuggingFaceSettings();
                 const prefs = res?.data?.prefs || {};
@@ -981,7 +984,7 @@ export function registerAdvancedSettings(safeAddSetting: (def: any) => void, set
             } catch (e) {
                 console.debug?.(e);
             }
-        })();
+        });
 
         safeAddSetting({
             id: `${SETTINGS_PREFIX}.AI.VerboseLogs`,
@@ -1019,7 +1022,7 @@ export function registerAdvancedSettings(safeAddSetting: (def: any) => void, set
             },
         });
 
-        (async () => {
+        defer(async () => {
             try {
                 const res = await getAiLoggingSettings();
                 const enabled = !!res?.data?.prefs?.enabled;
@@ -1032,7 +1035,7 @@ export function registerAdvancedSettings(safeAddSetting: (def: any) => void, set
             } catch (e) {
                 console.debug?.(e);
             }
-        })();
+        });
     }
 
     // Vector status field must be registered synchronously so it never disappears
@@ -1045,23 +1048,6 @@ export function registerAdvancedSettings(safeAddSetting: (def: any) => void, set
         type: "text",
         defaultValue: "Loading vector status...",
     });
-
-    // Fetch status in the background (best effort).
-    (async () => {
-        try {
-            const stats = await vectorStats();
-            if (stats?.ok) {
-                console.debug?.(
-                    "[Majoor] Vector status:",
-                    `${stats.data?.total || 0} assets indexed | Model: ${stats.data?.model || "N/A"}`,
-                );
-            } else {
-                console.debug?.("[Majoor] Vector status unavailable");
-            }
-        } catch (err) {
-            console.debug?.("[Majoor] Vector status fetch failed", err);
-        }
-    })();
 
     safeAddSetting({
         id: `${SETTINGS_PREFIX}.AI.VectorBackfillAction`,

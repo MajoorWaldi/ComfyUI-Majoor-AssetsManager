@@ -45,7 +45,7 @@ from ..core import (
     audit_log_write,
 )
 from ..core.security import (
-    _is_loopback_ip,
+    _is_direct_local_request,
     _refresh_trusted_proxy_cache,
     _request_transport_is_secure,
     _safe_mode_enabled,
@@ -209,6 +209,7 @@ def _token_hint(token: object) -> str:
 
 
 def _set_write_token_cookie(response: web.StreamResponse, request: web.Request, token: str) -> None:
+    response.headers["Cache-Control"] = "no-store"
     normalized = str(token or "").strip()
     if not normalized:
         return
@@ -216,7 +217,7 @@ def _set_write_token_cookie(response: web.StreamResponse, request: web.Request, 
         scheme = str(getattr(request, "scheme", "") or "").strip().lower()
     except Exception:
         scheme = ""
-    secure_cookie = scheme == "https"
+    secure_cookie = scheme == "https" or (not _is_direct_local_request(request) and _is_secure_request_transport(request))
     try:
         response.set_cookie(
             _WRITE_TOKEN_COOKIE_NAME,
@@ -224,7 +225,7 @@ def _set_write_token_cookie(response: web.StreamResponse, request: web.Request, 
             httponly=True,
             samesite="Strict",
             secure=secure_cookie,
-            path="/",
+            path="/api/mjr/am/" if str(getattr(request, "path", "")).startswith("/api/mjr/am/") else "/mjr/am/",
         )
     except Exception:
         return
@@ -1920,7 +1921,7 @@ def register_health_routes(routes: web.RouteTableDef) -> None:
             if scheme != "https":
                 logger.debug("Token rotation over plain HTTP loopback (expected for local ComfyUI).")
         payload = {"token_hint": _token_hint(token)}
-        if token and _should_expose_token_response():
+        if token and _is_direct_local_request(request) and _should_expose_token_response():
             payload["token"] = token
         response = _json_response(Result.Ok(payload))
         _set_write_token_cookie(response, request, token)
@@ -1949,25 +1950,17 @@ def register_health_routes(routes: web.RouteTableDef) -> None:
         if limited is not None:
             return limited
 
-        # SECURITY: Use raw socket peer IP for bootstrap — never trust XFF headers
-        # for token delivery. This prevents proxy misconfiguration from leaking
-        # the session token to remote clients.
-        try:
-            _raw_peer = str(getattr(request, "remote", None) or "").strip()
-        except Exception:
-            _raw_peer = ""
-        is_loopback = _is_loopback_ip(_raw_peer) if _raw_peer else False
+        is_loopback = _is_direct_local_request(request)
         remote_bootstrap_bypass_write_auth = False
         has_configured_token = _has_configured_write_token()
 
-        # Remote bootstrap is allowed in two cases:
-        #   1. MAJOOR_ALLOW_BOOTSTRAP=1 explicitly enables initial remote provisioning.
+        # Remote bootstrap is allowed in the following cases:
+        #   1. The operator explicitly enables remote provisioning.
         #   2. No persistent token exists yet and the request is tied to an authenticated
         #      ComfyUI user, which keeps first-run remote UX simple without opening an
         #      unauthenticated bootstrap path on exposed instances.
         #   3. A persistent token already exists, but an authenticated ComfyUI user is
         #      re-establishing the browser session on a secure transport.
-        # Loopback is always allowed because only local processes can reach it.
         if not is_loopback:
             remote_bootstrap_bypass_write_auth = _bootstrap_enabled()
             if not remote_bootstrap_bypass_write_auth:
@@ -2037,10 +2030,7 @@ def register_health_routes(routes: web.RouteTableDef) -> None:
             if scheme != "https":
                 logger.debug("Token bootstrap over plain HTTP loopback (expected for local ComfyUI).")
         payload = {"token_hint": _token_hint(token)}
-        # Include plain token in body for loopback: only local processes can reach loopback,
-        # so returning the token in the JSON body is safe and allows the frontend to cache
-        # it in sessionStorage without any user action.
-        if token and (is_loopback or _should_expose_token_response()):
+        if token and _is_direct_local_request(request) and _should_expose_token_response():
             payload["token"] = token
         response = _json_response(Result.Ok(payload))
         _set_write_token_cookie(response, request, token)

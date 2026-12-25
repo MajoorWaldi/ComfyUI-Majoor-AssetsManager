@@ -10,6 +10,9 @@ from pathlib import Path
 import pytest
 from mjr_am_backend.features.assets import trash_service as ts
 
+if not hasattr(os, "getuid"):
+    pytest.skip("Freedesktop trash requires Unix user IDs", allow_module_level=True)
+
 UID = os.getuid()
 FOREIGN_UID = UID + 1
 

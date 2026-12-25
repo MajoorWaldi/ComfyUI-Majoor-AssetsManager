@@ -365,7 +365,7 @@ npm run test:js</code></pre>
 Models:
   - google/siglip-so400m-patch14-384 (SigLIP2)
   - microsoft/xclip-base-patch32 (X-CLIP)
-  - microsoft/Florence-2-base (Florence-2)</code></pre>
+  - florence-community/Florence-2-base (native Florence-2, Transformers 4.57.1 or later). The first use may download new weights. Models that require executing repository code are unsupported.</code></pre>
 <p><strong>Initial Download Sizes:</strong></p>
 <ul>
 <li>SigLIP2: ~1.2 GB</li>
@@ -814,7 +814,7 @@ MJR_AM_VECTOR_AUTOTAG_THRESHOLD=0.06  # Default</code></pre>
 <tr><td><code>MJR_AM_VECTOR_UNLOAD_AFTER_USE</code></td><td><code>0</code></td><td>Unload Majoor AI models after heavy vector actions and clear torch CUDA cache</td></tr>
 <tr><td><code>MJR_AM_VECTOR_MODEL</code></td><td><code>google/siglip-so400m-patch14-384</code></td><td>Image/text model</td></tr>
 <tr><td><code>MJR_AM_VECTOR_VIDEO_MODEL</code></td><td><code>microsoft/xclip-base-patch32</code></td><td>Video model</td></tr>
-<tr><td><code>MJR_AM_PROMPT_MODEL</code></td><td><code>microsoft/Florence-2-base</code></td><td>Caption model</td></tr>
+<tr><td><code>MJR_AM_PROMPT_MODEL</code></td><td><code>florence-community/Florence-2-base</code></td><td>Caption model</td></tr>
 <tr><td><code>MJR_AM_VECTOR_DIM</code></td><td><code>1152</code></td><td>Embedding dimension</td></tr>
 <tr><td><code>MJR_AM_VECTOR_AUTOTAG_THRESHOLD</code></td><td><code>0.06</code></td><td>Auto-tag sensitivity</td></tr>
 <tr><td><code>MJR_AM_VECTOR_SIMILAR_TOPK</code></td><td><code>20</code></td><td>Default similar results</td></tr>
@@ -842,8 +842,8 @@ MJR_AM_VECTOR_AUTOTAG_THRESHOLD=0.06  # Default</code></pre>
 <div class="table-wrap"><table>
 <thead><tr><th>Model</th><th>Size</th><th>Speed</th><th>Quality</th></tr></thead>
 <tbody>
-<tr><td><code>microsoft/Florence-2-base</code></td><td>~230M</td><td>Fast</td><td>Good</td></tr>
-<tr><td><code>microsoft/Florence-2-large</code></td><td>~580M</td><td>Medium</td><td>Better</td></tr>
+<tr><td><code>florence-community/Florence-2-base</code></td><td>~230M</td><td>Fast</td><td>Good</td></tr>
+<tr><td><code>florence-community/Florence-2-large</code></td><td>~580M</td><td>Medium</td><td>Better</td></tr>
 </tbody></table></div>
 <h3 id="ai_features-tuning-examples">Tuning Examples</h3>
 <h4 id="ai_features-faster-embedding-lower-quality">Faster Embedding (Lower Quality)</h4>
@@ -852,7 +852,7 @@ export MJR_AM_VECTOR_BATCH_SIZE=64
 export MJR_AM_VECTOR_DIM=768</code></pre>
 <h4 id="ai_features-higher-quality-slower">Higher Quality (Slower)</h4>
 <pre><code class="language-bash">export MJR_AM_VECTOR_MODEL="google/siglip-large-patch16-384"
-export MJR_AM_PROMPT_MODEL="microsoft/Florence-2-large"
+export MJR_AM_PROMPT_MODEL="florence-community/Florence-2-large"
 export MJR_AM_VECTOR_AUTOTAG_THRESHOLD=0.30</code></pre>
 <h4 id="ai_features-low-ram-system">Low-RAM System</h4>
 <pre><code class="language-bash">export MJR_AM_VECTOR_BATCH_SIZE=8
@@ -1202,7 +1202,7 @@ pip install -r requirements.txt -r requirements-vector.txt</code></pre>
 <li><strong>Architecture</strong>: Vision-Language Model</li>
 <li><strong>Training</strong>: Image-caption pairs</li>
 <li><strong>License</strong>: MIT</li>
-<li><strong>HuggingFace</strong>: https://huggingface.co/microsoft/Florence-2-base</li>
+<li><strong>HuggingFace</strong>: https://huggingface.co/florence-community/Florence-2-base</li>
 </ul>
 <hr />
 <h2 id="ai_features-changelog">Changelog</h2>
@@ -1767,7 +1767,7 @@ POST /mjr/am/settings/metadata-fallback</code></pre>
     "opened": true
   }
 }</code></pre>
-<p><strong>Note</strong>: Requires <code>MAJOOR_ALLOW_OPEN_IN_FOLDER=1</code> if Safe Mode is enabled. This route only asks the OS file manager to reveal an existing local file; it does not read, write, delete, or download file contents. Because of that, <code>filepath</code> targets are not restricted to indexed or configured asset roots for this action.</p>
+<p>This action is on by default. To turn it off, clear <strong>Allow Open in Folder</strong> in Security. Only a direct local browser can reveal an existing media file inside an input, output or registered custom library.</p>
 <hr />
 <h3 id="api_reference-collect-files">Collect Files</h3>
 <pre><code class="language-http">POST /mjr/am/collect-files</code></pre>
@@ -2230,7 +2230,7 @@ POST /mjr/am/settings/workflow-roots</code></pre>
 <ul>
 <li>Delete operations require <code>MAJOOR_ALLOW_DELETE=1</code></li>
 <li>Rename operations require <code>MAJOOR_ALLOW_RENAME=1</code></li>
-<li>Open in folder requires <code>MAJOOR_ALLOW_OPEN_IN_FOLDER=1</code>; it may reveal any existing local path supplied to the route, but it does not grant file read/write access</li>
+<li>Opening the media or workflow folder requires a direct local connection and write access. The <strong>Allow Open in Folder</strong> setting applies to both actions.</li>
 </ul>
 <h3 id="api_reference-rate-limiting">Rate Limiting</h3>
 <p>Expensive endpoints are rate-limited:</p>
@@ -5070,7 +5070,7 @@ pause</code></pre>
 <tr><td>API Token</td><td>Auto-generated or configured as needed</td></tr>
 <tr><td>Recommended Remote LAN Setup</td><td>Off</td></tr>
 <tr><td>Allow Index Reset</td><td>On</td></tr>
-<tr><td>Allow Open in Folder</td><td>On</td></tr>
+<tr><td>Allow Open in Folder</td><td>On (local only)</td></tr>
 <tr><td>Allow Rename</td><td>On</td></tr>
 <tr><td>Allow Delete</td><td>On</td></tr>
 <tr><td>Allow Write</td><td>On</td></tr>
@@ -8389,7 +8389,7 @@ setup(
 <p>Typical cached model location:</p>
 <pre><code class="language-text">~/.cache/huggingface/hub/</code></pre>
 <h3 id="privacy_offline-optional-huggingface-token">Optional HuggingFace token</h3>
-<p>The HuggingFace token is optional and only affects HuggingFace Hub access:</p>
+<p>Majoor stores the optional token in its local settings database and passes it to model loaders for the official Hugging Face Hub. Saving or clearing it leaves the host environment unchanged. The token can provide the following benefits.</p>
 <ul>
 <li>better download reliability</li>
 <li>better Hub rate limits</li>
@@ -9263,17 +9263,19 @@ python main.py --listen 0.0.0.0 --port 8188</code></pre>
 <ul>
 <li>Enables asset rename (disabled by default).</li>
 </ul>
-<li><code>MAJOOR_ALLOW_OPEN_IN_FOLDER=1</code></li>
+<li><code>MAJOOR_ALLOW_OPEN_IN_FOLDER=0</code></li>
 <ul>
-<li>Enables <code>/mjr/am/open-in-folder</code> (disabled by default).</li>
-<li>This route may reveal any existing local file path in the OS file manager. It does not read, write, delete, download, or index that file.</li>
+<li>Disables the default behavior of opening media and workflow folders. A saved Security preference takes precedence.</li>
+<li>Both media reveal and workflow folder opening require a direct local browser with write access.</li>
 </ul>
 </ul>
+<h3 id="security_env_vars-session-credentials">Session credentials</h3>
+<p>The browser uses an HttpOnly, SameSite Strict cookie scoped to the Majoor API. The server omits the token from JSON by default. MAJOOR_EXPOSE_TOKEN_IN_RESPONSE=1 permits an explicit direct loopback client to receive it in the bootstrap or rotation response. Remote clients still receive only a masked hint in JSON.</p>
 <h3 id="security_env_vars-access-control">Access Control</h3>
 <ul>
 <li>File access limited to ComfyUI's allowed directories</li>
 <li>No direct read/write access to system files outside allowed paths</li>
-<li>Exception: <code>/mjr/am/open-in-folder</code> can reveal an existing path in the OS file manager when explicitly enabled, because it is an OS launch action rather than file content access.</li>
+<li>The file manager can reveal only supported media inside configured libraries and open the managed workflow folder.</li>
 <li>Permission inheritance from ComfyUI's file system access</li>
 <li>No elevation of privileges possible</li>
 </ul>
@@ -10512,7 +10514,7 @@ python -m pytest tests/metadata/test_parser_folder_scan.py -q</code></pre></div>
 <p><strong>Mitigations:</strong></p>
 <ul>
 <li>Normalize paths and reject invalid/unsafe paths (<code>_safe_rel_path</code>, <code>_is_within_root</code>, allow-lists).</li>
-<li>Exception: <code>/mjr/am/open-in-folder</code> may reveal any existing local path in the OS file manager when the action is enabled. It does not provide file content reads, writes, deletes, downloads, or indexing access.</li>
+<li>OS file manager actions are enabled by default and require a direct local connection with write access. Only media in allowed libraries and the managed workflow directory are eligible.</li>
 <li>Custom roots are resolved and validated (root-id → canonical directory).</li>
 <li>Avoid exposing arbitrary “open file” primitives; use explicit allow-listed actions.</li>
 </ul>

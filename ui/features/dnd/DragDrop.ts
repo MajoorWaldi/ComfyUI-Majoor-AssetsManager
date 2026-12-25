@@ -1,3 +1,4 @@
+import { fetchProfileResource } from "../../api/profile.js";
 /**
  * Drag & Drop support for staging assets to input.
  */
@@ -690,7 +691,7 @@ export function createDragDropRuntimeHandlers(): Record<string, any> {
         // -- Audio --------------------------------------------------------------
         if (isAudio) {
             try {
-                const resp = await fetch(mediaUrl);
+                const resp = await fetchProfileResource(mediaUrl);
                 if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
                 const arrayBuffer = await resp.arrayBuffer();
                 const AudioCtx = window.AudioContext || (window as any).webkitAudioContext;

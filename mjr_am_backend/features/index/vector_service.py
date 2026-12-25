@@ -51,6 +51,7 @@ from ...config import (
     VECTOR_VIDEO_KEYFRAME_INTERVAL,
     VECTOR_VIDEO_MODEL_NAME,
 )
+from ...model_credentials import model_auth_kwargs
 from ...shared import Result, get_logger, log_success
 
 if TYPE_CHECKING:
@@ -494,13 +495,13 @@ def _load_siglip_components(service: Any, hf_logging: Any, AutoModel: Any, AutoP
     try:
         service._patch_global_siglip_config_hidden_size()
         if verbose:
-            service._siglip_processor = AutoProcessor.from_pretrained(service._model_name, use_fast=False)
-            service._siglip_model = AutoModel.from_pretrained(service._model_name)
+            service._siglip_processor = AutoProcessor.from_pretrained(service._model_name, use_fast=False, **model_auth_kwargs(service._model_name))
+            service._siglip_model = AutoModel.from_pretrained(service._model_name, **model_auth_kwargs(service._model_name))
         else:
             with warnings.catch_warnings(), _suppress_stdout_only():
                 warnings.filterwarnings("ignore", message=r".*huggingface_hub.*cache-system uses symlinks.*")
-                service._siglip_processor = AutoProcessor.from_pretrained(service._model_name, use_fast=False)
-                service._siglip_model = AutoModel.from_pretrained(service._model_name)
+                service._siglip_processor = AutoProcessor.from_pretrained(service._model_name, use_fast=False, **model_auth_kwargs(service._model_name))
+                service._siglip_model = AutoModel.from_pretrained(service._model_name, **model_auth_kwargs(service._model_name))
 
         service._siglip_model = _move_model_to_device(service._siglip_model, service._device)
         try:
@@ -518,7 +519,7 @@ def _load_siglip_components(service: Any, hf_logging: Any, AutoModel: Any, AutoP
 
 
 def _load_florence_processor(prompt_model_name: str, AutoProcessor: Any, *, use_fast: bool | None) -> Any:
-    kwargs: dict[str, Any] = {"trust_remote_code": True}
+    kwargs: dict[str, Any] = {"trust_remote_code": False, **model_auth_kwargs(prompt_model_name)}
     if use_fast is not None:
         kwargs["use_fast"] = use_fast
     return AutoProcessor.from_pretrained(prompt_model_name, **kwargs)
@@ -615,8 +616,9 @@ def _load_florence_model_with_compat(prompt_model_name: str, AutoModelForCausalL
         try:
             model = AutoModelForCausalLM.from_pretrained(
                 prompt_model_name,
-                trust_remote_code=True,
+                trust_remote_code=False,
                 attn_implementation="eager",
+                **model_auth_kwargs(prompt_model_name),
             )
             _patch_florence_generation_config_compat(model)
             return model
@@ -630,8 +632,9 @@ def _load_florence_model_with_compat(prompt_model_name: str, AutoModelForCausalL
                 raise
             model = AutoModelForCausalLM.from_pretrained(
                 prompt_model_name,
-                trust_remote_code=True,
+                trust_remote_code=False,
                 attn_implementation="eager",
+                **model_auth_kwargs(prompt_model_name),
             )
             _patch_florence_generation_config_compat(model)
             return model
@@ -773,7 +776,7 @@ class VectorService:
     def __init__(self, model_name: str | None = None, device: str | None = None) -> None:
         self._model_name = self._normalise_model_name(model_name or VECTOR_MODEL_NAME, "google/siglip-so400m-patch14-384")
         self._video_model_name = self._normalise_model_name(VECTOR_VIDEO_MODEL_NAME, "microsoft/xclip-base-patch32")
-        self._prompt_model_name = self._normalise_model_name(VECTOR_PROMPT_MODEL_NAME, "microsoft/Florence-2-base")
+        self._prompt_model_name = self._normalise_model_name(VECTOR_PROMPT_MODEL_NAME, "florence-community/Florence-2-base")
         self._prompt_task = str(VECTOR_PROMPT_TASK or "<MORE_DETAILED_CAPTION>").strip() or "<MORE_DETAILED_CAPTION>"
         self._device = _resolve_preferred_torch_device(device)
         self._model: SentenceTransformer | None = None
@@ -908,6 +911,11 @@ class VectorService:
         _log_model_loading_once(self._model_name)
         verbose = _ai_verbose_logs_enabled()
         st_kwargs = self._build_sentence_transformer_kwargs(self._model_name, self._device, _accepts_tok_kw)
+        auth = model_auth_kwargs(self._model_name)
+        if "token" in _st_sig.parameters:
+            st_kwargs.update(auth)
+        elif "use_auth_token" in _st_sig.parameters and "token" in auth:
+            st_kwargs["use_auth_token"] = auth["token"]
         model = self._load_sentence_transformer_uncached(SentenceTransformer, hf_logging, st_kwargs, verbose)
 
         with _MODEL_CACHE_LOCK:
@@ -1814,10 +1822,10 @@ class VectorService:
 
         async with self._prompt_lock:
             if self._prompt_model is None or self._prompt_processor is None:
-                from transformers import AutoModelForCausalLM, AutoProcessor
+                from transformers import AutoProcessor, Florence2ForConditionalGeneration
                 from transformers.utils import logging as hf_logging
                 verbose = _ai_verbose_logs_enabled()
-                _load_florence_components(self, hf_logging, AutoModelForCausalLM, AutoProcessor, verbose)
+                _load_florence_components(self, hf_logging, Florence2ForConditionalGeneration, AutoProcessor, verbose)
             import torch
             return self._prompt_processor, self._prompt_model, torch
 
@@ -1842,8 +1850,9 @@ class VectorService:
                         self._video_processor = AutoProcessor.from_pretrained(  # nosec B615
                             self._video_model_name,
                             use_fast=False,
+                            **model_auth_kwargs(self._video_model_name),
                         )
-                        self._video_model = AutoModel.from_pretrained(self._video_model_name)  # nosec B615
+                        self._video_model = AutoModel.from_pretrained(self._video_model_name, **model_auth_kwargs(self._video_model_name))  # nosec B615
                     else:
                         with warnings.catch_warnings(), _suppress_stdout_only():
                             warnings.filterwarnings(
@@ -1853,8 +1862,9 @@ class VectorService:
                             self._video_processor = AutoProcessor.from_pretrained(  # nosec B615
                                 self._video_model_name,
                                 use_fast=False,
+                                **model_auth_kwargs(self._video_model_name),
                             )
-                            self._video_model = AutoModel.from_pretrained(self._video_model_name)  # nosec B615
+                            self._video_model = AutoModel.from_pretrained(self._video_model_name, **model_auth_kwargs(self._video_model_name))  # nosec B615
                 finally:
                     hf_logging.set_verbosity(previous_hf_verbosity)
                 self._video_model = _move_model_to_device(self._video_model, self._device)

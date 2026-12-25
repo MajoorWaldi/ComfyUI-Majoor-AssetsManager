@@ -273,6 +273,24 @@ describe("canvas drag/drop loader creation", () => {
         expect(createdNode.widgets[0].value).toBe("assets/one.png");
     });
 
+    it("targets the open subgraph with zoom and typed pan offsets", async () => {
+        const node = { type: "LoadImage", widgets: [] };
+        vi.stubGlobal("LiteGraph", { createNode: () => node });
+        const { getComfyApp } = await import("../app/comfyApiBridge.js");
+        const { createDragDropRuntimeHandlers } = await import("../features/dnd/DragDrop.js");
+        const app = getComfyApp();
+        const subgraph = makeApp().graph;
+        app.canvas.subgraph = subgraph;
+        app.canvas.ds = { scale: 2, offset: new Float32Array([10, -5]) };
+        const handlers = createDragDropRuntimeHandlers();
+        handlers.onKeyDown({ key: "l", target: {} });
+        await handlers.onDrop(makeDropEvent({ filename: "one.png", type: "output", kind: "image" }));
+        handlers.onKeyUp({ key: "l" });
+        expect(subgraph.add).toHaveBeenCalledWith(node);
+        expect(app.graph.add).not.toHaveBeenCalled();
+        expect((node as any).pos).toEqual([50, 45]);
+    });
+
     it("normal empty-canvas drop creates a loader when no valid workflow exists", async () => {
         getMock.mockResolvedValue({ ok: true, workflow: null, data: { workflow: null } });
         const createdNode = {

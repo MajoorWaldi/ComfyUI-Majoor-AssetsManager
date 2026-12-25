@@ -1172,6 +1172,7 @@ async def test_bootstrap_token_requires_authenticated_comfy_user_when_write_auth
     async def _svc():
         return {"settings": settings}, None
 
+    monkeypatch.delenv("MAJOOR_EXPOSE_TOKEN_IN_RESPONSE", raising=False)
     monkeypatch.setattr(health_mod, "_require_services", _svc)
     monkeypatch.setattr(health_mod, "_csrf_error", lambda _req: None)
     monkeypatch.setattr(health_mod, "_require_write_access", lambda _req: Result.Err("AUTH_REQUIRED", "missing"))
@@ -1184,6 +1185,14 @@ async def test_bootstrap_token_requires_authenticated_comfy_user_when_write_auth
     req = _make_request_with_peer(app, "POST", "/mjr/am/settings/security/bootstrap-token", "127.0.0.1")
     resp = await (await app.router.resolve(req)).handler(req)
     assert json.loads(resp.text).get("ok") is True
+    assert "token" not in json.loads(resp.text)["data"]
+    assert resp.headers["Cache-Control"] == "no-store"
+    cookie = resp.cookies["mjr_write_token"]
+    assert cookie["httponly"] and cookie["samesite"] == "Strict"
+    assert cookie["path"] == "/mjr/am/"
+    api_req = _make_request_with_peer(app, "POST", "/api/mjr/am/settings/security/bootstrap-token", "127.0.0.1")
+    health_mod._set_write_token_cookie(resp, api_req, "test")
+    assert resp.cookies["mjr_write_token"]["path"] == "/api/mjr/am/"
 
 
 @pytest.mark.asyncio

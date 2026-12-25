@@ -417,6 +417,18 @@ def _is_loopback_request(request: web.Request) -> bool:
     return _is_loopback_ip(client_ip)
 
 
+def _is_direct_local_request(request: web.Request) -> bool:
+    """Desktop operations require a loopback socket with no forwarding proxy."""
+    try:
+        return _is_loopback_ip(_extract_peer_ip(request)) and not any(
+            key.lower() in {"forwarded", "x-real-ip", "via", "cf-connecting-ip"}
+            or key.lower().startswith("x-forwarded-")
+            for key in request.headers
+        )
+    except (AttributeError, TypeError, ValueError):
+        return False
+
+
 def _request_transport_is_secure(
     *, peer_ip: str, headers: Mapping[str, str], request_scheme: str
 ) -> bool:

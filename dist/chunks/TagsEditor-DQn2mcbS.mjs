@@ -1,34 +1,34 @@
-import { C as e, Gt as t, Lt as n, O as r, Rt as i, Sn as a, T as o, Yn as s, an as c, c as l, ct as u, dr as d, f, fn as p, fr as m, h, m as g, pr as _, r as v, un as y, v as b, w as x, y as S } from "./client-ClvOFaLi.js";
-import { t as C } from "./floatingViewerManager-BnuXdkGW.js";
-import { A as ee, N as te, a as w, d as T, i as ne, k as E, m as D, n as O, o as re, p as k, r as A, t as j, v as ie, y as M } from "./generationSectionState-CMURS_iA.js";
-import { n as N, t as P } from "./events-1iwo5blr.js";
-import { $ as ae, B as oe, C as F, D as se, E as I, H as ce, J as le, K as L, M as R, O as z, P as B, Q as V, S as ue, T as H, V as de, W as U, X as W, b as fe, gt as G, ht as K, j as pe, k as q, mt as me, ot as he, pt as J, st as Y, y as ge } from "./mjr-primevue-C07IsEdU.js";
-import { n as _e, r as ve } from "./mjr-vue-vendor-CEDOnn2t.js";
-import { t as ye } from "./viewerOpenRequest-WOJE90Gn.js";
+import { C as e, Dn as t, En as n, Fn as r, Gn as i, Gt as a, Lt as o, Nn as s, O as c, On as l, Rt as u, T as d, an as f, c as p, cn as m, ct as h, f as g, fr as _, h as v, ln as y, m as b, r as x, un as S, v as C, w, y as T } from "./client-D4e1ehEI.mjs";
+import { t as E } from "./floatingViewerManager-RmLmFzhH.mjs";
+import { A as D, N as O, a as k, d as A, i as ee, k as te, m as j, n as M, o as N, p as P, r as ne, t as re, v as ie, y as ae } from "./generationSectionState-DJgtADw0.mjs";
+import { n as oe, t as se } from "./events-1iwo5blr.mjs";
+import { $ as ce, B as le, C as F, D as ue, E as I, H as de, J as fe, K as L, M as R, O as z, P as pe, Q as B, S as me, T as V, V as he, W as H, X as U, b as ge, gt as W, ht as G, j as K, k as q, mt as _e, ot as ve, pt as J, st as Y, y as ye } from "./mjr-primevue-C07IsEdU.mjs";
+import { n as X, r as be } from "./mjr-vue-vendor-D8RN6_Nj.mjs";
+import { t as xe } from "./viewerOpenRequest-DXmC9c73.mjs";
 // ui/features/status/AssetStatusDotTheme.ts
-function X(e) {
+function Se(e) {
 	return String(e || "").trim().toLowerCase();
 }
-function be({ dot: e = null, asset: t = null, scope: n = "" } = {}) {
-	let r = X(n);
+function Ce({ dot: e = null, asset: t = null, scope: n = "" } = {}) {
+	let r = Se(n);
 	if (r) return r === "custom";
-	let i = X(t?.type || t?.scope);
+	let i = Se(t?.type || t?.scope);
 	if (i) return i === "custom";
 	try {
-		let t = X(e?.closest?.(".mjr-grid")?.dataset?.mjrScope);
+		let t = Se(e?.closest?.(".mjr-grid")?.dataset?.mjrScope);
 		if (t) return t === "custom";
 	} catch (e) {
 		console.debug?.(e);
 	}
 	return !1;
 }
-function xe(e, t = {}) {
-	let n = X(e);
-	return be(t) ? n === "pending" || n === "info" ? "var(--mjr-browser-status-info, #4DB6AC)" : n === "success" ? "var(--mjr-browser-status-success, #2E7D32)" : n === "warning" ? "var(--mjr-browser-status-warning, #FFB74D)" : n === "error" ? "var(--mjr-browser-status-error, #EF5350)" : "var(--mjr-browser-status-neutral, #90A4AE)" : n === "pending" || n === "info" ? "var(--mjr-status-info, #64B5F6)" : n === "success" ? "var(--mjr-status-success, #4CAF50)" : n === "warning" ? "var(--mjr-status-warning, #FFA726)" : n === "error" ? "var(--mjr-status-error, #f44336)" : "var(--mjr-status-neutral, #666)";
+function we(e, t = {}) {
+	let n = Se(e);
+	return Ce(t) ? n === "pending" || n === "info" ? "var(--mjr-browser-status-info, #4DB6AC)" : n === "success" ? "var(--mjr-browser-status-success, #2E7D32)" : n === "warning" ? "var(--mjr-browser-status-warning, #FFB74D)" : n === "error" ? "var(--mjr-browser-status-error, #EF5350)" : "var(--mjr-browser-status-neutral, #90A4AE)" : n === "pending" || n === "info" ? "var(--mjr-status-info, #64B5F6)" : n === "success" ? "var(--mjr-status-success, #4CAF50)" : n === "warning" ? "var(--mjr-status-warning, #FFA726)" : n === "error" ? "var(--mjr-status-error, #f44336)" : "var(--mjr-status-neutral, #666)";
 }
 // ui/stores/useRuntimeStore.ts
-var Se = _e("mjr-runtime", () => {
-	let e = Y(null), t = Y(null), n = Y(!1), r = Y(0), i = Y(null), a = Y(null), o = Y(null), s = Y(null), c = Y(null), l = Y([]), u = H(() => !!i.value), d = H(() => {
+var Te = X("mjr-runtime", () => {
+	let e = Y(null), t = Y(null), n = Y(!1), r = Y(0), i = Y(null), a = Y(null), o = Y(null), s = Y(null), c = Y(null), l = Y([]), u = V(() => !!i.value), d = V(() => {
 		let e = s.value, t = c.value;
 		return !t || t <= 0 || e == null ? 0 : Math.round(e / t * 100);
 	});
@@ -75,16 +75,16 @@ var Se = _e("mjr-runtime", () => {
 	};
 });
 // ui/stores/getOptionalRuntimeStore.ts
-function Ce() {
+function Ee() {
 	try {
-		return ve() ? Se() : null;
+		return be() ? Te() : null;
 	} catch {
 		return null;
 	}
 }
 // ui/stores/runtimeEnrichmentState.ts
-var we = Symbol.for("majoor.assets_manager.runtime_state");
-function Te() {
+var De = Symbol.for("majoor.assets_manager.runtime_state");
+function Oe() {
 	return {
 		api: null,
 		assetsDeletedHandler: null,
@@ -92,34 +92,34 @@ function Te() {
 		enrichmentQueueLength: 0
 	};
 }
-function Ee() {
+function ke() {
 	try {
 		let e = typeof globalThis < "u" ? globalThis : {};
-		return e[we] && typeof e[we] == "object" || (e[we] = Te()), e[we];
+		return e[De] && typeof e[De] == "object" || (e[De] = Oe()), e[De];
 	} catch {
-		return Te();
+		return Oe();
 	}
 }
-function De(e, t) {
-	let n = Ce();
+function Ae(e, t) {
+	let n = Ee();
 	if (n) {
 		n.setEnrichmentState(e, t);
 		return;
 	}
-	let r = Ee();
+	let r = ke();
 	r.enrichmentActive = !!e, r.enrichmentQueueLength = Math.max(0, Number(t || 0) || 0);
 }
-function Oe() {
-	let e = Ce();
+function je() {
+	let e = Ee();
 	if (e) return e.getEnrichmentState();
-	let t = Ee();
+	let t = ke();
 	return {
 		active: !!t.enrichmentActive,
 		queueLength: Math.max(0, Number(t.enrichmentQueueLength || 0) || 0)
 	};
 }
 // ui/components/Badges.ts
-function ke({ ext: e = "", filename: t = "", count: n = 0, paths: r = [] } = {}) {
+function Me({ ext: e = "", filename: t = "", count: n = 0, paths: r = [] } = {}) {
 	let i = String(e || "").trim(), a = String(t || "").trim(), o = Math.max(0, Number(n) || 0), s = Array.isArray(r) ? r.map((e) => String(e || "").trim()).filter(Boolean) : [];
 	if (o < 2) return `${i} file`;
 	let c = [`${i}+ name collision in current view (${o})`];
@@ -130,10 +130,10 @@ function ke({ ext: e = "", filename: t = "", count: n = 0, paths: r = [] } = {})
 	}
 	return c.push("Click to select collisions in current view"), c.join("\n");
 }
-function Ae(e, t, n = null) {
+function Ne(e, t, n = null) {
 	if (e) try {
 		let r = e.dataset?.mjrExt || "", i = e.dataset?.mjrBadgeBg || "var(--mjr-badge-image, #607D8B)";
-		e.textContent = String(r || "") + (t ? "+" : ""), e.title = t ? ke({
+		e.textContent = String(r || "") + (t ? "+" : ""), e.title = t ? Me({
 			ext: r,
 			filename: n?.filename || "",
 			count: n?.count,
@@ -143,18 +143,18 @@ function Ae(e, t, n = null) {
 		console.debug?.(e);
 	}
 }
-function je(e) {
+function Pe(e) {
 	return e === !0 ? !0 : e === !1 ? !1 : e === 1 || e === "1" ? !0 : e === 0 || e === "0" ? !1 : null;
 }
-function Me(e, t = []) {
+function Fe(e, t = []) {
 	if (!e || typeof e != "object") return null;
 	for (let n of t) if (e[n] != null) return e[n];
 	return null;
 }
-function Ne(e) {
+function Ie(e) {
 	return typeof e == "string" && e.trim().length > 0;
 }
-function Pe(e) {
+function Le(e) {
 	if (Array.isArray(e)) return e.some((e) => String(e ?? "").trim().length > 0);
 	if (e && typeof e == "object") return Object.keys(e).length > 0;
 	if (typeof e != "string") return !1;
@@ -168,44 +168,44 @@ function Pe(e) {
 	}
 	return !0;
 }
-function Fe(e) {
-	let t = Me(e, [
+function Re(e) {
+	let t = Fe(e, [
 		"auto_tags",
 		"autoTags",
 		"ai_auto_tags",
 		"aiAutoTags",
 		"suggested_tags",
 		"suggestedTags"
-	]), n = Me(e, [
+	]), n = Fe(e, [
 		"enhanced_caption",
 		"enhancedCaption",
 		"enhanced_prompt",
 		"enhancedPrompt",
 		"ai_enhanced_prompt",
 		"aiEnhancedPrompt"
-	]), r = je(Me(e, [
+	]), r = Pe(Fe(e, [
 		"has_ai_auto_tags",
 		"hasAiAutoTags",
 		"ai_has_auto_tags",
 		"aiHasAutoTags"
-	])), i = je(Me(e, [
+	])), i = Pe(Fe(e, [
 		"has_ai_enhanced_caption",
 		"hasAiEnhancedCaption",
 		"ai_has_enhanced_caption",
 		"aiHasEnhancedCaption"
-	])), a = je(Me(e, [
+	])), a = Pe(Fe(e, [
 		"has_ai_vector",
 		"hasAiVector",
 		"has_vector_embedding",
 		"hasVectorEmbedding",
 		"vector_indexed",
 		"vectorIndexed"
-	])), o = je(Me(e, [
+	])), o = Pe(Fe(e, [
 		"has_ai_info",
 		"hasAiInfo",
 		"ai_indexed",
 		"aiIndexed"
-	])), s = r === !0 || r === null && Pe(t), c = i === !0 || i === null && Ne(n), l = a === !0 || o === !0;
+	])), s = r === !0 || r === null && Le(t), c = i === !0 || i === null && Ie(n), l = a === !0 || o === !0;
 	return {
 		hasAiInfo: o === !0 || s || c || l,
 		hasAutoTags: s,
@@ -213,14 +213,14 @@ function Fe(e) {
 		hasVectorIndexed: l
 	};
 }
-function Ie(e) {
+function ze(e) {
 	let t = document.createElement("span");
 	t.className = "mjr-workflow-dot mjr-asset-status-dot";
-	let n = je(e?.has_workflow ?? e?.hasWorkflow), r = je(e?.has_generation_data ?? e?.hasGenerationData), i = Oe(), a = i.queueLength, o = i.active || a > 0, s = "Pending: parsing metadata...", c = n === !0 || r === !0, l = n === !1 || r === !1, u = n === null || r === null;
+	let n = Pe(e?.has_workflow ?? e?.hasWorkflow), r = Pe(e?.has_generation_data ?? e?.hasGenerationData), i = je(), a = i.queueLength, o = i.active || a > 0, s = "Pending: parsing metadata...", c = n === !0 || r === !0, l = n === !1 || r === !1, u = n === null || r === null;
 	n === !0 && r === !0 ? s = "Complete: workflow + generation data detected" : c ? s = n === !0 ? "Partial: workflow only (generation data missing)" : "Partial: generation data only (workflow missing)" : l && !c && !u ? s = "None: no workflow or generation data found" : u && (s = "Pending: metadata not parsed yet");
 	let d = u ? "pending" : n === !0 && r === !0 ? "success" : c ? "warning" : "error";
-	o && d !== "success" && (d = "pending", s = a > 0 ? `Pending: database metadata enrichment in progress (${a} queued)` : "Pending: database metadata enrichment in progress"), Le(t, d, s, { asset: e });
-	let f = Fe(e);
+	o && d !== "success" && (d = "pending", s = a > 0 ? `Pending: database metadata enrichment in progress (${a} queued)` : "Pending: database metadata enrichment in progress"), Be(t, d, s, { asset: e });
+	let f = Re(e);
 	if (f.hasAiInfo) {
 		let e = [];
 		f.hasVectorIndexed && e.push("vector indexed"), f.hasAutoTags && e.push("AI tag suggestions"), f.hasEnhancedPrompt && e.push("enhanced prompt"), t.textContent = "";
@@ -242,9 +242,9 @@ function Ie(e) {
 	}
 	return t;
 }
-function Le(e, t, n = "", r = {}) {
+function Be(e, t, n = "", r = {}) {
 	if (!e) return;
-	let i = String(t || "").toLowerCase(), a = xe(i, {
+	let i = String(t || "").toLowerCase(), a = we(i, {
 		dot: e,
 		...r || {}
 	});
@@ -269,7 +269,7 @@ function Le(e, t, n = "", r = {}) {
 		console.debug?.(e);
 	}
 }
-function Re(e) {
+function Ve(e) {
 	let t = Math.max(0, Math.min(5, Number(e) || 0));
 	if (t <= 0) return null;
 	let n = document.createElement("div");
@@ -280,7 +280,7 @@ function Re(e) {
 	}
 	return n;
 }
-function ze(e) {
+function He(e) {
 	if (Array.isArray(e)) return e.map((e) => String(e ?? "").trim()).filter(Boolean);
 	if (typeof e == "string") {
 		let t = e.trim();
@@ -293,11 +293,11 @@ function ze(e) {
 	}
 	return [];
 }
-function Be(e) {
+function Ue(e) {
 	let t = Number(e) / 1e3;
 	return t >= 60 ? "#FF9800" : t >= 30 ? "#FFC107" : t >= 10 ? "#8BC34A" : "#4CAF50";
 }
-function Ve(e) {
+function We(e) {
 	let t = e / 1e3;
 	if (t >= 60) {
 		let e = (t / 60).toFixed(1);
@@ -312,7 +312,7 @@ function Ve(e) {
 		title: `Generation time: ${n} seconds`
 	};
 }
-function He(e, { maxMs: t = 864e5 } = {}) {
+function Ge(e, { maxMs: t = 864e5 } = {}) {
 	let n;
 	if (e == null) return 0;
 	if (typeof e == "string") {
@@ -327,14 +327,14 @@ function He(e, { maxMs: t = 864e5 } = {}) {
 	} else n = Number(e);
 	return !Number.isFinite(n) || n <= 0 || n >= Number(t) ? 0 : n;
 }
-function Ue(e) {
+function Ke(e) {
 	let t = document.createElement("div");
 	t.className = "mjr-tags-badge";
-	let n = ze(e);
+	let n = He(e);
 	return n.length === 0 ? (t.style.display = "none", t) : (t.textContent = n.join(", "), t.title = `Tags: ${n.join(", ")}`, t.style.cssText = "\n        position: absolute;\n        bottom: 6px;\n        left: 6px;\n        padding: 3px 6px;\n        border-radius: 4px;\n        background: rgba(0,0,0,0.8);\n        color: var(--mjr-tag-color, #90CAF9);\n        font-size: 9px;\n        max-width: 80%;\n        overflow: hidden;\n        text-overflow: ellipsis;\n        white-space: nowrap;\n        pointer-events: none;\n        z-index: 10;\n        box-shadow: 0 2px 4px rgba(0,0,0,0.3);\n    ", t);
 }
 // ui/features/contextmenu/gridContextMenuState.ts
-function We() {
+function qe() {
 	return {
 		open: !1,
 		x: 0,
@@ -343,11 +343,11 @@ function We() {
 		title: ""
 	};
 }
-var Z = he({
+var Z = ve({
 	portalOwnerId: "",
 	mountedPortalIds: [],
-	main: We(),
-	submenu: We(),
+	main: qe(),
+	submenu: qe(),
 	tags: {
 		open: !1,
 		x: 0,
@@ -356,53 +356,53 @@ var Z = he({
 		assets: null,
 		onChanged: null
 	}
-}), Ge = 1;
-function Ke(e) {
+}), Je = 1;
+function Ye(e) {
 	e && (e.open = !1, e.x = 0, e.y = 0, e.items = [], e.title = "");
 }
-function qe(e = "") {
+function Xe(e = "") {
 	try {
 		window.dispatchEvent(new CustomEvent("mjr-close-all-menus", { detail: { source: String(e || "") } }));
 	} catch (e) {
 		console.debug?.(e);
 	}
 }
-function Je() {
-	let e = `mjr-grid-context-menu-portal-${Ge++}`;
+function Ze() {
+	let e = `mjr-grid-context-menu-portal-${Je++}`;
 	return Z.mountedPortalIds.push(e), Z.portalOwnerId ||= e, e;
 }
-function Ye(e) {
+function Qe(e) {
 	let t = Z.mountedPortalIds.filter((t) => t !== e);
 	Z.mountedPortalIds.splice(0, Z.mountedPortalIds.length, ...t), Z.portalOwnerId === e && (Z.portalOwnerId = Z.mountedPortalIds[0] || "");
 }
-function Xe(e) {
+function $e(e) {
 	return String(Z.portalOwnerId || "") === String(e || "");
 }
-function Ze({ x: e = 0, y: t = 0, items: n = [], title: r = "" } = {}) {
-	qe("grid"), nt(), et(), Z.main.open = !0, Z.main.x = Number(e) || 0, Z.main.y = Number(t) || 0, Z.main.items = Array.isArray(n) ? n.filter(Boolean) : [], Z.main.title = String(r || "");
+function et({ x: e = 0, y: t = 0, items: n = [], title: r = "" } = {}) {
+	Xe("grid"), at(), rt(), Z.main.open = !0, Z.main.x = Number(e) || 0, Z.main.y = Number(t) || 0, Z.main.items = Array.isArray(n) ? n.filter(Boolean) : [], Z.main.title = String(r || "");
 }
-function Qe() {
-	Ke(Z.main), et();
+function tt() {
+	Ye(Z.main), rt();
 }
-function $e({ x: e = 0, y: t = 0, items: n = [], title: r = "" } = {}) {
+function nt({ x: e = 0, y: t = 0, items: n = [], title: r = "" } = {}) {
 	Z.submenu.open = !0, Z.submenu.x = Number(e) || 0, Z.submenu.y = Number(t) || 0, Z.submenu.items = Array.isArray(n) ? n.filter(Boolean) : [], Z.submenu.title = String(r || "");
 }
-function et() {
-	Ke(Z.submenu);
+function rt() {
+	Ye(Z.submenu);
 }
-function tt({ x: e = 0, y: t = 0, asset: n = null, assets: r = null, onChanged: i = null } = {}) {
-	Qe();
+function it({ x: e = 0, y: t = 0, asset: n = null, assets: r = null, onChanged: i = null } = {}) {
+	tt();
 	let a = Array.isArray(r) && r.length > 1 ? r : null;
 	Z.tags.open = !!(n || a), Z.tags.x = Number(e) || 0, Z.tags.y = Number(t) || 0, Z.tags.asset = a ? a[0] || null : n || null, Z.tags.assets = a, Z.tags.onChanged = typeof i == "function" ? i : null;
 }
-function nt() {
+function at() {
 	Z.tags.open = !1, Z.tags.x = 0, Z.tags.y = 0, Z.tags.asset = null, Z.tags.assets = null, Z.tags.onChanged = null;
 }
-function rt() {
-	Qe(), nt();
+function ot() {
+	tt(), at();
 }
 // ui/features/dnd/utils/constants.ts
-var it = "application/x-mjr-asset", at = "application/x-mjr-assets", ot = "application/x-comfy-asset-info", st = /* @__PURE__ */ new Set([
+var st = "application/x-mjr-asset", ct = "application/x-mjr-assets", lt = "application/x-comfy-asset-info", ut = /* @__PURE__ */ new Set([
 	".png",
 	".jpg",
 	".jpeg",
@@ -413,14 +413,14 @@ var it = "application/x-mjr-asset", at = "application/x-mjr-assets", ot = "appli
 	".tiff",
 	".avif",
 	".jxl"
-]), ct = /* @__PURE__ */ new Set([
+]), dt = /* @__PURE__ */ new Set([
 	".mp4",
 	".mov",
 	".mkv",
 	".webm",
 	".avi",
 	".m4v"
-]), lt = /* @__PURE__ */ new Set([
+]), ft = /* @__PURE__ */ new Set([
 	".wav",
 	".mp3",
 	".flac",
@@ -428,7 +428,7 @@ var it = "application/x-mjr-asset", at = "application/x-mjr-assets", ot = "appli
 	".m4a",
 	".aac",
 	".opus"
-]), ut = /* @__PURE__ */ new Set([
+]), Q = /* @__PURE__ */ new Set([
 	".obj",
 	".fbx",
 	".glb",
@@ -438,23 +438,23 @@ var it = "application/x-mjr-asset", at = "application/x-mjr-assets", ot = "appli
 	".splat",
 	".ksplat",
 	".spz"
-]), dt = (e) => {
-	if (!e) return !1;
-	let t = e.lastIndexOf(".");
-	return t !== -1 && st.has(e.slice(t).toLowerCase());
-}, ft = (e) => e ? String(e.kind || "").toLowerCase() === "image" || dt(e.filename) : !1, Q = (e) => {
-	if (!e) return !1;
-	let t = e.lastIndexOf(".");
-	return t !== -1 && ct.has(e.slice(t).toLowerCase());
-}, pt = (e) => e ? String(e.kind || "").toLowerCase() === "video" || Q(e.filename) : !1, mt = (e) => {
-	if (!e) return !1;
-	let t = e.lastIndexOf(".");
-	return t !== -1 && lt.has(e.slice(t).toLowerCase());
-}, ht = (e) => e ? String(e.kind || "").toLowerCase() === "audio" || mt(e.filename) : !1, gt = (e) => {
+]), pt = (e) => {
 	if (!e) return !1;
 	let t = e.lastIndexOf(".");
 	return t !== -1 && ut.has(e.slice(t).toLowerCase());
-}, _t = (e) => e ? String(e.kind || "").toLowerCase() === "model3d" || gt(e.filename) : !1, vt = (e) => ft(e) || pt(e) || ht(e) || _t(e) || String(e?.kind || "").toLowerCase() === "workflow", yt = {
+}, mt = (e) => e ? String(e.kind || "").toLowerCase() === "image" || pt(e.filename) : !1, ht = (e) => {
+	if (!e) return !1;
+	let t = e.lastIndexOf(".");
+	return t !== -1 && dt.has(e.slice(t).toLowerCase());
+}, gt = (e) => e ? String(e.kind || "").toLowerCase() === "video" || ht(e.filename) : !1, _t = (e) => {
+	if (!e) return !1;
+	let t = e.lastIndexOf(".");
+	return t !== -1 && ft.has(e.slice(t).toLowerCase());
+}, vt = (e) => e ? String(e.kind || "").toLowerCase() === "audio" || _t(e.filename) : !1, yt = (e) => {
+	if (!e) return !1;
+	let t = e.lastIndexOf(".");
+	return t !== -1 && Q.has(e.slice(t).toLowerCase());
+}, bt = (e) => e ? String(e.kind || "").toLowerCase() === "model3d" || yt(e.filename) : !1, xt = (e) => mt(e) || gt(e) || vt(e) || bt(e) || String(e?.kind || "").toLowerCase() === "workflow", St = {
 	mp4: "video/mp4",
 	mov: "video/quicktime",
 	webm: "video/webm",
@@ -464,50 +464,50 @@ var it = "application/x-mjr-asset", at = "application/x-mjr-assets", ot = "appli
 	obj: "model/obj",
 	stl: "model/stl",
 	ply: "application/ply"
-}, bt = (e) => yt[String(e || "").split(".").pop()?.toLowerCase()] ?? "application/octet-stream", xt = (e, t) => {
+}, Ct = (e) => St[String(e || "").split(".").pop()?.toLowerCase()] ?? "application/octet-stream", wt = (e, t) => {
 	if (typeof e != "string") return !1;
 	let n = e.trim().toLowerCase();
 	if (!n) return !1;
 	let r = (n.split(/[?#]/)[0].split(".").pop() || "").toLowerCase();
-	return r ? t && r === String(t).toLowerCase() ? !0 : ct.has(`.${r}`) : !1;
-}, St = (e, t, n) => {
+	return r ? t && r === String(t).toLowerCase() ? !0 : dt.has(`.${r}`) : !1;
+}, Tt = (e, t, n) => {
 	if (!e || e.type !== "combo" || !e.options) return !1;
 	let r = Array.isArray(e.options.values) && e.options.values || e.options.values && Array.isArray(e.options.values.values) && e.options.values.values || null;
 	return Array.isArray(r) ? r.some((e) => n(typeof e == "string" ? e : e?.content ?? e?.value ?? e?.text, t)) : !1;
-}, Ct = (e, t) => St(e, t, xt), wt = (e, t) => {
-	if (typeof e != "string") return !1;
-	let n = e.trim().toLowerCase();
-	if (!n) return !1;
-	let r = (n.split(/[?#]/)[0].split(".").pop() || "").toLowerCase();
-	return r ? t && r === String(t).toLowerCase() ? !0 : st.has(`.${r}`) : !1;
-}, Tt = (e, t) => St(e, t, wt), Et = (e, t) => {
-	if (typeof e != "string") return !1;
-	let n = e.trim().toLowerCase();
-	if (!n) return !1;
-	let r = (n.split(/[?#]/)[0].split(".").pop() || "").toLowerCase();
-	return r ? t && r === String(t).toLowerCase() ? !0 : lt.has(`.${r}`) : !1;
-}, Dt = (e, t) => St(e, t, Et), Ot = (e, t) => {
+}, Et = (e, t) => Tt(e, t, wt), Dt = (e, t) => {
 	if (typeof e != "string") return !1;
 	let n = e.trim().toLowerCase();
 	if (!n) return !1;
 	let r = (n.split(/[?#]/)[0].split(".").pop() || "").toLowerCase();
 	return r ? t && r === String(t).toLowerCase() ? !0 : ut.has(`.${r}`) : !1;
-}, kt = (e, t) => St(e, t, Ot), At = /* @__PURE__ */ new WeakMap(), jt = (e) => {
+}, Ot = (e, t) => Tt(e, t, Dt), kt = (e, t) => {
+	if (typeof e != "string") return !1;
+	let n = e.trim().toLowerCase();
+	if (!n) return !1;
+	let r = (n.split(/[?#]/)[0].split(".").pop() || "").toLowerCase();
+	return r ? t && r === String(t).toLowerCase() ? !0 : ft.has(`.${r}`) : !1;
+}, At = (e, t) => Tt(e, t, kt), jt = (e, t) => {
+	if (typeof e != "string") return !1;
+	let n = e.trim().toLowerCase();
+	if (!n) return !1;
+	let r = (n.split(/[?#]/)[0].split(".").pop() || "").toLowerCase();
+	return r ? t && r === String(t).toLowerCase() ? !0 : Q.has(`.${r}`) : !1;
+}, Mt = (e, t) => Tt(e, t, jt), Nt = /* @__PURE__ */ new WeakMap(), Pt = (e) => {
 	if (!e || typeof e != "object") return {
 		node: null,
 		prev: null
 	};
-	let t = At.get(e);
+	let t = Nt.get(e);
 	return t || (t = {
 		node: null,
 		prev: null
-	}, At.set(e, t)), t;
-}, Mt = (e, t, n) => {
-	let r = e?.canvas?.canvas || document.querySelector("canvas"), i = e?.canvas?.graph, a = e?.canvas?.ds;
+	}, Nt.set(e, t)), t;
+}, Ft = (e, t, n) => {
+	let r = e?.canvas?.canvas || document.querySelector("canvas"), i = e?.canvas?.subgraph ?? e?.canvas?.graph ?? e?.graph ?? null, a = e?.canvas?.ds;
 	if (!r || !i || !a) return null;
 	let o = r.getBoundingClientRect();
 	if (t < o.left || t > o.right || n < o.top || n > o.bottom) return null;
-	let s = Number(a.scale) || 1, c = a.offset || [0, 0], l = Array.isArray(c) ? Number(c[0]) || 0 : Number(c?.x) || 0, u = Array.isArray(c) ? Number(c[1]) || 0 : Number(c?.y) || 0, d = (t - o.left) / s - l, f = (n - o.top) / s - u;
+	let s = Number(a.scale) || 1, c = a.offset || [0, 0], l = Number(c?.[0] ?? c?.x) || 0, u = Number(c?.[1] ?? c?.y) || 0, d = (t - o.left) / s - l, f = (n - o.top) / s - u;
 	if (typeof i.getNodeOnPos == "function") return i.getNodeOnPos(d, f);
 	let p = i._nodes || [];
 	for (let e = p.length - 1; e >= 0; e--) {
@@ -517,14 +517,14 @@ var it = "application/x-mjr-asset", at = "application/x-mjr-assets", ot = "appli
 		if (t.flags && t.flags.collapsed && (r = 30), d >= t.pos[0] && f >= t.pos[1] && d <= t.pos[0] + n && f <= t.pos[1] + r) return t;
 	}
 	return null;
-}, Nt = (e, t, n) => {
-	let r = jt(e);
-	t && r.node !== t && (Pt(e, n), r.node = t, r.prev = {
+}, It = (e, t, n) => {
+	let r = Pt(e);
+	t && r.node !== t && (Lt(e, n), r.node = t, r.prev = {
 		color: t.color,
 		bgcolor: t.bgcolor
 	}, t.bgcolor = "#3355ff", t.color = "#a9c4ff", n(e));
-}, Pt = (e, t) => {
-	let n = jt(e);
+}, Lt = (e, t) => {
+	let n = Pt(e);
 	if (n.node) {
 		try {
 			n.prev && (n.node.color = n.prev.color, n.node.bgcolor = n.prev.bgcolor);
@@ -533,7 +533,7 @@ var it = "application/x-mjr-asset", at = "application/x-mjr-assets", ot = "appli
 		}
 		n.node = null, n.prev = null, t(e);
 	}
-}, Ft = (e, t) => {
+}, Rt = (e, t) => {
 	if (!e || e.type !== "combo" || !e.options) return;
 	let n = e.options.values, r = e.options;
 	if (typeof n != "function") {
@@ -547,7 +547,7 @@ var it = "application/x-mjr-asset", at = "application/x-mjr-assets", ot = "appli
 			value: t
 		}), r.values = n);
 	}
-}, It = /* @__PURE__ */ new Set([
+}, zt = /* @__PURE__ */ new Set([
 	"number",
 	"int",
 	"float",
@@ -556,34 +556,34 @@ var it = "application/x-mjr-asset", at = "application/x-mjr-assets", ot = "appli
 	"checkbox",
 	"button",
 	"hidden"
-]), Lt = [
+]), Bt = [
 	"output",
 	"save",
 	"export",
 	"folder",
 	"dir"
-], Rt = ["file", "path"], zt = [
+], Vt = ["file", "path"], Ht = [
 	"path",
 	"file",
 	"input",
 	"src",
 	"source"
-], Bt = (e, t, n) => {
+], Ut = (e, t, n) => {
 	let r = e?.widgets;
 	if (!Array.isArray(r) || !r.length) return null;
 	let i = String(t || "").toLowerCase().replace(/^\./, ""), a = String(e?.type || "").toLowerCase(), o = n.knownNodeIncludes.some((e) => a.includes(e)), s = [];
 	for (let e of r) {
 		if (!e) continue;
 		let t = String(e?.type || "").toLowerCase(), r = e?.value;
-		if (It.has(t) || typeof r == "number" || typeof r == "boolean") continue;
+		if (zt.has(t) || typeof r == "number" || typeof r == "boolean") continue;
 		let a = t === "text" || t === "string" || t === "combo", c = typeof e?.callback == "function" && typeof r == "string";
 		if (!a && !c) continue;
 		let l = String(e?.name || e?.label || "").toLowerCase().trim(), u = 0;
 		n.exactNames.has(l) && (u += 100), l === "file" && o && t === "combo" && n.comboChecker(e, i) && (u += 100);
-		let d = n.mediaTerms.some((e) => l.includes(e)), f = zt.some((e) => l.includes(e));
-		d && f && (u += 80), Rt.some((e) => l.includes(e)) && (u += 35);
+		let d = n.mediaTerms.some((e) => l.includes(e)), f = Ht.some((e) => l.includes(e));
+		d && f && (u += 80), Vt.some((e) => l.includes(e)) && (u += 35);
 		for (let { terms: e, score: t } of n.extraTerms) e.some((e) => l.includes(e)) && (u += t);
-		Lt.some((e) => l.includes(e)) && (u -= 90), n.exactSingleNames.has(l) && (typeof r == "string" && r.trim() === "" || n.looksLikeFn(r, i) ? u += 25 : u -= 10), o && (u += 15);
+		Bt.some((e) => l.includes(e)) && (u -= 90), n.exactSingleNames.has(l) && (typeof r == "string" && r.trim() === "" || n.looksLikeFn(r, i) ? u += 25 : u -= 10), o && (u += 15);
 		let p = typeof r == "string" && r.trim() === "";
 		p && (u += 3), t === "combo" && n.comboChecker(e, i) && (u += 12), s.push({
 			w: e,
@@ -602,7 +602,7 @@ var it = "application/x-mjr-asset", at = "application/x-mjr-assets", ot = "appli
 		console.debug?.(e);
 	}
 	return c.w;
-}, Vt = {
+}, Wt = {
 	exactNames: /* @__PURE__ */ new Set([
 		"video_path",
 		"input_video",
@@ -645,10 +645,10 @@ var it = "application/x-mjr-asset", at = "application/x-mjr-assets", ot = "appli
 		score: 45
 	}],
 	exactSingleNames: /* @__PURE__ */ new Set(["video"]),
-	looksLikeFn: xt,
-	comboChecker: Ct,
+	looksLikeFn: wt,
+	comboChecker: Et,
 	scoreKey: "__mjrVideoPickScore"
-}, Ht = {
+}, Gt = {
 	exactNames: /* @__PURE__ */ new Set([
 		"image",
 		"image_path",
@@ -703,10 +703,10 @@ var it = "application/x-mjr-asset", at = "application/x-mjr-assets", ot = "appli
 		score: 35
 	}],
 	exactSingleNames: /* @__PURE__ */ new Set(["image", "face"]),
-	looksLikeFn: wt,
-	comboChecker: Tt,
+	looksLikeFn: Dt,
+	comboChecker: Ot,
 	scoreKey: "__mjrImagePickScore"
-}, Ut = {
+}, Kt = {
 	exactNames: /* @__PURE__ */ new Set([
 		"audio_path",
 		"input_audio",
@@ -754,10 +754,10 @@ var it = "application/x-mjr-asset", at = "application/x-mjr-assets", ot = "appli
 		score: 45
 	}],
 	exactSingleNames: /* @__PURE__ */ new Set(["audio", "voice"]),
-	looksLikeFn: Et,
-	comboChecker: Dt,
+	looksLikeFn: kt,
+	comboChecker: At,
 	scoreKey: "__mjrAudioPickScore"
-}, Wt = {
+}, qt = {
 	exactNames: /* @__PURE__ */ new Set([
 		"model_path",
 		"input_model",
@@ -816,17 +816,17 @@ var it = "application/x-mjr-asset", at = "application/x-mjr-assets", ot = "appli
 		"mesh",
 		"geometry"
 	]),
-	looksLikeFn: Ot,
-	comboChecker: kt,
+	looksLikeFn: jt,
+	comboChecker: Mt,
 	scoreKey: "__mjrModel3DPickScore"
-}, Gt = (e, t, n) => {
+}, Jt = (e, t, n) => {
 	let r = String(t?.kind || "").toLowerCase();
-	return Bt(e, n, r === "model3d" ? Wt : r === "audio" ? Ut : r === "image" ? Ht : Vt);
-}, Kt = (e, t, n, r) => {
+	return Ut(e, n, r === "model3d" ? qt : r === "audio" ? Kt : r === "image" ? Gt : Wt);
+}, Yt = (e, t, n, r) => {
 	if (!t || !t.inputs || !t.inputs.length) return null;
 	let i = e?.canvas?.canvas || document.querySelector("canvas"), a = e?.canvas?.ds;
 	if (!i || !a) return null;
-	let o = i.getBoundingClientRect(), s = Number(a.scale) || 1, c = a.offset || [0, 0], l = Array.isArray(c) ? Number(c[0]) || 0 : Number(c?.x) || 0, u = Array.isArray(c) ? Number(c[1]) || 0 : Number(c?.y) || 0, d = (n - o.left) / s - l, f = (r - o.top) / s - u, p = t.pos[0], m = t.pos[1], h = t.constructor.title_height || 30;
+	let o = i.getBoundingClientRect(), s = Number(a.scale) || 1, c = a.offset || [0, 0], l = Number(c?.[0] ?? c?.x) || 0, u = Number(c?.[1] ?? c?.y) || 0, d = (n - o.left) / s - l, f = (r - o.top) / s - u, p = t.pos[0], m = t.pos[1], h = t.constructor.title_height || 30;
 	for (let e = 0; e < t.inputs.length; e++) {
 		let n = t.inputs[e], r = m + h + e * 20 + 10, i = d - p, a = f - r;
 		if (Math.abs(i) <= 18 && Math.abs(a) <= 12) return {
@@ -835,15 +835,15 @@ var it = "application/x-mjr-asset", at = "application/x-mjr-assets", ot = "appli
 		};
 	}
 	return null;
-}, qt = (e) => {
+}, Xt = (e) => {
 	let t = e?.canvas?.canvas || document.querySelector("canvas");
 	return t ? t.getBoundingClientRect() : null;
-}, Jt = (e, t) => {
-	let n = qt(e);
+}, Zt = (e, t) => {
+	let n = Xt(e);
 	if (!n) return !1;
 	let r = t.clientX, i = t.clientY;
 	return r >= n.left && r <= n.right && i >= n.top && i <= n.bottom;
-}, Yt = (e) => {
+}, Qt = (e) => {
 	try {
 		e?.graph?.setDirtyCanvas?.(!0, !0);
 	} catch (e) {
@@ -854,21 +854,21 @@ var it = "application/x-mjr-asset", at = "application/x-mjr-assets", ot = "appli
 	} catch (e) {
 		console.debug?.(e);
 	}
-}, Xt = (e) => {
+}, $t = (e) => {
 	let t = String(e?.filename || ""), n = t.lastIndexOf(".");
 	return n >= 0 ? t.slice(n).toLowerCase() : "";
-}, Zt = (e) => {
-	let t = String(e?.kind || "").toLowerCase(), n = Xt(e);
-	return t === "image" || st.has(n) ? ["LoadImage"] : t === "video" || ct.has(n) ? [
+}, en = (e) => {
+	let t = String(e?.kind || "").toLowerCase(), n = $t(e);
+	return t === "image" || ut.has(n) ? ["LoadImage"] : t === "video" || dt.has(n) ? [
 		"LoadVideo",
 		"VHS_LoadVideo",
 		"VideoLoader"
-	] : t === "audio" || lt.has(n) ? [
+	] : t === "audio" || ft.has(n) ? [
 		"LoadAudio",
 		"VHS_LoadAudioUpload",
 		"VHS_LoadAudio",
 		"AudioLoader"
-	] : t === "model3d" || ut.has(n) ? [
+	] : t === "model3d" || Q.has(n) ? [
 		"Load3D",
 		"LoadModel",
 		"LoadMesh",
@@ -877,9 +877,9 @@ var it = "application/x-mjr-asset", at = "application/x-mjr-assets", ot = "appli
 		"LoadSTL",
 		"LoadPLY"
 	] : [];
-}, Qt = (e, t) => {
+}, tn = (e, t) => {
 	if (e) {
-		e.type === "combo" && Ft(e, t), e.value = t;
+		e.type === "combo" && Rt(e, t), e.value = t;
 		try {
 			e.callback?.(e.value);
 		} catch (e) {
@@ -891,41 +891,41 @@ var it = "application/x-mjr-asset", at = "application/x-mjr-assets", ot = "appli
 			console.debug?.(e);
 		}
 	}
-}, $t = (e) => {
+}, nn = (e) => {
 	let t = e?.canvas?.canvas || document.querySelector("canvas"), n = t?.getBoundingClientRect?.(), r = n ? Number(n.width || n.right - n.left) : 0, i = n ? Number(n.height || n.bottom - n.top) : 0, a = Number(r || t?.width || 800), o = Number(i || t?.height || 600);
 	if (!n) return [Math.max(0, a / 2), Math.max(0, o / 2)];
 	let s = n && Number(n.left) || 0, c = n && Number(n.top) || 0;
-	return en(e, s + Math.max(0, a / 2), c + Math.max(0, o / 2));
-}, en = (e, t, n) => {
-	let r = (e?.canvas?.canvas || document.querySelector("canvas"))?.getBoundingClientRect?.(), i = e?.canvas?.ds || {}, a = Number(i.scale) || 1, o = i.offset || [0, 0], s = Array.isArray(o) ? Number(o[0]) || 0 : Number(o?.x) || 0, c = Array.isArray(o) ? Number(o[1]) || 0 : Number(o?.y) || 0;
-	return !r || !Number.isFinite(Number(t)) || !Number.isFinite(Number(n)) ? $t(e) : [(Number(t) - r.left) / a - s, (Number(n) - r.top) / a - c];
-}, tn = (e, t = null) => {
-	if (Number.isFinite(Number(t?.clientX)) && Number.isFinite(Number(t?.clientY))) return en(e, t.clientX, t.clientY);
+	return rn(e, s + Math.max(0, a / 2), c + Math.max(0, o / 2));
+}, rn = (e, t, n) => {
+	let r = (e?.canvas?.canvas || document.querySelector("canvas"))?.getBoundingClientRect?.(), i = e?.canvas?.ds || {}, a = Number(i.scale) || 1, o = i.offset || [0, 0], s = Number(o?.[0] ?? o?.x) || 0, c = Number(o?.[1] ?? o?.y) || 0;
+	return !r || !Number.isFinite(Number(t)) || !Number.isFinite(Number(n)) ? nn(e) : [(Number(t) - r.left) / a - s, (Number(n) - r.top) / a - c];
+}, an = (e, t = null) => {
+	if (Number.isFinite(Number(t?.clientX)) && Number.isFinite(Number(t?.clientY))) return rn(e, t.clientX, t.clientY);
 	try {
 		let n = e?.canvas?.convertEventToCanvasOffset?.(t);
 		if (Array.isArray(n)) return [Number(n[0]) || 0, Number(n[1]) || 0];
 	} catch (e) {
 		console.debug?.(e);
 	}
-	return en(e, t?.clientX, t?.clientY);
-}, nn = ({ app: e, payload: t, relativePath: n, event: r = null, droppedExt: i = "", position: a = null }) => {
-	let o = e?.graph ?? e?.canvas?.graph ?? null;
-	if (!o || typeof o.add != "function") return !1;
-	let s = null;
-	for (let n of Zt(t)) try {
-		if (s = p(n, e), s) break;
+	return rn(e, t?.clientX, t?.clientY);
+}, on = ({ app: e, payload: t, relativePath: n, event: i = null, droppedExt: a = "", position: o = null }) => {
+	let s = e?.canvas?.subgraph ?? e?.canvas?.graph ?? e?.graph ?? null;
+	if (!s || typeof s.add != "function") return !1;
+	let c = null;
+	for (let n of en(t)) try {
+		if (c = r(n, e), c) break;
 	} catch (e) {
 		console.debug?.(e);
 	}
-	if (!s) return !1;
-	s.pos = Array.isArray(a) ? [Number(a[0]) || 0, Number(a[1]) || 0] : tn(e, r), o.add(s);
-	let c = Gt(s, t, i);
-	return c && Qt(c, n), Yt(e), !0;
-}, rn = ({ app: e, items: t = [], event: n = null, gap: r = 90 }) => {
+	if (!c) return !1;
+	c.pos = Array.isArray(o) ? [Number(o[0]) || 0, Number(o[1]) || 0] : an(e, i), s.add(c);
+	let l = Jt(c, t, a);
+	return l && tn(l, n), Qt(e), !0;
+}, sn = ({ app: e, items: t = [], event: n = null, gap: r = 90 }) => {
 	let i = Array.isArray(t) ? t.filter(Boolean) : [];
 	if (!i.length) return 0;
-	let a = tn(e, n), o = 0;
-	for (let t of i) nn({
+	let a = an(e, n), o = 0;
+	for (let t of i) on({
 		app: e,
 		payload: t.payload,
 		relativePath: t.relativePath,
@@ -934,40 +934,40 @@ var it = "application/x-mjr-asset", at = "application/x-mjr-assets", ot = "appli
 		position: [a[0] + o * Number(r || 90), a[1]]
 	}) && (o += 1);
 	return o;
-}, an = Qt, on = ({ app: e, payload: t, relativePath: n, targetNode: r, inputSlotIndex: i, event: a = null }) => {
-	let o = e?.graph ?? e?.canvas?.graph ?? null;
-	if (!o || typeof o.add != "function" || !r) return !1;
-	let s = null;
-	for (let n of Zt(t)) try {
-		if (s = p(n, e), s) break;
+}, cn = tn, ln = ({ app: e, payload: t, relativePath: n, targetNode: i, inputSlotIndex: a, event: o = null }) => {
+	let s = e?.canvas?.subgraph ?? e?.canvas?.graph ?? e?.graph ?? null;
+	if (!s || typeof s.add != "function" || !i) return !1;
+	let c = null;
+	for (let n of en(t)) try {
+		if (c = r(n, e), c) break;
 	} catch (e) {
 		console.debug?.(e);
 	}
-	if (!s) return !1;
-	let c = Number(r.pos[0]) || 0, l = Number(r.pos[1]) || 0, u = Array.isArray(s.size) && Number(s.size[0]) || 220;
-	s.pos = [c - u - 60, l + Number(i) * 20], o.add(s);
-	let d = Xt(t), f = Gt(s, t, d);
-	f && Qt(f, n);
+	if (!c) return !1;
+	let l = Number(i.pos[0]) || 0, u = Number(i.pos[1]) || 0, d = Array.isArray(c.size) && Number(c.size[0]) || 220;
+	c.pos = [l - d - 60, u + Number(a) * 20], s.add(c);
+	let f = $t(t), p = Jt(c, t, f);
+	p && tn(p, n);
 	try {
-		s.connect(0, r, i);
+		c.connect(0, i, a);
 	} catch (e) {
 		console.debug?.(e);
 	}
-	return Yt(e), !0;
-}, sn = async ({ post: e, endpoint: t, payload: n, index: r = !0, purpose: i = null }) => {
-	let a = {
-		index: !!r,
+	return Qt(e), !0;
+}, un = async ({ post: e, endpoint: n, payload: r, index: i = !0, purpose: a = null }) => {
+	let o = {
+		index: !!i,
 		files: [{
-			filename: n.filename,
-			subfolder: n.subfolder || "",
+			filename: r.filename,
+			subfolder: r.subfolder || "",
 			dest_subfolder: "",
-			type: n.type || "output",
-			root_id: m(n) || void 0
+			type: r.type || "output",
+			root_id: t(r) || void 0
 		}]
 	};
-	return i && (a.purpose = i), e(t, a);
-}, cn = async ({ post: e, endpoint: t, payload: n, index: r = !0, purpose: i = null }) => {
-	let a = await sn({
+	return a && (o.purpose = a), e(n, o);
+}, dn = async ({ post: e, endpoint: t, payload: n, index: r = !0, purpose: i = null }) => {
+	let a = await un({
 		post: e,
 		endpoint: t,
 		payload: n,
@@ -982,13 +982,13 @@ var it = "application/x-mjr-asset", at = "application/x-mjr-assets", ot = "appli
 		name: o?.name || null,
 		subfolder: o?.subfolder || ""
 	} : null;
-}, ln = async ({ post: e, endpoint: t, payload: n, index: r = !0, purpose: i = null }) => (await cn({
+}, fn = async ({ post: e, endpoint: t, payload: n, index: r = !0, purpose: i = null }) => (await dn({
 	post: e,
 	endpoint: t,
 	payload: n,
 	index: r,
 	purpose: i
-}))?.relativePath || null, $ = he({
+}))?.relativePath || null, $ = ve({
 	open: !1,
 	mode: "workflow",
 	title: "",
@@ -997,17 +997,17 @@ var it = "application/x-mjr-asset", at = "application/x-mjr-assets", ot = "appli
 	items: [],
 	resolve: null
 });
-function un({ title: e = "Select workflow", sourceAsset: t = null } = {}) {
-	return fn(null), $.open = !0, $.mode = "workflow", $.title = String(e || "Select workflow"), $.sourceAsset = t || null, $.workflow = null, $.items = [], new Promise((e) => {
+function pn({ title: e = "Select workflow", sourceAsset: t = null } = {}) {
+	return hn(null), $.open = !0, $.mode = "workflow", $.title = String(e || "Select workflow"), $.sourceAsset = t || null, $.workflow = null, $.items = [], new Promise((e) => {
 		$.resolve = e;
 	});
 }
-function dn({ title: e = "Select asset", workflow: t = null, items: n = [] } = {}) {
-	return fn(null), $.open = !0, $.mode = "asset", $.title = String(e || "Select asset"), $.sourceAsset = null, $.workflow = t || null, $.items = Array.isArray(n) ? n.filter(Boolean) : [], new Promise((e) => {
+function mn({ title: e = "Select asset", workflow: t = null, items: n = [] } = {}) {
+	return hn(null), $.open = !0, $.mode = "asset", $.title = String(e || "Select asset"), $.sourceAsset = null, $.workflow = t || null, $.items = Array.isArray(n) ? n.filter(Boolean) : [], new Promise((e) => {
 		$.resolve = e;
 	});
 }
-function fn(e = null) {
+function hn(e = null) {
 	let t = $.resolve;
 	if ($.open = !1, $.mode = "workflow", $.title = "", $.sourceAsset = null, $.workflow = null, $.items = [], $.resolve = null, typeof t == "function") try {
 		t(e || null);
@@ -1015,26 +1015,244 @@ function fn(e = null) {
 		console.debug?.(e);
 	}
 }
+// ui/features/grid/MediaBlobCache.ts
+var gn = "__MJR_MEDIA_BLOB_CACHE__", _n = 384, vn = 3e5, yn = 3e4, bn = 15e3, xn = 6, Sn = 192, Cn = 3;
+function wn() {
+	let e = /* @__PURE__ */ new Map(), t = null, n = 0, r = [];
+	function i() {
+		try {
+			let e = typeof navigator < "u" ? navigator : null, t = Number(e?.deviceMemory || 0) || 0;
+			if (t > 0 && t <= 4 || e?.connection?.saveData === !0) return !0;
+		} catch (e) {
+			console.debug?.(e);
+		}
+		return !1;
+	}
+	function a() {
+		return i() ? Sn : _n;
+	}
+	function o() {
+		return i() ? Cn : xn;
+	}
+	async function s(e) {
+		n >= o() && await new Promise((e) => r.push(e)), n += 1;
+		try {
+			return await e();
+		} finally {
+			n = Math.max(0, n - 1);
+			let e = r.shift();
+			e && e();
+		}
+	}
+	function c() {
+		t ||= setInterval(l, bn);
+	}
+	function l() {
+		try {
+			let t = Date.now();
+			for (let [n, r] of e) r.refcount <= 0 && t >= r.expiresAt && (u(r), e.delete(n));
+		} catch (e) {
+			console.debug?.(e);
+		}
+	}
+	function u(e) {
+		try {
+			e?.blobUrl?.startsWith("blob:") && URL.revokeObjectURL(e.blobUrl);
+		} catch (e) {
+			console.debug?.(e);
+		}
+	}
+	function d() {
+		let t = null, n = Infinity;
+		for (let [r, i] of e) i.refcount > 0 || i.expiresAt < n && (n = i.expiresAt, t = r);
+		t && (u(e.get(t)), e.delete(t));
+	}
+	function f(e, t = vn) {
+		e.expiresAt = Date.now() + t;
+	}
+	function p() {
+		for (; e.size > a();) {
+			let t = e.size;
+			if (d(), e.size === t) break;
+		}
+	}
+	let h = "";
+	function g(e) {
+		h !== m() && (S(), h = m());
+		try {
+			return String(e || "").trim();
+		} catch {
+			return "";
+		}
+	}
+	function _(t) {
+		try {
+			let n = g(t);
+			if (!n) return;
+			let r = e.get(n);
+			r ? (r.hasError = !0, f(r)) : (e.size >= a() && d(), e.set(n, {
+				blobUrl: null,
+				refcount: 0,
+				expiresAt: Date.now() + yn,
+				hasError: !0
+			}), p(), c());
+		} catch (e) {
+			console.debug?.(e);
+		}
+	}
+	function v(t) {
+		try {
+			let n = g(t);
+			return n ? !!e.get(n)?.hasError : !1;
+		} catch (e) {
+			return console.debug?.(e), !1;
+		}
+	}
+	async function b(t, n = {}) {
+		try {
+			let r = g(t);
+			if (!r) return null;
+			let i = h, o = n?.signal || null;
+			if (o?.aborted) return null;
+			let l = e.get(r);
+			if (l?.hasError) return null;
+			if (l?.blobUrl) return l.refcount += 1, f(l), l.blobUrl;
+			let u = await s(async () => {
+				if (o?.aborted || m() !== i) return null;
+				let e = await y(t, {
+					credentials: "same-origin",
+					...o ? { signal: o } : {}
+				});
+				return o?.aborted || m() !== i ? null : e.ok ? e.blob() : (_(t), null);
+			});
+			if (!u || o?.aborted || m() !== i) return null;
+			let v = e.get(r);
+			if (v?.blobUrl) return v.refcount += 1, v.blobUrl;
+			let b = URL.createObjectURL(u);
+			return e.size >= a() && d(), e.set(r, {
+				blobUrl: b,
+				refcount: 1,
+				expiresAt: Date.now() + vn,
+				hasError: !1
+			}), p(), c(), b;
+		} catch (e) {
+			return String(e?.name || "") === "AbortError" || (console.debug?.(e), _(t)), null;
+		}
+	}
+	function x(t) {
+		try {
+			let n = g(t);
+			if (!n) return;
+			let r = e.get(n);
+			r && (r.refcount = Math.max(0, r.refcount - 1), r.refcount <= 0 && f(r, yn)), l(), p();
+		} catch (e) {
+			console.debug?.(e);
+		}
+	}
+	function S() {
+		try {
+			t &&= (clearInterval(t), null);
+			for (let t of e.values()) u(t);
+			e.clear();
+		} catch (e) {
+			console.debug?.(e);
+		}
+	}
+	try {
+		window.addEventListener("beforeunload", S, { once: !0 });
+	} catch (e) {
+		console.debug?.(e);
+	}
+	function C(t) {
+		let n = e.get(g(t));
+		return !!n?.blobUrl && !n.hasError;
+	}
+	return {
+		markError: _,
+		hasError: v,
+		hasBlob: C,
+		acquireUrl: b,
+		releaseUrl: x,
+		dispose: S
+	};
+}
+function Tn() {
+	try {
+		if (window[gn]) return window[gn];
+	} catch (e) {
+		console.debug?.(e);
+	}
+	try {
+		window[gn]?.dispose?.();
+	} catch (e) {
+		console.debug?.(e);
+	}
+	let e = wn();
+	try {
+		window[gn] = e;
+	} catch (e) {
+		console.debug?.(e);
+	}
+	return e;
+}
+var En = Tn();
+// ui/vue/composables/useProfileMedia.ts
+function Dn(e, t) {
+	if (!e || !e.startsWith("/mjr/am/")) return t(e), () => {};
+	let n = m();
+	if (!n && !e.startsWith("/mjr/am/thumbnail?")) return t(_()?.apiURL?.(e) || e), () => {};
+	let r = new AbortController(), i = !1;
+	return t(""), En.acquireUrl(e, { signal: r.signal }).then((a) => {
+		a && n === m() && (r.signal.aborted ? En.releaseUrl(e) : (i = !0, t(a)));
+	}), () => {
+		r.abort(), i && n === m() && En.releaseUrl(e);
+	};
+}
+function On(e) {
+	let t = Y("");
+	return U(e, (e, n, r) => {
+		r(Dn(e, (e) => {
+			t.value = e;
+		}));
+	}, { immediate: !0 }), t;
+}
+var kn = /* @__PURE__ */ new WeakMap();
+function An(e, t) {
+	kn.get(e)?.(), kn.set(e, Dn(t, (t) => {
+		t ? e.src = t : e.removeAttribute("src");
+	}));
+}
+var jn = {
+	mounted(e, t) {
+		An(e, t.value);
+	},
+	updated(e, t) {
+		t.oldValue !== t.value && An(e, t.value);
+	},
+	beforeUnmount(e) {
+		kn.get(e)?.(), kn.delete(e);
+	}
+};
 // ui/utils/format.ts
-function pn(e) {
+function Mn(e) {
 	if (!e) return null;
 	let t = Number(e);
 	if (!isNaN(t)) return /* @__PURE__ */ new Date(t * 1e3);
 	let n = new Date(e);
 	return isNaN(n.getTime()) ? null : n;
 }
-function mn(e) {
-	let t = pn(e);
+function Nn(e) {
+	let t = Mn(e);
 	return t ? `${t.getDate().toString().padStart(2, "0")}/${(t.getMonth() + 1).toString().padStart(2, "0")}` : "";
 }
-function hn(e) {
-	let t = pn(e);
+function Pn(e) {
+	let t = Mn(e);
 	return t ? `${t.getHours().toString().padStart(2, "0")}:${t.getMinutes().toString().padStart(2, "0")}` : "";
 }
-function gn(e) {
+function Fn(e) {
 	return e ? e < 60 ? `${Math.round(e)}s` : `${Math.floor(e / 60)}m ${Math.round(e % 60)}s` : "";
 }
-var _n = {
+var In = {
 	version: 1,
 	parser_family_version: "geninfo-catalog-v1",
 	sections: [
@@ -1127,24 +1345,24 @@ var _n = {
 		}
 	]
 };
-function vn() {
+function Ln() {
 	let e = {};
-	for (let t of _n.sections) {
+	for (let t of In.sections) {
 		e[t.key] = t.searchField, e[t.searchField] = t.searchField;
 		for (let n of t.aliases || []) e[String(n).toLowerCase()] = t.searchField;
 	}
 	return e;
 }
-function yn(e) {
+function Rn(e) {
 	let t = String(e || "").trim().toLowerCase();
-	return vn()[t] || "";
+	return Ln()[t] || "";
 }
-function bn(e) {
+function zn(e) {
 	let t = String(e || "").trim().toLowerCase();
-	return t && _n.sections.find((e) => e.key === t) || null;
+	return t && In.sections.find((e) => e.key === t) || null;
 }
 // ui/vue/components/panel/sidebar/SidebarFileInfoSection.vue?vue&type=script&setup=true&lang.ts
-var xn = {
+var Bn = {
 	key: 0,
 	class: "mjr-sidebar-section",
 	style: {
@@ -1153,11 +1371,11 @@ var xn = {
 		"border-radius": "8px",
 		padding: "10px"
 	}
-}, Sn = { style: {
+}, Vn = { style: {
 	display: "flex",
 	"flex-direction": "column",
 	gap: "6px"
-} }, Cn = ["title"], wn = ["title"], Tn = /* @__PURE__ */ B({
+} }, Hn = ["title"], Un = ["title"], Wn = /* @__PURE__ */ pe({
 	__name: "SidebarFileInfoSection",
 	props: { asset: {} },
 	setup(e) {
@@ -1202,7 +1420,7 @@ var xn = {
 			let n = e?.[t] ?? e?.file_info?.[t];
 			return n != null && n !== "" ? n : t === "workflow_id" ? e?.user_metadata?.workflow?.id ?? e?.metadata?.workflow_id ?? "" : "";
 		}
-		let c = H(() => {
+		let c = V(() => {
 			let e = t.asset || {}, c = r(e), l = c?.raw_ffprobe && typeof c.raw_ffprobe == "object" ? c.raw_ffprobe : {}, u = l?.video_stream && typeof l.video_stream == "object" ? l.video_stream : {}, d = l?.format && typeof l.format == "object" ? l.format : {}, f = [];
 			e.width && e.height && f.push({
 				label: "Dimensions",
@@ -1210,16 +1428,16 @@ var xn = {
 				tooltip: "Image/video resolution in pixels"
 			}), e.duration && e.duration > 0 && f.push({
 				label: "Duration",
-				value: gn(e.duration),
+				value: Fn(e.duration),
 				tooltip: "Video duration"
 			});
-			let p = k(e);
+			let p = P(e);
 			p != null && f.push({
 				label: "FPS",
-				value: T(p),
+				value: A(p),
 				tooltip: "Native frame rate"
 			});
-			let m = D(e, p);
+			let m = j(e, p);
 			f.push({
 				label: "Frames",
 				value: m == null ? "N/A" : String(Math.max(0, Math.floor(m))),
@@ -1253,16 +1471,16 @@ var xn = {
 				value: String(i(u.color_space, c.color_space, c.colorspace) || "N/A"),
 				tooltip: "Encoded color space"
 			});
-			let h = He(e.generation_time_ms ?? e.metadata?.generation_time_ms ?? 0);
+			let h = Ge(e.generation_time_ms ?? e.metadata?.generation_time_ms ?? 0);
 			h > 0 && f.push({
 				label: "Generation Time",
 				value: `${(Number(h) / 1e3).toFixed(1)}s`,
 				tooltip: "Time taken to generate this asset (workflow execution time)",
-				valueStyle: `color: ${Be(h)}; font-weight: 600;`
+				valueStyle: `color: ${Ue(h)}; font-weight: 600;`
 			});
 			let g = e.generation_time || e.file_creation_time || e.mtime || e.created_at;
 			if (g) {
-				let e = mn(g), t = hn(g);
+				let e = Nn(g), t = Pn(g);
 				e && f.push({
 					label: "Date",
 					value: e,
@@ -1307,14 +1525,14 @@ var xn = {
 				tooltip: "ComfyUI workflow identifier (from workflow.id in extra_data)"
 			}), f.filter((e) => a(e.value));
 		});
-		return (e, t) => c.value.length ? (U(), q("div", xn, [t[0] ||= I("div", { style: {
+		return (e, t) => c.value.length ? (H(), q("div", Bn, [t[0] ||= I("div", { style: {
 			"font-size": "12px",
 			"font-weight": "700",
 			color: "#607d8b",
 			"margin-bottom": "8px",
 			"text-transform": "uppercase",
 			"letter-spacing": "0.4px"
-		} }, " File Info ", -1), I("div", Sn, [(U(!0), q(F, null, L(c.value, (e) => (U(), q("div", {
+		} }, " File Info ", -1), I("div", Vn, [(H(!0), q(F, null, L(c.value, (e) => (H(), q("div", {
 			key: e.label,
 			style: {
 				display: "flex",
@@ -1329,12 +1547,12 @@ var xn = {
 				opacity: "0.68",
 				"min-width": "92px"
 			}
-		}, G(e.label), 9, Cn), I("div", {
-			style: K(e.valueStyle || "font-size: 12px; text-align: right; word-break: break-word"),
+		}, W(e.label), 9, Hn), I("div", {
+			style: G(e.valueStyle || "font-size: 12px; text-align: right; word-break: break-word"),
 			title: String(e.value || "")
-		}, G(e.value), 13, wn)]))), 128))])])) : z("", !0);
+		}, W(e.value), 13, Un)]))), 128))])])) : z("", !0);
 	}
-}), En = ["title"], Dn = ["src"], On = {
+}), Gn = ["title"], Kn = ["src"], qn = {
 	key: 1,
 	style: {
 		width: "100%",
@@ -1349,14 +1567,14 @@ var xn = {
 		padding: "6px",
 		"text-align": "center"
 	}
-}, kn = { style: {
+}, Jn = { style: {
 	"font-size": "8px",
 	"font-weight": "700",
 	"max-width": "54px",
 	"white-space": "nowrap",
 	overflow: "hidden",
 	"text-overflow": "ellipsis"
-} }, An = ["src"], jn = {
+} }, Yn = ["src"], Xn = {
 	key: 3,
 	style: {
 		position: "absolute",
@@ -1372,7 +1590,7 @@ var xn = {
 		overflow: "hidden",
 		"text-overflow": "ellipsis"
 	}
-}, Mn = {
+}, Zn = {
 	key: 4,
 	title: "Video file",
 	style: {
@@ -1382,59 +1600,59 @@ var xn = {
 		"font-size": "16px",
 		"pointer-events": "none"
 	}
-}, Nn = /* @__PURE__ */ B({
+}, Qn = /* @__PURE__ */ pe({
 	__name: "GenerationInputThumb",
 	props: { inputFile: {} },
 	setup(e) {
-		let n = e, r = Y(0), i = Y(!1), o = null;
+		let t = e, n = Y(0), r = Y(!1), o = null;
+		function s() {
+			return o ||= import("./floatingViewerManager-RmLmFzhH.mjs").then((e) => e.n), o;
+		}
+		function c() {
+			return (Array.isArray(t.inputFile?.previewCandidates) ? t.inputFile.previewCandidates : [])[n.value] || "";
+		}
 		function l() {
-			return o ||= import("./floatingViewerManager-BnuXdkGW.js").then((e) => e.n), o;
+			let e = Array.isArray(t.inputFile?.previewCandidates) ? t.inputFile.previewCandidates : [];
+			n.value < e.length - 1 && (n.value += 1);
 		}
-		function d() {
-			return (Array.isArray(n.inputFile?.previewCandidates) ? n.inputFile.previewCandidates : [])[r.value] || "";
-		}
-		function f() {
-			let e = Array.isArray(n.inputFile?.previewCandidates) ? n.inputFile.previewCandidates : [];
-			r.value < e.length - 1 && (r.value += 1);
-		}
-		async function p(e) {
+		async function u(e) {
 			e?.stopPropagation?.();
-			let t = String(n.inputFile?.filepath || n.inputFile?.filename || "").trim();
-			if (t) try {
-				await navigator.clipboard.writeText(t), i.value = !0, setTimeout(() => {
-					i.value = !1;
+			let n = String(t.inputFile?.filepath || t.inputFile?.filename || "").trim();
+			if (n) try {
+				await navigator.clipboard.writeText(n), r.value = !0, setTimeout(() => {
+					r.value = !1;
 				}, 350);
 			} catch (e) {
 				console.debug?.(e);
 			}
 		}
-		function m(e) {
-			e?.stopPropagation?.(), b();
+		function d(e) {
+			e?.stopPropagation?.(), y();
 		}
-		function h() {
-			let e = n.inputFile || {}, t = String(e.filepath || "").trim();
+		function p() {
+			let e = t.inputFile || {}, n = String(e.filepath || "").trim();
 			return {
 				filename: e.filename || "",
 				name: e.filename || "",
-				filepath: t,
-				path: t,
+				filepath: n,
+				path: n,
 				subfolder: e.subfolder || "",
 				type: e.type || "input",
 				source: e.type || "input",
-				kind: g(e),
+				kind: m(e),
 				root_id: e.root_id || "",
-				preview_url: d()
+				preview_url: c()
 			};
 		}
-		function g(e = n.inputFile || {}) {
-			let t = String(e.kind || "").trim().toLowerCase();
-			if (t === "image" || t === "video" || t === "audio" || t === "model3d") return t;
+		function m(e = t.inputFile || {}) {
+			let n = String(e.kind || "").trim().toLowerCase();
+			if (n === "image" || n === "video" || n === "audio" || n === "model3d") return n;
 			if (e.isVideo) return "video";
 			if (e.isAudio) return "audio";
 			let r = String(e.filename || "").toLowerCase();
 			return /\.(mp4|mov|webm|mkv|avi|m4v)$/i.test(r) ? "video" : /\.(wav|mp3|flac|ogg|m4a|aac|opus)$/i.test(r) ? "audio" : /\.(glb|gltf|obj|stl|ply|fbx)$/i.test(r) ? "model3d" : "image";
 		}
-		function _(e, t, n, { disabled: r = !1 } = {}) {
+		function g(e, t, n, { disabled: r = !1 } = {}) {
 			return {
 				id: `mjr-generation-source-${String(e).toLowerCase().replace(/[^a-z0-9]+/g, "-")}`,
 				type: "item",
@@ -1446,103 +1664,103 @@ var xn = {
 				action: n
 			};
 		}
-		function v() {
+		function _() {
 			return {
 				id: "mjr-generation-source-separator",
 				type: "separator"
 			};
 		}
-		function y() {
-			return w(d()) || !!n.inputFile?.filename || !!n.inputFile?.filepath;
+		function v() {
+			return k(c()) || !!t.inputFile?.filename || !!t.inputFile?.filepath;
 		}
-		function b() {
-			let e = h();
-			if (ye({
+		function y() {
+			let e = p();
+			if (xe({
 				asset: e,
 				index: 0
 			})) return;
-			let t = d();
-			if (w(t)) try {
+			let t = c();
+			if (k(t)) try {
 				window.open(t, "_blank", "noopener,noreferrer");
 			} catch (e) {
 				console.debug?.(e);
 			}
 		}
-		async function x() {
+		async function b() {
 			try {
-				let { floatingViewerManager: e } = await l();
+				let { floatingViewerManager: e } = await s();
 				await e.openAssets({
-					assets: [h()],
+					assets: [p()],
 					index: 0
 				});
 			} catch (e) {
-				console.debug?.(e), t(c("toast.viewerOpenFailed", "Failed to open viewer."), "error");
+				console.debug?.(e), a(f("toast.viewerOpenFailed", "Failed to open viewer."), "error");
 			}
 		}
-		async function C() {
-			let e = await u(h());
-			e?.ok ? t(c("toast.openedInFolder", "Opened in folder"), "info", 1600) : t(e?.error || c("toast.openFolderFailed", "Failed to open folder."), "error");
+		async function x() {
+			let e = await h(p());
+			e?.ok ? a(f("toast.openedInFolder", "Opened in folder"), "info", 1600) : a(e?.error || f("toast.openFolderFailed", "Failed to open folder."), "error");
 		}
-		async function ee() {
-			let e = h(), n = {
+		async function C() {
+			let e = p(), t = {
 				filename: e.filename,
 				subfolder: e.subfolder,
 				type: e.type || "input",
 				root_id: e.root_id || void 0,
 				kind: e.kind
-			}, r = await cn({
-				post: S,
-				endpoint: s.STAGE_TO_INPUT,
-				payload: n,
+			}, n = await dn({
+				post: T,
+				endpoint: S.STAGE_TO_INPUT,
+				payload: t,
 				index: !1
 			});
-			if (!r?.relativePath || !rn({
-				app: a(),
+			if (!n?.relativePath || !sn({
+				app: i(),
 				items: [{
-					payload: n,
-					relativePath: r.relativePath,
-					droppedExt: String(n.filename || "").split(".").pop() || ""
+					payload: t,
+					relativePath: n.relativePath,
+					droppedExt: String(t.filename || "").split(".").pop() || ""
 				}],
 				event: null
 			})) {
-				t(c("toast.loadAssetFailed", "Failed to load asset."), "error");
+				a(f("toast.loadAssetFailed", "Failed to load asset."), "error");
 				return;
 			}
-			let i = e.kind ? e.kind.charAt(0).toUpperCase() + e.kind.slice(1) : "Asset";
-			t(c("toast.assetLoadedToCanvas", "{kind} loader added to canvas.", { kind: i }), "success", 1800);
+			let r = e.kind ? e.kind.charAt(0).toUpperCase() + e.kind.slice(1) : "Asset";
+			a(f("toast.assetLoadedToCanvas", "{kind} loader added to canvas.", { kind: r }), "success", 1800);
 		}
-		function te(e) {
+		function w(e) {
 			e?.preventDefault?.(), e?.stopPropagation?.();
-			let t = g(), r = t === "video" ? c("ctx.loadVideo", "Load video") : t === "audio" ? c("ctx.loadAudio", "Load audio") : t === "model3d" ? c("ctx.loadModel3d", "Load 3D model") : c("ctx.loadImage", "Load image");
-			Ze({
+			let n = m(), r = n === "video" ? f("ctx.loadVideo", "Load video") : n === "audio" ? f("ctx.loadAudio", "Load audio") : n === "model3d" ? f("ctx.loadModel3d", "Load 3D model") : f("ctx.loadImage", "Load image");
+			et({
 				x: e?.clientX || 0,
 				y: e?.clientY || 0,
 				items: [
-					_(c("ctx.openInViewer", "Open in viewer"), "pi pi-eye", b, { disabled: !y() }),
-					_(c("ctx.openInFloatingViewer", "Open in Floating Viewer"), "pi pi-window-maximize", x, { disabled: !y() }),
-					_(c("ctx.openInFolder", "Open in folder"), "pi pi-folder-open", C, { disabled: !n.inputFile?.filepath }),
-					v(),
-					_(r, "pi pi-plus-circle", ee, { disabled: !n.inputFile?.filename }),
-					_(c("ctx.copyPath", "Copy path"), "pi pi-copy", p, { disabled: !(n.inputFile?.filepath || n.inputFile?.filename) })
+					g(f("ctx.openInViewer", "Open in viewer"), "pi pi-eye", y, { disabled: !v() }),
+					g(f("ctx.openInFloatingViewer", "Open in Floating Viewer"), "pi pi-window-maximize", b, { disabled: !v() }),
+					g(f("ctx.openInFolder", "Open in folder"), "pi pi-folder-open", x, { disabled: !t.inputFile?.filepath }),
+					_(),
+					g(r, "pi pi-plus-circle", C, { disabled: !t.inputFile?.filename }),
+					g(f("ctx.copyPath", "Copy path"), "pi pi-copy", u, { disabled: !(t.inputFile?.filepath || t.inputFile?.filename) })
 				]
 			});
 		}
-		function T(e) {
+		function E(e) {
 			e.target?.play?.().catch?.(() => {});
 		}
-		function ne(e) {
+		function D(e) {
 			try {
 				e.target?.pause?.();
 			} catch (e) {
 				console.debug?.(e);
 			}
 		}
-		function E() {
-			return !!n.inputFile?.isAudio;
+		function O() {
+			return !!t.inputFile?.isAudio;
 		}
-		return (t, n) => (U(), q("div", {
+		return (t, n) => (H(), q("div", {
 			title: `${e.inputFile.filename} (click to copy, double-click to open in new tab)`,
-			style: K({
+			style: G({
 				width: "64px",
 				height: "64px",
 				background: "#222",
@@ -1553,15 +1771,15 @@ var xn = {
 				display: "flex",
 				alignItems: "center",
 				justifyContent: "center",
-				outline: i.value ? "2px solid rgba(76, 175, 80, 0.9)" : "",
-				outlineOffset: i.value ? "1px" : ""
+				outline: r.value ? "2px solid rgba(76, 175, 80, 0.9)" : "",
+				outlineOffset: r.value ? "1px" : ""
 			}),
-			onClick: p,
-			onDblclick: m,
-			onContextmenu: te
-		}, [e.inputFile.isVideo ? (U(), q("video", {
+			onClick: u,
+			onDblclick: d,
+			onContextmenu: w
+		}, [e.inputFile.isVideo ? (H(), q("video", {
 			key: 0,
-			src: d(),
+			src: c(),
 			muted: "",
 			loop: "",
 			playsinline: "",
@@ -1571,31 +1789,31 @@ var xn = {
 				height: "100%",
 				"object-fit": "cover"
 			},
-			onError: f,
-			onMouseover: T,
-			onMouseout: ne
-		}, null, 40, Dn)) : E() ? (U(), q("div", On, [n[0] ||= I("div", { style: {
+			onError: l,
+			onMouseover: E,
+			onMouseout: D
+		}, null, 40, Kn)) : O() ? (H(), q("div", qn, [n[0] ||= I("div", { style: {
 			"font-size": "18px",
 			"line-height": "1"
-		} }, "♪", -1), I("div", kn, G(e.inputFile.filename), 1)])) : (U(), q("img", {
+		} }, "♪", -1), I("div", Jn, W(e.inputFile.filename), 1)])) : (H(), q("img", {
 			key: 2,
-			src: d(),
+			src: c(),
 			style: {
 				width: "100%",
 				height: "100%",
 				"object-fit": "cover"
 			},
-			onError: f
-		}, null, 40, An)), e.inputFile.role && e.inputFile.role !== "secondary" ? (U(), q("div", jn, G(e.inputFile.roleLabel), 1)) : e.inputFile.isVideo ? (U(), q("div", Mn, " Play ")) : z("", !0)], 44, En));
+			onError: l
+		}, null, 40, Yn)), e.inputFile.role && e.inputFile.role !== "secondary" ? (H(), q("div", Xn, W(e.inputFile.roleLabel), 1)) : e.inputFile.isVideo ? (H(), q("div", Zn, " Play ")) : z("", !0)], 44, Gn));
 	}
-}), Pn = {
+}), $n = {
 	key: 0,
 	style: {
 		display: "flex",
 		"flex-direction": "column",
 		gap: "12px"
 	}
-}, Fn = {
+}, er = {
 	key: 0,
 	style: {
 		display: "flex",
@@ -1610,159 +1828,54 @@ var xn = {
 		fontSize: "11px",
 		color: "var(--fg-color, #ccc)"
 	}
-}, In = { style: { opacity: "0.85" } }, Ln = { style: {
+}, tr = { style: { opacity: "0.85" } }, nr = { style: {
 	display: "flex",
 	"align-items": "center",
 	gap: "8px",
 	"flex-wrap": "wrap",
 	"justify-content": "flex-end"
-} }, Rn = ["title"], zn = ["title"], Bn = { style: {
+} }, rr = ["title"], ir = ["title"], ar = { style: {
 	display: "flex",
 	"align-items": "center",
 	"justify-content": "space-between",
 	gap: "10px"
-} }, Vn = { style: {
+} }, or = { style: {
 	"font-size": "11px",
 	"font-weight": "700",
 	color: "#00BCD4",
 	"text-transform": "uppercase",
 	"letter-spacing": "0.6px"
-} }, Hn = { style: {
+} }, sr = { style: {
 	"font-size": "11px",
 	color: "var(--fg-color, rgba(255,255,255,0.9))",
 	"font-weight": "600"
-} }, Un = { style: {
+} }, cr = { style: {
 	"font-size": "11px",
 	"font-weight": "600",
 	color: "#FF9800",
 	"text-transform": "uppercase",
 	"letter-spacing": "0.5px",
 	"margin-bottom": "8px"
-} }, Wn = { style: {
+} }, lr = { style: {
 	"font-size": "12px",
 	color: "var(--fg-color, rgba(255,255,255,0.9))",
 	"line-height": "1.5",
 	"white-space": "pre-wrap",
 	"word-break": "break-word"
-} }, Gn = { style: {
+} }, ur = { style: {
 	"font-size": "11px",
 	"font-weight": "600",
 	color: "#9E9E9E",
 	"text-transform": "uppercase",
 	"letter-spacing": "0.5px",
 	"margin-bottom": "8px"
-} }, Kn = { style: {
+} }, dr = { style: {
 	"font-size": "12px",
 	color: "var(--fg-color, rgba(255,255,255,0.9))",
 	"line-height": "1.5",
 	"white-space": "pre-wrap",
 	"word-break": "break-word"
-} }, qn = { style: {
-	display: "flex",
-	"align-items": "center",
-	"justify-content": "space-between",
-	gap: "8px",
-	"margin-bottom": "10px"
-} }, Jn = { style: {
-	"font-size": "11px",
-	"font-weight": "800",
-	color: "#26C6DA",
-	"text-transform": "uppercase",
-	"letter-spacing": "0.5px"
-} }, Yn = {
-	key: 0,
-	style: {
-		display: "grid",
-		"grid-template-columns": "repeat(auto-fit,minmax(92px,1fr))",
-		gap: "8px",
-		"margin-bottom": "10px"
-	}
-}, Xn = { style: {
-	"font-size": "9px",
-	"font-weight": "800",
-	color: "rgba(255,255,255,0.55)",
-	"text-transform": "uppercase",
-	"letter-spacing": "0.4px"
-} }, Zn = { style: {
-	"font-size": "12px",
-	color: "var(--fg-color,#eee)",
-	"font-weight": "650",
-	"word-break": "break-word"
-} }, Qn = {
-	key: 1,
-	style: {
-		border: "1px solid rgba(76,175,80,0.36)",
-		"border-radius": "6px",
-		background: "rgba(76,175,80,0.10)",
-		padding: "10px",
-		"margin-bottom": "10px"
-	}
-}, $n = ["title"], er = {
-	key: 2,
-	style: {
-		display: "flex",
-		"flex-direction": "column",
-		gap: "8px"
-	}
-}, tr = { style: {
-	display: "flex",
-	"align-items": "center",
-	"justify-content": "space-between",
-	gap: "8px",
-	"margin-bottom": "7px"
-} }, nr = { style: {
-	"font-size": "10px",
-	"font-weight": "800",
-	color: "#26C6DA",
-	"text-transform": "uppercase",
-	"letter-spacing": "0.45px"
-} }, rr = { style: {
-	display: "flex",
-	"align-items": "center",
-	gap: "5px",
-	"flex-wrap": "wrap",
-	"justify-content": "flex-end"
-} }, ir = {
-	key: 0,
-	style: {
-		"font-size": "10px",
-		color: "#A7FFEB",
-		background: "rgba(0,150,136,0.16)",
-		border: "1px solid rgba(0,150,136,0.30)",
-		"border-radius": "4px",
-		padding: "2px 6px",
-		"font-weight": "700"
-	}
-}, ar = {
-	key: 1,
-	style: {
-		"font-size": "10px",
-		color: "#FFE082",
-		background: "rgba(255,193,7,0.14)",
-		border: "1px solid rgba(255,193,7,0.30)",
-		"border-radius": "4px",
-		padding: "2px 6px",
-		"font-weight": "700"
-	}
-}, or = { style: {
-	display: "flex",
-	gap: "10px",
-	"align-items": "flex-start",
-	"min-width": "0"
-} }, sr = { style: {
-	"min-width": "0",
-	flex: "1"
-} }, cr = ["title", "onClick"], lr = {
-	key: 1,
-	style: {
-		"font-size": "10px",
-		color: "rgba(255,255,255,0.58)",
-		"margin-top": "7px",
-		display: "flex",
-		gap: "6px",
-		"flex-wrap": "wrap"
-	}
-}, ur = { key: 0 }, dr = { key: 1 }, fr = { style: {
+} }, fr = { style: {
 	display: "flex",
 	"align-items": "center",
 	"justify-content": "space-between",
@@ -1771,14 +1884,14 @@ var xn = {
 } }, pr = { style: {
 	"font-size": "11px",
 	"font-weight": "800",
-	color: "#FFB300",
+	color: "#26C6DA",
 	"text-transform": "uppercase",
 	"letter-spacing": "0.5px"
 } }, mr = {
 	key: 0,
 	style: {
 		display: "grid",
-		"grid-template-columns": "repeat(auto-fit,minmax(100px,1fr))",
+		"grid-template-columns": "repeat(auto-fit,minmax(92px,1fr))",
 		gap: "8px",
 		"margin-bottom": "10px"
 	}
@@ -1796,13 +1909,118 @@ var xn = {
 } }, _r = {
 	key: 1,
 	style: {
+		border: "1px solid rgba(76,175,80,0.36)",
+		"border-radius": "6px",
+		background: "rgba(76,175,80,0.10)",
+		padding: "10px",
+		"margin-bottom": "10px"
+	}
+}, vr = ["title"], yr = {
+	key: 2,
+	style: {
+		display: "flex",
+		"flex-direction": "column",
+		gap: "8px"
+	}
+}, br = { style: {
+	display: "flex",
+	"align-items": "center",
+	"justify-content": "space-between",
+	gap: "8px",
+	"margin-bottom": "7px"
+} }, xr = { style: {
+	"font-size": "10px",
+	"font-weight": "800",
+	color: "#26C6DA",
+	"text-transform": "uppercase",
+	"letter-spacing": "0.45px"
+} }, Sr = { style: {
+	display: "flex",
+	"align-items": "center",
+	gap: "5px",
+	"flex-wrap": "wrap",
+	"justify-content": "flex-end"
+} }, Cr = {
+	key: 0,
+	style: {
+		"font-size": "10px",
+		color: "#A7FFEB",
+		background: "rgba(0,150,136,0.16)",
+		border: "1px solid rgba(0,150,136,0.30)",
+		"border-radius": "4px",
+		padding: "2px 6px",
+		"font-weight": "700"
+	}
+}, wr = {
+	key: 1,
+	style: {
+		"font-size": "10px",
+		color: "#FFE082",
+		background: "rgba(255,193,7,0.14)",
+		border: "1px solid rgba(255,193,7,0.30)",
+		"border-radius": "4px",
+		padding: "2px 6px",
+		"font-weight": "700"
+	}
+}, Tr = { style: {
+	display: "flex",
+	gap: "10px",
+	"align-items": "flex-start",
+	"min-width": "0"
+} }, Er = { style: {
+	"min-width": "0",
+	flex: "1"
+} }, Dr = ["title", "onClick"], Or = {
+	key: 1,
+	style: {
+		"font-size": "10px",
+		color: "rgba(255,255,255,0.58)",
+		"margin-top": "7px",
+		display: "flex",
+		gap: "6px",
+		"flex-wrap": "wrap"
+	}
+}, kr = { key: 0 }, Ar = { key: 1 }, jr = { style: {
+	display: "flex",
+	"align-items": "center",
+	"justify-content": "space-between",
+	gap: "8px",
+	"margin-bottom": "10px"
+} }, Mr = { style: {
+	"font-size": "11px",
+	"font-weight": "800",
+	color: "#FFB300",
+	"text-transform": "uppercase",
+	"letter-spacing": "0.5px"
+} }, Nr = {
+	key: 0,
+	style: {
+		display: "grid",
+		"grid-template-columns": "repeat(auto-fit,minmax(100px,1fr))",
+		gap: "8px",
+		"margin-bottom": "10px"
+	}
+}, Pr = { style: {
+	"font-size": "9px",
+	"font-weight": "800",
+	color: "rgba(255,255,255,0.55)",
+	"text-transform": "uppercase",
+	"letter-spacing": "0.4px"
+} }, Fr = { style: {
+	"font-size": "12px",
+	color: "var(--fg-color,#eee)",
+	"font-weight": "650",
+	"word-break": "break-word"
+} }, Ir = {
+	key: 1,
+	style: {
 		border: "1px solid rgba(76,175,80,0.34)",
 		"border-radius": "6px",
 		background: "rgba(76,175,80,0.09)",
 		padding: "10px",
 		"margin-bottom": "10px"
 	}
-}, vr = ["title"], yr = {
+}, Lr = ["title"], Rr = {
 	key: 2,
 	style: {
 		border: "1px solid rgba(33,150,243,0.32)",
@@ -1811,7 +2029,7 @@ var xn = {
 		padding: "10px",
 		"margin-bottom": "10px"
 	}
-}, br = ["title"], xr = {
+}, zr = ["title"], Br = {
 	key: 3,
 	style: {
 		display: "flex",
@@ -1819,19 +2037,19 @@ var xn = {
 		gap: "8px",
 		"margin-bottom": "10px"
 	}
-}, Sr = { style: {
+}, Vr = { style: {
 	display: "flex",
 	"align-items": "center",
 	"justify-content": "space-between",
 	gap: "8px",
 	"margin-bottom": "7px"
-} }, Cr = { style: {
+} }, Hr = { style: {
 	"font-size": "10px",
 	"font-weight": "800",
 	color: "#FFCA28",
 	"text-transform": "uppercase",
 	"letter-spacing": "0.45px"
-} }, wr = {
+} }, Ur = {
 	key: 0,
 	style: {
 		"font-size": "10px",
@@ -1842,7 +2060,7 @@ var xn = {
 		padding: "2px 6px",
 		"font-weight": "700"
 	}
-}, Tr = ["title", "onClick"], Er = {
+}, Wr = ["title", "onClick"], Gr = {
 	key: 1,
 	style: {
 		display: "flex",
@@ -1850,35 +2068,35 @@ var xn = {
 		gap: "5px",
 		"margin-top": "8px"
 	}
-}, Dr = ["title", "onClick"], Or = { style: {
+}, Kr = ["title", "onClick"], qr = { style: {
 	border: "1px solid rgba(255,179,0,0.30)",
 	"border-radius": "6px",
 	background: "rgba(0,0,0,0.16)",
 	overflow: "hidden"
-} }, kr = ["title"], Ar = { style: {
+} }, Jr = ["title"], Yr = { style: {
 	"font-size": "11px",
 	"font-weight": "600",
 	color: "#4CAF50",
 	"text-transform": "uppercase",
 	"letter-spacing": "0.5px",
 	"margin-bottom": "10px"
-} }, jr = { style: {
+} }, Xr = { style: {
 	display: "flex",
 	"flex-wrap": "wrap",
 	gap: "6px",
 	"margin-bottom": "10px"
-} }, Mr = { style: {
+} }, Zr = { style: {
 	"font-size": "10px",
 	"font-weight": "700",
 	color: "#4CAF50",
 	"letter-spacing": "0.4px"
-} }, Nr = ["onClick"], Pr = { style: {
+} }, Qr = ["onClick"], $r = { style: {
 	"font-size": "10px",
 	"font-weight": "700",
 	color: "#F44336",
 	"letter-spacing": "0.4px",
 	"margin-top": "4px"
-} }, Fr = ["onClick"], Ir = { style: {
+} }, ei = ["onClick"], ti = { style: {
 	display: "flex",
 	"justify-content": "space-between",
 	"align-items": "center",
@@ -1888,7 +2106,7 @@ var xn = {
 	"text-transform": "uppercase",
 	"letter-spacing": "0.5px",
 	"margin-bottom": "8px"
-} }, Lr = ["title"], Rr = ["title"], zr = { style: {
+} }, ni = ["title"], ri = ["title"], ii = { style: {
 	display: "flex",
 	"justify-content": "space-between",
 	"align-items": "center",
@@ -1898,7 +2116,7 @@ var xn = {
 	"text-transform": "uppercase",
 	"letter-spacing": "0.5px",
 	"margin-bottom": "8px"
-} }, Br = ["title"], Vr = ["title"], Hr = { style: {
+} }, ai = ["title"], oi = ["title"], si = { style: {
 	"font-size": "11px",
 	"font-weight": "600",
 	color: "#00BCD4",
@@ -1907,17 +2125,17 @@ var xn = {
 	display: "flex",
 	"align-items": "center",
 	"justify-content": "space-between"
-} }, Ur = ["title"], Wr = { style: {
+} }, ci = ["title"], li = { style: {
 	display: "flex",
 	"align-items": "center",
 	gap: "10px"
-} }, Gr = { style: {
+} }, ui = { style: {
 	flex: "1",
 	height: "8px",
 	background: "rgba(255,255,255,0.1)",
 	"border-radius": "4px",
 	overflow: "hidden"
-} }, Kr = {
+} }, di = {
 	key: 0,
 	style: {
 		"font-size": "10px",
@@ -1927,7 +2145,7 @@ var xn = {
 		padding: "6px 8px",
 		background: "rgba(255,255,255,0.04)"
 	}
-}, qr = { style: {
+}, fi = { style: {
 	"font-size": "10px",
 	"font-weight": "600",
 	color: "rgba(0, 188, 212, 0.75)",
@@ -1938,35 +2156,35 @@ var xn = {
 	"align-items": "center",
 	"justify-content": "space-between",
 	gap: "8px"
-} }, Jr = ["title"], Yr = { style: {
+} }, pi = ["title"], mi = { style: {
 	display: "flex",
 	"align-items": "center",
 	gap: "6px"
-} }, Xr = ["title"], Zr = { style: {
+} }, hi = ["title"], gi = { style: {
 	"font-size": "11px",
 	"font-weight": "600",
 	color: "#9C27B0",
 	"text-transform": "uppercase",
 	"letter-spacing": "0.5px",
 	"margin-bottom": "10px"
-} }, Qr = { style: {
+} }, _i = { style: {
 	display: "grid",
 	"grid-template-columns": "repeat(auto-fit, minmax(190px, 1fr))",
 	gap: "10px"
-} }, $r = { style: {
+} }, vi = { style: {
 	"font-size": "10px",
 	"font-weight": "700",
 	color: "rgba(255,255,255,0.58)",
 	"text-transform": "uppercase",
 	"letter-spacing": "0.4px"
-} }, ei = ["onClick"], ti = {
+} }, yi = ["onClick"], bi = {
 	key: 0,
 	style: {
 		display: "flex",
 		"flex-direction": "column",
 		gap: "5px"
 	}
-}, ni = ["onClick"], ri = { style: {
+}, xi = ["onClick"], Si = { style: {
 	display: "flex",
 	"justify-content": "space-between",
 	"align-items": "center",
@@ -1976,90 +2194,90 @@ var xn = {
 	"text-transform": "uppercase",
 	"letter-spacing": "0.5px",
 	"margin-bottom": "8px"
-} }, ii = { style: {
+} }, Ci = { style: {
 	"font-size": "12px",
 	color: "var(--fg-color, rgba(255,255,255,0.9))",
 	"line-height": "1.5",
 	"white-space": "pre-wrap",
 	"word-break": "break-word"
-} }, ai = { style: {
+} }, wi = { style: {
 	"font-size": "11px",
 	"font-weight": "600",
 	color: "#FF9800",
 	"text-transform": "uppercase",
 	"letter-spacing": "0.5px",
 	"margin-bottom": "10px"
-} }, oi = { style: {
+} }, Ti = { style: {
 	display: "grid",
 	"grid-template-columns": "repeat(auto-fit, minmax(130px, 1fr))",
 	gap: "8px"
-} }, si = ["onClick"], ci = { style: {
+} }, Ei = ["onClick"], Di = { style: {
 	"font-size": "11px",
 	"font-weight": "600",
 	color: "#9C27B0",
 	"text-transform": "uppercase",
 	"letter-spacing": "0.5px",
 	"margin-bottom": "10px"
-} }, li = { style: {
+} }, Oi = { style: {
 	display: "grid",
 	"grid-template-columns": "repeat(auto-fit, minmax(220px, 1fr))",
 	gap: "10px"
-} }, ui = { style: {
+} }, ki = { style: {
 	display: "flex",
 	"align-items": "center",
 	"justify-content": "space-between",
 	gap: "10px"
-} }, di = { style: {
+} }, Ai = { style: {
 	display: "flex",
 	"flex-direction": "column",
 	gap: "4px"
-} }, fi = ["onClick"], pi = {
+} }, ji = ["onClick"], Mi = {
 	key: 0,
 	style: {
 		display: "flex",
 		"flex-direction": "column",
 		gap: "6px"
 	}
-}, mi = { style: {
+}, Ni = { style: {
 	"font-size": "10px",
 	"font-weight": "700",
 	color: "rgba(255,255,255,0.58)",
 	"text-transform": "uppercase",
 	"letter-spacing": "0.4px"
-} }, hi = { style: {
+} }, Pi = { style: {
 	display: "flex",
 	"flex-direction": "column",
 	gap: "5px"
-} }, gi = ["onClick"], _i = { style: {
+} }, Fi = ["onClick"], Ii = { style: {
 	display: "grid",
 	"grid-template-columns": "auto 1fr",
 	gap: "8px 12px",
 	"align-items": "start"
-} }, vi = ["title"], yi = ["title"], bi = ["title", "onClick"], xi = { style: {
+} }, Li = ["title"], Ri = ["title"], zi = ["title", "onClick"], Bi = { style: {
 	"font-size": "11px",
 	"font-weight": "600",
 	color: "#4CAF50",
 	"text-transform": "uppercase",
 	"letter-spacing": "0.5px",
 	"margin-bottom": "10px"
-} }, Si = ["title", "onClick"], Ci = { style: {
+} }, Vi = ["title", "onClick"], Hi = { style: {
 	"font-size": "11px",
 	"font-weight": "600",
 	color: "#26C6DA",
 	"text-transform": "uppercase",
 	"letter-spacing": "0.5px",
 	"margin-bottom": "10px"
-} }, wi = { style: {
+} }, Ui = { style: {
 	display: "grid",
 	"grid-template-columns": "repeat(auto-fit, minmax(190px, 1fr))",
 	gap: "10px"
-} }, Ti = { style: {
+} }, Wi = { style: {
 	"font-size": "10px",
 	"font-weight": "700",
 	color: "rgba(255,255,255,0.58)",
 	"text-transform": "uppercase",
 	"letter-spacing": "0.4px"
-} }, Ei = ["title", "onClick"], Di = { style: {
+} }, Gi = ["title", "onClick"], Ki = { style: {
 	display: "flex",
 	"justify-content": "space-between",
 	"align-items": "center",
@@ -2069,32 +2287,32 @@ var xn = {
 	"text-transform": "uppercase",
 	"letter-spacing": "0.5px",
 	"margin-bottom": "8px"
-} }, Oi = ["title"], ki = { style: {
+} }, qi = ["title"], Ji = { style: {
 	"font-size": "11px",
 	"font-weight": "700",
 	color: "#E91E63",
 	"text-transform": "uppercase",
 	"letter-spacing": "1px"
-} }, Ai = ["title"], ji = ["title"], Mi = { style: {
+} }, Yi = ["title"], Xi = ["title"], Zi = { style: {
 	display: "flex",
 	gap: "8px",
 	"flex-wrap": "wrap"
-} }, Ni = /* @__PURE__ */ B({
+} }, Qi = /* @__PURE__ */ pe({
 	__name: "SidebarGenerationSection",
 	props: { asset: {} },
 	setup(e) {
-		let t = e, r = Y(0), a = Y(0), o = Y(""), s = Y(c("action.copy", "Copy")), l = Y(c("action.generate", "Generate")), u = Y(!1), d = Y(p()), f = 0;
+		let t = e, n = Y(0), r = Y(0), i = Y(""), a = Y(f("action.copy", "Copy")), s = Y(f("action.generate", "Generate")), c = Y(!1), l = Y(p()), d = 0;
 		function p() {
 			return {
 				scoreText: "...",
 				scoreColor: "#888",
-				qualityText: c("status.loading", "Loading"),
+				qualityText: f("status.loading", "Loading"),
 				qualityColor: "#888",
 				qualityBackground: "rgba(127,127,127,0.3)",
 				fillWidth: "0%",
 				fillColor: "#666",
 				aiStatusVisible: !1,
-				aiStatusText: c("sidebar.generation.aiDisabledEnv", "AI features are disabled (enable vector search env var).")
+				aiStatusText: f("sidebar.generation.aiDisabledEnv", "AI features are disabled (enable vector search env var).")
 			};
 		}
 		function m(e, t) {
@@ -2140,19 +2358,19 @@ var xn = {
 				whiteSpace: "nowrap"
 			};
 		}
-		let v = H(() => j(t.asset)), y = H(() => ne()), b = H(() => v.value.kind === "full" || v.value.kind === "caption-only"), x = H(() => re(o.value) || v.value.emptyCaptionText), S = H(() => y.value && v.value.isImageAsset && !!t.asset?.id), C = H(() => y.value && !!re(x.value) && x.value !== v.value.emptyCaptionText), ee = H(() => v.value.branchCards.filter((e) => e.modelFields.length || e.loras.length)), te = H(() => v.value.branchCards.filter((e) => e.samplingFields.length));
-		H(() => v.value.branchCards.filter((e) => e.loras.length));
-		let w = H(() => {
-			let e = [], t = (e, t) => bn(e)?.title || t;
-			return !ee.value.length && v.value.modelFields.length && e.push({
+		let v = V(() => re(t.asset)), y = V(() => ee()), b = V(() => v.value.kind === "full" || v.value.kind === "caption-only"), x = V(() => N(i.value) || v.value.emptyCaptionText), S = V(() => y.value && v.value.isImageAsset && !!t.asset?.id), C = V(() => y.value && !!N(x.value) && x.value !== v.value.emptyCaptionText), w = V(() => v.value.branchCards.filter((e) => e.modelFields.length || e.loras.length)), T = V(() => v.value.branchCards.filter((e) => e.samplingFields.length));
+		V(() => v.value.branchCards.filter((e) => e.loras.length));
+		let E = V(() => {
+			let e = [], t = (e, t) => zn(e)?.title || t;
+			return !w.value.length && v.value.modelFields.length && e.push({
 				key: "model",
-				title: t("model", c("sidebar.generation.modelLora", "Model & LoRA")),
+				title: t("model", f("sidebar.generation.modelLora", "Model & LoRA")),
 				accent: "#9C27B0",
 				emphasis: !0,
 				fields: v.value.modelFields
-			}), !te.value.length && v.value.samplingFields.length && e.push({
+			}), !T.value.length && v.value.samplingFields.length && e.push({
 				key: "sampling",
-				title: t("sampler", c("sidebar.generation.sampling", "Sampling")),
+				title: t("sampler", f("sidebar.generation.sampling", "Sampling")),
 				accent: "#FF9800",
 				emphasis: !0,
 				fields: v.value.samplingFields
@@ -2176,26 +2394,26 @@ var xn = {
 				fields: v.value.ttsRuntimeFields
 			}), v.value.audioFields.length && e.push({
 				key: "audio",
-				title: c("sidebar.generation.audio", "Audio"),
+				title: f("sidebar.generation.audio", "Audio"),
 				accent: "#00BCD4",
 				emphasis: !1,
 				fields: v.value.audioFields
 			}), v.value.imageFields.length && e.push({
 				key: "image",
-				title: c("sidebar.generation.image", "Image"),
+				title: f("sidebar.generation.image", "Image"),
 				accent: "#2196F3",
 				emphasis: !1,
 				fields: v.value.imageFields
 			}), e;
 		});
-		function T(e, t, n = 450) {
+		function D(e, t, n = 450) {
 			if (!e) return;
 			let r = e.style.background;
 			e.style.background = t, setTimeout(() => {
 				e.style.background = r || "";
 			}, n);
 		}
-		function E(e, t = !0) {
+		function O(e, t = !0) {
 			return {
 				background: t ? `linear-gradient(135deg, ${m(e, .16)} 0%, ${m(e, .08)} 100%)` : "var(--comfy-menu-bg, rgba(0,0,0,0.3))",
 				border: `1px solid ${m(e, .42)}`,
@@ -2207,60 +2425,60 @@ var xn = {
 				gap: "10px"
 			};
 		}
-		function D(e) {
+		function k(e) {
 			return "#CE6DE0";
 		}
-		function k(e) {
+		function A(e) {
 			let t = String(e?.key || "").toLowerCase();
 			return t.includes("high") ? "#FFC107" : t.includes("low") ? "#FFB300" : t.includes("base") ? "#FF9800" : t.includes("upscale") || t.includes("refine") ? "#FFCA28" : t.includes("pass") ? "#FDD835" : "#FF9800";
 		}
-		function ie(e) {
+		function te(e) {
 			return e === "high_noise" ? "#FF7043" : e === "low_noise" ? "#29B6F6" : "#AB47BC";
 		}
-		async function M(e, t = null, n = "rgba(76, 175, 80, 0.35)") {
+		async function j(e, t = null, n = "rgba(76, 175, 80, 0.35)") {
 			let r = String(e ?? "").trim();
 			if (r && r !== "-") try {
-				await navigator.clipboard.writeText(r), T(t, n);
+				await navigator.clipboard.writeText(r), D(t, n);
 			} catch (e) {
 				console.debug?.(e);
 			}
 		}
-		function N() {
-			d.value = {
+		function P() {
+			l.value = {
 				scoreText: "AI OFF",
 				scoreColor: "#9E9E9E",
-				qualityText: c("status.disabled", "Disabled"),
+				qualityText: f("status.disabled", "Disabled"),
 				qualityColor: "#BDBDBD",
 				qualityBackground: "rgba(158,158,158,0.25)",
 				fillWidth: "0%",
 				fillColor: "#777",
 				aiStatusVisible: !0,
-				aiStatusText: c("sidebar.generation.aiDisabledSettings", "AI features are disabled in settings.")
+				aiStatusText: f("sidebar.generation.aiDisabledSettings", "AI features are disabled in settings.")
 			};
 		}
-		function P() {
-			d.value = p();
+		function ie() {
+			l.value = p();
 		}
-		async function oe() {
-			f += 1;
-			let e = f;
-			if (!v.value.showAlignment || !t.asset?.id) P();
-			else if (!y.value) N();
+		async function ae() {
+			d += 1;
+			let e = d;
+			if (!v.value.showAlignment || !t.asset?.id) ie();
+			else if (!y.value) P();
 			else {
-				P();
+				ie();
 				try {
-					let n = await i(t.asset.id);
-					if (e !== f) return;
+					let n = await u(t.asset.id);
+					if (e !== d) return;
 					if (!n?.ok && (String(n?.code || "").toUpperCase() === "SERVICE_UNAVAILABLE" || /vector search is not enabled/i.test(String(n?.error || "")))) {
-						N();
+						P();
 						return;
 					}
 					let r = n?.ok && n.data != null ? Number(n.data) : null;
 					if (!Number.isFinite(r)) {
-						d.value = {
+						l.value = {
 							scoreText: "N/A",
 							scoreColor: "#888",
-							qualityText: c("status.na", "N/A"),
+							qualityText: f("status.na", "N/A"),
 							qualityColor: "#888",
 							qualityBackground: "rgba(127,127,127,0.3)",
 							fillWidth: "0%",
@@ -2270,24 +2488,24 @@ var xn = {
 						};
 						return;
 					}
-					let a = Math.round(r * 100), o = O(r);
-					d.value = {
-						scoreText: `${a}%`,
-						scoreColor: o,
-						qualityText: A(r),
-						qualityColor: o,
-						qualityBackground: `${o}33`,
-						fillWidth: `${a}%`,
-						fillColor: o,
+					let i = Math.round(r * 100), a = M(r);
+					l.value = {
+						scoreText: `${i}%`,
+						scoreColor: a,
+						qualityText: ne(r),
+						qualityColor: a,
+						qualityBackground: `${a}33`,
+						fillWidth: `${i}%`,
+						fillColor: a,
 						aiStatusVisible: !1,
 						aiStatusText: ""
 					};
 				} catch (t) {
-					if (console.debug?.(t), e !== f) return;
-					d.value = {
+					if (console.debug?.(t), e !== d) return;
+					l.value = {
 						scoreText: "-",
 						scoreColor: "#888",
-						qualityText: c("status.unavailable", "Unavailable"),
+						qualityText: f("status.unavailable", "Unavailable"),
 						qualityColor: "#888",
 						qualityBackground: "rgba(127,127,127,0.3)",
 						fillWidth: "0%",
@@ -2298,42 +2516,42 @@ var xn = {
 				}
 			}
 		}
-		async function ce() {
-			if (S.value && !u.value) {
-				u.value = !0, l.value = c("status.generating", "Generating...");
+		async function oe() {
+			if (S.value && !c.value) {
+				c.value = !0, s.value = f("status.generating", "Generating...");
 				try {
-					let e = await n(t.asset.id);
-					e?.ok && (o.value = String(e?.data || "").trim());
+					let e = await o(t.asset.id);
+					e?.ok && (i.value = String(e?.data || "").trim());
 				} catch (e) {
 					console.debug?.(e);
 				} finally {
-					u.value = !1, l.value = c("action.generate", "Generate");
+					c.value = !1, s.value = f("action.generate", "Generate");
 				}
 			}
 		}
-		async function B() {
+		async function se() {
 			if (C.value) try {
-				await navigator.clipboard.writeText(x.value), s.value = c("viewer.copySuccessShort", "Copied!"), setTimeout(() => {
-					s.value = c("action.copy", "Copy");
+				await navigator.clipboard.writeText(x.value), a.value = f("viewer.copySuccessShort", "Copied!"), setTimeout(() => {
+					a.value = f("action.copy", "Copy");
 				}, 900);
 			} catch (e) {
 				console.debug?.(e);
 			}
 		}
-		return W(() => t.asset, () => {
-			r.value = 0, a.value = 0, o.value = String(t.asset?.enhanced_caption || "").trim(), s.value = c("action.copy", "Copy"), l.value = c("action.generate", "Generate");
-		}, { immediate: !0 }), W(() => [
+		return U(() => t.asset, () => {
+			n.value = 0, r.value = 0, i.value = String(t.asset?.enhanced_caption || "").trim(), a.value = f("action.copy", "Copy"), s.value = f("action.generate", "Generate");
+		}, { immediate: !0 }), U(() => [
 			t.asset?.id,
 			v.value.kind,
 			v.value.showAlignment,
 			y.value
 		], () => {
-			oe();
+			ae();
 		}, { immediate: !0 }), (e, t) => {
-			let n = le("MButton");
-			return v.value.kind === "empty" ? z("", !0) : (U(), q("div", Pn, [
-				v.value.workflowType ? (U(), q("div", Fn, [I("span", In, G(J(c)("viewer.workflow", "Workflow")), 1), I("div", Ln, [I("span", {
-					title: J(c)("sidebar.generation.workflowEngine", "Workflow engine: {value}", { value: v.value.workflowType }),
+			let r = fe("MButton");
+			return v.value.kind === "empty" ? z("", !0) : (H(), q("div", $n, [
+				v.value.workflowType ? (H(), q("div", er, [I("span", tr, W(J(f)("viewer.workflow", "Workflow")), 1), I("div", nr, [I("span", {
+					title: J(f)("sidebar.generation.workflowEngine", "Workflow engine: {value}", { value: v.value.workflowType }),
 					style: {
 						background: "#2196F3",
 						color: "white",
@@ -2343,9 +2561,9 @@ var xn = {
 						"font-size": "10px",
 						"letter-spacing": "0.2px"
 					}
-				}, G(v.value.workflowLabel || v.value.workflowType), 9, Rn), v.value.workflowBadge ? (U(), q("span", {
+				}, W(v.value.workflowLabel || v.value.workflowType), 9, rr), v.value.workflowBadge ? (H(), q("span", {
 					key: 0,
-					title: J(c)("sidebar.generation.apiProvider", "API provider: {value}", { value: v.value.workflowBadge }),
+					title: J(f)("sidebar.generation.apiProvider", "API provider: {value}", { value: v.value.workflowBadge }),
 					style: {
 						background: "rgba(255,255,255,0.08)",
 						color: "var(--fg-color, #eee)",
@@ -2356,41 +2574,41 @@ var xn = {
 						"font-size": "10px",
 						"letter-spacing": "0.2px"
 					}
-				}, G(v.value.workflowBadge), 9, zn)) : z("", !0)])])) : z("", !0),
-				v.value.isOverride ? (U(), q("div", {
+				}, W(v.value.workflowBadge), 9, ir)) : z("", !0)])])) : z("", !0),
+				v.value.isOverride ? (H(), q("div", {
 					key: 1,
-					style: K(h("#00BCD4", {
+					style: G(h("#00BCD4", {
 						emphasis: !0,
 						startAlpha: .14,
 						endAlpha: .08
 					}))
-				}, [I("div", Bn, [I("span", Vn, G(J(c)("sidebar.generation.override", "Override")), 1), I("span", Hn, G(v.value.overrideLabel), 1)])], 4)) : z("", !0),
-				v.value.isTruncated ? (U(), q("div", {
+				}, [I("div", ar, [I("span", or, W(J(f)("sidebar.generation.override", "Override")), 1), I("span", sr, W(v.value.overrideLabel), 1)])], 4)) : z("", !0),
+				v.value.isTruncated ? (H(), q("div", {
 					key: 2,
-					style: K(h("#FF9800", {
+					style: G(h("#FF9800", {
 						emphasis: !0,
 						startAlpha: .12,
 						endAlpha: .08
 					}))
-				}, [I("div", Un, G(J(c)("sidebar.generation.metadataTruncated", "Metadata Truncated")), 1), I("div", Wn, G(J(c)("sidebar.generation.metadataTruncatedBody", "Generation data is incomplete because it exceeded the size limit.")), 1)], 4)) : z("", !0),
-				v.value.kind === "media-only" ? (U(), q("div", {
+				}, [I("div", cr, W(J(f)("sidebar.generation.metadataTruncated", "Metadata Truncated")), 1), I("div", lr, W(J(f)("sidebar.generation.metadataTruncatedBody", "Generation data is incomplete because it exceeded the size limit.")), 1)], 4)) : z("", !0),
+				v.value.kind === "media-only" ? (H(), q("div", {
 					key: 3,
-					style: K(h("#9E9E9E", {
+					style: G(h("#9E9E9E", {
 						emphasis: !0,
 						startAlpha: .1,
 						endAlpha: .06
 					}))
-				}, [I("div", Gn, G(J(c)("sidebar.generation.generationData", "Generation Data")), 1), I("div", Kn, G(v.value.mediaOnlyMessage), 1)], 4)) : z("", !0),
-				v.value.kind === "full" ? (U(), q(F, { key: 4 }, [
-					v.value.ltxDirector ? (U(), q("div", {
+				}, [I("div", ur, W(J(f)("sidebar.generation.generationData", "Generation Data")), 1), I("div", dr, W(v.value.mediaOnlyMessage), 1)], 4)) : z("", !0),
+				v.value.kind === "full" ? (H(), q(F, { key: 4 }, [
+					v.value.ltxDirector ? (H(), q("div", {
 						key: 0,
-						style: K(h("#26C6DA", {
+						style: G(h("#26C6DA", {
 							emphasis: !0,
 							startAlpha: .15,
 							endAlpha: .08
 						}))
 					}, [
-						I("div", qn, [I("div", Jn, G(v.value.ltxDirector.title || "LTX Director"), 1), t[8] ||= I("span", { style: {
+						I("div", fr, [I("div", pr, W(v.value.ltxDirector.title || "LTX Director"), 1), t[8] ||= I("span", { style: {
 							"font-size": "10px",
 							"font-weight": "700",
 							color: "#26C6DA",
@@ -2399,7 +2617,7 @@ var xn = {
 							"border-radius": "999px",
 							padding: "2px 8px"
 						} }, " Director ", -1)]),
-						v.value.ltxDirector.fields.length ? (U(), q("div", Yn, [(U(!0), q(F, null, L(v.value.ltxDirector.fields, (e) => (U(), q("div", {
+						v.value.ltxDirector.fields.length ? (H(), q("div", mr, [(H(!0), q(F, null, L(v.value.ltxDirector.fields, (e) => (H(), q("div", {
 							key: `ltx-field-${e.label}`,
 							style: {
 								border: "1px solid rgba(255,255,255,0.10)",
@@ -2408,8 +2626,8 @@ var xn = {
 								padding: "7px 8px",
 								"min-width": "0"
 							}
-						}, [I("div", Xn, G(e.label), 1), I("div", Zn, G(e.value), 1)]))), 128))])) : z("", !0),
-						v.value.ltxDirector.globalPrompt ? (U(), q("div", Qn, [t[9] ||= I("div", { style: {
+						}, [I("div", hr, W(e.label), 1), I("div", gr, W(e.value), 1)]))), 128))])) : z("", !0),
+						v.value.ltxDirector.globalPrompt ? (H(), q("div", _r, [t[9] ||= I("div", { style: {
 							"font-size": "10px",
 							"font-weight": "800",
 							color: "#66BB6A",
@@ -2417,7 +2635,7 @@ var xn = {
 							"letter-spacing": "0.45px",
 							"margin-bottom": "6px"
 						} }, " Global Prompt ", -1), I("div", {
-							title: J(c)("action.clickToCopy", "Click to copy"),
+							title: J(f)("action.clickToCopy", "Click to copy"),
 							style: {
 								"font-size": "12px",
 								color: "var(--fg-color,#eee)",
@@ -2426,9 +2644,9 @@ var xn = {
 								"word-break": "break-word",
 								cursor: "pointer"
 							},
-							onClick: t[0] ||= (e) => M(v.value.ltxDirector.globalPrompt, e.currentTarget)
-						}, G(v.value.ltxDirector.globalPrompt), 9, $n)])) : z("", !0),
-						v.value.ltxDirector.segments.length ? (U(), q("div", er, [(U(!0), q(F, null, L(v.value.ltxDirector.segments, (e) => (U(), q("div", {
+							onClick: t[0] ||= (e) => j(v.value.ltxDirector.globalPrompt, e.currentTarget)
+						}, W(v.value.ltxDirector.globalPrompt), 9, vr)])) : z("", !0),
+						v.value.ltxDirector.segments.length ? (H(), q("div", yr, [(H(!0), q(F, null, L(v.value.ltxDirector.segments, (e) => (H(), q("div", {
 							key: e.key,
 							style: {
 								border: "1px solid rgba(38,198,218,0.30)",
@@ -2436,7 +2654,7 @@ var xn = {
 								background: "rgba(38,198,218,0.075)",
 								padding: "10px"
 							}
-						}, [I("div", tr, [I("div", nr, G(e.label), 1), I("div", rr, [e.inLabel ? (U(), q("span", ir, " in " + G(e.inLabel), 1)) : z("", !0), e.outLabel ? (U(), q("span", ar, " out " + G(e.outLabel), 1)) : z("", !0)])]), I("div", or, [e.filename ? (U(), se(Nn, {
+						}, [I("div", br, [I("div", xr, W(e.label), 1), I("div", Sr, [e.inLabel ? (H(), q("span", Cr, " in " + W(e.inLabel), 1)) : z("", !0), e.outLabel ? (H(), q("span", wr, " out " + W(e.outLabel), 1)) : z("", !0)])]), I("div", Tr, [e.filename ? (H(), ue(Qn, {
 							key: 0,
 							"input-file": {
 								filename: e.filename,
@@ -2447,9 +2665,9 @@ var xn = {
 								isAudio: e.isAudio,
 								previewCandidates: e.previewCandidates
 							}
-						}, null, 8, ["input-file"])) : z("", !0), I("div", sr, [e.prompt ? (U(), q("div", {
+						}, null, 8, ["input-file"])) : z("", !0), I("div", Er, [e.prompt ? (H(), q("div", {
 							key: 0,
-							title: J(c)("action.clickToCopy", "Click to copy"),
+							title: J(f)("action.clickToCopy", "Click to copy"),
 							style: {
 								"font-size": "12px",
 								color: "var(--fg-color,#eee)",
@@ -2458,18 +2676,18 @@ var xn = {
 								"word-break": "break-word",
 								cursor: "pointer"
 							},
-							onClick: (t) => M(e.prompt, t.currentTarget)
-						}, G(e.prompt), 9, cr)) : z("", !0), e.filename || e.type ? (U(), q("div", lr, [e.type ? (U(), q("span", ur, G(e.type), 1)) : z("", !0), e.filename ? (U(), q("span", dr, G(e.filename), 1)) : z("", !0)])) : z("", !0)])])]))), 128))])) : z("", !0)
+							onClick: (t) => j(e.prompt, t.currentTarget)
+						}, W(e.prompt), 9, Dr)) : z("", !0), e.filename || e.type ? (H(), q("div", Or, [e.type ? (H(), q("span", kr, W(e.type), 1)) : z("", !0), e.filename ? (H(), q("span", Ar, W(e.filename), 1)) : z("", !0)])) : z("", !0)])])]))), 128))])) : z("", !0)
 					], 4)) : z("", !0),
-					v.value.ideogram ? (U(), q("div", {
+					v.value.ideogram ? (H(), q("div", {
 						key: 1,
-						style: K(h("#FFB300", {
+						style: G(h("#FFB300", {
 							emphasis: !0,
 							startAlpha: .15,
 							endAlpha: .08
 						}))
 					}, [
-						I("div", fr, [I("div", pr, G(v.value.ideogram.title || "Ideogram 4"), 1), t[10] ||= I("span", { style: {
+						I("div", jr, [I("div", Mr, W(v.value.ideogram.title || "Ideogram 4"), 1), t[10] ||= I("span", { style: {
 							"font-size": "10px",
 							"font-weight": "700",
 							color: "#FFCA28",
@@ -2478,7 +2696,7 @@ var xn = {
 							"border-radius": "999px",
 							padding: "2px 8px"
 						} }, " Prompt JSON ", -1)]),
-						v.value.ideogram.fields.length ? (U(), q("div", mr, [(U(!0), q(F, null, L(v.value.ideogram.fields, (e) => (U(), q("div", {
+						v.value.ideogram.fields.length ? (H(), q("div", Nr, [(H(!0), q(F, null, L(v.value.ideogram.fields, (e) => (H(), q("div", {
 							key: `ideogram-field-${e.label}`,
 							style: {
 								border: "1px solid rgba(255,255,255,0.10)",
@@ -2487,8 +2705,8 @@ var xn = {
 								padding: "7px 8px",
 								"min-width": "0"
 							}
-						}, [I("div", hr, G(e.label), 1), I("div", gr, G(e.value), 1)]))), 128))])) : z("", !0),
-						v.value.ideogram.highLevelDescription ? (U(), q("div", _r, [t[11] ||= I("div", { style: {
+						}, [I("div", Pr, W(e.label), 1), I("div", Fr, W(e.value), 1)]))), 128))])) : z("", !0),
+						v.value.ideogram.highLevelDescription ? (H(), q("div", Ir, [t[11] ||= I("div", { style: {
 							"font-size": "10px",
 							"font-weight": "800",
 							color: "#81C784",
@@ -2496,7 +2714,7 @@ var xn = {
 							"letter-spacing": "0.45px",
 							"margin-bottom": "6px"
 						} }, " High Level Description ", -1), I("div", {
-							title: J(c)("action.clickToCopy", "Click to copy"),
+							title: J(f)("action.clickToCopy", "Click to copy"),
 							style: {
 								"font-size": "12px",
 								color: "var(--fg-color,#eee)",
@@ -2505,9 +2723,9 @@ var xn = {
 								"word-break": "break-word",
 								cursor: "pointer"
 							},
-							onClick: t[1] ||= (e) => M(v.value.ideogram.highLevelDescription, e.currentTarget)
-						}, G(v.value.ideogram.highLevelDescription), 9, vr)])) : z("", !0),
-						v.value.ideogram.background ? (U(), q("div", yr, [t[12] ||= I("div", { style: {
+							onClick: t[1] ||= (e) => j(v.value.ideogram.highLevelDescription, e.currentTarget)
+						}, W(v.value.ideogram.highLevelDescription), 9, Lr)])) : z("", !0),
+						v.value.ideogram.background ? (H(), q("div", Rr, [t[12] ||= I("div", { style: {
 							"font-size": "10px",
 							"font-weight": "800",
 							color: "#64B5F6",
@@ -2515,7 +2733,7 @@ var xn = {
 							"letter-spacing": "0.45px",
 							"margin-bottom": "6px"
 						} }, " Background ", -1), I("div", {
-							title: J(c)("action.clickToCopy", "Click to copy"),
+							title: J(f)("action.clickToCopy", "Click to copy"),
 							style: {
 								"font-size": "12px",
 								color: "var(--fg-color,#eee)",
@@ -2524,9 +2742,9 @@ var xn = {
 								"word-break": "break-word",
 								cursor: "pointer"
 							},
-							onClick: t[2] ||= (e) => M(v.value.ideogram.background, e.currentTarget)
-						}, G(v.value.ideogram.background), 9, br)])) : z("", !0),
-						v.value.ideogram.elements.length ? (U(), q("div", xr, [(U(!0), q(F, null, L(v.value.ideogram.elements, (e) => (U(), q("div", {
+							onClick: t[2] ||= (e) => j(v.value.ideogram.background, e.currentTarget)
+						}, W(v.value.ideogram.background), 9, zr)])) : z("", !0),
+						v.value.ideogram.elements.length ? (H(), q("div", Br, [(H(!0), q(F, null, L(v.value.ideogram.elements, (e) => (H(), q("div", {
 							key: e.key,
 							style: {
 								border: "1px solid rgba(255,179,0,0.30)",
@@ -2535,10 +2753,10 @@ var xn = {
 								padding: "10px"
 							}
 						}, [
-							I("div", Sr, [I("div", Cr, G(e.label), 1), e.bbox ? (U(), q("span", wr, " bbox " + G(e.bbox), 1)) : z("", !0)]),
-							e.description ? (U(), q("div", {
+							I("div", Vr, [I("div", Hr, W(e.label), 1), e.bbox ? (H(), q("span", Ur, " bbox " + W(e.bbox), 1)) : z("", !0)]),
+							e.description ? (H(), q("div", {
 								key: 0,
-								title: J(c)("action.clickToCopy", "Click to copy"),
+								title: J(f)("action.clickToCopy", "Click to copy"),
 								style: {
 									"font-size": "12px",
 									color: "var(--fg-color,#eee)",
@@ -2547,22 +2765,22 @@ var xn = {
 									"word-break": "break-word",
 									cursor: "pointer"
 								},
-								onClick: (t) => M(e.description, t.currentTarget)
-							}, G(e.description), 9, Tr)) : z("", !0),
-							e.palette.length ? (U(), q("div", Er, [(U(!0), q(F, null, L(e.palette, (t) => (U(), q("span", {
+								onClick: (t) => j(e.description, t.currentTarget)
+							}, W(e.description), 9, Wr)) : z("", !0),
+							e.palette.length ? (H(), q("div", Gr, [(H(!0), q(F, null, L(e.palette, (t) => (H(), q("span", {
 								key: `${e.key}-${t}`,
 								title: t,
-								style: K({
+								style: G({
 									width: "18px",
 									height: "18px",
 									borderRadius: "4px",
 									border: "1px solid rgba(255,255,255,0.28)",
 									background: t
 								}),
-								onClick: (e) => M(t, e.currentTarget)
-							}, null, 12, Dr))), 128))])) : z("", !0)
+								onClick: (e) => j(t, e.currentTarget)
+							}, null, 12, Kr))), 128))])) : z("", !0)
 						]))), 128))])) : z("", !0),
-						I("details", Or, [t[13] ||= I("summary", { style: {
+						I("details", qr, [t[13] ||= I("summary", { style: {
 							cursor: "pointer",
 							padding: "8px 10px",
 							"font-size": "10px",
@@ -2571,7 +2789,7 @@ var xn = {
 							"text-transform": "uppercase",
 							"letter-spacing": "0.45px"
 						} }, " JSON sent to text encoder ", -1), I("pre", {
-							title: J(c)("action.clickToCopy", "Click to copy"),
+							title: J(f)("action.clickToCopy", "Click to copy"),
 							style: {
 								margin: "0",
 								padding: "10px",
@@ -2584,42 +2802,42 @@ var xn = {
 								"word-break": "break-word",
 								cursor: "pointer"
 							},
-							onClick: t[3] ||= (e) => M(v.value.ideogram.json, e.currentTarget)
-						}, G(v.value.ideogram.json), 9, kr)])
+							onClick: t[3] ||= (e) => j(v.value.ideogram.json, e.currentTarget)
+						}, W(v.value.ideogram.json), 9, Jr)])
 					], 4)) : z("", !0),
-					!v.value.ltxDirector && !v.value.ideogram && v.value.promptTabs.length ? (U(), q("div", {
+					!v.value.ltxDirector && !v.value.ideogram && v.value.promptTabs.length ? (H(), q("div", {
 						key: 2,
-						style: K(h("#4CAF50", {
+						style: G(h("#4CAF50", {
 							emphasis: !0,
 							startAlpha: .16,
 							endAlpha: .1
 						}))
 					}, [
-						I("div", Ar, G(J(c)("sidebar.generation.promptPipeline", "Prompt Pipeline ({count} variants)", { count: v.value.promptTabs.length })), 1),
-						I("div", jr, [(U(!0), q(F, null, L(v.value.promptTabs, (e, t) => (U(), se(n, {
+						I("div", Yr, W(J(f)("sidebar.generation.promptPipeline", "Prompt Pipeline ({count} variants)", { count: v.value.promptTabs.length })), 1),
+						I("div", Xr, [(H(!0), q(F, null, L(v.value.promptTabs, (e, t) => (H(), ue(r, {
 							key: e.label,
 							type: "button",
 							severity: "secondary",
 							text: "",
 							rounded: "",
-							style: K({
+							style: G({
 								appearance: "none",
-								border: r.value === t ? "1px solid #4CAF50" : "1px solid var(--border-color, rgba(255,255,255,0.12))",
+								border: n.value === t ? "1px solid #4CAF50" : "1px solid var(--border-color, rgba(255,255,255,0.12))",
 								borderRadius: "999px",
-								background: r.value === t ? "#4CAF5033" : "rgba(127,127,127,0.12)",
-								color: r.value === t ? "#4CAF50" : "var(--fg-color, #ddd)",
+								background: n.value === t ? "#4CAF5033" : "rgba(127,127,127,0.12)",
+								color: n.value === t ? "#4CAF50" : "var(--fg-color, #ddd)",
 								fontSize: "11px",
 								padding: "4px 10px",
 								cursor: "pointer",
-								fontWeight: r.value === t ? "700" : "500",
-								boxShadow: r.value === t ? "0 0 0 1px #4CAF5055 inset" : "none"
+								fontWeight: n.value === t ? "700" : "500",
+								boxShadow: n.value === t ? "0 0 0 1px #4CAF5055 inset" : "none"
 							}),
-							onClick: (e) => r.value = t
+							onClick: (e) => n.value = t
 						}, {
-							default: V(() => [pe(G(e.label), 1)]),
+							default: B(() => [K(W(e.label), 1)]),
 							_: 2
 						}, 1032, ["style", "onClick"]))), 128))]),
-						(U(!0), q(F, null, L(v.value.promptTabs, (e, t) => ae((U(), q("div", {
+						(H(!0), q(F, null, L(v.value.promptTabs, (e, t) => ce((H(), q("div", {
 							key: `${e.label}-panel`,
 							style: {
 								display: "flex",
@@ -2632,7 +2850,7 @@ var xn = {
 								padding: "10px"
 							}
 						}, [
-							I("div", Mr, G(J(c)("sidebar.generation.positive", "POSITIVE")), 1),
+							I("div", Zr, W(J(f)("sidebar.generation.positive", "POSITIVE")), 1),
 							I("div", {
 								style: {
 									"font-size": "12px",
@@ -2641,9 +2859,9 @@ var xn = {
 									"line-height": "1.35",
 									cursor: "pointer"
 								},
-								onClick: (t) => M(e.positive, t.currentTarget)
-							}, G(e.positive), 9, Nr),
-							e.negative ? (U(), q(F, { key: 0 }, [I("div", Pr, G(J(c)("sidebar.generation.negative", "NEGATIVE")), 1), I("div", {
+								onClick: (t) => j(e.positive, t.currentTarget)
+							}, W(e.positive), 9, Qr),
+							e.negative ? (H(), q(F, { key: 0 }, [I("div", $r, W(J(f)("sidebar.generation.negative", "NEGATIVE")), 1), I("div", {
 								style: {
 									"font-size": "12px",
 									color: "var(--fg-color, #ddd)",
@@ -2651,22 +2869,22 @@ var xn = {
 									"line-height": "1.35",
 									cursor: "pointer"
 								},
-								onClick: (t) => M(e.negative, t.currentTarget)
-							}, G(e.negative), 9, Fr)], 64)) : z("", !0)
-						])), [[fe, r.value === t]])), 128))
-					], 4)) : !v.value.ltxDirector && !v.value.ideogram && v.value.positivePrompt ? (U(), q("div", {
+								onClick: (t) => j(e.negative, t.currentTarget)
+							}, W(e.negative), 9, ei)], 64)) : z("", !0)
+						])), [[ge, n.value === t]])), 128))
+					], 4)) : !v.value.ltxDirector && !v.value.ideogram && v.value.positivePrompt ? (H(), q("div", {
 						key: 3,
-						style: K(h("#4CAF50", {
+						style: G(h("#4CAF50", {
 							emphasis: !0,
 							startAlpha: .16,
 							endAlpha: .1
 						}))
-					}, [I("div", Ir, [I("span", null, G(J(c)("sidebar.generation.positivePrompt", "Positive Prompt")), 1), v.value.positivePromptOverride ? (U(), q("span", {
+					}, [I("div", ti, [I("span", null, W(J(f)("sidebar.generation.positivePrompt", "Positive Prompt")), 1), v.value.positivePromptOverride ? (H(), q("span", {
 						key: 0,
-						style: K(_()),
-						title: J(c)("sidebar.generation.overrideTooltip", "This field was forced by Majoor Gen Info Override")
-					}, G(J(c)("sidebar.generation.override", "override")), 13, Lr)) : z("", !0)]), I("div", {
-						title: J(c)("action.clickToCopy", "Click to copy"),
+						style: G(_()),
+						title: J(f)("sidebar.generation.overrideTooltip", "This field was forced by Majoor Gen Info Override")
+					}, W(J(f)("sidebar.generation.override", "override")), 13, ni)) : z("", !0)]), I("div", {
+						title: J(f)("action.clickToCopy", "Click to copy"),
 						style: {
 							"font-size": "12px",
 							color: "var(--fg-color, rgba(255,255,255,0.9))",
@@ -2675,21 +2893,21 @@ var xn = {
 							"word-break": "break-word",
 							cursor: "pointer"
 						},
-						onClick: t[4] ||= (e) => M(v.value.positivePrompt, e.currentTarget)
-					}, G(v.value.positivePrompt), 9, Rr)], 4)) : z("", !0),
-					!v.value.ltxDirector && !v.value.ideogram && !v.value.promptTabs.length && v.value.negativePrompt ? (U(), q("div", {
+						onClick: t[4] ||= (e) => j(v.value.positivePrompt, e.currentTarget)
+					}, W(v.value.positivePrompt), 9, ri)], 4)) : z("", !0),
+					!v.value.ltxDirector && !v.value.ideogram && !v.value.promptTabs.length && v.value.negativePrompt ? (H(), q("div", {
 						key: 4,
-						style: K(h("#F44336", {
+						style: G(h("#F44336", {
 							emphasis: !0,
 							startAlpha: .16,
 							endAlpha: .1
 						}))
-					}, [I("div", zr, [I("span", null, G(J(c)("sidebar.generation.negativePrompt", "Negative Prompt")), 1), v.value.negativePromptOverride ? (U(), q("span", {
+					}, [I("div", ii, [I("span", null, W(J(f)("sidebar.generation.negativePrompt", "Negative Prompt")), 1), v.value.negativePromptOverride ? (H(), q("span", {
 						key: 0,
-						style: K(_()),
-						title: J(c)("sidebar.generation.overrideTooltip", "This field was forced by Majoor Gen Info Override")
-					}, G(J(c)("sidebar.generation.override", "override")), 13, Br)) : z("", !0)]), I("div", {
-						title: J(c)("action.clickToCopy", "Click to copy"),
+						style: G(_()),
+						title: J(f)("sidebar.generation.overrideTooltip", "This field was forced by Majoor Gen Info Override")
+					}, W(J(f)("sidebar.generation.override", "override")), 13, ai)) : z("", !0)]), I("div", {
+						title: J(f)("action.clickToCopy", "Click to copy"),
 						style: {
 							"font-size": "12px",
 							color: "var(--fg-color, rgba(255,255,255,0.9))",
@@ -2698,10 +2916,10 @@ var xn = {
 							"word-break": "break-word",
 							cursor: "pointer"
 						},
-						onClick: t[5] ||= (e) => M(v.value.negativePrompt, e.currentTarget)
-					}, G(v.value.negativePrompt), 9, Vr)], 4)) : z("", !0)
+						onClick: t[5] ||= (e) => j(v.value.negativePrompt, e.currentTarget)
+					}, W(v.value.negativePrompt), 9, oi)], 4)) : z("", !0)
 				], 64)) : z("", !0),
-				b.value ? (U(), q("div", {
+				b.value ? (H(), q("div", {
 					key: 5,
 					style: {
 						background: "linear-gradient(135deg, rgba(0, 188, 212, 0.14) 0%, rgba(33, 150, 243, 0.10) 100%)",
@@ -2712,46 +2930,46 @@ var xn = {
 						"flex-direction": "column",
 						gap: "10px"
 					},
-					class: me({ "mjr-ai-disabled-block": !y.value })
+					class: _e({ "mjr-ai-disabled-block": !y.value })
 				}, [
-					v.value.showAlignment ? (U(), q(F, { key: 0 }, [
-						I("div", Hr, [I("span", { title: J(c)("sidebar.generation.promptAlignmentTooltip", "How closely the generated image matches the prompt (SigLIP2 score)") }, G(J(c)("sidebar.generation.promptAlignment", "Prompt Alignment")), 9, Ur)]),
-						I("div", Wr, [
-							I("div", Gr, [I("div", { style: K({
+					v.value.showAlignment ? (H(), q(F, { key: 0 }, [
+						I("div", si, [I("span", { title: J(f)("sidebar.generation.promptAlignmentTooltip", "How closely the generated image matches the prompt (SigLIP2 score)") }, W(J(f)("sidebar.generation.promptAlignment", "Prompt Alignment")), 9, ci)]),
+						I("div", li, [
+							I("div", ui, [I("div", { style: G({
 								height: "100%",
-								width: d.value.fillWidth,
-								background: d.value.fillColor,
+								width: l.value.fillWidth,
+								background: l.value.fillColor,
 								borderRadius: "4px",
 								transition: "width 0.6s ease, background 0.4s ease"
 							}) }, null, 4)]),
-							I("span", { style: K({
+							I("span", { style: G({
 								fontSize: "13px",
 								fontWeight: "700",
-								color: d.value.scoreColor,
+								color: l.value.scoreColor,
 								minWidth: "60px",
 								textAlign: "right",
 								fontFamily: "'Consolas', 'Monaco', monospace"
-							}) }, G(d.value.scoreText), 5),
-							I("span", { style: K({
+							}) }, W(l.value.scoreText), 5),
+							I("span", { style: G({
 								fontSize: "9px",
 								fontWeight: "700",
 								padding: "2px 6px",
 								borderRadius: "3px",
-								background: d.value.qualityBackground,
-								color: d.value.qualityColor,
+								background: l.value.qualityBackground,
+								color: l.value.qualityColor,
 								textTransform: "uppercase",
 								letterSpacing: "0.5px"
-							}) }, G(d.value.qualityText), 5)
+							}) }, W(l.value.qualityText), 5)
 						]),
-						d.value.aiStatusVisible ? (U(), q("div", Kr, G(d.value.aiStatusText), 1)) : z("", !0)
+						l.value.aiStatusVisible ? (H(), q("div", di, W(l.value.aiStatusText), 1)) : z("", !0)
 					], 64)) : z("", !0),
-					I("div", qr, [I("span", { title: J(c)("sidebar.generation.aiCaptionTooltip", "AI caption generated by Florence-2") }, G(v.value.captionLabel), 9, Jr), I("div", Yr, [R(n, {
+					I("div", fi, [I("span", { title: J(f)("sidebar.generation.aiCaptionTooltip", "AI caption generated by Florence-2") }, W(v.value.captionLabel), 9, pi), I("div", mi, [R(r, {
 						type: "button",
 						class: "mjr-ai-control",
 						severity: "secondary",
 						text: "",
-						disabled: !S.value || u.value,
-						style: K([{
+						disabled: !S.value || c.value,
+						style: G([{
 							border: "1px solid rgba(0,188,212,0.45)",
 							background: "rgba(0,188,212,0.12)",
 							color: "#00BCD4",
@@ -2764,17 +2982,17 @@ var xn = {
 							opacity: S.value ? "1" : "0.6",
 							cursor: S.value ? "pointer" : "default"
 						}]),
-						onClick: ue(ce, ["stop"])
+						onClick: me(oe, ["stop"])
 					}, {
-						default: V(() => [pe(G(l.value), 1)]),
+						default: B(() => [K(W(s.value), 1)]),
 						_: 1
-					}, 8, ["disabled", "style"]), R(n, {
+					}, 8, ["disabled", "style"]), R(r, {
 						type: "button",
 						class: "mjr-ai-control",
 						severity: "secondary",
 						text: "",
 						disabled: !C.value,
-						style: K([{
+						style: G([{
 							border: "1px solid rgba(0,188,212,0.45)",
 							background: "rgba(0,188,212,0.12)",
 							color: "#00BCD4",
@@ -2787,14 +3005,14 @@ var xn = {
 							opacity: C.value ? "1" : "0.6",
 							cursor: C.value ? "pointer" : "default"
 						}]),
-						onClick: ue(B, ["stop"])
+						onClick: me(se, ["stop"])
 					}, {
-						default: V(() => [pe(G(s.value), 1)]),
+						default: B(() => [K(W(a.value), 1)]),
 						_: 1
 					}, 8, ["disabled", "style"])])]),
 					I("div", {
-						title: y.value ? J(c)("sidebar.generation.copyCaptionTooltip", "Click to copy caption") : J(c)("sidebar.generation.aiCaptionDisabled", "AI caption controls are disabled"),
-						style: K({
+						title: y.value ? J(f)("sidebar.generation.copyCaptionTooltip", "Click to copy caption") : J(f)("sidebar.generation.aiCaptionDisabled", "AI caption controls are disabled"),
+						style: G({
 							marginTop: "4px",
 							padding: "8px",
 							borderRadius: "6px",
@@ -2807,28 +3025,28 @@ var xn = {
 							wordBreak: "break-word",
 							cursor: C.value ? "copy" : "default"
 						}),
-						onClick: B
-					}, G(x.value), 13, Xr)
+						onClick: se
+					}, W(x.value), 13, hi)
 				], 2)) : z("", !0),
-				ee.value.length ? (U(), q("div", {
+				w.value.length ? (H(), q("div", {
 					key: 6,
-					style: K(h("#9C27B0", {
+					style: G(h("#9C27B0", {
 						emphasis: !0,
 						startAlpha: .18,
 						endAlpha: .1
 					}))
-				}, [I("div", Zr, G(J(c)("sidebar.generation.models", "Models")), 1), I("div", Qr, [(U(!0), q(F, null, L(ee.value, (e) => (U(), q("div", {
+				}, [I("div", gi, W(J(f)("sidebar.generation.models", "Models")), 1), I("div", _i, [(H(!0), q(F, null, L(w.value, (e) => (H(), q("div", {
 					key: `models-top-${e.key}`,
-					style: K(E(D(e), !0))
+					style: G(O(k(e), !0))
 				}, [
-					I("div", { style: K({
+					I("div", { style: G({
 						fontSize: "10px",
 						fontWeight: "800",
-						color: D(e),
+						color: k(e),
 						letterSpacing: "0.6px",
 						textTransform: "uppercase"
-					}) }, G(e.label), 5),
-					(U(!0), q(F, null, L(e.modelFields, (t) => (U(), q("div", {
+					}) }, W(e.label), 5),
+					(H(!0), q(F, null, L(e.modelFields, (t) => (H(), q("div", {
 						key: `model-top-${e.key}-${t.label}`,
 						style: {
 							display: "flex",
@@ -2836,7 +3054,7 @@ var xn = {
 							gap: "3px",
 							"min-width": "0"
 						}
-					}, [I("span", $r, G(t.label), 1), I("span", {
+					}, [I("span", vi, W(t.label), 1), I("span", {
 						style: {
 							"font-size": "12px",
 							color: "var(--fg-color, rgba(255,255,255,0.96))",
@@ -2844,15 +3062,15 @@ var xn = {
 							"word-break": "break-word",
 							cursor: "pointer"
 						},
-						onClick: (e) => M(t.value, e.currentTarget)
-					}, G(t.value || "-"), 9, ei)]))), 128)),
-					e.loras.length ? (U(), q("div", ti, [t[14] ||= I("span", { style: {
+						onClick: (e) => j(t.value, e.currentTarget)
+					}, W(t.value || "-"), 9, yi)]))), 128)),
+					e.loras.length ? (H(), q("div", bi, [t[14] ||= I("span", { style: {
 						"font-size": "10px",
 						"font-weight": "700",
 						color: "rgba(255,255,255,0.58)",
 						"text-transform": "uppercase",
 						"letter-spacing": "0.4px"
-					} }, "LoRA", -1), (U(!0), q(F, null, L(e.loras, (t, n) => (U(), q("span", {
+					} }, "LoRA", -1), (H(!0), q(F, null, L(e.loras, (t, n) => (H(), q("span", {
 						key: `model-top-${e.key}-lora-${n}`,
 						style: {
 							"font-size": "12px",
@@ -2865,32 +3083,32 @@ var xn = {
 							border: "1px solid rgba(255,255,255,0.08)",
 							cursor: "pointer"
 						},
-						onClick: (e) => M(t, e.currentTarget)
-					}, G(t), 9, ni))), 128))])) : z("", !0)
+						onClick: (e) => j(t, e.currentTarget)
+					}, W(t), 9, xi))), 128))])) : z("", !0)
 				], 4))), 128))])], 4)) : z("", !0),
-				v.value.lyrics ? (U(), q("div", {
+				v.value.lyrics ? (H(), q("div", {
 					key: 7,
-					style: K(h("#00BCD4", { emphasis: !1 }))
-				}, [I("div", ri, [I("span", null, G(J(c)("sidebar.generation.lyrics", "Lyrics")), 1)]), I("div", ii, G(v.value.lyrics), 1)], 4)) : z("", !0),
-				v.value.branchCards.length ? (U(), q(F, { key: 8 }, [
+					style: G(h("#00BCD4", { emphasis: !1 }))
+				}, [I("div", Si, [I("span", null, W(J(f)("sidebar.generation.lyrics", "Lyrics")), 1)]), I("div", Ci, W(v.value.lyrics), 1)], 4)) : z("", !0),
+				v.value.branchCards.length ? (H(), q(F, { key: 8 }, [
 					z("", !0),
-					te.value.length ? (U(), q("div", {
+					T.value.length ? (H(), q("div", {
 						key: 1,
-						style: K(h("#FF9800", {
+						style: G(h("#FF9800", {
 							emphasis: !0,
 							startAlpha: .16,
 							endAlpha: .1
 						}))
-					}, [I("div", ai, G(J(c)("sidebar.generation.sampling", "Sampling")), 1), I("div", oi, [(U(!0), q(F, null, L(te.value, (e) => (U(), q("div", {
+					}, [I("div", wi, W(J(f)("sidebar.generation.sampling", "Sampling")), 1), I("div", Ti, [(H(!0), q(F, null, L(T.value, (e) => (H(), q("div", {
 						key: `sampling-${e.key}`,
-						style: K(E(k(e), !0))
-					}, [I("div", { style: K({
+						style: G(O(A(e), !0))
+					}, [I("div", { style: G({
 						fontSize: "10px",
 						fontWeight: "800",
-						color: k(e),
+						color: A(e),
 						letterSpacing: "0.6px",
 						textTransform: "uppercase"
-					}) }, G(e.label), 5), (U(!0), q(F, null, L(e.samplingFields, (t) => (U(), q("div", {
+					}) }, W(e.label), 5), (H(!0), q(F, null, L(e.samplingFields, (t) => (H(), q("div", {
 						key: `sampling-row-${e.key}-${t.label}`,
 						style: {
 							display: "grid",
@@ -2900,45 +3118,45 @@ var xn = {
 							color: "rgba(255,255,255,0.72)",
 							"align-items": "start"
 						}
-					}, [I("span", null, G(t.label), 1), I("span", {
+					}, [I("span", null, W(t.label), 1), I("span", {
 						style: {
 							color: "var(--fg-color, #ddd)",
 							"word-break": "break-word",
 							"text-align": "right",
 							cursor: "pointer"
 						},
-						onClick: (e) => M(t.value, e.currentTarget)
-					}, G(t.value), 9, si)]))), 128))], 4))), 128))])], 4)) : z("", !0),
+						onClick: (e) => j(t.value, e.currentTarget)
+					}, W(t.value), 9, Ei)]))), 128))], 4))), 128))])], 4)) : z("", !0),
 					z("", !0)
-				], 64)) : v.value.modelGroups.length ? (U(), q("div", {
+				], 64)) : v.value.modelGroups.length ? (H(), q("div", {
 					key: 9,
-					style: K(h("#9C27B0", {
+					style: G(h("#9C27B0", {
 						emphasis: !0,
 						startAlpha: .18,
 						endAlpha: .1
 					}))
-				}, [I("div", ci, G(J(c)("sidebar.generation.models", "Models")), 1), I("div", li, [(U(!0), q(F, null, L(v.value.modelGroups, (e) => (U(), q("div", {
+				}, [I("div", Di, W(J(f)("sidebar.generation.models", "Models")), 1), I("div", Oi, [(H(!0), q(F, null, L(v.value.modelGroups, (e) => (H(), q("div", {
 					key: `model-group-${e.key}`,
-					style: K(E(ie(e.key), !0))
+					style: G(O(te(e.key), !0))
 				}, [
-					I("div", ui, [I("div", { style: K({
+					I("div", ki, [I("div", { style: G({
 						fontSize: "10px",
 						fontWeight: "800",
-						color: ie(e.key),
+						color: te(e.key),
 						letterSpacing: "0.6px",
 						textTransform: "uppercase"
-					}) }, G(e.label), 5), I("span", { style: K({
+					}) }, W(e.label), 5), I("span", { style: G({
 						fontSize: "9px",
 						fontWeight: "700",
 						color: "#fff",
-						background: m(ie(e.key), .22),
-						border: `1px solid ${m(ie(e.key), .48)}`,
+						background: m(te(e.key), .22),
+						border: `1px solid ${m(te(e.key), .48)}`,
 						borderRadius: "999px",
 						padding: "2px 8px",
 						letterSpacing: "0.4px",
 						textTransform: "uppercase"
-					}) }, G(e.loras?.length || 0) + " LoRA ", 5)]),
-					I("div", di, [t[15] ||= I("div", { style: {
+					}) }, W(e.loras?.length || 0) + " LoRA ", 5)]),
+					I("div", Ai, [t[15] ||= I("div", { style: {
 						"font-size": "10px",
 						"font-weight": "700",
 						color: "rgba(255,255,255,0.58)",
@@ -2952,9 +3170,9 @@ var xn = {
 							"word-break": "break-word",
 							cursor: "pointer"
 						},
-						onClick: (t) => M(e.model, t.currentTarget)
-					}, G(e.model || "-"), 9, fi)]),
-					e.loras?.length ? (U(), q("div", pi, [I("div", mi, G(J(c)("sidebar.generation.loraStack", "LoRA Stack")), 1), I("div", hi, [(U(!0), q(F, null, L(e.loras, (t, n) => (U(), q("div", {
+						onClick: (t) => j(e.model, t.currentTarget)
+					}, W(e.model || "-"), 9, ji)]),
+					e.loras?.length ? (H(), q("div", Mi, [I("div", Ni, W(J(f)("sidebar.generation.loraStack", "LoRA Stack")), 1), I("div", Pi, [(H(!0), q(F, null, L(e.loras, (t, n) => (H(), q("div", {
 						key: `${e.key}-lora-${n}`,
 						style: {
 							"font-size": "12px",
@@ -2967,20 +3185,20 @@ var xn = {
 							border: "1px solid rgba(255,255,255,0.08)",
 							cursor: "pointer"
 						},
-						onClick: (e) => M(t, e.currentTarget)
-					}, G(t), 9, gi))), 128))])])) : z("", !0)
+						onClick: (e) => j(t, e.currentTarget)
+					}, W(t), 9, Fi))), 128))])])) : z("", !0)
 				], 4))), 128))])], 4)) : z("", !0),
-				(U(!0), q(F, null, L(w.value, (e) => (U(), q("div", {
+				(H(!0), q(F, null, L(E.value, (e) => (H(), q("div", {
 					key: e.key,
-					style: K(h(e.accent, { emphasis: e.emphasis }))
-				}, [I("div", { style: K({
+					style: G(h(e.accent, { emphasis: e.emphasis }))
+				}, [I("div", { style: G({
 					fontSize: "11px",
 					fontWeight: "600",
 					color: e.accent,
 					textTransform: "uppercase",
 					letterSpacing: "0.5px",
 					marginBottom: "10px"
-				}) }, G(e.title), 5), I("div", _i, [(U(!0), q(F, null, L(e.fields, (t) => (U(), q(F, { key: `${e.key}-${t.label}` }, [I("div", {
+				}) }, W(e.title), 5), I("div", Ii, [(H(!0), q(F, null, L(e.fields, (t) => (H(), q(F, { key: `${e.key}-${t.label}` }, [I("div", {
 					title: t.label,
 					style: {
 						"font-size": "11px",
@@ -2990,11 +3208,11 @@ var xn = {
 						"align-items": "center",
 						gap: "6px"
 					}
-				}, [I("span", null, G(t.label) + ":", 1), t.override ? (U(), q("span", {
+				}, [I("span", null, W(t.label) + ":", 1), t.override ? (H(), q("span", {
 					key: 0,
-					style: K(_()),
-					title: J(c)("sidebar.generation.overrideTooltip", "This field was forced by Majoor Gen Info Override")
-				}, G(J(c)("sidebar.generation.override", "override")), 13, yi)) : z("", !0)], 8, vi), I("div", {
+					style: G(_()),
+					title: J(f)("sidebar.generation.overrideTooltip", "This field was forced by Majoor Gen Info Override")
+				}, W(J(f)("sidebar.generation.override", "override")), 13, Ri)) : z("", !0)], 8, Li), I("div", {
 					title: `${t.label}: ${t.value}`,
 					style: {
 						"font-size": "12px",
@@ -3003,12 +3221,12 @@ var xn = {
 						"white-space": "pre-wrap",
 						cursor: "pointer"
 					},
-					onClick: (e) => M(t.value, e.currentTarget)
-				}, G(t.value), 9, bi)], 64))), 128))])], 4))), 128)),
-				v.value.notesFields.length ? (U(), q("div", {
+					onClick: (e) => j(t.value, e.currentTarget)
+				}, W(t.value), 9, zi)], 64))), 128))])], 4))), 128)),
+				v.value.notesFields.length ? (H(), q("div", {
 					key: 10,
-					style: K(h("#4CAF50", { emphasis: !1 }))
-				}, [I("div", xi, G(J(c)("sidebar.generation.notes", "Notes")), 1), (U(!0), q(F, null, L(v.value.notesFields, (e) => (U(), q("div", {
+					style: G(h("#4CAF50", { emphasis: !1 }))
+				}, [I("div", Bi, W(J(f)("sidebar.generation.notes", "Notes")), 1), (H(!0), q(F, null, L(v.value.notesFields, (e) => (H(), q("div", {
 					key: e.label,
 					title: `${e.label}: ${e.value}`,
 					style: {
@@ -3019,25 +3237,25 @@ var xn = {
 						"word-break": "break-word",
 						cursor: "pointer"
 					},
-					onClick: (t) => M(e.value, t.currentTarget)
-				}, G(e.value), 9, Si))), 128))], 4)) : z("", !0),
-				v.value.moduleBlocks.length ? (U(), q("div", {
+					onClick: (t) => j(e.value, t.currentTarget)
+				}, W(e.value), 9, Vi))), 128))], 4)) : z("", !0),
+				v.value.moduleBlocks.length ? (H(), q("div", {
 					key: 11,
-					style: K(h("#26C6DA", {
+					style: G(h("#26C6DA", {
 						emphasis: !0,
 						startAlpha: .14,
 						endAlpha: .08
 					}))
-				}, [I("div", Ci, G(J(c)("sidebar.generation.modules", "Modules")), 1), I("div", wi, [(U(!0), q(F, null, L(v.value.moduleBlocks, (e) => (U(), q("div", {
+				}, [I("div", Hi, W(J(f)("sidebar.generation.modules", "Modules")), 1), I("div", Ui, [(H(!0), q(F, null, L(v.value.moduleBlocks, (e) => (H(), q("div", {
 					key: `module-${e.key}-${e.title}`,
-					style: K(E(e.accent, !1))
-				}, [I("div", { style: K({
+					style: G(O(e.accent, !1))
+				}, [I("div", { style: G({
 					fontSize: "10px",
 					fontWeight: "800",
 					color: e.accent,
 					letterSpacing: "0.6px",
 					textTransform: "uppercase"
-				}) }, G(e.title), 5), (U(!0), q(F, null, L(e.fields, (t) => (U(), q("div", {
+				}) }, W(e.title), 5), (H(!0), q(F, null, L(e.fields, (t) => (H(), q("div", {
 					key: `module-${e.key}-${t.label}`,
 					style: {
 						display: "flex",
@@ -3045,7 +3263,7 @@ var xn = {
 						gap: "3px",
 						"min-width": "0"
 					}
-				}, [I("span", Ti, G(t.label), 1), I("span", {
+				}, [I("span", Wi, W(t.label), 1), I("span", {
 					title: `${t.label}: ${t.value}`,
 					style: {
 						"font-size": "12px",
@@ -3055,13 +3273,13 @@ var xn = {
 						"word-break": "break-word",
 						cursor: "pointer"
 					},
-					onClick: (e) => M(t.value, e.currentTarget)
-				}, G(t.value), 9, Ei)]))), 128))], 4))), 128))])], 4)) : z("", !0),
-				v.value.ttsInstruction ? (U(), q("div", {
+					onClick: (e) => j(t.value, e.currentTarget)
+				}, W(t.value), 9, Gi)]))), 128))], 4))), 128))])], 4)) : z("", !0),
+				v.value.ttsInstruction ? (H(), q("div", {
 					key: 12,
-					style: K(h("#26A69A", { emphasis: !1 }))
-				}, [I("div", Di, [I("span", null, G(J(c)("sidebar.generation.ttsInstruction", "TTS Instruction")), 1)]), I("div", {
-					title: J(c)("action.clickToCopy", "Click to copy"),
+					style: G(h("#26A69A", { emphasis: !1 }))
+				}, [I("div", Ki, [I("span", null, W(J(f)("sidebar.generation.ttsInstruction", "TTS Instruction")), 1)]), I("div", {
+					title: J(f)("action.clickToCopy", "Click to copy"),
 					style: {
 						"font-size": "12px",
 						color: "var(--fg-color, rgba(255,255,255,0.9))",
@@ -3070,13 +3288,13 @@ var xn = {
 						"word-break": "break-word",
 						cursor: "pointer"
 					},
-					onClick: t[6] ||= (e) => M(v.value.ttsInstruction, e.currentTarget)
-				}, G(v.value.ttsInstruction), 9, Oi)], 4)) : z("", !0),
-				v.value.seed !== null && v.value.seed !== void 0 && v.value.seed !== "" ? (U(), q("div", {
+					onClick: t[6] ||= (e) => j(v.value.ttsInstruction, e.currentTarget)
+				}, W(v.value.ttsInstruction), 9, qi)], 4)) : z("", !0),
+				v.value.seed !== null && v.value.seed !== void 0 && v.value.seed !== "" ? (H(), q("div", {
 					key: 13,
-					style: K(g())
-				}, [I("div", ki, G(J(c)("sidebar.generation.seed", "SEED")), 1), I("div", {
-					title: J(c)("sidebar.generation.copySeedTooltip", "Click to copy seed: {seed}", { seed: v.value.seed }),
+					style: G(g())
+				}, [I("div", Ji, W(J(f)("sidebar.generation.seed", "SEED")), 1), I("div", {
+					title: J(f)("sidebar.generation.copySeedTooltip", "Click to copy seed: {seed}", { seed: v.value.seed }),
 					style: {
 						"font-size": "18px",
 						"font-weight": "700",
@@ -3088,17 +3306,17 @@ var xn = {
 						"border-radius": "4px",
 						transition: "background 0.2s"
 					},
-					onClick: t[7] ||= (e) => M(v.value.seed, e.currentTarget, "rgba(76, 175, 80, 0.4)")
-				}, G(v.value.seed), 9, Ai)], 4)) : z("", !0),
-				v.value.inputFiles.length ? (U(), q("div", {
+					onClick: t[7] ||= (e) => j(v.value.seed, e.currentTarget, "rgba(76, 175, 80, 0.4)")
+				}, W(v.value.seed), 9, Yi)], 4)) : z("", !0),
+				v.value.inputFiles.length ? (H(), q("div", {
 					key: 14,
-					style: K(h("#4CAF50", {
+					style: G(h("#4CAF50", {
 						emphasis: !0,
 						startAlpha: .16,
 						endAlpha: .1
 					}))
 				}, [I("div", {
-					title: J(c)("tooltip.generationInputs", "Input files used in generation"),
+					title: J(f)("tooltip.generationInputs", "Input files used in generation"),
 					style: {
 						"font-size": "11px",
 						"font-weight": "600",
@@ -3107,14 +3325,14 @@ var xn = {
 						"letter-spacing": "0.5px",
 						"margin-bottom": "8px"
 					}
-				}, G(J(c)("sidebar.generation.sourceFiles", "Source Files")), 9, ji), I("div", Mi, [(U(!0), q(F, null, L(v.value.inputFiles, (e) => (U(), se(Nn, {
+				}, W(J(f)("sidebar.generation.sourceFiles", "Source Files")), 9, Xi), I("div", Zi, [(H(!0), q(F, null, L(v.value.inputFiles, (e) => (H(), ue(Qn, {
 					key: e.id,
 					"input-file": e
 				}, null, 8, ["input-file"]))), 128))])], 4)) : z("", !0)
 			]));
 		};
 	}
-}), Pi = {
+}), $i = {
 	key: 0,
 	class: "mjr-sidebar-section",
 	style: {
@@ -3124,14 +3342,14 @@ var xn = {
 		padding: "12px",
 		"min-width": "300px"
 	}
-}, Fi = { style: { "margin-bottom": "12px" } }, Ii = { style: {
+}, ea = { style: { "margin-bottom": "12px" } }, ta = { style: {
 	"font-size": "16px",
 	"font-weight": "800",
 	color: "rgba(255,255,255,0.94)",
 	"line-height": "1.25",
 	overflow: "hidden",
 	"text-overflow": "ellipsis"
-} }, Li = ["title"], Ri = {
+} }, na = ["title"], ra = {
 	key: 1,
 	style: {
 		display: "flex",
@@ -3141,16 +3359,16 @@ var xn = {
 		"min-width": "0"
 	},
 	"aria-label": "Workflow metadata badges"
-}, zi = ["title"], Bi = { style: {
+}, ia = ["title"], aa = { style: {
 	overflow: "hidden",
 	"text-overflow": "ellipsis",
 	"white-space": "nowrap"
-} }, Vi = { style: {
+} }, oa = { style: {
 	display: "flex",
 	"flex-wrap": "wrap",
 	gap: "8px",
 	"margin-bottom": "10px"
-} }, Hi = { style: {
+} }, sa = { style: {
 	padding: "4px 9px",
 	"border-radius": "999px",
 	background: "rgba(33,150,243,0.14)",
@@ -3160,7 +3378,7 @@ var xn = {
 	color: "#90CAF9",
 	"text-transform": "uppercase",
 	"letter-spacing": "0.4px"
-} }, Ui = {
+} }, ca = {
 	key: 0,
 	style: {
 		padding: "4px 9px",
@@ -3171,12 +3389,12 @@ var xn = {
 		"font-weight": "600",
 		color: "rgba(255,255,255,0.82)"
 	}
-}, Wi = { style: {
+}, la = { style: {
 	display: "grid",
 	"grid-template-columns": "repeat(2, minmax(0, 1fr))",
 	gap: "8px",
 	"margin-bottom": "12px"
-} }, Gi = {
+} }, ua = {
 	key: 0,
 	style: {
 		padding: "8px 10px",
@@ -3184,12 +3402,12 @@ var xn = {
 		background: "rgba(255,255,255,0.04)",
 		border: "1px solid rgba(255,255,255,0.10)"
 	}
-}, Ki = { style: {
+}, da = { style: {
 	"font-size": "13px",
 	"font-weight": "750",
 	color: "rgba(255,255,255,0.92)",
 	"margin-top": "3px"
-} }, qi = {
+} }, fa = {
 	key: 1,
 	style: {
 		padding: "8px 10px",
@@ -3197,12 +3415,12 @@ var xn = {
 		background: "rgba(255,255,255,0.04)",
 		border: "1px solid rgba(255,255,255,0.10)"
 	}
-}, Ji = { style: {
+}, pa = { style: {
 	"font-size": "13px",
 	"font-weight": "750",
 	color: "rgba(255,255,255,0.92)",
 	"margin-top": "3px"
-} }, Yi = {
+} }, ma = {
 	key: 2,
 	style: {
 		padding: "8px 10px",
@@ -3210,12 +3428,12 @@ var xn = {
 		background: "rgba(255,255,255,0.04)",
 		border: "1px solid rgba(255,255,255,0.10)"
 	}
-}, Xi = { style: {
+}, ha = { style: {
 	"font-size": "13px",
 	"font-weight": "750",
 	color: "rgba(255,255,255,0.92)",
 	"margin-top": "3px"
-} }, Zi = {
+} }, ga = {
 	key: 3,
 	style: {
 		padding: "8px 10px",
@@ -3223,19 +3441,19 @@ var xn = {
 		background: "rgba(255,255,255,0.04)",
 		border: "1px solid rgba(255,255,255,0.10)"
 	}
-}, Qi = { style: {
+}, _a = { style: {
 	"font-size": "12px",
 	"font-weight": "650",
 	color: "rgba(255,255,255,0.84)",
 	"margin-top": "3px"
-} }, $i = {
+} }, va = {
 	key: 0,
 	style: {
 		"font-size": "11px",
 		color: "rgba(255,255,255,0.54)",
 		"margin-top": "2px"
 	}
-}, ea = {
+}, ya = {
 	key: 0,
 	style: {
 		"margin-bottom": "12px",
@@ -3244,14 +3462,14 @@ var xn = {
 		background: "rgba(244,67,54,0.08)",
 		border: "1px solid rgba(244,67,54,0.25)"
 	}
-}, ta = {
+}, ba = {
 	key: 1,
 	style: {
 		display: "flex",
 		"flex-wrap": "wrap",
 		gap: "5px"
 	}
-}, na = {
+}, xa = {
 	key: 1,
 	style: {
 		"margin-bottom": "12px",
@@ -3260,7 +3478,7 @@ var xn = {
 		background: "rgba(255,255,255,0.035)",
 		border: "1px solid rgba(255,255,255,0.10)"
 	}
-}, ra = {
+}, Sa = {
 	key: 0,
 	style: {
 		"font-size": "12px",
@@ -3268,12 +3486,12 @@ var xn = {
 		color: "rgba(255,255,255,0.82)",
 		"white-space": "pre-wrap"
 	}
-}, ia = { style: {
+}, Ca = { style: {
 	display: "grid",
 	"grid-template-columns": "repeat(3, minmax(0, 1fr))",
 	gap: "8px",
 	"margin-bottom": "12px"
-} }, aa = {
+} }, wa = {
 	key: 2,
 	style: {
 		"margin-bottom": "12px",
@@ -3282,92 +3500,92 @@ var xn = {
 		background: "rgba(76,175,80,0.07)",
 		border: "1px solid rgba(76,175,80,0.22)"
 	}
-}, oa = { style: {
+}, Ta = { style: {
 	display: "flex",
 	"align-items": "center",
 	"justify-content": "space-between",
 	gap: "8px",
 	"margin-bottom": "7px"
-} }, sa = { style: {
+} }, Ea = { style: {
 	"font-size": "11px",
 	color: "rgba(255,255,255,0.62)"
-} }, ca = {
+} }, Da = {
 	key: 0,
 	style: {
 		display: "flex",
 		"flex-direction": "column",
 		gap: "6px"
 	}
-}, la = {
+}, Oa = {
 	key: 0,
 	style: {
 		display: "flex",
 		"flex-wrap": "wrap",
 		gap: "5px"
 	}
-}, ua = {
+}, ka = {
 	key: 1,
 	style: {
 		display: "flex",
 		"flex-wrap": "wrap",
 		gap: "5px"
 	}
-}, da = {
+}, Aa = {
 	key: 1,
 	style: {
 		"font-size": "12px",
 		color: "rgba(255,255,255,0.78)"
 	}
-}, fa = {
+}, ja = {
 	key: 2,
 	style: {
 		"margin-top": "7px",
 		"font-size": "11px",
 		color: "rgba(255,255,255,0.58)"
 	}
-}, pa = {
+}, Ma = {
 	key: 3,
 	style: {
 		"margin-top": "8px",
 		"font-size": "11px",
 		color: "rgba(255,255,255,0.62)"
 	}
-}, ma = { key: 0 }, ha = { style: {
+}, Na = { key: 0 }, Pa = { style: {
 	display: "grid",
 	"grid-template-columns": "repeat(3, minmax(0, 1fr))",
 	gap: "8px",
 	"margin-bottom": "12px"
-} }, ga = { style: {
+} }, Fa = { style: {
 	padding: "8px 10px",
 	"border-radius": "10px",
 	background: "rgba(255,255,255,0.04)",
 	border: "1px solid rgba(255,255,255,0.10)"
-} }, _a = { style: {
+} }, Ia = { style: {
 	"font-size": "18px",
 	"font-weight": "700",
 	color: "rgba(255,255,255,0.94)",
 	"margin-top": "2px"
-} }, va = { style: {
+} }, La = { style: {
 	padding: "8px 10px",
 	"border-radius": "10px",
 	background: "rgba(255,255,255,0.04)",
 	border: "1px solid rgba(255,255,255,0.10)"
-} }, ya = { style: {
+} }, Ra = { style: {
 	"font-size": "18px",
 	"font-weight": "700",
 	color: "rgba(255,255,255,0.94)",
 	"margin-top": "2px"
-} }, ba = { style: {
+} }, za = { style: {
 	padding: "8px 10px",
 	"border-radius": "10px",
 	background: "rgba(255,255,255,0.04)",
 	border: "1px solid rgba(255,255,255,0.10)"
-} }, xa = { style: {
+} }, Ba = { style: {
 	"font-size": "18px",
 	"font-weight": "700",
 	color: "rgba(255,255,255,0.94)",
 	"margin-top": "2px"
-} }, Sa = {
+} }, Va = {
 	key: 3,
 	style: {
 		"margin-bottom": "12px",
@@ -3376,41 +3594,41 @@ var xn = {
 		background: "rgba(255,255,255,0.03)",
 		border: "1px solid rgba(255,255,255,0.10)"
 	}
-}, Ca = { style: {
+}, Ha = { style: {
 	display: "flex",
 	"align-items": "center",
 	"justify-content": "space-between",
 	gap: "10px",
 	"margin-bottom": "8px",
 	"min-width": "0"
-} }, wa = { style: {
+} }, Ua = { style: {
 	"min-width": "0",
 	flex: "1 1 auto"
-} }, Ta = ["title"], Ea = ["title"], Da = { style: {
+} }, Wa = ["title"], Ga = ["title"], Ka = { style: {
 	display: "flex",
 	gap: "8px",
 	"align-items": "center"
-} }, Oa = ["placeholder"], ka = {
+} }, qa = ["placeholder"], Ja = {
 	key: 4,
 	class: "mjr-workflow-tree-wrap"
-}, Aa = { class: "mjr-workflow-tree-node" }, ja = { class: "mjr-workflow-tree-node-name" }, Ma = {
+}, Ya = { class: "mjr-workflow-tree-node" }, Xa = { class: "mjr-workflow-tree-node-name" }, Za = {
 	key: 0,
 	class: "mjr-workflow-tree-node-type"
-}, Na = { class: "mjr-menu-item-hint" }, Pa = {
+}, Qa = { class: "mjr-menu-item-hint" }, $a = {
 	key: 0,
 	class: "mjr-section-hint"
-}, Fa = { style: {
+}, eo = { style: {
 	display: "flex",
 	"align-items": "center",
 	"justify-content": "space-between",
 	gap: "10px",
 	"margin-top": "8px"
-} }, Ia = { style: {
+} }, to = { style: {
 	display: "flex",
 	"flex-wrap": "wrap",
 	gap: "6px",
 	"align-items": "center"
-} }, La = {
+} }, no = {
 	key: 5,
 	style: {
 		display: "grid",
@@ -3420,23 +3638,23 @@ var xn = {
 		"margin-top": "10px",
 		"margin-bottom": "10px"
 	}
-}, Ra = { style: {
+}, ro = { style: {
 	display: "flex",
 	"flex-direction": "column",
 	gap: "2px",
 	"min-width": "0"
-} }, za = { style: {
+} }, io = { style: {
 	"font-size": "13px",
 	"font-weight": "600"
-} }, Ba = { style: {
+} }, ao = { style: {
 	"font-size": "11px",
 	color: "rgba(255,255,255,0.58)"
-} }, Va = { style: {
+} }, oo = { style: {
 	display: "flex",
 	gap: "10px",
 	"align-items": "stretch",
 	"margin-top": "10px"
-} }, Ha = { style: {
+} }, so = { style: {
 	display: "flex",
 	"justify-content": "space-between",
 	"align-items": "center",
@@ -3444,7 +3662,7 @@ var xn = {
 	"margin-top": "8px",
 	"font-size": "11px",
 	color: "rgba(255,255,255,0.58)"
-} }, Ua = ["open"], Wa = { style: {
+} }, co = ["open"], lo = { style: {
 	background: "rgba(0,0,0,0.5)",
 	padding: "10px",
 	"border-radius": "6px",
@@ -3454,11 +3672,11 @@ var xn = {
 	margin: "10px 0 0 0",
 	color: "#90CAF9",
 	"font-family": "'Consolas', 'Monaco', monospace"
-} }, Ga = 1, Ka = 8, qa = 250, Ja = /* @__PURE__ */ B({
+} }, uo = 1, fo = 8, po = 250, mo = /* @__PURE__ */ pe({
 	__name: "SidebarWorkflowSection",
 	props: { asset: {} },
-	setup(n) {
-		let i = n, a = Object.freeze({
+	setup(t) {
+		let n = t, r = Object.freeze({
 			nodeColors: !0,
 			showLinks: !0,
 			showGroups: !0,
@@ -3467,12 +3685,12 @@ var xn = {
 			showViewport: !0,
 			showNodeLabels: !1,
 			size: "comfortable"
-		}), o = Object.freeze({
+		}), i = Object.freeze({
 			zoom: 1,
 			centerX: null,
 			centerY: null,
 			hoveredNodeId: null
-		}), s = Object.freeze([
+		}), o = Object.freeze([
 			{
 				key: "compact",
 				label: "Compact",
@@ -3488,23 +3706,23 @@ var xn = {
 				label: "Expanded",
 				height: 220
 			}
-		]), l = Y(null), u = Y(""), d = Y(!1), p = Y(!1), m = Y(null), x = Y(!1), S = Y(null), te = Y([]), w = Y(null), T = Y(!1), ne = Y(!1), D = Y(ve()), O = Y({ ...o }), re = Y("crosshair"), k = Y(""), A = null, j = null, N = null;
-		function P(e, t, n) {
+		]), u = Y(null), d = Y(""), p = Y(!1), m = Y(!1), h = Y(null), _ = Y(!1), y = Y(null), S = Y([]), w = Y(null), T = Y(!1), O = Y(!1), k = Y(ge()), A = Y({ ...i }), ee = Y("crosshair"), j = Y(""), M = null, N = null, P = null;
+		function ne(e, t, n) {
 			let r = Number(e);
 			return Number.isFinite(r) ? Math.max(t, Math.min(n, r)) : t;
 		}
-		function oe(e) {
-			e && typeof e == "object" && (O.value = {
-				...O.value,
-				zoom: P(e.zoom ?? O.value.zoom, Ga, Ka),
+		function re(e) {
+			e && typeof e == "object" && (A.value = {
+				...A.value,
+				zoom: ne(e.zoom ?? A.value.zoom, uo, fo),
 				centerX: Number.isFinite(Number(e.centerX)) ? Number(e.centerX) : null,
 				centerY: Number.isFinite(Number(e.centerY)) ? Number(e.centerY) : null
 			});
 		}
-		function B() {
-			O.value = { ...o }, k.value = "";
+		function oe() {
+			A.value = { ...i }, j.value = "";
 		}
-		function ue(e) {
+		function se(e) {
 			let t = e?.metadata_raw ?? null;
 			if (!t) return null;
 			if (typeof t == "object") return t;
@@ -3520,7 +3738,7 @@ var xn = {
 			}
 			return null;
 		}
-		function fe(e) {
+		function le(e) {
 			try {
 				let t = Object.entries(e || {});
 				if (!t.length) return !1;
@@ -3531,8 +3749,8 @@ var xn = {
 			}
 			return !1;
 		}
-		function he(e) {
-			let t = ue(e), n = e?.workflow || e?.Workflow || e?.comfy_workflow || t?.workflow || t?.Workflow || t?.comfy_workflow || null;
+		function pe(e) {
+			let t = se(e), n = e?.workflow || e?.Workflow || e?.comfy_workflow || t?.workflow || t?.Workflow || t?.comfy_workflow || null;
 			if (!n) return null;
 			if (typeof n == "object") return n;
 			if (typeof n == "string") {
@@ -3546,95 +3764,95 @@ var xn = {
 			}
 			return null;
 		}
-		function _e(e) {
-			let t = ue(e), n = e?.prompt || e?.Prompt || t?.prompt || t?.Prompt || null;
+		function me(e) {
+			let t = se(e), n = e?.prompt || e?.Prompt || t?.prompt || t?.Prompt || null;
 			if (!n) return null;
-			if (typeof n == "object") return fe(n) ? n : null;
+			if (typeof n == "object") return le(n) ? n : null;
 			if (typeof n == "string") {
 				let e = n.trim();
 				if (!e) return null;
 				try {
 					let t = JSON.parse(e);
-					return fe(t) ? t : null;
+					return le(t) ? t : null;
 				} catch {
 					return null;
 				}
 			}
 			return null;
 		}
-		function ve() {
+		function ge() {
 			try {
-				let e = E?.()?.workflowMinimap;
+				let e = te?.()?.workflowMinimap;
 				if (e && typeof e == "object") return {
-					...a,
+					...r,
 					...e
 				};
 			} catch (e) {
 				console.debug?.(e);
 			}
 			try {
-				let e = localStorage?.getItem?.(_);
-				if (!e) return { ...a };
+				let e = localStorage?.getItem?.(l);
+				if (!e) return { ...r };
 				let t = JSON.parse(e);
-				if (!t || typeof t != "object") return { ...a };
+				if (!t || typeof t != "object") return { ...r };
 				let n = {
-					...a,
+					...r,
 					...t
 				};
 				try {
-					let e = E();
+					let e = te();
 					e.workflowMinimap = {
 						...e.workflowMinimap,
 						...n
-					}, ee(e), localStorage?.removeItem?.(_);
+					}, D(e), localStorage?.removeItem?.(l);
 				} catch (e) {
 					console.debug?.(e);
 				}
 				return n;
 			} catch {
-				return { ...a };
+				return { ...r };
 			}
 		}
-		function ye(e) {
+		function ve(e) {
 			try {
-				let t = E();
+				let t = te();
 				t.workflowMinimap = {
 					...t.workflowMinimap,
 					...e
-				}, ee(t);
+				}, D(t);
 			} catch (e) {
 				console.debug?.(e);
 			}
 		}
-		let X = H(() => {
-			let e = he(i.asset) || he(m.value), t = _e(i.asset) || _e(m.value);
-			return !e && !t ? null : e || M(t);
-		}), be = H(() => String(i.asset?.filepath || i.asset?.path || i.asset?.file_info?.filepath || "").trim()), xe = H(() => {
+		let X = V(() => {
+			let e = pe(n.asset) || pe(h.value), t = me(n.asset) || me(h.value);
+			return !e && !t ? null : e || ae(t);
+		}), be = V(() => String(n.asset?.filepath || n.asset?.path || n.asset?.file_info?.filepath || "").trim()), xe = V(() => {
 			if (be.value.toLowerCase().endsWith(".json")) return !0;
-			let e = String(i.asset?.kind || "").trim().toLowerCase(), t = String(i.asset?.source || "").trim().toLowerCase();
+			let e = String(n.asset?.kind || "").trim().toLowerCase(), t = String(n.asset?.source || "").trim().toLowerCase();
 			return e === "workflow" || t === "workflow";
-		}), Se = H(() => String(i.asset?.display_name || i.asset?.name || i.asset?.filename || i.asset?.title || "Workflow").trim()), Ce = H(() => String(i.asset?.task || i.asset?.workflow_task || "").trim()), we = H(() => String(i.asset?.model_family || i.asset?.workflow_model_family || "").trim()), Te = H(() => String(i.asset?.provider || i.asset?.workflow_provider || "").trim()), Ee = H(() => String(i.asset?.runs_on || i.asset?.runsOn || "").trim().toLowerCase()), De = H(() => {
+		}), Se = V(() => String(n.asset?.display_name || n.asset?.name || n.asset?.filename || n.asset?.title || "Workflow").trim()), Ce = V(() => String(n.asset?.task || n.asset?.workflow_task || "").trim()), we = V(() => String(n.asset?.model_family || n.asset?.workflow_model_family || "").trim()), Te = V(() => String(n.asset?.provider || n.asset?.workflow_provider || "").trim()), Ee = V(() => String(n.asset?.runs_on || n.asset?.runsOn || "").trim().toLowerCase()), De = V(() => {
 			let e = Ee.value, t = Te.value;
 			return e === "api" && t ? `API · ${t}` : e ? t && t.toLowerCase() !== e ? `${e} · ${t}` : e : t;
-		}), Oe = H(() => String(i.asset?.notes || "").trim()), ke = H(() => [
-			i.asset?.detected_task ? `detected: ${i.asset.detected_task}` : "",
-			i.asset?.detected_model_family ? i.asset.detected_model_family : "",
-			i.asset?.detected_provider ? i.asset.detected_provider : ""
-		].filter(Boolean).join(" · ")), Ae = H(() => Ge(i.asset?.missing_nodes || i.asset?.missingNodes)), je = H(() => Ge(i.asset?.missing_models || i.asset?.missingModels)), Me = H(() => Ge(i.asset?.tags || i.asset?.workflow_tags || i.asset?.tags_json)), Ne = H(() => Me.value.slice(0, 3)), Pe = H(() => Math.max(0, Me.value.length - Ne.value.length)), Fe = H(() => Ge(S.value?.missing_nodes)), Ie = H(() => Ge(S.value?.missing_models)), Le = H(() => Ge(S.value?.warnings)), Re = H(() => {
-			let e = S.value;
+		}), Oe = V(() => String(n.asset?.notes || "").trim()), ke = V(() => [
+			n.asset?.detected_task ? `detected: ${n.asset.detected_task}` : "",
+			n.asset?.detected_model_family ? n.asset.detected_model_family : "",
+			n.asset?.detected_provider ? n.asset.detected_provider : ""
+		].filter(Boolean).join(" · ")), Ae = V(() => Ke(n.asset?.missing_nodes || n.asset?.missingNodes)), je = V(() => Ke(n.asset?.missing_models || n.asset?.missingModels)), Me = V(() => Ke(n.asset?.tags || n.asset?.workflow_tags || n.asset?.tags_json)), Ne = V(() => Me.value.slice(0, 3)), Pe = V(() => Math.max(0, Me.value.length - Ne.value.length)), Fe = V(() => Ke(y.value?.missing_nodes)), Ie = V(() => Ke(y.value?.missing_models)), Le = V(() => Ke(y.value?.warnings)), Re = V(() => {
+			let e = y.value;
 			return e ? `${Number(e.node_count || 0)} nodes | ${Number(e.subgraph_count || 0)} subgraphs | ${Array.isArray(e.required_nodes) ? e.required_nodes.length : 0} node types` : "";
-		}), ze = H(() => {
-			let e = te.value?.[0];
+		}), ze = V(() => {
+			let e = S.value?.[0];
 			return e ? String(e.filename || "").replace(/\.json$/i, "") : "";
-		}), Be = H(() => {
+		}), Be = V(() => {
 			let e = w.value;
 			return e ? `${Number(e.changed?.length || 0)} changed | ${Number(e.added?.length || 0)} added | ${Number(e.removed?.length || 0)} removed` : "";
-		}), Ve = H(() => {
-			let e = Number(i.asset?.usage_count || i.asset?.usageCount || 0);
+		}), Ve = V(() => {
+			let e = Number(n.asset?.usage_count || n.asset?.usageCount || 0);
 			return !Number.isFinite(e) || e <= 0 ? "" : `${Math.floor(e)} use${e === 1 ? "" : "s"}`;
-		}), He = H(() => Ke(i.asset?.last_loaded_at || i.asset?.lastLoadedAt)), Ue = H(() => Ke(i.asset?.mtime || i.asset?.modified_at || i.asset?.updated_at)), We = H(() => {
+		}), He = V(() => qe(n.asset?.last_loaded_at || n.asset?.lastLoadedAt)), Ue = V(() => qe(n.asset?.mtime || n.asset?.modified_at || n.asset?.updated_at)), We = V(() => {
 			let e = [];
-			i.asset?.favorite && e.push({
+			n.asset?.favorite && e.push({
 				key: "favorite",
 				label: "Favorite",
 				icon: "pi pi-star-fill",
@@ -3663,25 +3881,25 @@ var xn = {
 				tone: "tag"
 			}), e;
 		});
-		function Z(e) {
+		function Ge(e) {
 			let t = "display:inline-flex;align-items:center;gap:5px;max-width:100%;padding:4px 8px;border-radius:999px;font-size:10px;font-weight:750;line-height:1.1;overflow:hidden";
 			return e === "favorite" ? `${t};background:rgba(255,193,7,0.15);border:1px solid rgba(255,193,7,0.34);color:#ffe082` : e === "usage" ? `${t};background:rgba(33,150,243,0.14);border:1px solid rgba(33,150,243,0.30);color:#90caf9` : e === "loaded" ? `${t};background:rgba(76,175,80,0.13);border:1px solid rgba(76,175,80,0.28);color:#a5d6a7` : `${t};background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.14);color:rgba(255,255,255,0.82)`;
 		}
-		function Ge(e) {
+		function Ke(e) {
 			if (Array.isArray(e)) return e.map((e) => String(e || "").trim()).filter(Boolean);
 			if (typeof e == "string") {
 				let t = e.trim();
 				if (!t) return [];
 				try {
 					let e = JSON.parse(t);
-					if (Array.isArray(e)) return Ge(e);
+					if (Array.isArray(e)) return Ke(e);
 				} catch {
 					return t.split(/[,\n]/).map((e) => e.trim()).filter(Boolean);
 				}
 			}
 			return [];
 		}
-		function Ke(e) {
+		function qe(e) {
 			let t = Number(e);
 			if (!Number.isFinite(t) || t <= 0) return "";
 			let n = t > 1e10 ? t : t * 1e3;
@@ -3691,28 +3909,28 @@ var xn = {
 				return "";
 			}
 		}
-		async function qe() {
+		async function Z() {
 			if (X.value) return;
 			let e = be.value;
-			if (e && !p.value) {
-				p.value = !0;
+			if (e && !m.value) {
+				m.value = !0;
 				try {
-					let t = await f(e, { timeoutMs: 25e3 });
+					let t = await g(e, { timeoutMs: 25e3 });
 					if (!t?.ok) return;
 					let n = t?.data?.workflow || t?.workflow || null, r = t?.data?.prompt || t?.prompt || null;
 					if (!n && !r) return;
-					m.value = {
+					h.value = {
 						workflow: n,
 						prompt: r
 					};
 				} catch (e) {
 					console.debug?.(e);
 				} finally {
-					p.value = !1;
+					m.value = !1;
 				}
 			}
 		}
-		let Je = H(() => i.asset?.has_generation_data ? "Complete" : "Partial"), Ye = H(() => X.value ? JSON.stringify(X.value, null, 2) : ""), Xe = H(() => String(i.asset?.category || i.asset?.subfolder || i.asset?.folder || "").trim().replace(/^\/+|\/+$/g, "")), Ze = H(() => Xe.value ? Xe.value.split(/[\\/]+/).filter(Boolean) : []), Qe = H(() => Ze.value.at(-1) || Xe.value || "Root"), $e = H(() => Ze.value.slice(-1));
+		let Je = V(() => n.asset?.has_generation_data ? "Complete" : "Partial"), Ye = V(() => X.value ? JSON.stringify(X.value, null, 2) : ""), Xe = V(() => String(n.asset?.category || n.asset?.subfolder || n.asset?.folder || "").trim().replace(/^\/+|\/+$/g, "")), Ze = V(() => Xe.value ? Xe.value.split(/[\\/]+/).filter(Boolean) : []), Qe = V(() => Ze.value.at(-1) || Xe.value || "Root"), $e = V(() => Ze.value.slice(-1));
 		function et(e, t) {
 			let n = e?.id ?? e?.key ?? t + 1;
 			return String(e?.title || e?._meta?.title || e?.type || e?.class_type || e?.name || `Node ${n}`);
@@ -3721,72 +3939,72 @@ var xn = {
 			return String(e?.type || e?.class_type || e?.name || "").trim();
 		}
 		function nt() {
-			u.value = Xe.value;
+			d.value = Xe.value;
 		}
 		async function rt() {
 			if (!xe.value) return;
-			let e = String(i.asset?.filepath || i.asset?.path || i.asset?.file_info?.filepath || "").trim();
+			let e = String(n.asset?.filepath || n.asset?.path || n.asset?.file_info?.filepath || "").trim();
 			if (!e) {
-				t(c("toast.workflowMissingPath", "Workflow file path is missing."), "error");
+				a(f("toast.workflowMissingPath", "Workflow file path is missing."), "error");
 				return;
 			}
-			let n = String(u.value || "").trim();
-			if (n !== Xe.value) {
-				d.value = !0;
+			let t = String(d.value || "").trim();
+			if (t !== Xe.value) {
+				p.value = !0;
 				try {
-					let r = await b({
+					let n = await C({
 						filepath: e,
-						category: n
+						category: t
 					}, { timeoutMs: 3e4 });
-					if (!r?.ok) {
-						t(r?.error || c("toast.workflowMoveFailed", "Failed to move workflow."), "error");
+					if (!n?.ok) {
+						a(n?.error || f("toast.workflowMoveFailed", "Failed to move workflow."), "error");
 						return;
 					}
-					u.value = String(r?.data?.workflow?.category || n || "").trim(), t(c("toast.workflowCategoryUpdated", "Workflow category updated"), "success", 1800);
+					d.value = String(n?.data?.workflow?.category || t || "").trim(), a(f("toast.workflowCategoryUpdated", "Workflow category updated"), "success", 1800);
 				} catch {
-					t(c("toast.workflowMoveFailed", "Failed to move workflow."), "error");
+					a(f("toast.workflowMoveFailed", "Failed to move workflow."), "error");
 				} finally {
-					d.value = !1;
+					p.value = !1;
 				}
 			}
 		}
 		async function it() {
-			let n = be.value;
-			if (!n) {
-				t(c("toast.workflowMissingPath", "Workflow file path is missing."), "error");
+			let t = be.value;
+			if (!t) {
+				a(f("toast.workflowMissingPath", "Workflow file path is missing."), "error");
 				return;
 			}
-			let r = await g({
-				filepath: n,
+			let r = await b({
+				filepath: t,
 				limit: 12
 			}, { timeoutMs: 15e3 });
 			if (!r?.ok) {
-				t(r?.error || c("toast.workflowLoadFailed", "Failed to load workflow."), "error");
+				a(r?.error || f("toast.workflowLoadFailed", "Failed to load workflow."), "error");
 				return;
 			}
-			let a = Array.isArray(r.data) ? r.data : [];
-			if (!a.length) {
-				t(c("toast.workflowThumbnailNoCandidates", "No linked outputs are available for this workflow yet."), "warning", 2600);
+			let i = Array.isArray(r.data) ? r.data : [];
+			if (!i.length) {
+				a(f("toast.workflowThumbnailNoCandidates", "No linked outputs are available for this workflow yet."), "warning", 2600);
 				return;
 			}
-			let o = await dn({
-				title: c("ctx.setWorkflowThumbnail", "Set workflow thumbnail"),
-				workflow: i.asset,
-				items: a
+			let o = await mn({
+				title: f("ctx.setWorkflowThumbnail", "Set workflow thumbnail"),
+				workflow: n.asset,
+				items: i
 			});
 			if (!o?.filepath) return;
 			let s = await e({
-				filepath: n,
+				filepath: t,
 				source_filepath: o.filepath
 			}, { timeoutMs: 3e4 });
-			s?.ok ? (t(c("toast.workflowUpdated", "Workflow updated"), "success", 1800), window?.dispatchEvent?.(new CustomEvent("mjr:reload-grid", { detail: { reason: "workflow-thumbnail-sidebar" } }))) : t(s?.error || c("toast.workflowSaveFailed", "Failed to save workflow."), "error");
+			s?.ok ? (a(f("toast.workflowUpdated", "Workflow updated"), "success", 1800), window?.dispatchEvent?.(new CustomEvent("mjr:reload-grid", { detail: { reason: "workflow-thumbnail-sidebar" } }))) : a(s?.error || f("toast.workflowSaveFailed", "Failed to save workflow."), "error");
 		}
 		async function at() {
-			if (await qe(), !X.value) t(c("toast.workflowLoadFailed", "Failed to load workflow."), "error");
+			if (await Z(), !X.value) a(f("toast.workflowLoadFailed", "Failed to load workflow."), "error");
 			else try {
-				await C.openAssets({
+				await E.openAssets({
 					assets: [{
-						...i.asset,
+						...n.asset,
 						workflow: X.value,
 						Workflow: X.value
 					}],
@@ -3794,34 +4012,34 @@ var xn = {
 					mode: "graph"
 				});
 			} catch (e) {
-				console.debug?.(e), t(c("toast.workflowLoadFailed", "Failed to load workflow."), "error");
+				console.debug?.(e), a(f("toast.workflowLoadFailed", "Failed to load workflow."), "error");
 			}
 		}
 		async function ot() {
 			let e = be.value;
-			if (!e) t(c("toast.workflowMissingPath", "Workflow file path is missing."), "error");
+			if (!e) a(f("toast.workflowMissingPath", "Workflow file path is missing."), "error");
 			else {
-				x.value = !0, S.value = null, te.value = [], w.value = null;
+				_.value = !0, y.value = null, S.value = [], w.value = null;
 				try {
-					let [n, i] = await Promise.all([r(e, { timeoutMs: 2e4 }), h(e, { timeoutMs: 15e3 })]);
-					if (!n?.ok) {
-						t(n?.error || c("toast.workflowLoadFailed", "Failed to load workflow."), "error");
+					let [t, n] = await Promise.all([c(e, { timeoutMs: 2e4 }), v(e, { timeoutMs: 15e3 })]);
+					if (!t?.ok) {
+						a(t?.error || f("toast.workflowLoadFailed", "Failed to load workflow."), "error");
 						return;
 					}
-					S.value = n.data || {}, te.value = Array.isArray(i?.data?.versions) ? i.data.versions : [];
-					let a = te.value[0];
-					if (a?.filepath) {
-						let t = await v(e, a.filepath, { timeoutMs: 15e3 });
+					y.value = t.data || {}, S.value = Array.isArray(n?.data?.versions) ? n.data.versions : [];
+					let r = S.value[0];
+					if (r?.filepath) {
+						let t = await x(e, r.filepath, { timeoutMs: 15e3 });
 						t?.ok && (w.value = t.data || null);
 					}
 				} catch (e) {
-					console.debug?.(e), t(c("toast.workflowLoadFailed", "Failed to load workflow."), "error");
+					console.debug?.(e), a(f("toast.workflowLoadFailed", "Failed to load workflow."), "error");
 				} finally {
-					x.value = !1;
+					_.value = !1;
 				}
 			}
 		}
-		let st = H(() => (Array.isArray(X.value?.nodes) ? X.value.nodes : []).slice(0, qa).map((e, t) => {
+		let st = V(() => (Array.isArray(X.value?.nodes) ? X.value.nodes : []).slice(0, po).map((e, t) => {
 			let n = e?.id ?? e?.key ?? t + 1, r = tt(e);
 			return {
 				key: String(n),
@@ -3832,7 +4050,7 @@ var xn = {
 					type: r
 				}
 			};
-		})), ct = H(() => Math.max(0, Number(lt.value.nodes || 0) - st.value.length)), lt = H(() => {
+		})), ct = V(() => Math.max(0, Number(lt.value.nodes || 0) - st.value.length)), lt = V(() => {
 			let e = X.value;
 			return e ? {
 				nodes: Array.isArray(e?.nodes) ? e.nodes.length : 0,
@@ -3845,10 +4063,10 @@ var xn = {
 				groups: 0,
 				source: ""
 			};
-		}), ut = H(() => {
-			let e = String(D.value?.size || "comfortable");
-			return s.find((t) => t.key === e) || s[1];
-		}), dt = H(() => `${ut.value.height}px`), ft = H(() => [
+		}), ut = V(() => {
+			let e = String(k.value?.size || "comfortable");
+			return o.find((t) => t.key === e) || o[1];
+		}), dt = V(() => `${ut.value.height}px`), ft = V(() => [
 			{
 				key: "showNodeLabels",
 				label: "Node Labels",
@@ -3886,21 +4104,21 @@ var xn = {
 			}
 		]);
 		function Q() {
-			let e = l.value, t = X.value;
+			let e = u.value, t = X.value;
 			if (!e || !t) return;
 			let n = Math.max(1, e.clientWidth || 320), r = Math.max(1, e.clientHeight || 120), i = Math.max(1, Math.min(2, window.devicePixelRatio || 1));
 			e.width = Math.floor(n * i), e.height = Math.floor(r * i);
 			let a = e.getContext("2d");
-			a && a.setTransform(i, 0, 0, i, 0, 0), j = ie(e, t, {
-				...D.value,
-				view: O.value
-			}) || null, oe(j?.resolvedView);
+			a && a.setTransform(i, 0, 0, i, 0, 0), N = ie(e, t, {
+				...k.value,
+				view: A.value
+			}) || null, re(N?.resolvedView);
 		}
 		function pt(e) {
-			y(e);
+			s(e);
 		}
 		function mt(e) {
-			let t = l.value;
+			let t = u.value;
 			if (!t) return null;
 			let n = t.getBoundingClientRect?.();
 			return n ? {
@@ -3910,21 +4128,21 @@ var xn = {
 		}
 		function ht(e) {
 			let t = mt(e);
-			return !t || !j?.canvasToWorld ? null : {
+			return !t || !N?.canvasToWorld ? null : {
 				local: t,
-				world: j.canvasToWorld(t.x, t.y)
+				world: N.canvasToWorld(t.x, t.y)
 			};
 		}
 		function gt(e) {
-			let t = mt(e), n = t && j?.hitTestNode ? j.hitTestNode(t.x, t.y) : null, r = n?.id !== null && n?.id !== void 0 ? String(n.id) : null, i = O.value.hoveredNodeId !== null && O.value.hoveredNodeId !== void 0 ? String(O.value.hoveredNodeId) : null;
-			k.value = n?.label || "", r !== i && (O.value = {
-				...O.value,
+			let t = mt(e), n = t && N?.hitTestNode ? N.hitTestNode(t.x, t.y) : null, r = n?.id !== null && n?.id !== void 0 ? String(n.id) : null, i = A.value.hoveredNodeId !== null && A.value.hoveredNodeId !== void 0 ? String(A.value.hoveredNodeId) : null;
+			j.value = n?.label || "", r !== i && (A.value = {
+				...A.value,
 				hoveredNodeId: r
 			}, Q());
 		}
 		function _t(e) {
-			e && (pt(e), O.value = {
-				...O.value,
+			e && (pt(e), A.value = {
+				...A.value,
 				centerX: Number(e.x),
 				centerY: Number(e.y)
 			}, Q());
@@ -3932,31 +4150,31 @@ var xn = {
 		function vt(e) {
 			if (Number(e?.button ?? 0) !== 0) return;
 			let t = ht(e);
-			t && (N = e.pointerId ?? 1, re.value = "grabbing", l.value?.setPointerCapture?.(N), _t(t.world), gt(e), e.preventDefault?.(), e.stopPropagation?.());
+			t && (P = e.pointerId ?? 1, ee.value = "grabbing", u.value?.setPointerCapture?.(P), _t(t.world), gt(e), e.preventDefault?.(), e.stopPropagation?.());
 		}
 		function yt(e) {
-			if (N !== null && e.pointerId === N) {
+			if (P !== null && e.pointerId === P) {
 				let t = ht(e);
 				t && _t(t.world), e.preventDefault?.(), e.stopPropagation?.();
 			} else gt(e);
 		}
 		function bt(e) {
-			N !== null && e?.pointerId === N && (l.value?.releasePointerCapture?.(N), N = null, re.value = "crosshair"), e?.type === "pointerleave" && (k.value = "", O.value.hoveredNodeId !== null && (O.value = {
-				...O.value,
+			P !== null && e?.pointerId === P && (u.value?.releasePointerCapture?.(P), P = null, ee.value = "crosshair"), e?.type === "pointerleave" && (j.value = "", A.value.hoveredNodeId !== null && (A.value = {
+				...A.value,
 				hoveredNodeId: null
 			}, Q()));
 		}
 		function xt(e) {
-			let t = ht(e), n = j?.resolvedView;
+			let t = ht(e), n = N?.resolvedView;
 			if (!t || !n) return;
-			let r = P(Number(e?.deltaY) || 0, -240, 240), i = Math.exp(-r * .0025), a = P((Number(O.value.zoom) || 1) * i, Ga, Ka);
-			if (Math.abs(a - (Number(O.value.zoom) || 1)) < .001) {
+			let r = ne(Number(e?.deltaY) || 0, -240, 240), i = Math.exp(-r * .0025), a = ne((Number(A.value.zoom) || 1) * i, uo, fo);
+			if (Math.abs(a - (Number(A.value.zoom) || 1)) < .001) {
 				e.preventDefault?.(), e.stopPropagation?.();
 				return;
 			}
-			let o = Math.max(1, Number(j?.bounds?.width || 1) / a), s = Math.max(1, Number(j?.bounds?.height || 1) / a), c = P((Number(t.world.x) - Number(n.viewMinX || 0)) / Math.max(1, Number(n.visibleW || 1)), 0, 1), l = P((Number(t.world.y) - Number(n.viewMinY || 0)) / Math.max(1, Number(n.visibleH || 1)), 0, 1);
-			O.value = {
-				...O.value,
+			let o = Math.max(1, Number(N?.bounds?.width || 1) / a), s = Math.max(1, Number(N?.bounds?.height || 1) / a), c = ne((Number(t.world.x) - Number(n.viewMinX || 0)) / Math.max(1, Number(n.visibleW || 1)), 0, 1), l = ne((Number(t.world.y) - Number(n.viewMinY || 0)) / Math.max(1, Number(n.visibleH || 1)), 0, 1);
+			A.value = {
+				...A.value,
 				zoom: a,
 				centerX: Number(t.world.x) + (.5 - c) * o,
 				centerY: Number(t.world.y) + (.5 - l) * s
@@ -3964,45 +4182,45 @@ var xn = {
 		}
 		function St(e) {
 			let t = ht(e);
-			B(), t && pt(t.world), Q(), e.preventDefault?.(), e.stopPropagation?.();
+			oe(), t && pt(t.world), Q(), e.preventDefault?.(), e.stopPropagation?.();
 		}
 		function Ct(e) {
-			D.value = {
-				...D.value,
-				[e]: !D.value?.[e]
-			}, ye(D.value);
+			k.value = {
+				...k.value,
+				[e]: !k.value?.[e]
+			}, ve(k.value);
 		}
 		function wt(e) {
-			s.some((t) => t.key === e) && (D.value = {
-				...D.value,
+			o.some((t) => t.key === e) && (k.value = {
+				...k.value,
 				size: e
-			}, ye(D.value));
+			}, ve(k.value));
 		}
-		return ce(() => {
-			l.value && typeof ResizeObserver == "function" && (A = new ResizeObserver(() => Q()), A.observe(l.value)), nt(), qe(), Q();
-		}), W(X, () => {
-			B(), Q();
-		}, { flush: "post" }), W(be, () => {
-			m.value = null, qe();
-		}, { immediate: !0 }), W(Xe, () => {
+		return de(() => {
+			u.value && typeof ResizeObserver == "function" && (M = new ResizeObserver(() => Q()), M.observe(u.value)), nt(), Z(), Q();
+		}), U(X, () => {
+			oe(), Q();
+		}, { flush: "post" }), U(be, () => {
+			h.value = null, Z();
+		}, { immediate: !0 }), U(Xe, () => {
 			nt();
-		}), W(D, () => {
+		}), U(k, () => {
 			Q();
 		}, {
 			deep: !0,
 			flush: "post"
-		}), W(T, () => {
+		}), U(T, () => {
 			Q();
-		}, { flush: "post" }), de(() => {
+		}, { flush: "post" }), he(() => {
 			try {
-				A?.disconnect?.();
+				M?.disconnect?.();
 			} catch (e) {
 				console.debug?.(e);
 			}
-			A = null, N = null;
+			M = null, P = null;
 		}), (e, t) => {
-			let n = le("MButton"), r = le("MTree");
-			return X.value ? (U(), q("div", Pi, [
+			let n = fe("MButton"), r = fe("MTree");
+			return X.value ? (H(), q("div", $i, [
 				t[18] ||= I("div", { style: {
 					"font-size": "13px",
 					"font-weight": "600",
@@ -4011,9 +4229,9 @@ var xn = {
 					"text-transform": "uppercase",
 					"letter-spacing": "0.5px"
 				} }, " ComfyUI Workflow ", -1),
-				I("div", Fi, [
-					I("div", Ii, G(Se.value), 1),
-					be.value ? (U(), q("div", {
+				I("div", ea, [
+					I("div", ta, W(Se.value), 1),
+					be.value ? (H(), q("div", {
 						key: 0,
 						style: {
 							"font-size": "11px",
@@ -4024,43 +4242,43 @@ var xn = {
 							"white-space": "nowrap"
 						},
 						title: be.value
-					}, G(be.value), 9, Li)) : z("", !0),
-					We.value.length ? (U(), q("div", Ri, [(U(!0), q(F, null, L(We.value, (e) => (U(), q("span", {
+					}, W(be.value), 9, na)) : z("", !0),
+					We.value.length ? (H(), q("div", ra, [(H(!0), q(F, null, L(We.value, (e) => (H(), q("span", {
 						key: e.key,
-						style: K(Z(e.tone)),
+						style: G(Ge(e.tone)),
 						title: e.label
 					}, [I("i", {
-						class: me(e.icon),
+						class: _e(e.icon),
 						style: {
 							"font-size": "10px",
 							flex: "0 0 auto"
 						}
-					}, null, 2), I("span", Bi, G(e.label), 1)], 12, zi))), 128))])) : z("", !0)
+					}, null, 2), I("span", aa, W(e.label), 1)], 12, ia))), 128))])) : z("", !0)
 				]),
-				I("div", Vi, [I("div", Hi, G(Je.value), 1), lt.value.source ? (U(), q("div", Ui, G(lt.value.source), 1)) : z("", !0)]),
-				I("div", Wi, [
-					Ce.value ? (U(), q("div", Gi, [t[3] ||= I("div", { style: {
+				I("div", oa, [I("div", sa, W(Je.value), 1), lt.value.source ? (H(), q("div", ca, W(lt.value.source), 1)) : z("", !0)]),
+				I("div", la, [
+					Ce.value ? (H(), q("div", ua, [t[3] ||= I("div", { style: {
 						"font-size": "10px",
 						"font-weight": "700",
 						color: "rgba(255,255,255,0.55)",
 						"text-transform": "uppercase",
 						"letter-spacing": "0.4px"
-					} }, "Task", -1), I("div", Ki, G(Ce.value), 1)])) : z("", !0),
-					we.value ? (U(), q("div", qi, [t[4] ||= I("div", { style: {
+					} }, "Task", -1), I("div", da, W(Ce.value), 1)])) : z("", !0),
+					we.value ? (H(), q("div", fa, [t[4] ||= I("div", { style: {
 						"font-size": "10px",
 						"font-weight": "700",
 						color: "rgba(255,255,255,0.55)",
 						"text-transform": "uppercase",
 						"letter-spacing": "0.4px"
-					} }, "Model", -1), I("div", Ji, G(we.value), 1)])) : z("", !0),
-					De.value ? (U(), q("div", Yi, [t[5] ||= I("div", { style: {
+					} }, "Model", -1), I("div", pa, W(we.value), 1)])) : z("", !0),
+					De.value ? (H(), q("div", ma, [t[5] ||= I("div", { style: {
 						"font-size": "10px",
 						"font-weight": "700",
 						color: "rgba(255,255,255,0.55)",
 						"text-transform": "uppercase",
 						"letter-spacing": "0.4px"
-					} }, "Runs on", -1), I("div", Xi, G(De.value), 1)])) : z("", !0),
-					Ve.value || Ue.value ? (U(), q("div", Zi, [
+					} }, "Runs on", -1), I("div", ha, W(De.value), 1)])) : z("", !0),
+					Ve.value || Ue.value ? (H(), q("div", ga, [
 						t[6] ||= I("div", { style: {
 							"font-size": "10px",
 							"font-weight": "700",
@@ -4068,11 +4286,11 @@ var xn = {
 							"text-transform": "uppercase",
 							"letter-spacing": "0.4px"
 						} }, "Library", -1),
-						I("div", Qi, G(Ve.value || Ue.value), 1),
-						Ve.value && Ue.value ? (U(), q("div", $i, G(Ue.value), 1)) : z("", !0)
+						I("div", _a, W(Ve.value || Ue.value), 1),
+						Ve.value && Ue.value ? (H(), q("div", va, W(Ue.value), 1)) : z("", !0)
 					])) : z("", !0)
 				]),
-				Ae.value.length || je.value.length ? (U(), q("div", ea, [
+				Ae.value.length || je.value.length ? (H(), q("div", ya, [
 					t[7] ||= I("div", { style: {
 						"font-size": "10px",
 						"font-weight": "800",
@@ -4081,15 +4299,15 @@ var xn = {
 						"letter-spacing": "0.4px",
 						"margin-bottom": "6px"
 					} }, "Missing dependencies", -1),
-					Ae.value.length ? (U(), q("div", {
+					Ae.value.length ? (H(), q("div", {
 						key: 0,
-						style: K({
+						style: G({
 							display: "flex",
 							flexWrap: "wrap",
 							gap: "5px",
 							marginBottom: je.value.length ? "7px" : "0"
 						})
-					}, [(U(!0), q(F, null, L(Ae.value, (e) => (U(), q("span", {
+					}, [(H(!0), q(F, null, L(Ae.value, (e) => (H(), q("span", {
 						key: `node-${e}`,
 						style: {
 							padding: "3px 7px",
@@ -4099,8 +4317,8 @@ var xn = {
 							"font-weight": "700",
 							color: "#ffcdd2"
 						}
-					}, G(e), 1))), 128))], 4)) : z("", !0),
-					je.value.length ? (U(), q("div", ta, [(U(!0), q(F, null, L(je.value, (e) => (U(), q("span", {
+					}, W(e), 1))), 128))], 4)) : z("", !0),
+					je.value.length ? (H(), q("div", ba, [(H(!0), q(F, null, L(je.value, (e) => (H(), q("span", {
 						key: `model-${e}`,
 						style: {
 							padding: "3px 7px",
@@ -4110,17 +4328,17 @@ var xn = {
 							"font-weight": "700",
 							color: "#ffe0b2"
 						}
-					}, G(e), 1))), 128))])) : z("", !0)
+					}, W(e), 1))), 128))])) : z("", !0)
 				])) : z("", !0),
-				Oe.value || ke.value ? (U(), q("div", na, [Oe.value ? (U(), q("div", ra, G(Oe.value), 1)) : z("", !0), ke.value ? (U(), q("div", {
+				Oe.value || ke.value ? (H(), q("div", xa, [Oe.value ? (H(), q("div", Sa, W(Oe.value), 1)) : z("", !0), ke.value ? (H(), q("div", {
 					key: 1,
-					style: K({
+					style: G({
 						fontSize: "11px",
 						color: "rgba(255,255,255,0.48)",
 						marginTop: Oe.value ? "7px" : "0"
 					})
-				}, G(ke.value), 5)) : z("", !0)])) : z("", !0),
-				I("div", ia, [
+				}, W(ke.value), 5)) : z("", !0)])) : z("", !0),
+				I("div", Ca, [
 					R(n, {
 						type: "button",
 						severity: "secondary",
@@ -4141,7 +4359,7 @@ var xn = {
 						},
 						onClick: it
 					}, {
-						default: V(() => [t[8] ||= I("i", { class: "pi pi-image" }, null, -1), I("span", null, G(J(c)("ctx.setWorkflowThumbnail", "Set workflow thumbnail")), 1)]),
+						default: B(() => [t[8] ||= I("i", { class: "pi pi-image" }, null, -1), I("span", null, W(J(f)("ctx.setWorkflowThumbnail", "Set workflow thumbnail")), 1)]),
 						_: 1
 					}),
 					R(n, {
@@ -4164,7 +4382,7 @@ var xn = {
 						},
 						onClick: at
 					}, {
-						default: V(() => [t[9] ||= I("i", { class: "pi pi-search" }, null, -1), I("span", null, G(J(c)("ctx.inspect", "Inspect")), 1)]),
+						default: B(() => [t[9] ||= I("i", { class: "pi pi-search" }, null, -1), I("span", null, W(J(f)("ctx.inspect", "Inspect")), 1)]),
 						_: 1
 					}),
 					R(n, {
@@ -4172,7 +4390,7 @@ var xn = {
 						severity: "secondary",
 						text: "",
 						rounded: "",
-						disabled: x.value,
+						disabled: _.value,
 						style: {
 							height: "34px",
 							"border-radius": "9px",
@@ -4188,19 +4406,19 @@ var xn = {
 						},
 						onClick: ot
 					}, {
-						default: V(() => [I("i", { class: me(x.value ? "pi pi-spin pi-spinner" : "pi pi-check-circle") }, null, 2), I("span", null, G(x.value ? "Checking" : "Validate"), 1)]),
+						default: B(() => [I("i", { class: _e(_.value ? "pi pi-spin pi-spinner" : "pi pi-check-circle") }, null, 2), I("span", null, W(_.value ? "Checking" : "Validate"), 1)]),
 						_: 1
 					}, 8, ["disabled"])
 				]),
-				S.value ? (U(), q("div", aa, [
-					I("div", oa, [t[10] ||= I("div", { style: {
+				y.value ? (H(), q("div", wa, [
+					I("div", Ta, [t[10] ||= I("div", { style: {
 						"font-size": "10px",
 						"font-weight": "800",
 						color: "#a5d6a7",
 						"text-transform": "uppercase",
 						"letter-spacing": "0.4px"
-					} }, "Workflow diagnostics", -1), I("div", sa, G(Re.value), 1)]),
-					Fe.value.length || Ie.value.length ? (U(), q("div", ca, [Fe.value.length ? (U(), q("div", la, [(U(!0), q(F, null, L(Fe.value, (e) => (U(), q("span", {
+					} }, "Workflow diagnostics", -1), I("div", Ea, W(Re.value), 1)]),
+					Fe.value.length || Ie.value.length ? (H(), q("div", Da, [Fe.value.length ? (H(), q("div", Oa, [(H(!0), q(F, null, L(Fe.value, (e) => (H(), q("span", {
 						key: `diag-node-${e}`,
 						style: {
 							padding: "3px 7px",
@@ -4210,7 +4428,7 @@ var xn = {
 							"font-weight": "700",
 							color: "#ffcdd2"
 						}
-					}, " Missing node: " + G(e), 1))), 128))])) : z("", !0), Ie.value.length ? (U(), q("div", ua, [(U(!0), q(F, null, L(Ie.value, (e) => (U(), q("span", {
+					}, " Missing node: " + W(e), 1))), 128))])) : z("", !0), Ie.value.length ? (H(), q("div", ka, [(H(!0), q(F, null, L(Ie.value, (e) => (H(), q("span", {
 						key: `diag-model-${e}`,
 						style: {
 							padding: "3px 7px",
@@ -4220,34 +4438,34 @@ var xn = {
 							"font-weight": "700",
 							color: "#ffe0b2"
 						}
-					}, " Missing model: " + G(e), 1))), 128))])) : z("", !0)])) : (U(), q("div", da, " No missing dependencies detected by the current ComfyUI runtime. ")),
-					Le.value.length ? (U(), q("div", fa, G(Le.value.join(" | ")), 1)) : z("", !0),
-					ze.value || Be.value ? (U(), q("div", pa, [pe(" Latest version: " + G(ze.value || "none"), 1), Be.value ? (U(), q("span", ma, " | Diff: " + G(Be.value), 1)) : z("", !0)])) : z("", !0)
+					}, " Missing model: " + W(e), 1))), 128))])) : z("", !0)])) : (H(), q("div", Aa, " No missing dependencies detected by the current ComfyUI runtime. ")),
+					Le.value.length ? (H(), q("div", ja, W(Le.value.join(" | ")), 1)) : z("", !0),
+					ze.value || Be.value ? (H(), q("div", Ma, [K(" Latest version: " + W(ze.value || "none"), 1), Be.value ? (H(), q("span", Na, " | Diff: " + W(Be.value), 1)) : z("", !0)])) : z("", !0)
 				])) : z("", !0),
-				I("div", ha, [
-					I("div", ga, [t[11] ||= I("div", { style: {
+				I("div", Pa, [
+					I("div", Fa, [t[11] ||= I("div", { style: {
 						"font-size": "10px",
 						"font-weight": "700",
 						color: "rgba(255,255,255,0.55)",
 						"text-transform": "uppercase",
 						"letter-spacing": "0.4px"
-					} }, "Nodes", -1), I("div", _a, G(lt.value.nodes), 1)]),
-					I("div", va, [t[12] ||= I("div", { style: {
+					} }, "Nodes", -1), I("div", Ia, W(lt.value.nodes), 1)]),
+					I("div", La, [t[12] ||= I("div", { style: {
 						"font-size": "10px",
 						"font-weight": "700",
 						color: "rgba(255,255,255,0.55)",
 						"text-transform": "uppercase",
 						"letter-spacing": "0.4px"
-					} }, "Links", -1), I("div", ya, G(lt.value.links), 1)]),
-					I("div", ba, [t[13] ||= I("div", { style: {
+					} }, "Links", -1), I("div", Ra, W(lt.value.links), 1)]),
+					I("div", za, [t[13] ||= I("div", { style: {
 						"font-size": "10px",
 						"font-weight": "700",
 						color: "rgba(255,255,255,0.55)",
 						"text-transform": "uppercase",
 						"letter-spacing": "0.4px"
-					} }, "Groups", -1), I("div", xa, G(lt.value.groups), 1)])
+					} }, "Groups", -1), I("div", Ba, W(lt.value.groups), 1)])
 				]),
-				xe.value ? (U(), q("div", Sa, [I("div", Ca, [I("div", wa, [t[14] ||= I("div", { style: {
+				xe.value ? (H(), q("div", Va, [I("div", Ha, [I("div", Ua, [t[14] ||= I("div", { style: {
 					"font-size": "10px",
 					"font-weight": "700",
 					color: "rgba(255,255,255,0.55)",
@@ -4264,7 +4482,7 @@ var xn = {
 						"white-space": "nowrap",
 						"max-width": "100%"
 					}
-				}, G(Qe.value), 9, Ta)]), $e.value.length ? (U(), q("div", {
+				}, W(Qe.value), 9, Wa)]), $e.value.length ? (H(), q("div", {
 					key: 0,
 					title: Xe.value,
 					style: {
@@ -4275,7 +4493,7 @@ var xn = {
 						"min-width": "0",
 						"max-width": "45%"
 					}
-				}, [(U(!0), q(F, null, L($e.value, (e) => (U(), q("span", {
+				}, [(H(!0), q(F, null, L($e.value, (e) => (H(), q("span", {
 					key: e,
 					style: {
 						padding: "3px 7px",
@@ -4292,10 +4510,10 @@ var xn = {
 						"text-overflow": "ellipsis",
 						"white-space": "nowrap"
 					}
-				}, G(e), 1))), 128))], 8, Ea)) : z("", !0)]), I("div", Da, [ae(I("input", {
-					"onUpdate:modelValue": t[0] ||= (e) => u.value = e,
+				}, W(e), 1))), 128))], 8, Ga)) : z("", !0)]), I("div", Ka, [ce(I("input", {
+					"onUpdate:modelValue": t[0] ||= (e) => d.value = e,
 					type: "text",
-					placeholder: J(c)("dialog.workflowCategory", "Workflow category"),
+					placeholder: J(f)("dialog.workflowCategory", "Workflow category"),
 					style: {
 						flex: "1",
 						"min-width": "0",
@@ -4306,29 +4524,29 @@ var xn = {
 						color: "rgba(255,255,255,0.92)",
 						"font-size": "12px"
 					}
-				}, null, 8, Oa), [[ge, u.value]]), R(n, {
+				}, null, 8, qa), [[ye, d.value]]), R(n, {
 					type: "button",
 					severity: "secondary",
 					text: "",
 					rounded: "",
-					disabled: d.value,
-					style: K({
+					disabled: p.value,
+					style: G({
 						padding: "8px 12px",
 						borderRadius: "8px",
 						border: "1px solid rgba(255,255,255,0.12)",
-						background: d.value ? "rgba(255,255,255,0.06)" : "rgba(33,150,243,0.16)",
+						background: p.value ? "rgba(255,255,255,0.06)" : "rgba(33,150,243,0.16)",
 						color: "rgba(255,255,255,0.92)",
-						cursor: d.value ? "wait" : "pointer",
+						cursor: p.value ? "wait" : "pointer",
 						fontSize: "12px",
 						fontWeight: "700",
 						whiteSpace: "nowrap"
 					}),
 					onClick: rt
 				}, {
-					default: V(() => [pe(G(d.value ? "Saving..." : "Move"), 1)]),
+					default: B(() => [K(W(p.value ? "Saving..." : "Move"), 1)]),
 					_: 1
 				}, 8, ["disabled", "style"])])])) : z("", !0),
-				st.value.length ? (U(), q("div", ka, [
+				st.value.length ? (H(), q("div", Ja, [
 					t[15] ||= I("div", { class: "mjr-section-title" }, " Workflow Nodes ", -1),
 					R(r, {
 						value: st.value,
@@ -4343,36 +4561,36 @@ var xn = {
 							nodeLabel: { class: "mjr-workflow-tree-label" }
 						}
 					}, {
-						default: V(({ node: e }) => [I("span", Aa, [
-							I("span", ja, G(e.label), 1),
-							e.data?.type ? (U(), q("span", Ma, G(e.data.type), 1)) : z("", !0),
-							I("span", Na, "#" + G(e.data?.id), 1)
+						default: B(({ node: e }) => [I("span", Ya, [
+							I("span", Xa, W(e.label), 1),
+							e.data?.type ? (H(), q("span", Za, W(e.data.type), 1)) : z("", !0),
+							I("span", Qa, "#" + W(e.data?.id), 1)
 						])]),
 						_: 1
 					}, 8, ["value"]),
-					ct.value ? (U(), q("div", Pa, " +" + G(ct.value) + " more nodes ", 1)) : z("", !0)
+					ct.value ? (H(), q("div", $a, " +" + W(ct.value) + " more nodes ", 1)) : z("", !0)
 				])) : z("", !0),
-				I("div", Fa, [I("div", Ia, [(U(!0), q(F, null, L(J(s), (e) => (U(), se(n, {
+				I("div", eo, [I("div", to, [(H(!0), q(F, null, L(J(o), (e) => (H(), ue(n, {
 					key: e.key,
 					type: "button",
 					severity: "secondary",
 					text: "",
 					rounded: "",
 					title: `${e.label} minimap`,
-					style: K({
+					style: G({
 						appearance: "none",
-						border: D.value.size === e.key ? "1px solid rgba(33,150,243,0.55)" : "1px solid rgba(255,255,255,0.12)",
+						border: k.value.size === e.key ? "1px solid rgba(33,150,243,0.55)" : "1px solid rgba(255,255,255,0.12)",
 						borderRadius: "999px",
 						padding: "4px 10px",
-						background: D.value.size === e.key ? "rgba(33,150,243,0.18)" : "rgba(255,255,255,0.04)",
-						color: D.value.size === e.key ? "#90CAF9" : "rgba(255,255,255,0.78)",
+						background: k.value.size === e.key ? "rgba(33,150,243,0.18)" : "rgba(255,255,255,0.04)",
+						color: k.value.size === e.key ? "#90CAF9" : "rgba(255,255,255,0.78)",
 						fontSize: "11px",
-						fontWeight: D.value.size === e.key ? "700" : "600",
+						fontWeight: k.value.size === e.key ? "700" : "600",
 						cursor: "pointer"
 					}),
 					onClick: (t) => wt(e.key)
 				}, {
-					default: V(() => [pe(G(e.label), 1)]),
+					default: B(() => [K(W(e.label), 1)]),
 					_: 2
 				}, 1032, [
 					"title",
@@ -4384,7 +4602,7 @@ var xn = {
 					severity: "secondary",
 					text: "",
 					rounded: "",
-					title: J(c)("tooltip.minimapSettings", "Minimap settings"),
+					title: J(f)("tooltip.minimapSettings", "Minimap settings"),
 					style: {
 						width: "28px",
 						height: "28px",
@@ -4399,65 +4617,65 @@ var xn = {
 					},
 					onClick: t[1] ||= (e) => T.value = !T.value
 				}, {
-					default: V(() => [...t[16] ||= [I("i", { class: "pi pi-sliders-h" }, null, -1)]]),
+					default: B(() => [...t[16] ||= [I("i", { class: "pi pi-sliders-h" }, null, -1)]]),
 					_: 1
 				}, 8, ["title"])]),
-				T.value ? (U(), q("div", La, [(U(!0), q(F, null, L(ft.value, (e) => (U(), se(n, {
+				T.value ? (H(), q("div", no, [(H(!0), q(F, null, L(ft.value, (e) => (H(), ue(n, {
 					key: e.key,
 					type: "button",
 					severity: "secondary",
 					text: "",
-					style: K({
+					style: G({
 						display: "flex",
 						alignItems: "center",
 						gap: "10px",
 						padding: "9px 10px",
 						borderRadius: "10px",
-						border: D.value?.[e.key] ? "1px solid rgba(76,175,80,0.40)" : "1px solid rgba(255,255,255,0.12)",
-						background: D.value?.[e.key] ? "rgba(76,175,80,0.10)" : "rgba(255,255,255,0.04)",
+						border: k.value?.[e.key] ? "1px solid rgba(76,175,80,0.40)" : "1px solid rgba(255,255,255,0.12)",
+						background: k.value?.[e.key] ? "rgba(76,175,80,0.10)" : "rgba(255,255,255,0.04)",
 						cursor: "pointer",
 						color: "rgba(255,255,255,0.92)",
 						textAlign: "left"
 					}),
 					onClick: (t) => Ct(e.key)
 				}, {
-					default: V(() => [
-						I("span", { style: K({
+					default: B(() => [
+						I("span", { style: G({
 							width: "22px",
 							height: "22px",
 							borderRadius: "6px",
 							display: "inline-flex",
 							alignItems: "center",
 							justifyContent: "center",
-							background: D.value?.[e.key] ? "rgba(76,175,80,0.95)" : "rgba(255,255,255,0.08)",
-							border: D.value?.[e.key] ? "1px solid rgba(76,175,80,0.35)" : "1px solid rgba(255,255,255,0.12)",
+							background: k.value?.[e.key] ? "rgba(76,175,80,0.95)" : "rgba(255,255,255,0.08)",
+							border: k.value?.[e.key] ? "1px solid rgba(76,175,80,0.35)" : "1px solid rgba(255,255,255,0.12)",
 							flex: "0 0 auto"
 						}) }, [I("i", {
 							class: "pi pi-check",
-							style: K({
+							style: G({
 								fontSize: "12px",
-								opacity: D.value?.[e.key] ? "1" : "0"
+								opacity: k.value?.[e.key] ? "1" : "0"
 							})
 						}, null, 4)], 4),
 						I("i", {
-							class: me(e.iconClass),
+							class: _e(e.iconClass),
 							style: {
 								"font-size": "18px",
 								opacity: "0.9",
 								width: "18px"
 							}
 						}, null, 2),
-						I("div", Ra, [I("div", za, G(e.label), 1), I("div", Ba, G(D.value?.[e.key] ? "On" : "Off"), 1)])
+						I("div", ro, [I("div", io, W(e.label), 1), I("div", ao, W(k.value?.[e.key] ? "On" : "Off"), 1)])
 					]),
 					_: 2
 				}, 1032, ["style", "onClick"]))), 128))])) : z("", !0),
-				I("div", Va, [I("canvas", {
+				I("div", oo, [I("canvas", {
 					ref_key: "canvasRef",
-					ref: l,
-					style: K({
+					ref: u,
+					style: G({
 						width: "100%",
 						height: dt.value,
-						cursor: re.value,
+						cursor: ee.value,
 						touchAction: "none",
 						borderRadius: "10px",
 						marginTop: "0",
@@ -4473,27 +4691,27 @@ var xn = {
 					onWheel: xt,
 					onDblclick: St
 				}, null, 36)]),
-				I("div", Ha, [I("span", null, G(k.value || "Click/drag to navigate | wheel to zoom"), 1), I("span", null, G(Math.round((O.value.zoom || 1) * 100)) + "% | " + G(ut.value.label), 1)]),
+				I("div", so, [I("span", null, W(j.value || "Click/drag to navigate | wheel to zoom"), 1), I("span", null, W(Math.round((A.value.zoom || 1) * 100)) + "% | " + W(ut.value.label), 1)]),
 				I("details", {
-					open: ne.value,
+					open: O.value,
 					style: { "margin-top": "10px" },
-					onToggle: t[2] ||= (e) => ne.value = e.target.open
+					onToggle: t[2] ||= (e) => O.value = e.target.open
 				}, [t[17] ||= I("summary", { style: {
 					cursor: "pointer",
 					color: "var(--mjr-muted, rgba(255,255,255,0.65))",
 					"font-size": "12px",
 					"user-select": "none"
-				} }, " Show raw JSON ", -1), I("pre", Wa, G(Ye.value), 1)], 40, Ua)
+				} }, " Show raw JSON ", -1), I("pre", lo, W(Ye.value), 1)], 40, co)
 			])) : z("", !0);
 		};
 	}
-}), Ya = [
+}), ho = [
 	"aria-busy",
 	"aria-disabled",
 	"aria-label",
 	"aria-valuenow",
 	"tabindex"
-], Xa = /* @__PURE__ */ B({
+], go = /* @__PURE__ */ pe({
 	__name: "RatingEditor",
 	props: {
 		asset: {},
@@ -4502,106 +4720,106 @@ var xn = {
 		size: {}
 	},
 	emits: ["update:modelValue", "rating-change"],
-	setup(e, { emit: n }) {
+	setup(e, { emit: t }) {
 		function r(e) {
 			return Math.max(0, Math.min(5, Number(e) || 0));
 		}
-		let i = e, a = n, o = r(i.asset?.rating ?? i.modelValue), s = Y(o), l = Y(0), u = Y(!1), f = o, p = o, m = null, h = H(() => l.value > 0 ? l.value : s.value), g = (e) => e <= h.value ? "#FFD45A" : "#555", _ = (e) => e <= h.value ? "scale(1.1)" : "scale(1)", v = H(() => {
+		let i = e, o = t, s = r(i.asset?.rating ?? i.modelValue), c = Y(s), l = Y(0), u = Y(!1), d = s, p = s, m = null, h = V(() => l.value > 0 ? l.value : c.value), g = (e) => e <= h.value ? "#FFD45A" : "#555", _ = (e) => e <= h.value ? "scale(1.1)" : "scale(1)", v = V(() => {
 			let e = i.size;
 			return typeof e == "number" ? `${Math.max(8, e)}px` : String(e || "").trim() || "16px";
 		}), y = (e) => Math.min(100 * 2 ** Math.max(0, e - 1), 2e3), b = (e) => new Promise((t) => setTimeout(t, e));
-		function S(e) {
+		function x(e) {
 			if (u.value) return;
 			let t = r(e);
-			f = t, p = t, t !== s.value && (s.value = t);
+			d = t, p = t, t !== c.value && (c.value = t);
 		}
-		function C(e = null) {
-			s.value = f, p = f, a("update:modelValue", f), e && t(e, "error");
+		function S(e = null) {
+			c.value = d, p = d, o("update:modelValue", d), e && a(e, "error");
 		}
-		async function ee() {
+		async function C() {
 			if (u.value) return;
 			u.value = !0;
 			let e = Date.now();
 			try {
-				let n = 0;
-				for (; n < 10;) {
+				let t = 0;
+				for (; t < 10;) {
 					if (Date.now() - e > 3e4) {
-						C(c("toast.ratingUpdateFailed", "Rating update failed"));
+						S(f("toast.ratingUpdateFailed", "Rating update failed"));
 						break;
 					}
-					n > 0 && await b(y(n)), n += 1;
-					let o = r(p), l = typeof AbortController < "u" ? new AbortController() : null;
+					t > 0 && await b(y(t)), t += 1;
+					let s = r(p), l = typeof AbortController < "u" ? new AbortController() : null;
 					m = l;
 					let u = null;
 					try {
-						u = await x(i.asset, o, l ? { signal: l.signal } : {});
+						u = await w(i.asset, s, l ? { signal: l.signal } : {});
 					} catch (e) {
 						console.error("Failed to update rating:", e);
 					}
 					if (!u?.ok) {
-						if (u?.code === "ABORTED" && p !== o) continue;
-						C(u?.error || c("toast.ratingUpdateFailed", "Rating update failed"));
+						if (u?.code === "ABORTED" && p !== s) continue;
+						S(u?.error || f("toast.ratingUpdateFailed", "Rating update failed"));
 						break;
 					}
 					try {
 						let e = u?.data?.asset_id ?? null;
-						e != null && !d(i.asset.id) && (i.asset.id = e);
+						e != null && !n(i.asset.id) && (i.asset.id = e);
 					} catch (e) {
 						console.debug?.(e);
 					}
-					f = o, s.value = o;
+					d = s, c.value = s;
 					try {
-						i.asset.rating = o;
+						i.asset.rating = s;
 					} catch (e) {
 						console.debug?.(e);
 					}
-					if (a("update:modelValue", o), a("rating-change", {
+					if (o("update:modelValue", s), o("rating-change", {
 						assetId: i.asset?.id,
-						rating: o
-					}), te(P, {
+						rating: s
+					}), O(se, {
 						assetId: i.asset?.id == null ? "" : String(i.asset.id),
-						rating: o
-					}), p === o) {
-						t(c("toast.ratingSetN", { n: o }), "success", 1e3);
+						rating: s
+					}), p === s) {
+						a(f("toast.ratingSetN", { n: s }), "success", 1e3);
 						break;
 					}
 				}
-				n >= 10 && C(c("toast.ratingUpdateFailed", "Rating update failed"));
+				t >= 10 && S(f("toast.ratingUpdateFailed", "Rating update failed"));
 			} finally {
 				m = null, u.value = !1;
 			}
 		}
-		function w(e) {
+		function T(e) {
 			if (i.disabled) return;
 			let t = r(e);
-			p = t, s.value = t, l.value = 0, a("update:modelValue", t);
+			p = t, c.value = t, l.value = 0, o("update:modelValue", t);
 			try {
 				m?.abort?.();
 			} catch (e) {
 				console.debug?.(e);
 			}
-			ee();
+			C();
 		}
-		function T(e) {
-			w(e);
-		}
-		function ne(e) {
-			i.disabled || (l.value = e);
-		}
-		function E() {
-			l.value = 0;
+		function E(e) {
+			T(e);
 		}
 		function D(e) {
+			i.disabled || (l.value = e);
+		}
+		function k() {
+			l.value = 0;
+		}
+		function A(e) {
 			if (i.disabled) return;
 			let t = null;
 			switch (e.key) {
 				case "ArrowRight":
 				case "ArrowUp":
-					e.preventDefault(), t = Math.min(5, s.value + 1);
+					e.preventDefault(), t = Math.min(5, c.value + 1);
 					break;
 				case "ArrowLeft":
 				case "ArrowDown":
-					e.preventDefault(), t = Math.max(0, s.value - 1);
+					e.preventDefault(), t = Math.max(0, c.value - 1);
 					break;
 				case "Home":
 					e.preventDefault(), t = 0;
@@ -4611,23 +4829,23 @@ var xn = {
 					break;
 				default: e.key >= "0" && e.key <= "5" && (e.preventDefault(), t = parseInt(e.key, 10));
 			}
-			t !== null && t !== s.value && w(t);
+			t !== null && t !== c.value && T(t);
 		}
-		return de(() => {
+		return he(() => {
 			try {
 				m?.abort?.();
 			} catch (e) {
 				console.debug?.(e);
 			}
-		}), W(() => i.modelValue, (e) => {
-			S(e);
-		}), W(() => i.asset?.rating, (e) => {
-			S(e);
+		}), U(() => i.modelValue, (e) => {
+			x(e);
+		}), U(() => i.asset?.rating, (e) => {
+			x(e);
 		}), (t, n) => {
-			let r = le("MButton");
-			return U(), q("div", {
+			let r = fe("MButton");
+			return H(), q("div", {
 				class: "mjr-rating-editor",
-				style: K({
+				style: G({
 					display: "inline-flex",
 					gap: "2px",
 					pointerEvents: e.disabled ? "none" : "auto",
@@ -4636,20 +4854,20 @@ var xn = {
 				"aria-busy": u.value,
 				"aria-disabled": e.disabled,
 				role: "slider",
-				"aria-label": J(c)("rating.label", "Rating"),
+				"aria-label": J(f)("rating.label", "Rating"),
 				"aria-valuemin": 0,
 				"aria-valuemax": 5,
-				"aria-valuenow": s.value,
+				"aria-valuenow": c.value,
 				tabindex: e.disabled ? -1 : 0,
-				onKeydown: D
-			}, [(U(), q(F, null, L(5, (t) => R(r, {
+				onKeydown: A
+			}, [(H(), q(F, null, L(5, (t) => R(r, {
 				key: t,
 				type: "button",
 				class: "mjr-rating-star",
 				severity: "secondary",
 				text: "",
 				rounded: "",
-				style: K({
+				style: G({
 					color: g(t),
 					transform: _(t),
 					fontSize: v.value,
@@ -4659,14 +4877,14 @@ var xn = {
 					padding: "0",
 					transition: "all 0.15s ease"
 				}),
-				"aria-label": J(c)("rating.setN", { n: t }),
-				"aria-pressed": t <= s.value,
+				"aria-label": J(f)("rating.setN", { n: t }),
+				"aria-pressed": t <= c.value,
 				disabled: e.disabled,
-				onClick: (e) => T(t),
-				onMouseenter: (e) => ne(t),
-				onMouseleave: E
+				onClick: (e) => E(t),
+				onMouseenter: (e) => D(t),
+				onMouseleave: k
 			}, {
-				default: V(() => [...n[0] ||= [pe(" ★ ", -1)]]),
+				default: B(() => [...n[0] ||= [K(" ★ ", -1)]]),
 				_: 1
 			}, 8, [
 				"style",
@@ -4675,13 +4893,13 @@ var xn = {
 				"disabled",
 				"onClick",
 				"onMouseenter"
-			])), 64))], 44, Ya);
+			])), 64))], 44, ho);
 		};
 	}
-}), Za = ["aria-busy"], Qa = ["aria-label"], $a = {
+}), _o = ["aria-busy"], vo = ["aria-label"], yo = {
 	key: 0,
 	class: "mjr-tags-empty"
-}, eo = { class: "mjr-tags-input-wrap" }, to = ["aria-selected", "onMouseenter"], no = 100, ro = 200, io = /* @__PURE__ */ B({
+}, bo = { class: "mjr-tags-input-wrap" }, xo = ["aria-selected", "onMouseenter"], So = 100, Co = 200, wo = /* @__PURE__ */ pe({
 	__name: "TagsEditor",
 	props: {
 		asset: {},
@@ -4696,11 +4914,11 @@ var xn = {
 		}
 	},
 	emits: ["update:modelValue", "tags-change"],
-	setup(e, { emit: n }) {
+	setup(e, { emit: t }) {
 		function r(e) {
 			try {
 				let t = String(e ?? "").trim();
-				if (!t || t.length > no) return null;
+				if (!t || t.length > So) return null;
 				for (let e = 0; e < t.length; e += 1) {
 					let n = t.charCodeAt(e);
 					if (n <= 31 || n === 127) return null;
@@ -4717,7 +4935,7 @@ var xn = {
 				return null;
 			}
 		}
-		function a(e) {
+		function o(e) {
 			let t = i(e);
 			return t ? t.toLowerCase() : "";
 		}
@@ -4727,11 +4945,11 @@ var xn = {
 				let e = i(r);
 				if (!e) continue;
 				let a = e.toLowerCase();
-				if (!n.has(a) && (n.add(a), t.push(e), t.length >= ro)) break;
+				if (!n.has(a) && (n.add(a), t.push(e), t.length >= Co)) break;
 			}
 			return t;
 		}
-		function u(e) {
+		function c(e) {
 			if (Array.isArray(e)) return s(e);
 			if (typeof e == "string") {
 				let t = e.trim();
@@ -4745,200 +4963,200 @@ var xn = {
 			}
 			return [];
 		}
-		function f(e, t) {
+		function l(e, t) {
 			if (!Array.isArray(e) || !Array.isArray(t) || e.length !== t.length) return !1;
 			for (let n = 0; n < e.length; n += 1) if (e[n] !== t[n]) return !1;
 			return !0;
 		}
-		let p = e, m = n, h = u(p.asset?.tags ?? p.modelValue ?? []), g = Y([...h]), _ = Y(null), v = Y(""), y = Y(!1), b = Y(-1), x = Y(null), S = Y([]), C = Y(!1), ee = (e) => e?.$el || e || null, w = !1, T = !1, ne = null, E = [...h], D = (e) => Math.min(100 * 2 ** Math.max(0, e - 1), 2e3), O = (e) => new Promise((t) => setTimeout(t, e)), re = () => setTimeout(() => y.value = !1, 200), k = H(() => {
+		let u = e, m = t, h = c(u.asset?.tags ?? u.modelValue ?? []), g = Y([...h]), _ = Y(null), v = Y(""), y = Y(!1), b = Y(-1), x = Y(null), S = Y([]), C = Y(!1), w = (e) => e?.$el || e || null, T = !1, E = !1, D = null, k = [...h], A = (e) => Math.min(100 * 2 ** Math.max(0, e - 1), 2e3), ee = (e) => new Promise((t) => setTimeout(t, e)), te = () => setTimeout(() => y.value = !1, 200), j = V(() => {
 			let e = v.value.toLowerCase().trim();
 			if (!e) return [];
-			let t = new Set(g.value.map((e) => a(e)).filter(Boolean));
+			let t = new Set(g.value.map((e) => o(e)).filter(Boolean));
 			return S.value.filter((n) => {
-				let r = a(n);
+				let r = o(n);
 				return n.toLowerCase().includes(e) && (!r || !t.has(r));
 			}).slice(0, 10);
-		}), A = H(() => k.value.length > 0);
-		function j(e) {
-			if (w) return;
-			let t = u(e);
-			E = [...t], f(t, g.value) || (g.value = [...t]);
+		}), M = V(() => j.value.length > 0);
+		function N(e) {
+			if (T) return;
+			let t = c(e);
+			k = [...t], l(t, g.value) || (g.value = [...t]);
 		}
-		function ie(e) {
-			let t = [...e], n = p.asset?.id == null ? "" : String(p.asset.id);
+		function P(e) {
+			let t = [...e], n = u.asset?.id == null ? "" : String(u.asset.id);
 			m("update:modelValue", t), m("tags-change", {
-				assetId: p.asset?.id,
+				assetId: u.asset?.id,
 				tags: t
-			}), te(N, {
+			}), O(oe, {
 				assetId: n,
 				tags: t
 			});
 		}
-		async function M() {
-			if (p.disabled) return;
-			if (w) {
-				T = !0;
+		async function ne() {
+			if (u.disabled) return;
+			if (T) {
+				E = !0;
 				try {
-					ne?.abort?.();
+					D?.abort?.();
 				} catch (e) {
 					console.debug?.(e);
 				}
 				return;
 			}
-			w = !0, C.value = !0;
+			T = !0, C.value = !0;
 			let e = 0;
 			for (; e < 10;) {
-				e > 0 && await O(D(e)), e += 1;
-				let n = u(g.value), r = typeof AbortController < "u" ? new AbortController() : null;
-				ne = r;
+				e > 0 && await ee(A(e)), e += 1;
+				let t = c(g.value), r = typeof AbortController < "u" ? new AbortController() : null;
+				D = r;
 				let i = null;
 				try {
-					i = await o(p.asset, n, r ? { signal: r.signal } : {});
+					i = await d(u.asset, t, r ? { signal: r.signal } : {});
 				} catch (e) {
 					console.error("Failed to update tags:", e);
 				}
 				if (!i?.ok) {
 					if (i?.code === "ABORTED") {
-						if (T) {
-							T = !1;
+						if (E) {
+							E = !1;
 							continue;
 						}
 						break;
 					}
-					let e = [...E];
-					g.value = e, m("update:modelValue", e), t(i?.error || c("toast.tagsUpdateFailed", "Failed to update tags"), "error"), w = !1, ne = null, C.value = !1;
+					let e = [...k];
+					g.value = e, m("update:modelValue", e), a(i?.error || f("toast.tagsUpdateFailed", "Failed to update tags"), "error"), T = !1, D = null, C.value = !1;
 					return;
 				}
 				try {
 					let e = i?.data?.asset_id ?? null;
-					e != null && !d(p.asset.id) && (p.asset.id = e);
+					e != null && !n(u.asset.id) && (u.asset.id = e);
 				} catch (e) {
 					console.debug?.(e);
 				}
-				let a = u(Array.isArray(i?.data?.tags) ? i.data.tags : n);
-				E = [...a];
+				let o = c(Array.isArray(i?.data?.tags) ? i.data.tags : t);
+				k = [...o];
 				try {
-					p.asset.tags = [...a];
+					u.asset.tags = [...o];
 				} catch (e) {
 					console.debug?.(e);
 				}
-				if (T || (g.value = [...a]), ie(a), t(c("toast.tagsUpdated", "Tags updated"), "success", 1e3), !T) break;
-				T = !1;
+				if (E || (g.value = [...o]), P(o), a(f("toast.tagsUpdated", "Tags updated"), "success", 1e3), !E) break;
+				E = !1;
 			}
 			if (e >= 10) {
-				let e = [...E];
+				let e = [...k];
 				g.value = e;
 				try {
-					p.asset.tags = [...e];
+					u.asset.tags = [...e];
 				} catch (e) {
 					console.debug?.(e);
 				}
-				m("update:modelValue", e), t(c("toast.tagsUpdateFailed", "Failed to update tags"), "error");
+				m("update:modelValue", e), a(f("toast.tagsUpdateFailed", "Failed to update tags"), "error");
 			}
-			w = !1, ne = null, C.value = !1;
+			T = !1, D = null, C.value = !1;
 		}
-		ce(async () => {
+		de(async () => {
 			try {
-				await oe(), p.autofocus && ee(_.value)?.focus();
+				await le(), u.autofocus && w(_.value)?.focus();
 			} catch (e) {
 				console.debug?.(e);
 			}
 			try {
-				let e = await l();
+				let e = await p();
 				e?.ok && Array.isArray(e?.data) && (S.value = s(e.data));
 			} catch (e) {
 				console.warn("Failed to load available tags:", e);
 			}
-		}), de(() => {
+		}), he(() => {
 			try {
-				ne?.abort?.();
+				D?.abort?.();
 			} catch (e) {
 				console.debug?.(e);
 			}
 		});
-		function P(e) {
-			if (p.disabled) return;
-			let n = r(e);
-			if (!n) return;
-			let i = a(n);
-			i && (g.value.some((e) => a(e) === i) || (g.value.length >= ro ? t(c("toast.maxTagsReached", "Maximum number of tags reached"), "warning") : (g.value = [...g.value, n], M())));
+		function re(e) {
+			if (u.disabled) return;
+			let t = r(e);
+			if (!t) return;
+			let n = o(t);
+			n && (g.value.some((e) => o(e) === n) || (g.value.length >= Co ? a(f("toast.maxTagsReached", "Maximum number of tags reached"), "warning") : (g.value = [...g.value, t], ne())));
 		}
-		function se(e) {
-			if (p.disabled || e < 0 || e >= g.value.length) return;
+		function ie(e) {
+			if (u.disabled || e < 0 || e >= g.value.length) return;
 			let t = [...g.value];
-			t.splice(e, 1), g.value = t, M();
+			t.splice(e, 1), g.value = t, ne();
 		}
-		function z(e) {
+		function ae(e) {
 			if (e.key === "Enter" || e.key === ",") {
 				e.preventDefault();
-				let t = (y.value && A.value && b.value >= 0 ? k.value[b.value] : null) || v.value.trim();
-				t && (P(t), v.value = "", y.value = !1, b.value = -1, x.value = null);
+				let t = (y.value && M.value && b.value >= 0 ? j.value[b.value] : null) || v.value.trim();
+				t && (re(t), v.value = "", y.value = !1, b.value = -1, x.value = null);
 			} else if (e.key === "Escape") y.value = !1, b.value = -1, x.value = null;
-			else if (e.key === "ArrowDown") e.preventDefault(), A.value && (b.value = Math.min(b.value + 1, k.value.length - 1));
+			else if (e.key === "ArrowDown") e.preventDefault(), M.value && (b.value = Math.min(b.value + 1, j.value.length - 1));
 			else if (e.key === "ArrowUp") e.preventDefault(), b.value = Math.max(b.value - 1, 0);
-			else if (e.key === "Tab" && A.value) {
+			else if (e.key === "Tab" && M.value) {
 				e.preventDefault();
-				let t = k.value[b.value] || k.value[0];
+				let t = j.value[b.value] || j.value[0];
 				t && (v.value = t);
 			}
 		}
-		function B(e) {
-			P(e), v.value = "", y.value = !1, b.value = -1, x.value = null, ee(_.value)?.focus();
+		function se(e) {
+			re(e), v.value = "", y.value = !1, b.value = -1, x.value = null, w(_.value)?.focus();
 		}
 		function ue(e) {
 			let t = e?.value ?? x.value;
-			t && B(t);
+			t && se(t);
 		}
-		return W(() => p.modelValue, (e) => {
-			j(e);
-		}), W(() => p.asset?.tags, (e) => {
-			j(e);
+		return U(() => u.modelValue, (e) => {
+			N(e);
+		}), U(() => u.asset?.tags, (e) => {
+			N(e);
 		}), (t, n) => {
-			let r = le("MButton"), i = le("MInputText"), a = le("MListbox");
-			return U(), q("div", {
-				class: me(["mjr-tags-editor", { "is-disabled": e.disabled }]),
+			let r = fe("MButton"), i = fe("MInputText"), a = fe("MListbox");
+			return H(), q("div", {
+				class: _e(["mjr-tags-editor", { "is-disabled": e.disabled }]),
 				"aria-busy": C.value
 			}, [I("div", {
 				class: "mjr-tags-display",
 				role: "list",
-				"aria-label": J(c)("tags.label", "Tags")
-			}, [g.value.length === 0 ? (U(), q("span", $a, G(J(c)("msg.noTagsYet", "No tags yet...")), 1)) : (U(!0), q(F, { key: 1 }, L(g.value, (t, i) => (U(), q("div", {
+				"aria-label": J(f)("tags.label", "Tags")
+			}, [g.value.length === 0 ? (H(), q("span", yo, W(J(f)("msg.noTagsYet", "No tags yet...")), 1)) : (H(!0), q(F, { key: 1 }, L(g.value, (t, i) => (H(), q("div", {
 				key: t,
 				class: "mjr-tag-chip",
 				role: "listitem"
-			}, [pe(G(t) + " ", 1), R(r, {
+			}, [K(W(t) + " ", 1), R(r, {
 				type: "button",
 				class: "mjr-tag-chip-remove",
 				severity: "secondary",
 				text: "",
 				rounded: "",
-				"aria-label": J(c)("tags.remove", "Remove tag"),
+				"aria-label": J(f)("tags.remove", "Remove tag"),
 				disabled: e.disabled,
-				onClick: (e) => se(i)
+				onClick: (e) => ie(i)
 			}, {
-				default: V(() => [...n[4] ||= [pe(" x ", -1)]]),
+				default: B(() => [...n[4] ||= [K(" x ", -1)]]),
 				_: 1
 			}, 8, [
 				"aria-label",
 				"disabled",
 				"onClick"
-			])]))), 128))], 8, Qa), I("div", eo, [R(i, {
+			])]))), 128))], 8, vo), I("div", bo, [R(i, {
 				ref_key: "inputRef",
 				ref: _,
 				modelValue: v.value,
 				"onUpdate:modelValue": n[0] ||= (e) => v.value = e,
 				type: "text",
 				class: "mjr-tag-input",
-				placeholder: J(c)("sidebar.addTag", "Add tag..."),
+				placeholder: J(f)("sidebar.addTag", "Add tag..."),
 				disabled: e.disabled,
-				"aria-label": J(c)("tags.addLabel", "Add tag"),
-				"aria-autocomplete": A.value ? "list" : "none",
+				"aria-label": J(f)("tags.addLabel", "Add tag"),
+				"aria-autocomplete": M.value ? "list" : "none",
 				"aria-expanded": y.value,
-				"aria-haspopup": A.value ? "listbox" : void 0,
+				"aria-haspopup": M.value ? "listbox" : void 0,
 				onFocus: n[1] ||= (e) => y.value = v.value.length > 0,
 				onInput: n[2] ||= (e) => y.value = v.value.length > 0,
-				onKeydown: z,
-				onBlur: re
+				onKeydown: ae,
+				onBlur: te
 			}, null, 8, [
 				"modelValue",
 				"placeholder",
@@ -4947,27 +5165,27 @@ var xn = {
 				"aria-autocomplete",
 				"aria-expanded",
 				"aria-haspopup"
-			]), ae(R(a, {
+			]), ce(R(a, {
 				modelValue: x.value,
 				"onUpdate:modelValue": n[3] ||= (e) => x.value = e,
-				options: k.value,
+				options: j.value,
 				class: "mjr-tags-dropdown",
 				"scroll-height": "150px",
-				"aria-label": J(c)("tags.suggestions", "Tag suggestions"),
+				"aria-label": J(f)("tags.suggestions", "Tag suggestions"),
 				onChange: ue
 			}, {
-				option: V(({ option: e, index: t }) => [I("div", {
-					class: me(["mjr-tag-suggestion", { "is-active": t === b.value }]),
+				option: B(({ option: e, index: t }) => [I("div", {
+					class: _e(["mjr-tag-suggestion", { "is-active": t === b.value }]),
 					"aria-selected": t === b.value,
 					onMouseenter: (e) => b.value = t
-				}, G(e), 43, to)]),
+				}, W(e), 43, xo)]),
 				_: 1
 			}, 8, [
 				"modelValue",
 				"options",
 				"aria-label"
-			]), [[fe, y.value && A.value]])])], 10, Za);
+			]), [[ge, y.value && M.value]])])], 10, _o);
 		};
 	}
 });
-export { it as A, Ye as B, Pt as C, bt as D, Gt as E, Z as F, Ve as G, Re as H, Xe as I, Ae as J, Be as K, Ze as L, Je as M, rt as N, vt as O, et as P, $e as R, Nt as S, Mt as T, Ue as U, Le as V, Ie as W, De as X, Oe as Y, rn as _, Tn as a, Jt as b, mn as c, fn as d, dn as f, cn as g, ln as h, Ni as i, at as j, ot as k, gn as l, $ as m, Xa as n, vn as o, un as p, He as q, Ja as r, yn as s, io as t, hn as u, on as v, Kt as w, Yt as x, an as y, tt as z };
+export { Ae as $, Ct as A, et as B, Zt as C, Yt as D, Lt as E, Ze as F, Ve as G, it as H, ot as I, We as J, Ke as K, rt as L, lt as M, st as N, Ft as O, ct as P, je as Q, Z as R, cn as S, It as T, Qe as U, nt as V, Be as W, Ge as X, Ue as Y, Ne as Z, $ as _, Wn as a, sn as b, Nn as c, On as d, jn as f, pn as g, mn as h, Qi as i, xt as j, Jt as k, Fn as l, hn as m, go as n, Ln as o, En as p, ze as q, mo as r, Rn as s, wo as t, Pn as u, fn as v, Qt as w, ln as x, dn as y, $e as z };

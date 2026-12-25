@@ -260,7 +260,7 @@ Open **Settings → Majoor Assets Manager → Security** and use these values:
 | API Token | Auto-generated or configured as needed |
 | Recommended Remote LAN Setup | Off |
 | Allow Index Reset | On |
-| Allow Open in Folder | On |
+| Allow Open in Folder | On (local only) |
 | Allow Rename | On |
 | Allow Delete | On |
 | Allow Write | On |

@@ -1,3 +1,4 @@
+import { activeProfile, fetchProfileResource } from "../../api/profile.js";
 /**
  * MediaBlobCache  -  Error-tracking and blob URL cache for media assets.
  *
@@ -122,7 +123,12 @@ function _createCache() {
         }
     }
 
+    let profile = "";
     function _normalizeKey(src: any) {
+        if (profile !== activeProfile()) {
+            dispose();
+            profile = activeProfile();
+        }
         try {
             return String(src || "").trim();
         } catch {
@@ -184,6 +190,7 @@ function _createCache() {
         try {
             const key = _normalizeKey(src);
             if (!key) return null;
+            const owner = profile;
             const signal = options?.signal || null;
             if (signal?.aborted) return null;
             const existing = _entries.get(key);
@@ -193,16 +200,25 @@ function _createCache() {
                 _touch(existing);
                 return existing.blobUrl;
             }
-            const resp = await _withFetchSlot(() => {
-                if (signal?.aborted) return Promise.resolve(null);
-                return fetch(src, { credentials: "same-origin", ...(signal ? { signal } : {}) });
+            const blob = await _withFetchSlot(async () => {
+                if (signal?.aborted || activeProfile() !== owner) return null;
+                const response = await fetchProfileResource(src, {
+                    credentials: "same-origin", ...(signal ? { signal } : {}),
+                });
+                if (signal?.aborted || activeProfile() !== owner) return null;
+                if (!response.ok) {
+                    markError(src);
+                    return null;
+                }
+                // Keep the slot until the body has finished downloading.
+                return response.blob();
             });
-            if (!resp) return null;
-            if (!resp.ok) {
-                markError(src);
-                return null;
+            if (!blob || signal?.aborted || activeProfile() !== owner) return null;
+            const concurrent = _entries.get(key);
+            if (concurrent?.blobUrl) {
+                concurrent.refcount += 1;
+                return concurrent.blobUrl;
             }
-            const blob = await resp.blob();
             const blobUrl = URL.createObjectURL(blob);
             if (_entries.size >= _maxEntries()) _evictLRU();
             _entries.set(key, {
@@ -262,7 +278,12 @@ function _createCache() {
         console.debug?.(e);
     }
 
-    return { markError, hasError, acquireUrl, releaseUrl, dispose };
+    function hasBlob(src: string) {
+        const entry = _entries.get(_normalizeKey(src));
+        return !!entry?.blobUrl && !entry.hasError;
+    }
+
+    return { markError, hasError, hasBlob, acquireUrl, releaseUrl, dispose };
 }
 
 function _getOrCreate() {

@@ -12,7 +12,7 @@
  * exposure/gamma, zebra, scopes, guides, aspect mask, probe, loupe, A/B
  * compare, copy).
  */
-import { computed, nextTick, onBeforeUnmount, reactive, ref, shallowRef, watch } from "vue";
+import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, shallowRef, watch } from "vue";
 
 import {
     getAssetMetadata,
@@ -20,6 +20,8 @@ import {
     getViewerInfo,
     updateAssetRating,
 } from "../../../../api/client.js";
+import { useProfileMedia, vProfileImage } from "../../../composables/useProfileMedia.js";
+import { MediaBlobCache } from "../../../../features/grid/MediaBlobCache.js";
 import { buildAssetViewURL, buildThumbnailURL } from "../../../../api/endpoints.js";
 import {
     ASSET_RATING_CHANGED_EVENT,
@@ -80,15 +82,23 @@ let hydrateAbort: AbortController | null = null;
 const asset = computed(() => studioViewerState.assets[studioViewerState.index] ?? null);
 const shown = computed(() => detail.value ?? asset.value);
 const kind = computed(() => studioMediaKind(asset.value));
-const mediaUrl = computed(() => (asset.value ? buildAssetViewURL(asset.value) : ""));
+const mediaUrl = useProfileMedia(() => asset.value ? buildAssetViewURL(asset.value) : "");
 const count = computed(() => studioViewerState.assets.length);
 const summary = computed(() => assetSummary(shown.value));
 const fps = computed(() => resolveAssetFps(shown.value, viewerInfo.value));
 const frameCount = computed(() => Number(viewerInfo.value?.frame_count) || null);
 const rating = computed(() => Number(shown.value?.rating) || 0);
 const tags = computed(() => (Array.isArray(shown.value?.tags) ? shown.value.tags : []));
+const stripWidth = ref(0);
+const measureStrip = () => { stripWidth.value = overlay.value?.clientWidth || window.innerWidth; };
+onMounted(() => {
+    measureStrip();
+    window.addEventListener("resize", measureStrip);
+});
+onBeforeUnmount(() => window.removeEventListener("resize", measureStrip));
 const filmstrip = computed(() => {
-    const { start, end } = filmstripWindow(count.value, studioViewerState.index);
+    const radius = Math.max(3, Math.ceil(stripWidth.value / (70 * 2)) + 2);
+    const { start, end } = filmstripWindow(count.value, studioViewerState.index, radius);
     return studioViewerState.assets
         .slice(start, end)
         .map((a, i) => ({ asset: a, index: start + i }));
@@ -122,8 +132,8 @@ const compareAsset = computed(() =>
     bIndex.value != null ? studioViewerState.assets[bIndex.value] : null,
 );
 const comparing = computed(() => tools.compare !== "off" && !!compareAsset.value);
-const compareSrc = computed(() =>
-    comparing.value && compareAsset.value ? buildAssetViewURL(compareAsset.value) : null,
+const compareSrc = useProfileMedia(() =>
+    comparing.value && compareAsset.value ? buildAssetViewURL(compareAsset.value) : "",
 );
 const subtractSrc = computed(() =>
     comparing.value && tools.compare === "subtract" && kind.value === "image"
@@ -278,14 +288,22 @@ async function hydrate(target: any) {
 
 watch(asset, (next) => void hydrate(next), { immediate: true });
 
+let previousFocus: HTMLElement | null = null;
+function restoreFocus() {
+    if (previousFocus?.isConnected) previousFocus.focus({ preventScroll: true });
+    previousFocus = null;
+}
 watch(
     () => studioViewerState.open,
     async (open) => {
         if (open) {
+            previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
             await nextTick();
+            if (!studioViewerState.open) return;
             overlay.value?.focus?.();
             window.addEventListener("keydown", onKeydown, true);
         } else {
+            restoreFocus();
             window.removeEventListener("keydown", onKeydown, true);
             stopTicker();
             player.value?.release?.();
@@ -299,6 +317,7 @@ watch(
 );
 
 onBeforeUnmount(() => {
+    restoreFocus();
     window.removeEventListener("keydown", onKeydown, true);
     stopTicker();
     hydrateAbort?.abort();
@@ -415,6 +434,9 @@ function onKeydown(event: KeyboardEvent) {
 }
 
 function thumbUrl(a: any): string {
+    const gridSize = Math.min(768, Math.round(320 * (globalThis.devicePixelRatio || 1)));
+    const gridUrl = buildThumbnailURL(a, gridSize);
+    if (gridUrl && MediaBlobCache.hasBlob?.(gridUrl)) return gridUrl;
     return buildThumbnailURL(a, 192) || "";
 }
 </script>
@@ -743,7 +765,7 @@ function thumbUrl(a: any): string {
                 >
                     <img
                         v-if="thumbUrl(item.asset)"
-                        :src="thumbUrl(item.asset)"
+                        v-profile-image="thumbUrl(item.asset)"
                         alt=""
                         loading="lazy"
                         draggable="false"

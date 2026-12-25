@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { vProfileImage, useProfileMedia } from "../../composables/useProfileMedia.js";
 import type { MjrAssetLike } from "../../../types/asset";
 /**
  * AssetCardInner.vue - Fragment component rendered inside an imperatively-created
@@ -292,7 +293,13 @@ const hasGraphMapWorkflowThumbnail = computed(() =>
 const explicitPreviewUrl = computed(() =>
     String(props.asset.preview_url || props.asset.previewUrl || props.asset.url || "").trim(),
 );
-const imageUrl = computed(() => viewUrl.value);
+const originalFallback = ref("");
+const imageUrl = computed(() => {
+    const original = viewUrl.value;
+    if (originalFallback.value === original) return original;
+    const size = Math.min(768, Math.round(320 * (globalThis.devicePixelRatio || 1)));
+    return buildThumbnailURL(props.asset, size) || original;
+});
 const videoUrl = computed(() => explicitPreviewUrl.value || viewUrl.value);
 const generatedThumbnailUrl = computed(() => {
     if (!isVideo.value && !isWorkflow.value) return "";
@@ -501,6 +508,7 @@ const thumbRef = ref<HTMLElement | null>(null);
 const videoRef = ref<MjrVideoElement | null>(null);
 const imgRef = ref<HTMLImageElement | null>(null);
 const dotWrapperRef = ref<HTMLElement | null>(null);
+const videoPoster = useProfileMedia(() => isVideo.value ? posterUrl.value : "");
 const imgError = ref(false);
 const model3dImgError = ref(false);
 const cachedImageSrc = ref("");
@@ -564,6 +572,11 @@ watch(
                 if (cached && cached !== url) MediaBlobCache.releaseUrl(url);
                 return;
             }
+            if (!cached && url !== viewUrl.value) {
+                originalFallback.value = viewUrl.value;
+                return;
+            }
+            if (!cached && url.startsWith("/mjr/am/")) imgError.value = true;
             if (cached && cached !== cachedImageSrc.value) {
                 const previousSourceKey = imageCachedSourceKey;
                 cachedImageSrc.value = cached;
@@ -755,7 +768,7 @@ function emitWorkflowAction(action: unknown, event?: Event) {
                 :alt="filename"
                 decoding="async"
                 loading="lazy"
-                :src="posterUrl"
+                v-profile-image="posterUrl"
                 @error="onImgError"
             />
             <div
@@ -785,7 +798,7 @@ function emitWorkflowAction(action: unknown, event?: Event) {
                 :alt="filename"
                 decoding="async"
                 loading="lazy"
-                :src="cachedImageSrc || imageUrl || undefined"
+                :src="cachedImageSrc || (imageUrl.startsWith('/mjr/am/') ? undefined : imageUrl)"
                 @error="onImgError"
             />
             <div v-if="imgError" class="mjr-media-error-placeholder">
@@ -799,7 +812,7 @@ function emitWorkflowAction(action: unknown, event?: Event) {
                 ref="videoRef"
                 class="mjr-thumb-media"
                 :data-src="videoUrl"
-                :poster="posterUrl || undefined"
+                :poster="videoPoster || undefined"
                 muted
                 loop
                 :autoplay="false"
@@ -817,7 +830,7 @@ function emitWorkflowAction(action: unknown, event?: Event) {
             <img
                 v-if="posterUrl"
                 class="mjr-thumb-media"
-                :src="posterUrl"
+                v-profile-image="posterUrl"
                 :draggable="false"
                 alt=""
             />
@@ -845,7 +858,7 @@ function emitWorkflowAction(action: unknown, event?: Event) {
             <img
                 v-if="posterUrl && !model3dImgError"
                 class="mjr-thumb-media"
-                :src="posterUrl"
+                v-profile-image="posterUrl"
                 :draggable="false"
                 :alt="filename"
                 @error="onModel3dImgError"

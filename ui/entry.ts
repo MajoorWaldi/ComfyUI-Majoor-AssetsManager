@@ -16,11 +16,6 @@
  *   already prefers the native API.
  */
 
-// Side-effect import: starts the very first /list request immediately when this
-// module is parsed (well before ComfyUI invokes our `setup()` step 8b). Keep it
-// at the very top  -  its tiny dep set (api/client + endpoints + config) ensures
-// nothing heavy runs ahead of it. Result is consumed by useGridLoader.fetchPage.
-import "./features/runtime/earlyFetch.js";
 // Side-effect: registers the "Send to Asset Manager" right-click menu on
 // SaveImage / VHS_VideoCombine etc. Isolated from the Vue runtime so a
 // failure here cannot break the asset grid.
@@ -58,7 +53,7 @@ import { extractOutputFiles } from "./utils/extractOutputFiles.js";
 import { post } from "./api/client.js";
 import { ENDPOINTS } from "./api/endpoints.js";
 import { comfyToast } from "./app/toast.js";
-import { t } from "./app/i18n.js";
+import { initI18n, t } from "./app/i18n.js";
 import { APP_CONFIG } from "./app/config.js";
 import {
     getRuntimeEnrichmentState,
@@ -69,7 +64,6 @@ import { reportError, mjrDbg } from "./utils/logging.js";
 import { app } from "../../scripts/app.js";
 import { registerRealtimeListeners } from "./features/runtime/registerRealtimeListeners.js";
 import { exposeDebugApis } from "./features/runtime/entryDebugApi.js";
-import { installBenignConsoleNoiseFilter } from "./features/runtime/benignConsoleNoise.js";
 import { registerGenInfoOverridePicker } from "./features/geninfo/genInfoOverridePicker.js";
 import {
     buildAboutPageBadges,
@@ -81,11 +75,9 @@ import {
     getMajoorCanvasMenuItems,
     getMajoorSelectionToolboxCommands,
     mountGlobalRuntime,
-    prewarmAssetsSidebar,
     registerAssetsSidebar,
     registerNativeCommands,
     registerNativeKeybindings,
-    startEarlyFetch,
     teardownTopBarMfvButton,
     teardownGeneratedFeed,
     teardownAssetsSidebar,
@@ -416,6 +408,10 @@ const executionRuntime = createExecutionRuntimeController({
 // -- extension registration -----------------------------------------------------
 // Build the extension object once so it can be re-used if `registerExtension`
 // throws below (see try/catch after the object literal).
+// Declarative settings are evaluated before setup(), including on multi-user hosts.
+setComfyApp(app);
+setComfyApi(app.api);
+initI18n(app);
 const majoorExtension = {
     name: EXTENSION_NAME,
 
@@ -460,7 +456,6 @@ const majoorExtension = {
             teardownTopBarMfvButton,
             reportError,
         });
-        installBenignConsoleNoiseFilter();
 
         // 2. Resolve the ComfyUI app reference (may take a few frames to be ready).
         setComfyApp(app);
@@ -502,18 +497,6 @@ const majoorExtension = {
         });
         registerNativeKeybindings(runtimeApp);
 
-        // 9. Proactive early fetch  -  start the first assets page in the background
-        //     so the data is ready (or already in-flight) when the user opens the
-        //     sidebar. Fire immediately: previous 800ms timeout was wasted latency
-        //     that delayed the first paint when the user clicked the sidebar fast.
-        //     startEarlyFetch() is a no-op when ComfyUI is executing a prompt and
-        //     its TTL is wide enough to survive slow extension registration.
-        try {
-            startEarlyFetch();
-        } catch (e) {
-            console.debug?.(e);
-        }
-
         // 9. WebSocket / realtime listeners.
         void setupApiListeners(runtimeApp, executionRuntime).catch((e) =>
             reportError(e, "entry.api_setup"),
@@ -530,27 +513,6 @@ const majoorExtension = {
             console.warn(
                 "Majoor Assets Manager: extensionManager.registerSidebarTab is unavailable",
             );
-        }
-
-        // 10b. Prewarm the sidebar Vue app on a detached host during browser
-        // idle so the click->cards latency drops from ~2 s (cold mount) to one
-        // DOM frame (host re-attach). See entryUiRegistration.prewarmAssetsSidebar.
-        try {
-            const _ric = typeof window !== "undefined" ? window.requestIdleCallback : null;
-            const _doPrewarm = () => {
-                try {
-                    prewarmAssetsSidebar();
-                } catch (e) {
-                    console.debug?.(e);
-                }
-            };
-            if (typeof _ric === "function") {
-                _ric(_doPrewarm, { timeout: 2500 });
-            } else {
-                setTimeout(_doPrewarm, 600);
-            }
-        } catch (e) {
-            console.debug?.(e);
         }
 
         // 11. Bottom panel tab is registered declaratively via `bottomPanelTabs`.

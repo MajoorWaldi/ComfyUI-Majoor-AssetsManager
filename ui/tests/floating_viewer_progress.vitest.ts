@@ -42,6 +42,21 @@ describe("floating viewer progress service", () => {
         ensureCustomEventShim();
     });
 
+    it("releases 1000 completed or interrupted prompts without fetching hidden details", async () => {
+        const api = new FakeApi();
+        const fetchApi = vi.spyOn(api, "fetchApi");
+        const service = new FloatingViewerProgressService({ needsDetails: () => false });
+        await service.ensureInitialized({ api });
+        for (let i = 0; i < 1000; i++) {
+            const detail = { prompt_id: String(i) };
+            api.dispatchEvent(new CustomEvent("execution_start", { detail }));
+            expect(service.promptsMap.size).toBe(1);
+            api.dispatchEvent(new CustomEvent(i % 2 ? "execution_interrupted" : "execution_success", { detail }));
+            expect(service.promptsMap.size).toBe(0);
+        }
+        expect(fetchApi).not.toHaveBeenCalled();
+    });
+
     it("reconstructs queue, node and step progress from ComfyUI events", async () => {
         const api = new FakeApi();
         const service = new FloatingViewerProgressService({

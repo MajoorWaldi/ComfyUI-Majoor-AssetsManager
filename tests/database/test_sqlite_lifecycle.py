@@ -46,7 +46,12 @@ async def test_explicit_begin_commit_rollback(db) -> None:
     tx_result = await db._begin_tx_async(mode="immediate")
     assert tx_result.ok
     token = tx_result.data
-    await db.aexecute("INSERT INTO t_explicit(v) VALUES (?)", ("before_rollback",))
+    # The private begin API returns the token without installing a context.
+    # An unbound public write would wait on the lock this test already owns.
+    ins = await db._execute_async(
+        "INSERT INTO t_explicit(v) VALUES (?)", ("before_rollback",), False, tx_token=token
+    )
+    assert ins.ok
     rb_result = await db._rollback_tx_async(token)
     assert rb_result.ok
     rows = await db.aquery("SELECT v FROM t_explicit")

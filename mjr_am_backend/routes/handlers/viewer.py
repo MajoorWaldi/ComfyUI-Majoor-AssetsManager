@@ -146,7 +146,7 @@ def _normalize_viewer_resource_relpath(value: str) -> Path | None:
         return None
     # Disallow Windows-style drive-prefixed paths (e.g. C:\, D:/)
     drive, _tail = os.path.splitdrive(text)
-    if drive:
+    if drive or ":" in text:
         return None
     # Rebuild a normalized relative path from components. Preserve ".." segments:
     # GLTF resources can legitimately live in sibling directories, and the final
@@ -253,6 +253,8 @@ def _resolve_viewer_asset_path(raw_path: str) -> tuple[Path | None, Path | None,
         return None, None, err
     if resolved is None:
         return None, None, Result.Err("VIEW_FAILED", "Failed to resolve asset path")
+    if not (_is_path_allowed(resolved, must_exist=True) or _is_path_allowed_custom(resolved)):
+        return None, None, Result.Err("FORBIDDEN", "Path is not within allowed roots")
     return resolved, _default_view_root(resolved), None
 
 
@@ -303,6 +305,8 @@ async def _resolve_by_filepath(
         return None, None, None, err
     if resolved is None:
         return None, None, None, Result.Err("VIEW_FAILED", "Failed to resolve file path")
+    if not (_is_path_allowed(resolved, must_exist=True) or _is_path_allowed_custom(resolved)):
+        return None, None, None, Result.Err("FORBIDDEN", "Path is not within allowed roots")
     return None, resolved, _default_view_root(resolved), None
 
 
@@ -477,6 +481,8 @@ def register_viewer_routes(routes: web.RouteTableDef) -> None:
             return _json_response(error)
         if resolved_base is None:
             return _json_response(Result.Err("NOT_FOUND", "Base file not found"))
+        if not _is_allowed_view_media_file(resolved_base):
+            return _json_response(Result.Err("UNSUPPORTED", "Unsupported base media"))
         if root_limit is None:
             root_limit = resolved_base.parent
 

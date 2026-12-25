@@ -29,6 +29,7 @@ from mjr_am_backend.features.assets.download_service import (
     strip_png_comfyui_chunks,
     strip_tags_for_ext,
 )
+from mjr_am_backend.path_utils import is_library_media
 from mjr_am_backend.routes.core.paths import _is_within_root, _safe_rel_path
 from mjr_am_backend.routes.core.request_json import _read_json
 from mjr_am_backend.routes.core.response import _json_response
@@ -354,7 +355,7 @@ def _normalized_batch_zip_item_parts(item: dict[str, Any]) -> tuple[Path | None,
 def _is_valid_candidate_path(candidate: Path | None, base_dir: Path) -> bool:
     if candidate is None:
         return False
-    if not _is_within_root(candidate, base_dir):
+    if not is_library_media(candidate) or not candidate.is_file() or not _is_within_root(candidate, base_dir):
         return False
     return True
 
@@ -513,6 +514,8 @@ def register_batch_zip_routes(routes: web.RouteTableDef) -> None:
                             arc_name_rel = Path(target.name)
 
                         arc_base = arc_name_rel.name or target.name
+                        if Path(arc_base).suffix.lower() != target.suffix.lower():
+                            arc_base = target.name
                         arc_base = arc_base.replace("\x00", "").replace("\r", "").replace("\n", "")
                         arc_base = arc_base.replace("/", "_").replace("\\", "_")
                         if not arc_base:

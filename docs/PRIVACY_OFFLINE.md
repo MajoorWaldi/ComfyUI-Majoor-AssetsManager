@@ -41,7 +41,7 @@ Typical cached model location:
 
 ### Optional HuggingFace token
 
-The HuggingFace token is optional and only affects HuggingFace Hub access:
+Majoor stores the optional token in its local settings database and passes it to model loaders for the official Hugging Face Hub. Saving or clearing it leaves the host environment unchanged. The token can provide the following benefits.
 
 - better download reliability
 - better Hub rate limits

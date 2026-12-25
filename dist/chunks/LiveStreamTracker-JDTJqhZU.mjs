@@ -1,7 +1,7 @@
-import { Hn as e } from "./client-ClvOFaLi.js";
-import { t } from "./config-BFDzOF1N.js";
-import { t as n } from "./floatingViewerManager-BnuXdkGW.js";
-import { r } from "./events-1iwo5blr.js";
+import { dr as e } from "./client-D4e1ehEI.mjs";
+import { t } from "./config-BFDzOF1N.mjs";
+import { t as n } from "./floatingViewerManager-RmLmFzhH.mjs";
+import { r } from "./events-1iwo5blr.mjs";
 // ui/features/viewer/LiveStreamTracker.ts
 var i = !1, a = null, o = null, s = null, c = null, l = null, u = null, d = null, f = null, p = 0, m = 0, h = !1, g = 400, _ = "kj_preview_override", v = /* @__PURE__ */ new Set([
 	"image/jpeg",

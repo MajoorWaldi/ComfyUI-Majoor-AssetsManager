@@ -174,7 +174,7 @@ export function createSettingsSync({
             changedKey.startsWith("workflowMinimap.");
         const shouldRefreshSidebar =
             isInitialSync || changedKey.startsWith("sidebar.") || changedKey.startsWith("ai.");
-        const shouldApplyWatcher = isInitialSync || changedKey.startsWith("watcher.");
+        const shouldApplyWatcher = changedKey.startsWith("watcher.");
 
         try {
             const s = loadMajoorSettings();

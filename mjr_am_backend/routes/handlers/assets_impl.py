@@ -64,6 +64,9 @@ from ..assets import route_actions as _route_actions  # noqa: E402
 from ..assets.path_guard import (
     is_resolved_path_allowed as _is_resolved_path_allowed,
 )
+from ..assets.path_guard import (
+    library_path_candidate,
+)
 from ..core import (
     _build_services,
     _check_rate_limit,
@@ -82,6 +85,7 @@ from ..core import (
     audit_log_write,
     get_services_error,
 )
+from ..core.security import _is_direct_local_request
 
 logger = get_logger(__name__)
 folder_paths = SimpleNamespace(get_input_directory=_get_comfy_input_directory)
@@ -121,16 +125,9 @@ async def _audit_asset_write(
 
 
 def _resolve_body_filepath(body: dict | None) -> Path | None:
-    try:
-        raw = ""
-        if isinstance(body, dict):
-            raw = body.get("filepath") or body.get("path") or ""
-        candidate = _normalize_path(str(raw))
-        if not candidate:
-            return None
-        return candidate
-    except Exception:
+    if not isinstance(body, dict):
         return None
+    return library_path_candidate(str(body.get("filepath") or body.get("path") or ""))
 
 
 def _normalize_result_error(res: Result[Any], default_code: str, default_error: str) -> Result[Any]:
@@ -204,7 +201,7 @@ def _wired_sanitize_tags(tags: Any) -> Any:
 def _wired_resolve_download_path(filepath: Any) -> Any:
     return resolve_download_path(
         filepath,
-        normalize_path=_normalize_path,
+        normalize_path=library_path_candidate,
         is_resolved_path_allowed=_is_resolved_path_allowed,
         logger=logger,
     )
@@ -343,12 +340,15 @@ def register_asset_routes(routes: web.RouteTableDef) -> None:
 
         Body: {"asset_id": int} or {"filepath": str}
         """
+        if not _is_direct_local_request(request):
+            return _json_response(Result.Err("FORBIDDEN", "Opening folders requires a direct local connection"))
         return await _route_actions.handle_open_in_folder(
             request,
+            is_resolved_path_allowed=_is_resolved_path_allowed,
             prepare_asset_path_context=prepare_asset_path_context,
             resolve_body_filepath=_resolve_body_filepath,
             load_asset_filepath_by_id=_load_asset_filepath_by_id,
-            normalize_path=lambda raw: _normalize_path(str(raw)),
+            normalize_path=library_path_candidate,
             read_json=_read_json,
             require_services=_require_services,
             resolve_security_prefs=_resolve_security_prefs,

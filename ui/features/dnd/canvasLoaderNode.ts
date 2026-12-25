@@ -63,8 +63,8 @@ const _getCanvasPosFromClient = (app: any, clientX: any, clientY: any): [number,
     const ds = app?.canvas?.ds || {};
     const scale = Number(ds.scale) || 1;
     const off = ds.offset || [0, 0];
-    const offX = Array.isArray(off) ? Number(off[0]) || 0 : Number(off?.x) || 0;
-    const offY = Array.isArray(off) ? Number(off[1]) || 0 : Number(off?.y) || 0;
+    const offX = Number(off?.[0] ?? off?.x) || 0;
+    const offY = Number(off?.[1] ?? off?.y) || 0;
     if (!rect || !Number.isFinite(Number(clientX)) || !Number.isFinite(Number(clientY))) {
         return _getCanvasCenterPos(app);
     }
@@ -95,7 +95,7 @@ export const createCanvasLoaderNode = ({
     droppedExt = "",
     position = null,
  }: any) => {
-    const graph = app?.graph ?? app?.canvas?.graph ?? null;
+    const graph = app?.canvas?.subgraph ?? app?.canvas?.graph ?? app?.graph ?? null;
     if (!graph || typeof graph.add !== "function") return false;
 
     let created: any = null;
@@ -149,7 +149,7 @@ export const createLoaderAndConnect = ({
     inputSlotIndex,
     event = null,
  }: any) => {
-    const graph = app?.graph ?? app?.canvas?.graph ?? null;
+    const graph = app?.canvas?.subgraph ?? app?.canvas?.graph ?? app?.graph ?? null;
     if (!graph || typeof graph.add !== "function" || !targetNode) return false;
 
     let loaderNode: any = null;

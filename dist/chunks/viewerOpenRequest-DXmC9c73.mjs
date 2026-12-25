@@ -1,5 +1,5 @@
-import { t as e } from "./rolldown-runtime-CGnMp29N.js";
-import { r as t } from "./events-1iwo5blr.js";
+import { t as e } from "./rolldown-runtime-CGnMp29N.mjs";
+import { r as t } from "./events-1iwo5blr.mjs";
 // ui/features/viewer/viewerOpenRequest.ts
 var n = /* @__PURE__ */ e({ requestViewerOpen: () => a });
 function r(e) {

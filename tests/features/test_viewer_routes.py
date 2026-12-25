@@ -239,7 +239,6 @@ async def test_viewer_resource_blocks_null_byte_in_relpath(monkeypatch, tmp_path
         assert body.get("ok") is not True, f"Expected rejection for relpath={bad_relpath!r}"
 
 
-@pytest.mark.skipif(sys.platform == "win32", reason="Symlinks require elevated privileges on Windows")
 @pytest.mark.asyncio
 async def test_viewer_resource_blocks_symlink_escape(monkeypatch, tmp_path: Path) -> None:
     """Symlinks pointing outside the allowed root must be blocked by path resolution."""
@@ -250,12 +249,16 @@ async def test_viewer_resource_blocks_symlink_escape(monkeypatch, tmp_path: Path
     models_dir.mkdir(parents=True)
     textures_dir.mkdir(parents=True)
 
-    outside = tmp_path / "secret.txt"
-    outside.write_text("secret", encoding="utf-8")
+    outside = tmp_path / "outside"
+    outside.mkdir()
+    (outside / "image.png").write_bytes(b"test")
+    link = textures_dir / "linked"
+    if sys.platform == "win32":
+        import _winapi
 
-    # Create a symlink inside the allowed root that points outside
-    symlink = textures_dir / "evil.txt"
-    os.symlink(outside, symlink)
+        _winapi.CreateJunction(str(outside), str(link))
+    else:
+        os.symlink(outside, link, target_is_directory=True)
 
     base_model = models_dir / "robot.gltf"
     base_model.write_text("{}", encoding="utf-8")
@@ -267,7 +270,7 @@ async def test_viewer_resource_blocks_symlink_escape(monkeypatch, tmp_path: Path
 
     req = make_mocked_request(
         "GET",
-        "/mjr/am/viewer/resource?filename=robot.gltf&type=output&relpath=../textures/evil.txt",
+        "/mjr/am/viewer/resource?filename=robot.gltf&type=output&relpath=../textures/linked/image.png",
         app=app,
     )
     resp = await (await app.router.resolve(req)).handler(req)
