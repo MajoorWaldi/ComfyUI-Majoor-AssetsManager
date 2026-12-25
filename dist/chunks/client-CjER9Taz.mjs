@@ -122,23 +122,23 @@ function y(e) {
 	let t = s(e) ? e : h();
 	return t?.extensionManager || t?.ui?.extensionManager || null;
 }
-function ee(e) {
+function b(e) {
 	let t = s(e) ? e : h(), n = y(e);
 	return n?.sidebarTabStore || n?.sidebarTab || n?.workspaceStore?.sidebarTab || t?.workspaceStore?.sidebarTab || t?.ui?.workspaceStore?.sidebarTab || t?.ui?.app?.workspaceStore?.sidebarTab || t?.workspace?.sidebarTab || t?.ui?.workspace?.sidebarTab || null;
 }
-function te(e) {
+function ee(e) {
 	return s(e) && (e?.bottomPanel || e?.bottomPanelStore) || null;
 }
-function ne(e) {
+function te(e) {
 	let t = y(e)?.toast || null;
 	return t && (typeof t.add == "function" || typeof t.success == "function" || typeof t.info == "function") ? t : null;
 }
-function re(e) {
+function ne(e) {
 	let t = y(e)?.dialog || null;
 	return t && (typeof t.alert == "function" || typeof t.confirm == "function" || typeof t.prompt == "function") ? t : null;
 }
-function ie(e, t) {
-	let n = s(e) ? e : h(), r = y(n), i = ee(n), a = String(t || "").trim();
+function re(e, t) {
+	let n = s(e) ? e : h(), r = y(n), i = b(n), a = String(t || "").trim();
 	if (!a) return !1;
 	let o = [
 		"activateSidebarTab",
@@ -160,7 +160,7 @@ function ie(e, t) {
 	}
 	return !1;
 }
-function ae(e, t) {
+function ie(e, t) {
 	let n = y(e), r = t && typeof t == "object" ? { ...t } : null;
 	if (!n || !r) return !1;
 	for (let e of ["registerCommand", "addCommand"]) try {
@@ -170,7 +170,7 @@ function ae(e, t) {
 	}
 	return !1;
 }
-function oe(e, t) {
+function ae(e, t) {
 	let n = y(e), r = t && typeof t == "object" ? { ...t } : null;
 	if (!n || !r) return !1;
 	for (let e of ["registerKeybinding", "addKeybinding"]) try {
@@ -180,9 +180,9 @@ function oe(e, t) {
 	}
 	return !1;
 }
-function se(e, t) {
+function oe(e, t) {
 	try {
-		let n = s(e) ? e : h(), r = n?.extensionManager || n?.ui?.extensionManager || null, i = ee(n), a = n?.workspaceStore || n?.ui?.workspaceStore || n?.ui?.app?.workspaceStore || null;
+		let n = s(e) ? e : h(), r = n?.extensionManager || n?.ui?.extensionManager || null, i = b(n), a = n?.workspaceStore || n?.ui?.workspaceStore || n?.ui?.app?.workspaceStore || null;
 		for (let e of [r, i]) if (e && typeof e.registerSidebarTab == "function") return e.registerSidebarTab(t), !0;
 		if (a && typeof a.registerSidebarTab == "function") return a.registerSidebarTab(t), !0;
 	} catch (e) {
@@ -190,9 +190,9 @@ function se(e, t) {
 	}
 	return !1;
 }
-function b(e, t) {
+function x(e, t) {
 	try {
-		let n = y(s(e) ? e : h()), r = te(n), i = String(t || "").trim();
+		let n = y(s(e) ? e : h()), r = ee(n), i = String(t || "").trim();
 		if (!i) return !1;
 		let a = [
 			"activateBottomPanelTab",
@@ -211,51 +211,51 @@ function b(e, t) {
 	}
 	return !1;
 }
-function ce(e) {
+function se(e) {
 	return new Promise((t) => setTimeout(t, Math.max(0, Number(e) || 0)));
 }
-function le(e, t) {
+function ce(e, t) {
 	try {
 		console.warn(`[Majoor] ${e} timed out after ${Math.max(0, Number(t) || 0)}ms`);
 	} catch (e) {
 		console.debug?.(e);
 	}
 }
-async function ue({ timeoutMs: e = 4e3, intervalMs: t = o, warnOnTimeout: n = !0, rejectOnTimeout: r = !1 } = {}) {
+async function le({ timeoutMs: e = 4e3, intervalMs: t = o, warnOnTimeout: n = !0, rejectOnTimeout: r = !1 } = {}) {
 	let i = Date.now(), a = Math.max(0, Number(e) || 0);
 	for (; Date.now() - i < a;) {
 		let e = h();
 		if (e && typeof e == "object") return e;
-		await ce(t);
+		await se(t);
 	}
 	let s = h();
 	if (s && typeof s == "object") return s;
-	if (n && le("waitForComfyApp", a), r) throw Error(`waitForComfyApp timeout after ${a}ms`);
+	if (n && ce("waitForComfyApp", a), r) throw Error(`waitForComfyApp timeout after ${a}ms`);
 	return null;
 }
-async function de({ app: e = null, timeoutMs: t = 4e3, intervalMs: n = o, warnOnTimeout: r = !0, rejectOnTimeout: i = !1 } = {}) {
+async function ue({ app: e = null, timeoutMs: t = 4e3, intervalMs: n = o, warnOnTimeout: r = !0, rejectOnTimeout: i = !1 } = {}) {
 	let a = Date.now(), s = Math.max(0, Number(t) || 0);
 	for (; Date.now() - a < s;) {
 		let t = p(e || h());
 		if (t) return t;
-		await ce(n);
+		await se(n);
 	}
 	let c = p(e || h());
 	if (c) return c;
-	if (r && le("waitForComfyApi", s), i) throw Error(`waitForComfyApi timeout after ${s}ms`);
+	if (r && ce("waitForComfyApi", s), i) throw Error(`waitForComfyApi timeout after ${s}ms`);
 	return null;
 }
 // ui/app/hostAdapter.ts
-var x = null, fe = [
+var S = null, de = [
 	"selectionchange",
 	"selection-change",
 	"node-selected",
 	"node-deselected",
 	"node-selection-change"
 ];
-function pe(e) {
+function fe(e) {
 	try {
-		let t = ne(x || h());
+		let t = te(S || h());
 		t && t.add({
 			severity: e?.severity ?? "info",
 			summary: e?.summary ?? "",
@@ -264,112 +264,119 @@ function pe(e) {
 		});
 	} catch {}
 }
+function pe(e = null) {
+	try {
+		return te(e || S || h()) || null;
+	} catch {
+		return null;
+	}
+}
 function me(e = null) {
 	try {
-		return ne(e || x || h()) || null;
+		return ne(e || S || h()) || null;
 	} catch {
 		return null;
 	}
 }
-function he(e = null) {
+function he(e, t, n = null) {
 	try {
-		return re(e || x || h()) || null;
-	} catch {
-		return null;
-	}
-}
-function ge(e, t, n = null) {
-	try {
-		return _(e || x || h(), t) ?? n;
+		return _(e || S || h(), t) ?? n;
 	} catch {
 		return n;
 	}
 }
-function _e(e, t, n) {
+function ge(e, t, n) {
 	try {
-		return v(e || x || h(), t, n);
+		return v(e || S || h(), t, n);
 	} catch {
 		return !1;
 	}
 }
-function ve(e) {
+function _e(e) {
 	try {
-		return se(x || h(), e);
+		return oe(S || h(), e);
 	} catch {
 		return !1;
 	}
 }
-function ye(e = null) {
+function ve(e = null) {
 	try {
-		let t = y(e || x || h()), n = typeof t?.getSidebarTabs == "function" ? t.getSidebarTabs() : [];
+		let t = y(e || S || h()), n = typeof t?.getSidebarTabs == "function" ? t.getSidebarTabs() : [];
 		return Array.isArray(n) ? n.filter(Boolean) : [];
 	} catch {
 		return [];
 	}
 }
-function be(e, t = null) {
+function ye(e, t = null) {
 	try {
-		let n = y(t || x || h());
+		let n = y(t || S || h());
 		return !e || typeof n?.unregisterSidebarTab != "function" ? !1 : (n.unregisterSidebarTab(e), !0);
+	} catch {
+		return !1;
+	}
+}
+function be(e, t) {
+	try {
+		return oe(e || S || h(), t);
 	} catch {
 		return !1;
 	}
 }
 function xe(e, t) {
 	try {
-		return se(e || x || h(), t);
+		return re(e || S || h(), t);
 	} catch {
 		return !1;
 	}
 }
 function Se(e, t) {
 	try {
-		return ie(e || x || h(), t);
+		return x(e || S || h(), t);
 	} catch {
 		return !1;
 	}
 }
 function Ce(e, t) {
 	try {
-		return b(e || x || h(), t);
+		return ie(e || S || h(), t);
 	} catch {
 		return !1;
 	}
 }
 function we(e, t) {
 	try {
-		return ae(e || x || h(), t);
+		return ae(e || S || h(), t);
 	} catch {
 		return !1;
 	}
 }
-function Te(e, t) {
-	try {
-		return oe(e || x || h(), t);
-	} catch {
-		return !1;
-	}
+function Te() {
+	return S || h() || null;
 }
-function Ee() {
-	return x || h() || null;
-}
-function De(e = null) {
+function Ee(e = null) {
 	try {
-		return p(e || x || h()) || null;
+		return p(e || S || h()) || null;
 	} catch {
 		return null;
 	}
 }
+function De(e) {
+	try {
+		return p()?.apiURL?.(e) || e;
+	} catch {
+		return e;
+	}
+}
 async function Oe(e = {}) {
 	try {
-		return await de(e);
+		return await ue(e);
 	} catch {
 		return null;
 	}
 }
 async function ke(e, t = null, n = null) {
 	try {
-		return await m(e, t, n || x || h());
+		return await m(e, t, n || S || h());
 	} catch {
 		return fetch(e, {
 			credentials: "include",
@@ -394,7 +401,7 @@ function Ae(e, t, n) {
 }
 function je(e, t = {}) {
 	if (typeof e != "function") return null;
-	let n = t.app || x || h(), r = n?.canvas;
+	let n = t.app || S || h(), r = n?.canvas;
 	if (!r) return null;
 	let i = [], a = !1, o = [
 		r,
@@ -407,7 +414,7 @@ function je(e, t = {}) {
 			console.debug?.(e);
 		}
 	};
-	for (let e of o) for (let t of fe) {
+	for (let e of o) for (let t of de) {
 		let n = Ae(e, t, s);
 		n && (i.push(n), a = !0);
 	}
@@ -440,7 +447,7 @@ function je(e, t = {}) {
 	};
 }
 async function Me(e = null) {
-	let t = e || x || h(), n = (t?.api && typeof t.api.interrupt == "function" ? t.api : null) || De(t);
+	let t = e || S || h(), n = (t?.api && typeof t.api.interrupt == "function" ? t.api : null) || Ee(t);
 	if (n && typeof n.interrupt == "function") return await n.interrupt(), !0;
 	if (n && typeof n.fetchApi == "function") {
 		let e = await n.fetchApi("/interrupt", { method: "POST" });
@@ -455,17 +462,17 @@ async function Me(e = null) {
 	return !1;
 }
 function Ne(e = null) {
-	return (e || x || h())?.canvas || null;
+	return (e || S || h())?.canvas || null;
 }
 function Pe(e = null) {
 	return Ne(e);
 }
-function S(e = null) {
-	let t = e || x || h();
+function C(e = null) {
+	let t = e || S || h();
 	return t?.graph || t?.canvas?.graph || null;
 }
 function Fe(e = null) {
-	return S(e);
+	return C(e);
 }
 function Ie(e) {
 	if (typeof e != "object" || !e) return e;
@@ -475,12 +482,12 @@ function Ie(e) {
 		return e;
 	}
 }
-function C(e, t) {
+function w(e, t) {
 	r(e, ({ node: e }) => t(e));
 }
 function Le(e) {
 	let t = [];
-	return C(e, (e) => {
+	return w(e, (e) => {
 		for (let n of e?.widgets ?? []) t.push({
 			widget: n,
 			value: Ie(n?.value)
@@ -504,7 +511,7 @@ function Re(e, t) {
 			console.debug?.(e);
 		}
 	}
-	w(e, { change: !1 });
+	T(e, { change: !1 });
 }
 function ze(e, t) {
 	let n = [
@@ -535,9 +542,9 @@ function He(e = null) {
 function Ue(e = null) {
 	return Ve(e)[0] || null;
 }
-function w(e = null, t = {}) {
+function T(e = null, t = {}) {
 	try {
-		let n = e || x || h(), r = Ne(n), i = S(n);
+		let n = e || S || h(), r = Ne(n), i = C(n);
 		return r?.setDirty?.(!0, !0), t.draw !== !1 && r?.draw?.(!0, !0), i?.setDirtyCanvas?.(!0, !0), t.change !== !1 && i?.change?.(), !!(r || i);
 	} catch (e) {
 		return console.debug?.(e), !1;
@@ -545,8 +552,8 @@ function w(e = null, t = {}) {
 }
 function We(e, t = null, n = {}) {
 	try {
-		let r = t || x || h(), i = S(r), a = e?.graph ?? null;
-		return a && a !== i && (a.setDirtyCanvas?.(!0, !0), n.change !== !1 && a.change?.()), w(r, n);
+		let r = t || S || h(), i = C(r), a = e?.graph ?? null;
+		return a && a !== i && (a.setDirtyCanvas?.(!0, !0), n.change !== !1 && a.change?.()), T(r, n);
 	} catch (e) {
 		return console.debug?.(e), !1;
 	}
@@ -554,7 +561,7 @@ function We(e, t = null, n = {}) {
 function Ge(e, t = null) {
 	if (!e) return !1;
 	try {
-		let n = t || x || h(), r = S(n);
+		let n = t || S || h(), r = C(n);
 		return !r || typeof r.add != "function" ? !1 : (r.add(e), We(e, n), !0);
 	} catch (e) {
 		return console.debug?.(e), !1;
@@ -562,7 +569,7 @@ function Ge(e, t = null) {
 }
 function Ke(e = null) {
 	try {
-		let t = e || x || h(), n = globalThis;
+		let t = e || S || h(), n = globalThis;
 		return t?.LiteGraph || t?.ui?.LiteGraph || t?.canvas?.LiteGraph || n?.LiteGraph || n?.window?.LiteGraph || null;
 	} catch (e) {
 		return console.debug?.(e), null;
@@ -614,7 +621,7 @@ function Ye(e) {
 	};
 }
 function Xe(e, t = null, n = {}) {
-	let r = t || x || h(), i = Ye(e);
+	let r = t || S || h(), i = Ye(e);
 	if (i.format === "api") {
 		if (typeof r?.loadApiJson != "function") return !1;
 		try {
@@ -634,7 +641,7 @@ function Xe(e, t = null, n = {}) {
 			r?.extensionManager?.workflow?.importWorkflow
 		];
 		for (let n of t) if (typeof n == "function") try {
-			return n.call(r?.workflowManager || r?.extensionManager?.workflow || r, e), w(r, {
+			return n.call(r?.workflowManager || r?.extensionManager?.workflow || r, e), T(r, {
 				draw: !1,
 				change: !1
 			}), !0;
@@ -645,8 +652,8 @@ function Xe(e, t = null, n = {}) {
 			let t = r.loadGraphData(e);
 			return t && typeof t.then == "function" && t.then(void 0, (e) => console.debug?.(e)), !0;
 		}
-		let n = S(r);
-		if (typeof n?.configure == "function") return n.configure(e), w(r, {
+		let n = C(r);
+		if (typeof n?.configure == "function") return n.configure(e), T(r, {
 			draw: !1,
 			change: !1
 		}), !0;
@@ -656,7 +663,7 @@ function Xe(e, t = null, n = {}) {
 	return !1;
 }
 function Ze(e, t = null) {
-	let n = t || x || h();
+	let n = t || S || h();
 	if (!e || typeof e != "object") return {
 		ok: !1,
 		mode: "none"
@@ -676,12 +683,12 @@ function Ze(e, t = null) {
 }
 function Qe(e = null) {
 	try {
-		let n = e || x || h(), r = t(n);
+		let n = e || S || h(), r = t(n);
 		if (typeof r?.serialize == "function") {
 			let e = r.serialize();
 			if (e && typeof e == "object") return e;
 		}
-		let i = S(n);
+		let i = C(n);
 		if (i !== r && typeof i?.serialize == "function") {
 			let e = i.serialize();
 			if (e && typeof e == "object") return e;
@@ -698,7 +705,7 @@ function Qe(e = null) {
 }
 function $e(e = null) {
 	try {
-		let t = e || x || h();
+		let t = e || S || h();
 		if (!t) return null;
 		let n = t?.extensionManager?.workflow?.activeWorkflow;
 		if (typeof n?.isModified == "boolean") return n.isModified;
@@ -729,21 +736,21 @@ function $e(e = null) {
 	return null;
 }
 async function et(e = {}) {
-	let n = e.app || x || h();
+	let n = e.app || S || h();
 	if (!n) throw Error("ComfyUI app not available");
-	let r = De(n), i = !!(r && typeof r.queuePrompt == "function" || r && typeof r.fetchApi == "function");
+	let r = Ee(n), i = !!(r && typeof r.queuePrompt == "function" || r && typeof r.fetchApi == "function");
 	if ((e.forceNativeQueue || !i) && typeof n.queuePrompt == "function") return await n.queuePrompt(0), !0;
 	let a = t(n), o = null;
 	try {
-		o = Le(a), C(a, (e) => {
+		o = Le(a), w(a, (e) => {
 			for (let t of e?.widgets ?? []) t.beforeQueued?.({ isPartialExecution: !1 });
 		});
 		let t = await (typeof e.resolvePromptData == "function" ? e.resolvePromptData : (e) => e?.graphToPrompt?.())(n);
 		if (!t?.output) throw Error("graphToPrompt returned empty output");
 		let i = typeof e.enrichPromptData == "function" ? e.enrichPromptData(t) : t;
-		if (r && typeof r.queuePrompt == "function") return await r.queuePrompt(0, i), C(a, (e) => {
+		if (r && typeof r.queuePrompt == "function") return await r.queuePrompt(0, i), w(a, (e) => {
 			for (let t of e?.widgets ?? []) t.afterQueued?.({ isPartialExecution: !1 });
-		}), w(n, { change: !1 }), !0;
+		}), T(n, { change: !1 }), !0;
 		let s = (typeof e.buildPromptRequestBody == "function" ? e.buildPromptRequestBody : (e, t) => {
 			let n = {
 				prompt: e?.output,
@@ -758,9 +765,9 @@ async function et(e = {}) {
 				body: JSON.stringify(s)
 			});
 			if (!e?.ok) throw Error(`POST /prompt failed (${e?.status})`);
-			return C(a, (e) => {
+			return w(a, (e) => {
 				for (let t of e?.widgets ?? []) t.afterQueued?.({ isPartialExecution: !1 });
-			}), w(n, { change: !1 }), !0;
+			}), T(n, { change: !1 }), !0;
 		}
 		let c = await fetch("/prompt", {
 			method: "POST",
@@ -769,9 +776,9 @@ async function et(e = {}) {
 			body: JSON.stringify(s)
 		});
 		if (!c.ok) throw Error(`POST /prompt failed (${c.status})`);
-		return C(a, (e) => {
+		return w(a, (e) => {
 			for (let t of e?.widgets ?? []) t.afterQueued?.({ isPartialExecution: !1 });
-		}), w(n, { change: !1 }), !1;
+		}), T(n, { change: !1 }), !1;
 	} catch (e) {
 		throw Re(n, o), e;
 	}
@@ -779,7 +786,7 @@ async function et(e = {}) {
 function tt(e, t = {}) {
 	if (!e) return !1;
 	try {
-		let n = Ne(t.app || x || h());
+		let n = Ne(t.app || S || h());
 		if (!n) return !1;
 		if (t.select !== !1 && n.selectNode?.(e, !1), typeof n.centerOnNode == "function") n.centerOnNode(e);
 		else if (e.pos && n.ds) {
@@ -795,7 +802,7 @@ function nt(e, r = null) {
 	let i = String(e || "").trim();
 	if (!i) return !1;
 	try {
-		let e = r || x || h(), a = n(t(e), i);
+		let e = r || S || h(), a = n(t(e), i);
 		return a ? tt(a, {
 			app: e,
 			select: !1,
@@ -806,7 +813,7 @@ function nt(e, r = null) {
 	}
 }
 function rt() {
-	let e = x || h() || null, t = e?.canvas || null, n = t?.ds || null, r = t?.canvas || t?.el || null;
+	let e = S || h() || null, t = e?.canvas || null, n = t?.ds || null, r = t?.canvas || t?.el || null;
 	if (!t || !n || !r) return null;
 	let i = Number(n?.scale), a = Number(r?.width || r?.clientWidth || 0), o = Number(r?.height || r?.clientHeight || 0);
 	return !Number.isFinite(i) || i <= 0 || !(a > 0) || !(o > 0) ? null : {
@@ -861,7 +868,7 @@ function st() {
 	}
 }
 // ui/app/settingsStore.ts
-var T = "mjrSettings", ct = "mjrMinimapSettings";
+var E = "mjrSettings", ct = "mjrMinimapSettings";
 // ui/utils/ids.ts
 function lt(e) {
 	try {
@@ -901,10 +908,10 @@ function mt(e) {
 		return "";
 	}
 }
-function E(e) {
+function D(e) {
 	return mt(e);
 }
-function D(e) {
+function O(e) {
 	try {
 		if (!e) return "";
 		let t = e, n = t.file_info;
@@ -914,11 +921,11 @@ function D(e) {
 	}
 }
 // ui/utils/path.ts
-function O(e) {
+function k(e) {
 	return String(e || "").replace(/\\/g, "/");
 }
 function ht(e) {
-	let t = O(e).trim();
+	let t = k(e).trim();
 	if (!t) return {
 		filename: "",
 		subfolder: ""
@@ -936,7 +943,7 @@ function gt(e) {
 	return /^[a-zA-Z]:\//.test(String(e || ""));
 }
 // ui/api/endpoints.ts
-var _t = 200, vt = 0, k = {
+var _t = 200, vt = 0, A = {
 	HEALTH: "/mjr/am/health",
 	HEALTH_COUNTERS: "/mjr/am/health/counters",
 	HEALTH_DB: "/mjr/am/health/db",
@@ -1045,24 +1052,24 @@ var _t = 200, vt = 0, k = {
 function yt(e, t = {}) {
 	let n = String(e || ""), r = () => n.includes("?") ? "&" : "?", i = (e) => {
 		n += r() + e;
-	}, { subfolder: a = null, kind: o = null, hasWorkflow: s = null, minRating: c = null, minSizeMB: l = null, maxSizeMB: u = null, minWidth: d = null, minHeight: f = null, maxWidth: p = null, maxHeight: m = null, workflowType: h = null, workflowId: g = null, workflowModel: _ = null, runsOn: v = null, dateRange: y = null, dateExact: ee = null } = t || {};
-	return a && i(`subfolder=${encodeURIComponent(String(a))}`), o && i(`kind=${encodeURIComponent(o)}`), s != null && i(`has_workflow=${encodeURIComponent(s ? "true" : "false")}`), c != null && Number(c) > 0 && i(`min_rating=${encodeURIComponent(String(c))}`), l != null && Number(l) > 0 && i(`min_size_mb=${encodeURIComponent(String(l))}`), u != null && Number(u) > 0 && i(`max_size_mb=${encodeURIComponent(String(u))}`), d != null && Number(d) > 0 && i(`min_width=${encodeURIComponent(String(d))}`), f != null && Number(f) > 0 && i(`min_height=${encodeURIComponent(String(f))}`), p != null && Number(p) > 0 && i(`max_width=${encodeURIComponent(String(p))}`), m != null && Number(m) > 0 && i(`max_height=${encodeURIComponent(String(m))}`), h && i(`workflow_type=${encodeURIComponent(String(h))}`), g && i(`workflow_id=${encodeURIComponent(String(g))}`), _ && i(`workflow_model=${encodeURIComponent(String(_))}`), v && i(`runs_on=${encodeURIComponent(String(v))}`), y && i(`date_range=${encodeURIComponent(String(y))}`), ee && i(`date_exact=${encodeURIComponent(String(ee))}`), n;
+	}, { subfolder: a = null, kind: o = null, hasWorkflow: s = null, minRating: c = null, minSizeMB: l = null, maxSizeMB: u = null, minWidth: d = null, minHeight: f = null, maxWidth: p = null, maxHeight: m = null, workflowType: h = null, workflowId: g = null, workflowModel: _ = null, runsOn: v = null, dateRange: y = null, dateExact: b = null } = t || {};
+	return a && i(`subfolder=${encodeURIComponent(String(a))}`), o && i(`kind=${encodeURIComponent(o)}`), s != null && i(`has_workflow=${encodeURIComponent(s ? "true" : "false")}`), c != null && Number(c) > 0 && i(`min_rating=${encodeURIComponent(String(c))}`), l != null && Number(l) > 0 && i(`min_size_mb=${encodeURIComponent(String(l))}`), u != null && Number(u) > 0 && i(`max_size_mb=${encodeURIComponent(String(u))}`), d != null && Number(d) > 0 && i(`min_width=${encodeURIComponent(String(d))}`), f != null && Number(f) > 0 && i(`min_height=${encodeURIComponent(String(f))}`), p != null && Number(p) > 0 && i(`max_width=${encodeURIComponent(String(p))}`), m != null && Number(m) > 0 && i(`max_height=${encodeURIComponent(String(m))}`), h && i(`workflow_type=${encodeURIComponent(String(h))}`), g && i(`workflow_id=${encodeURIComponent(String(g))}`), _ && i(`workflow_model=${encodeURIComponent(String(_))}`), v && i(`runs_on=${encodeURIComponent(String(v))}`), y && i(`date_range=${encodeURIComponent(String(y))}`), b && i(`date_exact=${encodeURIComponent(String(b))}`), n;
 }
 function bt(e, t = null, n = "output") {
 	let r = String(e || "").trim();
 	if (!r) return "";
-	let i = `${k.VIEW}?filename=${encodeURIComponent(r)}`;
+	let i = `${A.VIEW}?filename=${encodeURIComponent(r)}`;
 	return t && (i += `&subfolder=${encodeURIComponent(t)}`), i += `&type=${encodeURIComponent(n)}`, i;
 }
 function xt(e, t = 384) {
 	let n = String(e?.filepath || e?.path || e?.file_path || "").trim();
 	if (!n) return "";
 	let r = Math.max(64, Math.min(1024, Math.floor(Number(t) || 384)));
-	return `${k.THUMBNAIL}?filepath=${encodeURIComponent(n)}&size=${encodeURIComponent(String(r))}`;
+	return `${A.THUMBNAIL}?filepath=${encodeURIComponent(n)}&size=${encodeURIComponent(String(r))}`;
 }
 function St(e = {}) {
-	let { q: t = "*", limit: n = _t, offset: r = vt, scope: i = "output", subfolder: a = "", customRootId: o = null, kind: s = null, hasWorkflow: c = null, minRating: l = null, minSizeMB: u = null, maxSizeMB: d = null, resolutionCompare: f = null, minWidth: p = null, minHeight: m = null, maxWidth: h = null, maxHeight: g = null, workflowType: _ = null, workflowId: v = null, workflowModel: y = null, runsOn: ee = null, dateRange: te = null, dateExact: ne = null, sort: re = null, cursor: ie = null, includeTotal: ae = !0, groupStacks: oe = !1, metadataMode: se = null } = e, b = `${k.LIST}?q=${encodeURIComponent(t)}&limit=${n}&offset=${r}&scope=${encodeURIComponent(i)}`;
-	return a && (b += `&subfolder=${encodeURIComponent(a)}`), o ? b += `&custom_root_id=${encodeURIComponent(o)}` : String(i || "").toLowerCase() === "custom" && (b += "&browser_mode=1"), b = yt(b, {
+	let { q: t = "*", limit: n = _t, offset: r = vt, scope: i = "output", subfolder: a = "", customRootId: o = null, kind: s = null, hasWorkflow: c = null, minRating: l = null, minSizeMB: u = null, maxSizeMB: d = null, resolutionCompare: f = null, minWidth: p = null, minHeight: m = null, maxWidth: h = null, maxHeight: g = null, workflowType: _ = null, workflowId: v = null, workflowModel: y = null, runsOn: b = null, dateRange: ee = null, dateExact: te = null, sort: ne = null, cursor: re = null, includeTotal: ie = !0, groupStacks: ae = !1, metadataMode: oe = null } = e, x = `${A.LIST}?q=${encodeURIComponent(t)}&limit=${n}&offset=${r}&scope=${encodeURIComponent(i)}`;
+	return a && (x += `&subfolder=${encodeURIComponent(a)}`), o ? x += `&custom_root_id=${encodeURIComponent(o)}` : String(i || "").toLowerCase() === "custom" && (x += "&browser_mode=1"), x = yt(x, {
 		kind: s,
 		hasWorkflow: c,
 		minRating: l,
@@ -1075,29 +1082,29 @@ function St(e = {}) {
 		workflowType: _,
 		workflowId: v,
 		workflowModel: y,
-		runsOn: ee,
-		dateRange: te,
-		dateExact: ne
-	}), f && (b += `&resolution_compare=${encodeURIComponent(String(f))}`), re && (b += `&sort=${encodeURIComponent(String(re))}`), ie && (b += `&cursor=${encodeURIComponent(String(ie))}`), ae === !1 && (b += "&include_total=0"), oe && (b += "&group_stacks=1"), se && (b += `&metadata_mode=${encodeURIComponent(String(se).toUpperCase())}`), b;
+		runsOn: b,
+		dateRange: ee,
+		dateExact: te
+	}), f && (x += `&resolution_compare=${encodeURIComponent(String(f))}`), ne && (x += `&sort=${encodeURIComponent(String(ne))}`), re && (x += `&cursor=${encodeURIComponent(String(re))}`), ie === !1 && (x += "&include_total=0"), ae && (x += "&group_stacks=1"), oe && (x += `&metadata_mode=${encodeURIComponent(String(oe).toUpperCase())}`), x;
 }
 function Ct(e, t = "", n = "") {
 	let r = String(e || "").trim(), i = String(n || "").trim();
 	if (!r || !i) return "";
-	let a = `${k.CUSTOM_VIEW}?root_id=${encodeURIComponent(i)}&filename=${encodeURIComponent(r)}`;
+	let a = `${A.CUSTOM_VIEW}?root_id=${encodeURIComponent(i)}&filename=${encodeURIComponent(r)}`;
 	return t && (a += `&subfolder=${encodeURIComponent(t)}`), a;
 }
 function wt(e) {
-	return `${k.BATCH_ZIP_CREATE}/${encodeURIComponent(String(e || ""))}`;
+	return `${A.BATCH_ZIP_CREATE}/${encodeURIComponent(String(e || ""))}`;
 }
 function Tt(e) {
-	return `${k.STACKS}/${encodeURIComponent(String(e || ""))}`;
+	return `${A.STACKS}/${encodeURIComponent(String(e || ""))}`;
 }
 function Et(e, t = {}) {
 	let n = `${Tt(e)}/members`, r = Number(t?.limit || 0);
 	return Number.isFinite(r) && r > 0 && (n += `?limit=${encodeURIComponent(String(Math.floor(r)))}`), n;
 }
 function Dt(e, t = {}) {
-	let n = String(e || "").trim(), r = `${k.STACKS}/by-node/${encodeURIComponent(n)}/members`, i = [], a = String(t?.jobId || t?.job_id || "").trim();
+	let n = String(e || "").trim(), r = `${A.STACKS}/by-node/${encodeURIComponent(n)}/members`, i = [], a = String(t?.jobId || t?.job_id || "").trim();
 	a && i.push(`job_id=${encodeURIComponent(a)}`), t?.latest === !1 && i.push("latest=0");
 	let o = Number(t?.limit || 0);
 	return Number.isFinite(o) && o > 0 && i.push(`limit=${encodeURIComponent(String(Math.trunc(o)))}`), i.length && (r += `?${i.join("&")}`), r;
@@ -1105,9 +1112,9 @@ function Dt(e, t = {}) {
 function Ot(e, t = "") {
 	let n = e && typeof e == "object" ? e : {}, r = String(t || "").trim();
 	if (!r) return "";
-	let i = E(n?.asset_id ?? n?.id ?? null), a = `${k.VIEWER_RESOURCE}?relpath=${encodeURIComponent(r)}`;
+	let i = D(n?.asset_id ?? n?.id ?? null), a = `${A.VIEWER_RESOURCE}?relpath=${encodeURIComponent(r)}`;
 	if (i) return `${a}&asset_id=${encodeURIComponent(i)}`;
-	let o = O(String(n?.filepath || n?.path || n?.fullpath || n?.full_path || n?.file_info?.filepath || n?.file_info?.path || "").trim());
+	let o = k(String(n?.filepath || n?.path || n?.fullpath || n?.full_path || n?.file_info?.filepath || n?.file_info?.path || "").trim());
 	if (o) return `${a}&filepath=${encodeURIComponent(o)}`;
 	let s = String(n?.filename || n?.name || n?.file_info?.filename || "").trim();
 	if (!s) return "";
@@ -1116,11 +1123,11 @@ function Ot(e, t = "") {
 	c && (a += `&subfolder=${encodeURIComponent(c)}`);
 	let l = String(n?.type || n?.file_info?.type || "").trim().toLowerCase();
 	l && l !== "custom" && (a += `&type=${encodeURIComponent(l)}`);
-	let u = String(D(n) || n?.root_id || n?.custom_root_id || "").trim();
+	let u = String(O(n) || n?.root_id || n?.custom_root_id || "").trim();
 	return u && (a += `&root_id=${encodeURIComponent(u)}`), a;
 }
 function kt(e = {}) {
-	let { scope: t = "output", customRootId: n = null, month: r = "", kind: i = null, hasWorkflow: a = null, minRating: o = null } = e, s = `${k.DATE_HISTOGRAM}?scope=${encodeURIComponent(t)}&month=${encodeURIComponent(String(r || ""))}`;
+	let { scope: t = "output", customRootId: n = null, month: r = "", kind: i = null, hasWorkflow: a = null, minRating: o = null } = e, s = `${A.DATE_HISTOGRAM}?scope=${encodeURIComponent(t)}&month=${encodeURIComponent(String(r || ""))}`;
 	return n && (s += `&custom_root_id=${encodeURIComponent(n)}`), yt(s, {
 		subfolder: e.subfolder ?? null,
 		kind: i,
@@ -1141,14 +1148,14 @@ function kt(e = {}) {
 	});
 }
 function At(e) {
-	let t = e?.mtime, n = (e) => !e || !t ? e : `${e}${e.includes("?") ? "&" : "?"}v=${encodeURIComponent(t)}`, r = O(String(e?.filepath || e?.path || e?.fullpath || e?.full_path || e?.file_info?.filepath || e?.file_info?.path || "").trim()), i = String(e?.type || e?.file_info?.type || "").toLowerCase().trim(), a = Number(e?.id ?? e?.asset_id);
+	let t = e?.mtime, n = (e) => !e || !t ? e : `${e}${e.includes("?") ? "&" : "?"}v=${encodeURIComponent(t)}`, r = k(String(e?.filepath || e?.path || e?.fullpath || e?.full_path || e?.file_info?.filepath || e?.file_info?.path || "").trim()), i = String(e?.type || e?.file_info?.type || "").toLowerCase().trim(), a = Number(e?.id ?? e?.asset_id);
 	if (!(i === "temp" || r.toLowerCase().includes("/temp/")) && Number.isSafeInteger(a) && a > 0) return n(`/mjr/am/viewer/asset/${encodeURIComponent(String(a))}`);
 	let o = String(e?.filename || e?.name || e?.file_info?.filename || "").trim(), s = String(e?.subfolder || e?.file_info?.subfolder || "").trim(), c = ((e) => {
 		let t = {
 			type: "",
 			subfolder: "",
 			filename: ""
-		}, n = O(e);
+		}, n = k(e);
 		if (!n) return t;
 		let r = n.toLowerCase(), i = r.indexOf("/output/"), a = r.indexOf("/input/"), o = r.indexOf("/temp/"), s = -1;
 		if (i >= 0 ? (t.type = "output", s = i + 8) : r.startsWith("output/") ? (t.type = "output", s = 7) : a >= 0 ? (t.type = "input", s = a + 7) : r.startsWith("input/") ? (t.type = "input", s = 6) : o >= 0 ? (t.type = "temp", s = o + 6) : r.startsWith("temp/") && (t.type = "temp", s = 5), s >= 0) {
@@ -1167,9 +1174,9 @@ function At(e) {
 	let u = r.includes("/output/") || r.includes("/input/") || r.includes("/temp/") || r.startsWith("output/") || r.startsWith("input/") || r.startsWith("temp/"), d = gt(s) || s.startsWith("/");
 	if (r && l !== "custom" && (d || !u)) return n(jt(r, { inline: !0 }));
 	if (l === "custom") {
-		let t = String(D(e) || "").trim();
+		let t = String(O(e) || "").trim();
 		if (t) return n(Ct(o, s, t));
-		if (r) return n(`${k.CUSTOM_VIEW}?filepath=${encodeURIComponent(r)}&browser_mode=1`);
+		if (r) return n(`${A.CUSTOM_VIEW}?filepath=${encodeURIComponent(r)}&browser_mode=1`);
 		let i = c.type || "output";
 		return n(bt(o, s, i));
 	}
@@ -1177,36 +1184,36 @@ function At(e) {
 }
 function jt(e, t = {}) {
 	if (!e) return "";
-	let n = !!t?.inline, r = `${k.DOWNLOAD}?filepath=${encodeURIComponent(e)}`;
+	let n = !!t?.inline, r = `${A.DOWNLOAD}?filepath=${encodeURIComponent(e)}`;
 	return n && (r += "&preview=1"), r;
 }
 function Mt(e) {
 	let t = String(e || "").trim();
-	return t ? `${k.WORKFLOWS_CONTENT}?filepath=${encodeURIComponent(t)}` : "";
+	return t ? `${A.WORKFLOWS_CONTENT}?filepath=${encodeURIComponent(t)}` : "";
 }
 function Nt(e) {
 	let t = String(e || "").trim();
-	return t ? `${k.WORKFLOWS_VALIDATE}?filepath=${encodeURIComponent(t)}` : "";
+	return t ? `${A.WORKFLOWS_VALIDATE}?filepath=${encodeURIComponent(t)}` : "";
 }
 function Pt(e) {
 	let t = String(e || "").trim();
-	return t ? `${k.WORKFLOWS_VERSIONS}?filepath=${encodeURIComponent(t)}` : "";
+	return t ? `${A.WORKFLOWS_VERSIONS}?filepath=${encodeURIComponent(t)}` : "";
 }
 function Ft(e, t = "") {
 	let n = String(e || "").trim();
 	if (!n) return "";
-	let r = `${k.WORKFLOWS_DIFF}?filepath=${encodeURIComponent(n)}`, i = String(t || "").trim();
+	let r = `${A.WORKFLOWS_DIFF}?filepath=${encodeURIComponent(n)}`, i = String(t || "").trim();
 	return i && (r += `&version_filepath=${encodeURIComponent(i)}`), r;
 }
 function It(e) {
-	return e ? `${k.DOWNLOAD_CLEAN}?filepath=${encodeURIComponent(e)}` : "";
+	return e ? `${A.DOWNLOAD_CLEAN}?filepath=${encodeURIComponent(e)}` : "";
 }
 // ui/api/profile.ts
-function A() {
+function j() {
 	return String(p()?.user || "").trim();
 }
 function Lt(e, t = {}) {
-	let n = A(), r = p();
+	let n = j(), r = p();
 	if (!n && !r?.fetchApi) return fetch(e, t);
 	let i = new URL(e, location.href);
 	if (i.origin !== location.origin || i.username || i.password || !/^\/(?:api\/)?mjr\/am\//.test(i.pathname) || /%2f|%5c/i.test(i.pathname)) return fetch(e, t);
@@ -1237,7 +1244,7 @@ var Rt = /* @__PURE__ */ new Set([
 function qt(e) {
 	return new Promise((t) => setTimeout(t, e));
 }
-function j(e) {
+function M(e) {
 	return Rt.has(String(e || "").trim().toUpperCase());
 }
 function Jt(e) {
@@ -1360,7 +1367,7 @@ function nn(e, t, n = {}) {
 	let r = String(e || "GET").trim().toUpperCase(), i = String(t || "").trim();
 	if (!r || !i) return "";
 	let a = en(n);
-	return `${A()}:${r}:${i}:timeout=${a}`;
+	return `${j()}:${r}:${i}:timeout=${a}`;
 }
 function rn(e, t) {
 	let n = String(e || "").trim();
@@ -1376,7 +1383,7 @@ function rn(e, t) {
 	return Kt.set(n, r), r;
 }
 function an(e, t, n) {
-	if (j(t)) try {
+	if (M(t)) try {
 		e instanceof Headers ? e.has("X-Requested-With") || e.set("X-Requested-With", "XMLHttpRequest") : e["X-Requested-With"] ||= "XMLHttpRequest";
 	} catch (e) {
 		console.debug?.(e);
@@ -1396,7 +1403,7 @@ function on(e, t) {
 }
 async function sn(e, t, n, r, { ensureWriteAuthToken: i, normalizeWriteAuthFailure: a, fetchAPI: o, options: s, retryCount: c }) {
 	let l = e.headers.get("content-type") || "";
-	if (!l.includes("application/json")) return !r && j(n) && Yt(t) && !Xt(t) && Number(e.status || 0) === 401 && await i({
+	if (!l.includes("application/json")) return !r && M(n) && Yt(t) && !Xt(t) && Number(e.status || 0) === 401 && await i({
 		force: !0,
 		allowCookieRefresh: !0
 	}) ? await o(t, {
@@ -1434,13 +1441,13 @@ async function sn(e, t, n, r, { ensureWriteAuthToken: i, normalizeWriteAuthFailu
 		let e = Number(u?.retry_after);
 		return await qt(Number.isFinite(e) ? Math.min(Ut, Math.max(0, e * 1e3)) : Ht * (c + 1)), await o(t, s, c + 1);
 	}
-	return !r && j(n) && Yt(t) && !Xt(t) && !u?.ok && (String(u?.code || "").toUpperCase() === "AUTH_REQUIRED" || Number(u?.status || 0) === 401) && await i({
+	return !r && M(n) && Yt(t) && !Xt(t) && !u?.ok && (String(u?.code || "").toUpperCase() === "AUTH_REQUIRED" || Number(u?.status || 0) === 401) && await i({
 		force: !0,
 		allowCookieRefresh: !0
 	}) ? await o(t, {
 		...s,
 		_authRetryDone: !0
-	}, c) : (j(n) && Yt(t) && !Xt(t) && (u = a(u)), u);
+	}, c) : (M(n) && Yt(t) && !Xt(t) && (u = a(u)), u);
 }
 function cn({ readObsEnabled: e = () => !1, readAuthToken: t = () => "", ensureWriteAuthToken: n = async () => "", normalizeWriteAuthFailure: r = (e) => e, trackApiCall: i = null } = {}) {
 	async function a(o, s = {}, c = 0) {
@@ -1449,7 +1456,7 @@ function cn({ readObsEnabled: e = () => !1, readAuthToken: t = () => "", ensureW
 			let i = (s.method || "GET").toUpperCase(), l = !!s?._authRetryDone, f = typeof Headers < "u" ? new Headers(s.headers || {}) : { ...s.headers };
 			an(f, i, !!e());
 			let p = Yt(o), m = p && !Xt(o), h = m ? t() : "";
-			if (m && !h && j(i)) {
+			if (m && !h && M(i)) {
 				try {
 					await n();
 				} catch (e) {
@@ -1547,7 +1554,7 @@ function cn({ readObsEnabled: e = () => !1, readAuthToken: t = () => "", ensureW
 	};
 }
 // ui/utils/ttlCache.ts
-function M({ ttlMs: e = 0, maxSize: t = 100, now: n = () => Date.now() } = {}) {
+function N({ ttlMs: e = 0, maxSize: t = 100, now: n = () => Date.now() } = {}) {
 	let r = /* @__PURE__ */ new Map();
 	function i() {
 		try {
@@ -1631,7 +1638,7 @@ function M({ ttlMs: e = 0, maxSize: t = 100, now: n = () => Date.now() } = {}) {
 	};
 }
 // ui/app/settings/SettingsStore.ts
-var N = /* @__PURE__ */ new Map(), ln = !1, P = null;
+var P = /* @__PURE__ */ new Map(), ln = !1, F = null;
 function un() {
 	try {
 		return typeof window > "u" ? null : window.localStorage || null;
@@ -1640,7 +1647,7 @@ function un() {
 	}
 }
 function dn(e, t, n) {
-	let r = N.get(String(e || ""));
+	let r = P.get(String(e || ""));
 	if (r && r.size) for (let i of Array.from(r)) try {
 		i(t, n, e);
 	} catch (e) {
@@ -1649,15 +1656,15 @@ function dn(e, t, n) {
 }
 function fn() {
 	if (!ln) try {
-		P = (e) => {
+		F = (e) => {
 			let t = String(e?.key || "");
 			t && dn(t, e?.newValue ?? null, e?.oldValue ?? null);
-		}, window.addEventListener("storage", P), ln = !0;
+		}, window.addEventListener("storage", F), ln = !0;
 	} catch (e) {
 		console.debug?.(e);
 	}
 }
-var F = {
+var I = {
 	get(e) {
 		let t = un();
 		if (!t) return null;
@@ -1672,7 +1679,7 @@ var F = {
 		if (!n) return !1;
 		let r = un();
 		if (!r) return !1;
-		let i = F.get(n);
+		let i = I.get(n);
 		try {
 			if (t == null) return r.removeItem(n), dn(n, null, i), !0;
 			let e = String(t);
@@ -1685,11 +1692,11 @@ var F = {
 		let n = String(e || "");
 		if (!n || typeof t != "function") return () => {};
 		fn();
-		let r = N.get(n);
-		return r || (r = /* @__PURE__ */ new Set(), N.set(n, r)), r.add(t), () => {
+		let r = P.get(n);
+		return r || (r = /* @__PURE__ */ new Set(), P.set(n, r)), r.add(t), () => {
 			try {
-				let e = N.get(n);
-				e?.delete(t), e && !e.size && N.delete(n);
+				let e = P.get(n);
+				e?.delete(t), e && !e.size && P.delete(n);
 			} catch (e) {
 				console.debug?.(e);
 			}
@@ -1711,13 +1718,13 @@ var F = {
 	},
 	dispose() {
 		try {
-			ln && P && typeof window < "u" && window.removeEventListener("storage", P);
+			ln && F && typeof window < "u" && window.removeEventListener("storage", F);
 		} catch (e) {
 			console.debug?.(e);
 		}
-		ln = !1, P = null, N.clear();
+		ln = !1, F = null, P.clear();
 	}
-}, I = "en-US", L = I, pn = /* @__PURE__ */ new Set(), mn = ["mjr_lang", "majoor.lang"], hn = "mjr_lang_follow_comfy", gn = 500, R = /* @__PURE__ */ new Set(), _n = null, vn = /* @__PURE__ */ new Set([
+}, L = "en-US", R = L, pn = /* @__PURE__ */ new Set(), mn = ["mjr_lang", "majoor.lang"], hn = "mjr_lang_follow_comfy", gn = 500, z = /* @__PURE__ */ new Set(), _n = null, vn = /* @__PURE__ */ new Set([
 	"ar-SA",
 	"fa-IR",
 	"he-IL"
@@ -1827,7 +1834,7 @@ var F = {
 	"el-gr": "el-GR",
 	el_gr: "el-GR",
 	elgr: "el-GR"
-}, z = {
+}, B = {
 	"en-US": {
 		"cat.grid": "Grid",
 		"cat.cards": "Cards",
@@ -3561,23 +3568,23 @@ var F = {
 	"ro-RO",
 	"el-GR"
 ].forEach((e) => {
-	z[e] || (z[e] = {});
+	B[e] || (B[e] = {});
 });
 var xn = !1, Sn = null;
 function Cn(e) {
 	xn || (xn = !0, Object.entries(e || {}).forEach(([e, t]) => {
-		z[e] = {
-			...z[e] || {},
+		B[e] = {
+			...B[e] || {},
 			...t || {}
 		};
 	}), wn());
 }
 function wn() {
-	let e = z["en-US"] || {};
-	Object.keys(z).forEach((t) => {
-		t !== "en-US" && (z[t] = {
+	let e = B["en-US"] || {};
+	Object.keys(B).forEach((t) => {
+		t !== "en-US" && (B[t] = {
 			...e,
-			...z[t] || {}
+			...B[t] || {}
 		});
 	});
 }
@@ -3590,14 +3597,14 @@ function Tn() {
 }
 wn();
 function En(e) {
-	if (!e) return I;
+	if (!e) return L;
 	let t = String(e || "").trim(), n = t.toLowerCase();
-	return yn[n] ? yn[n] : z[t] ? t : I;
+	return yn[n] ? yn[n] : B[t] ? t : L;
 }
 function Dn() {
 	try {
 		for (let e of mn) {
-			let t = String(F.get(e) || "").trim();
+			let t = String(I.get(e) || "").trim();
 			if (t) return t;
 		}
 	} catch (e) {
@@ -3607,14 +3614,14 @@ function Dn() {
 }
 function On(e) {
 	try {
-		F.set(mn[0], e), F.set(mn[1], e);
+		I.set(mn[0], e), I.set(mn[1], e);
 	} catch (e) {
 		console.debug?.(e);
 	}
 }
 function kn() {
 	try {
-		let e = String(F.get(hn) || "").trim().toLowerCase();
+		let e = String(I.get(hn) || "").trim().toLowerCase();
 		return !e || ![
 			"0",
 			"false",
@@ -3628,7 +3635,7 @@ function kn() {
 }
 function An(e) {
 	try {
-		F.set(hn, e ? "1" : "0");
+		I.set(hn, e ? "1" : "0");
 	} catch (e) {
 		console.debug?.(e);
 	}
@@ -3645,7 +3652,7 @@ function jn(e) {
 		"Comfy.LocaleCode",
 		"ComfyUI.Locale",
 		"ComfyUI.Frontend.Locale"
-	]) n(ge(e, t));
+	]) n(he(e, t));
 	return n(e?.ui?.locale), n(e?.locale), n(e?.ui?.i18n?.locale), t;
 }
 function Mn() {
@@ -3673,7 +3680,7 @@ function Mn() {
 function Nn() {
 	try {
 		if (typeof document < "u" && document.documentElement) {
-			let e = vn.has(L);
+			let e = vn.has(R);
 			document.documentElement.dir = e ? "rtl" : "ltr";
 		}
 	} catch (e) {
@@ -3686,39 +3693,39 @@ var Pn = (e) => {
 			let t = jn(e);
 			for (let e of t) {
 				let t = En(e);
-				if (z[t]) return B(t), !0;
+				if (B[t]) return V(t), !0;
 			}
 			return !1;
 		};
 		if (t) {
 			if (i()) return;
-			if (n && z[r]) {
-				B(r);
+			if (n && B[r]) {
+				V(r);
 				return;
 			}
-			if (z[L]) return;
-			B(I);
+			if (B[R]) return;
+			V(L);
 			return;
 		}
-		if (n && z[r]) {
-			B(r);
+		if (n && B[r]) {
+			V(r);
 			return;
 		}
 		if (i()) return;
 		let a = Mn();
 		for (let e of a) {
 			let t = En(e);
-			if (z[t]) {
-				B(t);
+			if (B[t]) {
+				V(t);
 				return;
 			}
 		}
-		B(I);
+		V(L);
 	} catch (e) {
-		console.warn("[Majoor i18n] Failed to detect language:", e), B(I);
+		console.warn("[Majoor i18n] Failed to detect language:", e), V(L);
 	}
-}, B = (e) => {
-	z[e] || (console.warn(`[Majoor i18n] Unknown language: ${e}, falling back to ${I}`), e = I), L !== e && (L = e, On(e), Nn(), e !== I && !xn && Tn().then(() => {
+}, V = (e) => {
+	B[e] || (console.warn(`[Majoor i18n] Unknown language: ${e}, falling back to ${L}`), e = L), R !== e && (R = e, On(e), Nn(), e !== L && !xn && Tn().then(() => {
 		Array.from(pn).forEach((t) => {
 			try {
 				t(e);
@@ -3747,8 +3754,8 @@ var Pn = (e) => {
 			let t = jn(e);
 			for (let e of t) {
 				let t = En(e);
-				if (z[t] && t !== L) {
-					B(t);
+				if (B[t] && t !== R) {
+					V(t);
 					return;
 				}
 			}
@@ -3761,31 +3768,31 @@ var Pn = (e) => {
 	} catch (e) {
 		console.debug?.(e);
 	}
-}, Ln = () => L, Rn = () => Object.keys(z).map((e) => ({
+}, Ln = () => R, Rn = () => Object.keys(B).map((e) => ({
 	code: e,
 	name: bn[e] || e
-})), V = (e, t, n) => {
-	let r = z[L] || z[I], i = z[I], a = r[e] || i[e];
+})), H = (e, t, n) => {
+	let r = B[R] || B[L], i = B[L], a = r[e] || i[e];
 	if (!a) {
-		let n = `${L}:${String(e || "")}`;
-		if (!R.has(n)) {
-			if (R.size >= gn) {
-				let e = Math.floor(gn * .2), t = R.values();
+		let n = `${R}:${String(e || "")}`;
+		if (!z.has(n)) {
+			if (z.size >= gn) {
+				let e = Math.floor(gn * .2), t = z.values();
 				for (let n = 0; n < e; n++) {
 					let e = t.next().value;
-					e && R.delete(e);
+					e && z.delete(e);
 				}
 			}
-			R.add(n);
+			z.add(n);
 			try {
-				console.warn(`[Majoor i18n] Missing translation key "${e}" for locale "${L}"`);
+				console.warn(`[Majoor i18n] Missing translation key "${e}" for locale "${R}"`);
 			} catch (e) {
 				console.debug?.(e);
 			}
 			try {
 				typeof window < "u" && typeof window.dispatchEvent == "function" && window.dispatchEvent(new CustomEvent("mjr-i18n-missing-key", { detail: {
 					key: String(e || ""),
-					locale: L
+					locale: R
 				} }));
 			} catch (e) {
 				console.debug?.(e);
@@ -3797,12 +3804,12 @@ var Pn = (e) => {
 	return o && typeof o == "object" && Object.entries(o).forEach(([e, t]) => {
 		a = a.replaceAll(`{${e}}`, String(t));
 	}), a;
-}, zn = "mjr_toast_history_v1", Bn = "mjr_toast_history_last_read_v1", Vn = 60, Hn = "mjr:toast-history-changed", H = null;
-function U(e) {
+}, zn = "mjr_toast_history_v1", Bn = "mjr_toast_history_last_read_v1", Vn = 60, Hn = "mjr:toast-history-changed", U = null;
+function W(e) {
 	return String(e || "").trim();
 }
 function Un(e) {
-	let t = U(e).toLowerCase();
+	let t = W(e).toLowerCase();
 	return t === "warn" ? "warning" : t === "danger" ? "error" : t || "info";
 }
 function Wn(e) {
@@ -3811,7 +3818,7 @@ function Wn(e) {
 }
 function Gn(e) {
 	if (!e || typeof e != "object") return null;
-	let t = Number(e.percent), n = Number.isFinite(t) ? Math.max(0, Math.min(100, Math.round(t))) : null, r = Number(e.current), i = Number(e.total), a = Number.isFinite(r) ? Math.max(0, Math.floor(r)) : null, o = Number.isFinite(i) ? Math.max(0, Math.floor(i)) : null, s = Number(e.indexed), c = Number(e.skipped), l = Number(e.errors), u = Number.isFinite(s) ? Math.max(0, Math.floor(s)) : null, d = Number.isFinite(c) ? Math.max(0, Math.floor(c)) : null, f = Number.isFinite(l) ? Math.max(0, Math.floor(l)) : null, p = U(e.label);
+	let t = Number(e.percent), n = Number.isFinite(t) ? Math.max(0, Math.min(100, Math.round(t))) : null, r = Number(e.current), i = Number(e.total), a = Number.isFinite(r) ? Math.max(0, Math.floor(r)) : null, o = Number.isFinite(i) ? Math.max(0, Math.floor(i)) : null, s = Number(e.indexed), c = Number(e.skipped), l = Number(e.errors), u = Number.isFinite(s) ? Math.max(0, Math.floor(s)) : null, d = Number.isFinite(c) ? Math.max(0, Math.floor(c)) : null, f = Number.isFinite(l) ? Math.max(0, Math.floor(l)) : null, p = W(e.label);
 	return n === null && a === null && o === null && u === null && d === null && f === null && !p ? null : {
 		percent: n,
 		current: a,
@@ -3827,11 +3834,11 @@ function Kn(e, t, n) {
 }
 function qn(e, t = "info", n = null) {
 	if (!e || typeof e != "object") return null;
-	let r = U(e.title || e.summary), i = U(e.detail), a = U(e.message || Kn(r, i, U(e.fallbackMessage)));
+	let r = W(e.title || e.summary), i = W(e.detail), a = W(e.message || Kn(r, i, W(e.fallbackMessage)));
 	if (!a) return null;
 	let o = Wn(e.durationMs ?? e.duration ?? n), s = Number(e.createdAt), c = Number.isFinite(s) && s > 0 ? s : Date.now(), l = typeof e.persistent == "boolean" ? e.persistent : !(Number.isFinite(o) && (o ?? 0) > 0);
 	return {
-		id: U(e.id) || pt(`th-${c}-`, 4),
+		id: W(e.id) || pt(`th-${c}-`, 4),
 		message: a,
 		title: r,
 		detail: i,
@@ -3839,31 +3846,31 @@ function qn(e, t = "info", n = null) {
 		createdAt: c,
 		durationMs: o,
 		persistent: l,
-		source: U(e.source),
-		trackId: U(e.trackId),
-		status: U(e.status),
-		operation: U(e.operation),
+		source: W(e.source),
+		trackId: W(e.trackId),
+		status: W(e.status),
+		operation: W(e.operation),
 		progress: Gn(e.progress),
 		forceStore: !!e.forceStore,
-		actionLabel: U(e.actionLabel),
-		actionUrl: U(e.actionUrl)
+		actionLabel: W(e.actionLabel),
+		actionUrl: W(e.actionUrl)
 	};
 }
 function Jn() {
-	if (H === null) try {
+	if (U === null) try {
 		let e = localStorage.getItem(zn), t = e ? JSON.parse(e) : [];
-		H = Array.isArray(t) ? t.map((e) => {
+		U = Array.isArray(t) ? t.map((e) => {
 			if (e && typeof e == "object") return qn(e);
-			let t = U(e);
+			let t = W(e);
 			return t ? qn({ message: t }) : null;
 		}).filter(Boolean) : [];
 	} catch {
-		H = [];
+		U = [];
 	}
 }
 function Yn() {
 	try {
-		localStorage.setItem(zn, JSON.stringify(H));
+		localStorage.setItem(zn, JSON.stringify(U));
 	} catch {}
 }
 function Xn() {
@@ -3886,41 +3893,41 @@ function Qn(e) {
 function $n(e, t, n) {
 	Jn();
 	let r = qn(e && typeof e == "object" ? e : {
-		message: U(e),
+		message: W(e),
 		type: t,
 		durationMs: n
 	}, t, n);
 	if (!r || !r.forceStore && !r.trackId && r.type === "info" && Number.isFinite(r.durationMs) && r.durationMs != null && r.durationMs > 0 && r.durationMs < 2500) return;
 	let i = String(r.trackId || "").trim();
 	if (i) {
-		let e = H.findIndex((e) => String(e?.trackId || "").trim() === i);
+		let e = U.findIndex((e) => String(e?.trackId || "").trim() === i);
 		if (e >= 0) {
-			let t = H[e] || {};
-			H.splice(e, 1), r.id = String(t.id || r.id || "").trim() || r.id;
+			let t = U[e] || {};
+			U.splice(e, 1), r.id = String(t.id || r.id || "").trim() || r.id;
 		}
 	}
-	H.unshift(r), H.length > Vn && (H = H.slice(0, Vn)), Yn(), Xn();
+	U.unshift(r), U.length > Vn && (U = U.slice(0, Vn)), Yn(), Xn();
 }
 function er() {
-	return Jn(), H.map((e) => ({ ...e }));
+	return Jn(), U.map((e) => ({ ...e }));
 }
 function tr() {
 	Jn();
 	let e = Zn();
-	return H.filter((t) => t.createdAt > e).length;
+	return U.filter((t) => t.createdAt > e).length;
 }
 function nr() {
 	Qn(Date.now()), Xn();
 }
 function rr() {
-	Jn(), H = [], Yn(), Qn(Date.now()), Xn();
+	Jn(), U = [], Yn(), Qn(Date.now()), Xn();
 }
 // ui/app/toast.ts
 function ir(e) {
 	let t = String(e || "info").trim().toLowerCase();
 	return t === "warn" ? "warning" : t === "danger" ? "error" : t === "success" || t === "warning" || t === "error" ? t : "info";
 }
-function W(e) {
+function G(e) {
 	if (typeof e == "string") return e;
 	if (e && typeof e == "object") {
 		let t = String(e.summary || "").trim(), n = String(e.detail || e.message || "").trim();
@@ -3946,7 +3953,7 @@ function ar(e, t, n, r) {
 		actionLabel: String(i?.actionLabel || "").trim(),
 		actionUrl: String(i?.actionUrl || "").trim()
 	};
-	return e && typeof e == "object" ? (a.title = String(i?.title || e.summary || "").trim(), a.detail = String(i?.detail || e.detail || e.message || "").trim(), a.message = W(e), a) : (a.title = String(i?.title || "").trim(), a.detail = String(i?.detail || "").trim(), a.message = W(e), a);
+	return e && typeof e == "object" ? (a.title = String(i?.title || e.summary || "").trim(), a.detail = String(i?.detail || e.detail || e.message || "").trim(), a.message = G(e), a) : (a.title = String(i?.title || "").trim(), a.detail = String(i?.detail || "").trim(), a.message = G(e), a);
 }
 function or(e, t = "info", n, r) {
 	try {
@@ -3966,125 +3973,125 @@ function sr(e) {
 function cr(e) {
 	if (typeof e != "string") return e;
 	let t = e.trim(), n = {
-		"Failed to update rating": V("toast.ratingUpdateFailed", "Failed to update rating"),
-		"Error updating rating": V("toast.ratingUpdateError", "Error updating rating"),
-		"Rating cleared": V("toast.ratingCleared", "Rating cleared"),
-		"Failed to update tags": V("toast.tagsUpdateFailed", "Failed to update tags"),
-		"Tags updated": V("toast.tagsUpdated", "Tags updated"),
-		"Failed to toggle watcher": V("toast.watcherToggleFailed", "Failed to toggle watcher"),
-		"No valid assets selected.": V("toast.noValidAssetsSelected", "No valid assets selected."),
-		"Name collision in current view": V("toast.nameCollisionInView", "Name collision in current view"),
-		"Failed to create collection.": V("toast.failedCreateCollectionDot", "Failed to create collection."),
-		"Failed to add assets to collection.": V("toast.failedAddAssetsToCollection", "Failed to add assets to collection."),
-		"Failed to remove from collection.": V("toast.removeFromCollectionFailed", "Failed to remove from collection."),
-		"Collection created": V("toast.collectionCreated", "Collection created"),
-		"Added to collection": V("toast.addedToCollection", "Added to collection"),
-		"Removed from collection": V("toast.removedFromCollection", "Removed from collection"),
-		"File renamed successfully!": V("toast.fileRenamedSuccess", "File renamed successfully!"),
-		"Failed to rename file": V("toast.fileRenameFailed", "Failed to rename file"),
-		"Failed to rename file.": V("toast.fileRenameFailed", "Failed to rename file."),
-		"File deleted successfully!": V("toast.fileDeletedSuccess", "File deleted successfully!"),
-		"Failed to delete file.": V("toast.fileDeleteFailed", "Failed to delete file."),
-		"Failed to delete file. ": V("toast.fileDeleteFailed", "Failed to delete file."),
-		"File deleted": V("toast.deleted", "File deleted"),
-		"File renamed": V("toast.renamed", "File renamed"),
-		"Folder created": V("toast.folderCreated", "Folder created"),
-		"Folder renamed": V("toast.folderRenamed", "Folder renamed"),
-		"Folder moved": V("toast.folderMoved", "Folder moved"),
-		"Folder deleted": V("toast.folderDeleted", "Folder deleted"),
-		"Failed to create folder": V("toast.createFolderFailed", "Failed to create folder"),
-		"Failed to rename folder": V("toast.renameFolderFailed", "Failed to rename folder"),
-		"Failed to move folder": V("toast.moveFolderFailed", "Failed to move folder"),
-		"Failed to delete folder": V("toast.deleteFolderFailed", "Failed to delete folder"),
-		"Failed to pin folder": V("toast.pinFolderFailed", "Failed to pin folder"),
-		"Failed to unpin folder": V("toast.unpinFolderFailed", "Failed to unpin folder"),
-		"Folder pinned as browser root": V("toast.folderPinnedAsBrowserRoot", "Folder pinned as browser root"),
-		"Folder added": V("toast.folderAdded", "Folder added"),
-		"Folder removed": V("toast.folderRemoved", "Folder removed"),
-		"Folder linked successfully": V("toast.folderLinked", "Folder linked successfully"),
-		"An error occurred while adding the custom folder": V("toast.errorAddingFolder", "An error occurred while adding the custom folder"),
-		"An error occurred while removing the custom folder": V("toast.errorRemovingFolder", "An error occurred while removing the custom folder"),
-		"Failed to add custom folder": V("toast.failedAddFolder", "Failed to add custom folder"),
-		"Failed to remove custom folder": V("toast.failedRemoveFolder", "Failed to remove custom folder"),
-		"Native folder browser unavailable. Please enter path manually.": V("toast.nativeBrowserUnavailable", "Native folder browser unavailable. Please enter path manually."),
-		"Opened in folder": V("toast.openedInFolder", "Opened in folder"),
-		"Failed to open folder": V("toast.openFolderFailed", "Failed to open folder"),
-		"Failed to open folder.": V("toast.openFolderFailed", "Failed to open folder."),
-		"File path copied to clipboard": V("toast.pathCopied", "File path copied to clipboard"),
-		"Failed to copy path": V("toast.pathCopyFailed", "Failed to copy path"),
-		"Failed to copy to clipboard": V("toast.copyClipboardFailed", "Failed to copy to clipboard"),
-		"No file path available for this asset.": V("toast.noFilePath", "No file path available for this asset."),
-		"Failed to refresh metadata.": V("toast.metadataRefreshFailed", "Failed to refresh metadata."),
-		"Metadata refreshed": V("toast.metadataRefreshed", "Metadata refreshed"),
-		"Duplicate analysis started": V("toast.dupAnalysisStarted", "Duplicate analysis started"),
-		"Tags merged": V("toast.tagsMerged", "Tags merged"),
-		"Duplicates deleted": V("toast.duplicatesDeleted", "Duplicates deleted"),
-		"Rescanning file...": V("toast.rescanningFile", "Rescanning file..."),
-		"Metadata enrichment complete": V("toast.enrichmentComplete", "Metadata enrichment complete"),
-		"Playback speed is available for video media only": V("toast.playbackVideoOnly", "Playback speed is available for video media only"),
-		"DB backup saved": V("toast.dbSaveSuccess", "DB backup saved"),
-		"Failed to save DB backup": V("toast.dbSaveFailed", "Failed to save DB backup"),
-		"DB restore started": V("toast.dbRestoreStarted", "DB restore started"),
-		"Failed to restore DB backup": V("toast.dbRestoreFailed", "Failed to restore DB backup"),
-		"Select a DB backup first": V("toast.dbRestoreSelect", "Select a DB backup first"),
-		"Stopping running workers": V("toast.dbRestoreStopping", "Stopping running workers"),
-		"Unlocking and resetting database": V("toast.dbRestoreResetting", "Unlocking and resetting database"),
-		"Recreating database": V("toast.dbRestoreReplacing", "Recreating database"),
-		"Replacing database files": V("toast.dbRestoreReplacing", "Replacing database files"),
-		"Restarting scan": V("toast.dbRestoreRescan", "Restarting scan"),
-		"Deleting database and rebuilding...": V("toast.dbDeleteTriggered", "Deleting database and rebuilding..."),
-		"Database deleted and rebuilt. Files are being reindexed.": V("toast.dbDeleteSuccess", "Database deleted and rebuilt. Files are being reindexed."),
-		"Failed to delete database": V("toast.dbDeleteFailed", "Failed to delete database"),
-		"Database backup restored": V("toast.dbRestoreSuccess", "Database backup restored"),
-		"Index reset started. Files will be reindexed in the background.": V("toast.resetStarted", "Index reset started. Files will be reindexed in the background."),
-		"Failed to reset index": V("toast.resetFailed", "Failed to reset index"),
-		"Reset triggered: Reindexing all files...": V("toast.resetTriggered", "Reset triggered: Reindexing all files..."),
-		"Reset failed - database is corrupted. Use the \"Delete DB\" button to force-delete and rebuild.": V("toast.resetFailedCorrupt", "Reset failed - database is corrupted. Use the \"Delete DB\" button to force-delete and rebuild."),
-		"Scan started": V("toast.scanStarted", "Scan started"),
-		"Scan complete": V("toast.scanComplete", "Scan complete"),
-		"Scan failed": V("toast.scanFailed", "Scan failed"),
-		"Permission denied": V("toast.permissionDenied", "Permission denied"),
-		"Language changed. Reload the page for full effect.": V("toast.languageChanged", "Language changed. Reload the page for full effect."),
-		"Tag added": V("toast.tagAdded", "Tag added"),
-		"Tag removed": V("toast.tagRemoved", "Tag removed"),
-		"Rating saved": V("toast.ratingSaved", "Rating saved"),
-		"Failed to create collection": V("toast.failedCreateCollection", "Failed to create collection"),
-		"Failed to delete collection": V("toast.failedDeleteCollection", "Failed to delete collection")
+		"Failed to update rating": H("toast.ratingUpdateFailed", "Failed to update rating"),
+		"Error updating rating": H("toast.ratingUpdateError", "Error updating rating"),
+		"Rating cleared": H("toast.ratingCleared", "Rating cleared"),
+		"Failed to update tags": H("toast.tagsUpdateFailed", "Failed to update tags"),
+		"Tags updated": H("toast.tagsUpdated", "Tags updated"),
+		"Failed to toggle watcher": H("toast.watcherToggleFailed", "Failed to toggle watcher"),
+		"No valid assets selected.": H("toast.noValidAssetsSelected", "No valid assets selected."),
+		"Name collision in current view": H("toast.nameCollisionInView", "Name collision in current view"),
+		"Failed to create collection.": H("toast.failedCreateCollectionDot", "Failed to create collection."),
+		"Failed to add assets to collection.": H("toast.failedAddAssetsToCollection", "Failed to add assets to collection."),
+		"Failed to remove from collection.": H("toast.removeFromCollectionFailed", "Failed to remove from collection."),
+		"Collection created": H("toast.collectionCreated", "Collection created"),
+		"Added to collection": H("toast.addedToCollection", "Added to collection"),
+		"Removed from collection": H("toast.removedFromCollection", "Removed from collection"),
+		"File renamed successfully!": H("toast.fileRenamedSuccess", "File renamed successfully!"),
+		"Failed to rename file": H("toast.fileRenameFailed", "Failed to rename file"),
+		"Failed to rename file.": H("toast.fileRenameFailed", "Failed to rename file."),
+		"File deleted successfully!": H("toast.fileDeletedSuccess", "File deleted successfully!"),
+		"Failed to delete file.": H("toast.fileDeleteFailed", "Failed to delete file."),
+		"Failed to delete file. ": H("toast.fileDeleteFailed", "Failed to delete file."),
+		"File deleted": H("toast.deleted", "File deleted"),
+		"File renamed": H("toast.renamed", "File renamed"),
+		"Folder created": H("toast.folderCreated", "Folder created"),
+		"Folder renamed": H("toast.folderRenamed", "Folder renamed"),
+		"Folder moved": H("toast.folderMoved", "Folder moved"),
+		"Folder deleted": H("toast.folderDeleted", "Folder deleted"),
+		"Failed to create folder": H("toast.createFolderFailed", "Failed to create folder"),
+		"Failed to rename folder": H("toast.renameFolderFailed", "Failed to rename folder"),
+		"Failed to move folder": H("toast.moveFolderFailed", "Failed to move folder"),
+		"Failed to delete folder": H("toast.deleteFolderFailed", "Failed to delete folder"),
+		"Failed to pin folder": H("toast.pinFolderFailed", "Failed to pin folder"),
+		"Failed to unpin folder": H("toast.unpinFolderFailed", "Failed to unpin folder"),
+		"Folder pinned as browser root": H("toast.folderPinnedAsBrowserRoot", "Folder pinned as browser root"),
+		"Folder added": H("toast.folderAdded", "Folder added"),
+		"Folder removed": H("toast.folderRemoved", "Folder removed"),
+		"Folder linked successfully": H("toast.folderLinked", "Folder linked successfully"),
+		"An error occurred while adding the custom folder": H("toast.errorAddingFolder", "An error occurred while adding the custom folder"),
+		"An error occurred while removing the custom folder": H("toast.errorRemovingFolder", "An error occurred while removing the custom folder"),
+		"Failed to add custom folder": H("toast.failedAddFolder", "Failed to add custom folder"),
+		"Failed to remove custom folder": H("toast.failedRemoveFolder", "Failed to remove custom folder"),
+		"Native folder browser unavailable. Please enter path manually.": H("toast.nativeBrowserUnavailable", "Native folder browser unavailable. Please enter path manually."),
+		"Opened in folder": H("toast.openedInFolder", "Opened in folder"),
+		"Failed to open folder": H("toast.openFolderFailed", "Failed to open folder"),
+		"Failed to open folder.": H("toast.openFolderFailed", "Failed to open folder."),
+		"File path copied to clipboard": H("toast.pathCopied", "File path copied to clipboard"),
+		"Failed to copy path": H("toast.pathCopyFailed", "Failed to copy path"),
+		"Failed to copy to clipboard": H("toast.copyClipboardFailed", "Failed to copy to clipboard"),
+		"No file path available for this asset.": H("toast.noFilePath", "No file path available for this asset."),
+		"Failed to refresh metadata.": H("toast.metadataRefreshFailed", "Failed to refresh metadata."),
+		"Metadata refreshed": H("toast.metadataRefreshed", "Metadata refreshed"),
+		"Duplicate analysis started": H("toast.dupAnalysisStarted", "Duplicate analysis started"),
+		"Tags merged": H("toast.tagsMerged", "Tags merged"),
+		"Duplicates deleted": H("toast.duplicatesDeleted", "Duplicates deleted"),
+		"Rescanning file...": H("toast.rescanningFile", "Rescanning file..."),
+		"Metadata enrichment complete": H("toast.enrichmentComplete", "Metadata enrichment complete"),
+		"Playback speed is available for video media only": H("toast.playbackVideoOnly", "Playback speed is available for video media only"),
+		"DB backup saved": H("toast.dbSaveSuccess", "DB backup saved"),
+		"Failed to save DB backup": H("toast.dbSaveFailed", "Failed to save DB backup"),
+		"DB restore started": H("toast.dbRestoreStarted", "DB restore started"),
+		"Failed to restore DB backup": H("toast.dbRestoreFailed", "Failed to restore DB backup"),
+		"Select a DB backup first": H("toast.dbRestoreSelect", "Select a DB backup first"),
+		"Stopping running workers": H("toast.dbRestoreStopping", "Stopping running workers"),
+		"Unlocking and resetting database": H("toast.dbRestoreResetting", "Unlocking and resetting database"),
+		"Recreating database": H("toast.dbRestoreReplacing", "Recreating database"),
+		"Replacing database files": H("toast.dbRestoreReplacing", "Replacing database files"),
+		"Restarting scan": H("toast.dbRestoreRescan", "Restarting scan"),
+		"Deleting database and rebuilding...": H("toast.dbDeleteTriggered", "Deleting database and rebuilding..."),
+		"Database deleted and rebuilt. Files are being reindexed.": H("toast.dbDeleteSuccess", "Database deleted and rebuilt. Files are being reindexed."),
+		"Failed to delete database": H("toast.dbDeleteFailed", "Failed to delete database"),
+		"Database backup restored": H("toast.dbRestoreSuccess", "Database backup restored"),
+		"Index reset started. Files will be reindexed in the background.": H("toast.resetStarted", "Index reset started. Files will be reindexed in the background."),
+		"Failed to reset index": H("toast.resetFailed", "Failed to reset index"),
+		"Reset triggered: Reindexing all files...": H("toast.resetTriggered", "Reset triggered: Reindexing all files..."),
+		"Reset failed - database is corrupted. Use the \"Delete DB\" button to force-delete and rebuild.": H("toast.resetFailedCorrupt", "Reset failed - database is corrupted. Use the \"Delete DB\" button to force-delete and rebuild."),
+		"Scan started": H("toast.scanStarted", "Scan started"),
+		"Scan complete": H("toast.scanComplete", "Scan complete"),
+		"Scan failed": H("toast.scanFailed", "Scan failed"),
+		"Permission denied": H("toast.permissionDenied", "Permission denied"),
+		"Language changed. Reload the page for full effect.": H("toast.languageChanged", "Language changed. Reload the page for full effect."),
+		"Tag added": H("toast.tagAdded", "Tag added"),
+		"Tag removed": H("toast.tagRemoved", "Tag removed"),
+		"Rating saved": H("toast.ratingSaved", "Rating saved"),
+		"Failed to create collection": H("toast.failedCreateCollection", "Failed to create collection"),
+		"Failed to delete collection": H("toast.failedDeleteCollection", "Failed to delete collection")
 	};
 	if (n[t]) return n[t];
 	let r;
-	if (r = t.match(/Rating set to (\d+) star(?:s)?/i), r) return V("toast.ratingSetN", "Rating set to {n} stars", { n: Number(r[1]) });
-	if (r = t.match(/Downloading (.+?)\.\.\./i), r) return V("toast.downloadingFile", "Downloading {filename}...", { filename: r[1] });
-	if (r = t.match(/Playback ([0-9]+(?:\.[0-9]+)?)x/i), r) return V("toast.playbackRate", "Playback {rate}x", { rate: Number(r[1]).toFixed(2) });
-	if (r = t.match(/Metadata refreshed(?:\s*(.*))?/i), r) return V("toast.metadataRefreshed", "Metadata refreshed{suffix}", { suffix: r[1] ? " (" + r[1] + ")" : "" });
-	if (r = t.match(/Error renaming(?: file)?:\s*(.+)/i), r) return V("toast.errorRenaming", "Error renaming file: {error}", { error: r[1] });
-	if (r = t.match(/Error deleting(?: files?| file)?:\s*(.+)/i), r) return V("toast.errorDeleting", "Error deleting file: {error}", { error: r[1] });
-	if (r = t.match(/Tag merge failed:\s*(.+)/i), r) return V("toast.tagMergeFailed", "Tag merge failed: {error}", { error: r[1] });
-	if (r = t.match(/Delete failed:\s*(.+)/i), r) return V("toast.deleteFailed", "Delete failed: {error}", { error: r[1] });
-	if (r = t.match(/Analysis not started:\s*(.+)/i), r) return V("toast.analysisNotStarted", "Analysis not started: {error}", { error: r[1] });
-	if (r = t.match(/(\d+)\s+files deleted successfully!/i), r) return V("toast.filesDeletedSuccessN", "{n} files deleted successfully!", { n: Number(r[1]) });
-	if (r = t.match(/(\d+)\s+files deleted,\s+(\d+)\s+failed\./i), r) return V("toast.filesDeletedPartial", "{success} files deleted, {failed} failed.", {
+	if (r = t.match(/Rating set to (\d+) star(?:s)?/i), r) return H("toast.ratingSetN", "Rating set to {n} stars", { n: Number(r[1]) });
+	if (r = t.match(/Downloading (.+?)\.\.\./i), r) return H("toast.downloadingFile", "Downloading {filename}...", { filename: r[1] });
+	if (r = t.match(/Playback ([0-9]+(?:\.[0-9]+)?)x/i), r) return H("toast.playbackRate", "Playback {rate}x", { rate: Number(r[1]).toFixed(2) });
+	if (r = t.match(/Metadata refreshed(?:\s*(.*))?/i), r) return H("toast.metadataRefreshed", "Metadata refreshed{suffix}", { suffix: r[1] ? " (" + r[1] + ")" : "" });
+	if (r = t.match(/Error renaming(?: file)?:\s*(.+)/i), r) return H("toast.errorRenaming", "Error renaming file: {error}", { error: r[1] });
+	if (r = t.match(/Error deleting(?: files?| file)?:\s*(.+)/i), r) return H("toast.errorDeleting", "Error deleting file: {error}", { error: r[1] });
+	if (r = t.match(/Tag merge failed:\s*(.+)/i), r) return H("toast.tagMergeFailed", "Tag merge failed: {error}", { error: r[1] });
+	if (r = t.match(/Delete failed:\s*(.+)/i), r) return H("toast.deleteFailed", "Delete failed: {error}", { error: r[1] });
+	if (r = t.match(/Analysis not started:\s*(.+)/i), r) return H("toast.analysisNotStarted", "Analysis not started: {error}", { error: r[1] });
+	if (r = t.match(/(\d+)\s+files deleted successfully!/i), r) return H("toast.filesDeletedSuccessN", "{n} files deleted successfully!", { n: Number(r[1]) });
+	if (r = t.match(/(\d+)\s+files deleted,\s+(\d+)\s+failed\./i), r) return H("toast.filesDeletedPartial", "{success} files deleted, {failed} failed.", {
 		success: Number(r[1]),
 		failed: Number(r[2])
 	});
-	if (r = t.match(/(\d+)\s+files?\s+deleted/i), r) return V("toast.filesDeletedShort", "{n} files deleted", { n: Number(r[1]) });
-	if (r = t.match(/(\d+)\s+deleted,\s+(\d+)\s+failed/i), r) return V("toast.filesDeletedShortPartial", "{success} deleted, {failed} failed", {
+	if (r = t.match(/(\d+)\s+files?\s+deleted/i), r) return H("toast.filesDeletedShort", "{n} files deleted", { n: Number(r[1]) });
+	if (r = t.match(/(\d+)\s+deleted,\s+(\d+)\s+failed/i), r) return H("toast.filesDeletedShortPartial", "{success} deleted, {failed} failed", {
 		success: Number(r[1]),
 		failed: Number(r[2])
 	});
-	if (r = t.match(/^(.+?)\s+copied to clipboard!$/i), r) return V("toast.copiedToClipboardNamed", "{name} copied to clipboard!", { name: r[1] });
-	if (r = t.match(/Folder created:\s*(.+)/i), r) return V("toast.folderCreated", "Folder created: {name}", { name: r[1] });
-	if (r = t.match(/Failed to create folder:\s*(.+)/i), r) return V("toast.createFolderFailedDetail", "Failed to create folder: {error}", { error: r[1] });
-	if (r = t.match(/Failed to rename folder:\s*(.+)/i), r) return V("toast.renameFolderFailedDetail", "Failed to rename folder: {error}", { error: r[1] });
-	if (r = t.match(/Failed to move folder:\s*(.+)/i), r) return V("toast.moveFolderFailedDetail", "Failed to move folder: {error}", { error: r[1] });
-	if (r = t.match(/Failed to delete folder:\s*(.+)/i), r) return V("toast.deleteFolderFailedDetail", "Failed to delete folder: {error}", { error: r[1] });
-	if (r = t.match(/Error removing from collection:\s*(.+)/i), r) return V("toast.removeFromCollectionError", "Error removing from collection: {error}", { error: r[1] });
+	if (r = t.match(/^(.+?)\s+copied to clipboard!$/i), r) return H("toast.copiedToClipboardNamed", "{name} copied to clipboard!", { name: r[1] });
+	if (r = t.match(/Folder created:\s*(.+)/i), r) return H("toast.folderCreated", "Folder created: {name}", { name: r[1] });
+	if (r = t.match(/Failed to create folder:\s*(.+)/i), r) return H("toast.createFolderFailedDetail", "Failed to create folder: {error}", { error: r[1] });
+	if (r = t.match(/Failed to rename folder:\s*(.+)/i), r) return H("toast.renameFolderFailedDetail", "Failed to rename folder: {error}", { error: r[1] });
+	if (r = t.match(/Failed to move folder:\s*(.+)/i), r) return H("toast.moveFolderFailedDetail", "Failed to move folder: {error}", { error: r[1] });
+	if (r = t.match(/Failed to delete folder:\s*(.+)/i), r) return H("toast.deleteFolderFailedDetail", "Failed to delete folder: {error}", { error: r[1] });
+	if (r = t.match(/Error removing from collection:\s*(.+)/i), r) return H("toast.removeFromCollectionError", "Error removing from collection: {error}", { error: r[1] });
 	if (r = t.match(/^Failed to (.+)$/i), r) {
 		let e = r[1].toLowerCase(), t = {
-			"add folder": V("toast.failedAddFolder", "Failed to add custom folder"),
-			"remove folder": V("toast.failedRemoveFolder", "Failed to remove custom folder"),
-			"create collection": V("toast.failedCreateCollection", "Failed to create collection"),
-			"delete collection": V("toast.failedDeleteCollection", "Failed to delete collection")
+			"add folder": H("toast.failedAddFolder", "Failed to add custom folder"),
+			"remove folder": H("toast.failedRemoveFolder", "Failed to remove custom folder"),
+			"create collection": H("toast.failedCreateCollection", "Failed to create collection"),
+			"delete collection": H("toast.failedDeleteCollection", "Failed to delete collection")
 		};
 		for (let [n, r] of Object.entries(t)) if (e.includes(n)) return r;
 	}
@@ -4096,14 +4103,14 @@ function lr(e, t = "info", n, r) {
 	} catch {}
 	let i = !(Number.isFinite(Number(n)) && Number(n) > 0);
 	try {
-		let a = me();
+		let a = pe();
 		if (a && hr(a, e, t, i ? 0 : Number(n), r)) return;
 	} catch (e) {
 		console.debug("Majoor: extensionManager.toast failed", e);
 	}
 	console.warn("[Majoor Toast] Native toast API unavailable", {
 		type: t,
-		message: W(e),
+		message: G(e),
 		duration: i ? 0 : n
 	});
 }
@@ -4120,7 +4127,7 @@ var ur = /* @__PURE__ */ new Set([
 	"restarting_scan",
 	"restoring",
 	"deleting"
-]), dr = 2147483647, G = /* @__PURE__ */ new Map();
+]), dr = 2147483647, K = /* @__PURE__ */ new Map();
 function fr(e) {
 	if (e && typeof e == "object") {
 		let t = String(e.summary || "").trim(), n = String(e.detail || e.message || "").trim();
@@ -4128,13 +4135,13 @@ function fr(e) {
 			title: t,
 			description: n
 		} : {
-			title: V("manager.title"),
-			description: n || W(e)
+			title: H("manager.title"),
+			description: n || G(e)
 		};
 	}
 	return {
-		title: V("manager.title"),
-		description: W(e)
+		title: H("manager.title"),
+		description: G(e)
 	};
 }
 function pr(e) {
@@ -4160,10 +4167,10 @@ function hr(e, t, n, r, i) {
 		o && o !== a && (t.description = o), t.duration = r > 0 && !u ? r : dr;
 		let n = mr(i);
 		n && (t.action = n);
-		let s = c ? G.get(c) : void 0;
+		let s = c ? K.get(c) : void 0;
 		s != null && (t.id = s);
 		let l = f.call(e, a, t);
-		return c && (u && l != null ? G.set(c, l) : G.delete(c)), !0;
+		return c && (u && l != null ? K.set(c, l) : K.delete(c)), !0;
 	}
 	if (typeof e.add == "function") {
 		let t = {
@@ -4176,16 +4183,16 @@ function hr(e, t, n, r, i) {
 	return !1;
 }
 function gr() {
-	let e = me();
-	for (let t of G.values()) try {
+	let e = pe();
+	for (let t of K.values()) try {
 		e?.dismiss?.(t);
 	} catch (e) {
 		console.debug?.(e);
 	}
-	G.clear();
+	K.clear();
 }
 // ui/api/clientAuth.ts
-var _r = 2e3, vr = 15e3, yr = 8e3, K = "token", br = null, q = null, xr = null, Sr = "", J = !1, Y = M({
+var _r = 2e3, vr = 15e3, yr = 8e3, q = "token", br = null, J = null, xr = null, Sr = "", Y = !1, X = N({
 	ttlMs: _r,
 	maxSize: 1
 });
@@ -4197,16 +4204,16 @@ function wr(e) {
 }
 function Tr() {
 	try {
-		let e = localStorage?.getItem?.(T), t = e ? JSON.parse(e) : {}, n = t && typeof t == "object" ? t : {}, r = n?.data && typeof n.data == "object" ? n.data : n;
-		r?.security && typeof r.security == "object" && String(r.security.apiToken || "").trim() && (r.security.apiToken = "", localStorage?.setItem?.(T, JSON.stringify(n)));
+		let e = localStorage?.getItem?.(E), t = e ? JSON.parse(e) : {}, n = t && typeof t == "object" ? t : {}, r = n?.data && typeof n.data == "object" ? n.data : n;
+		r?.security && typeof r.security == "object" && String(r.security.apiToken || "").trim() && (r.security.apiToken = "", localStorage?.setItem?.(E, JSON.stringify(n)));
 	} catch (e) {
 		console.debug?.(e);
 	}
 }
 function Er() {
-	J = !1;
+	Y = !1;
 	try {
-		Y.delete(K);
+		X.delete(q);
 	} catch (e) {
 		console.debug?.(e);
 	}
@@ -4214,33 +4221,33 @@ function Er() {
 }
 var Dr;
 function Or() {
-	let e = A();
-	Dr !== void 0 && e !== Dr && (Y.clear(), br = null, Sr = "", J = !1, q = null), Dr = e;
-	let t = Y.get(K);
+	let e = j();
+	Dr !== void 0 && e !== Dr && (X.clear(), br = null, Sr = "", Y = !1, J = null), Dr = e;
+	let t = X.get(q);
 	if (t !== void 0) return t;
 	let n = Date.now(), r = Cr();
-	if (r) return Y.set(K, r, { at: n }), r;
+	if (r) return X.set(q, r, { at: n }), r;
 	try {
-		let e = localStorage?.getItem?.(T), t = e ? JSON.parse(e) : null, r = t?.data && typeof t.data == "object" ? t.data : t, i = String(r?.security?.apiToken || "").trim();
+		let e = localStorage?.getItem?.(E), t = e ? JSON.parse(e) : null, r = t?.data && typeof t.data == "object" ? t.data : t, i = String(r?.security?.apiToken || "").trim();
 		if (i) {
 			wr(i);
 			try {
 				let e = t && typeof t == "object" ? t : {}, n = e?.data && typeof e.data == "object" ? e.data : e;
-				n?.security && typeof n.security == "object" && (n.security.apiToken = "", localStorage?.setItem?.(T, JSON.stringify(e)), window?.dispatchEvent?.(new CustomEvent("mjr-settings-changed", { detail: { key: "security.apiToken" } })));
+				n?.security && typeof n.security == "object" && (n.security.apiToken = "", localStorage?.setItem?.(E, JSON.stringify(e)), window?.dispatchEvent?.(new CustomEvent("mjr-settings-changed", { detail: { key: "security.apiToken" } })));
 			} catch (e) {
 				console.debug?.(e);
 			}
 		}
-		return Y.set(K, i, { at: n }), i;
+		return X.set(q, i, { at: n }), i;
 	} catch {
-		return Y.set(K, "", { at: n }), "";
+		return X.set(q, "", { at: n }), "";
 	}
 }
 function kr(e) {
 	let t = String(e || "").trim();
 	if (!t) return !1;
 	try {
-		Y.set(K, t), q = null, wr(t), Tr();
+		X.set(q, t), J = null, wr(t), Tr();
 		try {
 			window?.dispatchEvent?.(new CustomEvent("mjr-settings-changed", { detail: { key: "security.apiToken" } }));
 		} catch (e) {
@@ -4257,13 +4264,13 @@ function jr(e) {
 	return t ? Ar.test(t) ? kr(t) : (console.debug?.("[MJR auth] Rejected malformed security token (invalid characters)"), !1) : !1;
 }
 function Mr() {
-	J = !0, q = null;
+	Y = !0, J = null;
 }
 function Nr() {
-	return !!Or() || J;
+	return !!Or() || Y;
 }
 function Pr(e = {}) {
-	q = {
+	J = {
 		code: String(e?.code || "").trim().toUpperCase(),
 		error: String(e?.error || "").trim(),
 		status: Number(e?.status || 0) || 0,
@@ -4271,14 +4278,14 @@ function Pr(e = {}) {
 	};
 }
 function Fr() {
-	let e = q;
+	let e = J;
 	if (!e) return null;
 	let t = Date.now() - (Number(e.at || 0) || 0);
-	return t < 0 || t > vr ? (q = null, null) : e;
+	return t < 0 || t > vr ? (J = null, null) : e;
 }
 function Ir(e) {
 	let t = Fr(), n = String(e?.code || "").trim().toUpperCase(), r = String(e?.error || "").trim(), i = String(t?.code || "").trim().toUpperCase(), a = String(t?.error || "").trim().toLowerCase(), o = r.toLowerCase();
-	return n === "FORBIDDEN" && (o.includes("api token over insecure transport") || o.includes("allow http token transport")) ? V("toast.writeAuthInsecureTransport", "Write access is blocked because the Majoor API token is being sent over plain HTTP from a remote machine. Use HTTPS, or enable Settings -> Security -> Allow HTTP Token Transport for a trusted LAN.") : i === "FORBIDDEN" && (a.includes("already configured") || a.includes("rotate-token")) ? V("toast.writeAuthConfiguredTokenRequired", "Write access requires the Majoor API token already configured on the server. Open Settings -> Security -> API Token and enter the matching token.") : i === "AUTH_REQUIRED" && (a.includes("sign in to comfyui") || a.includes("authenticated comfyui user")) ? V("toast.writeAuthSignInRequired", "Write access is blocked. Sign in to ComfyUI first, then retry so Majoor can bootstrap the remote session token automatically.") : i === "BOOTSTRAP_DISABLED" || i === "AUTH_REQUIRED" && a.includes("bootstrap") || n === "AUTH_REQUIRED" && o.includes("api token") ? V("toast.writeAuthBootstrapHelp", "Write access is blocked. Sign in to ComfyUI and retry so Majoor can bootstrap the remote session automatically, or set a Majoor API token in Settings -> Security.") : "";
+	return n === "FORBIDDEN" && (o.includes("api token over insecure transport") || o.includes("allow http token transport")) ? H("toast.writeAuthInsecureTransport", "Write access is blocked because the Majoor API token is being sent over plain HTTP from a remote machine. Use HTTPS, or enable Settings -> Security -> Allow HTTP Token Transport for a trusted LAN.") : i === "FORBIDDEN" && (a.includes("already configured") || a.includes("rotate-token")) ? H("toast.writeAuthConfiguredTokenRequired", "Write access requires the Majoor API token already configured on the server. Open Settings -> Security -> API Token and enter the matching token.") : i === "AUTH_REQUIRED" && (a.includes("sign in to comfyui") || a.includes("authenticated comfyui user")) ? H("toast.writeAuthSignInRequired", "Write access is blocked. Sign in to ComfyUI first, then retry so Majoor can bootstrap the remote session token automatically.") : i === "BOOTSTRAP_DISABLED" || i === "AUTH_REQUIRED" && a.includes("bootstrap") || n === "AUTH_REQUIRED" && o.includes("api token") ? H("toast.writeAuthBootstrapHelp", "Write access is blocked. Sign in to ComfyUI and retry so Majoor can bootstrap the remote session automatically, or set a Majoor API token in Settings -> Security.") : "";
 }
 function Lr(e) {
 	let t = String(e || "").trim();
@@ -4291,7 +4298,7 @@ function Lr(e) {
 		};
 		try {
 			lr({
-				summary: V("toast.writeAuthTitle", "Majoor remote write access"),
+				summary: H("toast.writeAuthTitle", "Majoor remote write access"),
 				detail: t
 			}, "warning", 6500, { noHistory: !0 });
 		} catch (e) {
@@ -4346,7 +4353,7 @@ async function zr(e) {
 			ok: !1,
 			token: !1
 		};
-		if (e !== A()) return {
+		if (e !== j()) return {
 			ok: !1,
 			token: !1
 		};
@@ -4354,7 +4361,7 @@ async function zr(e) {
 		return r ? {
 			ok: kr(r),
 			token: !0
-		} : (q = null, {
+		} : (J = null, {
 			ok: !0,
 			token: !1
 		});
@@ -4370,8 +4377,8 @@ async function zr(e) {
 	}
 }
 async function Br({ force: e = !1, allowCookieRefresh: t = !1 } = {}) {
-	let n = A(), r = Or();
-	if (!e && (r || J)) return r;
+	let n = j(), r = Or();
+	if (!e && (r || Y)) return r;
 	let i = {
 		ok: !1,
 		token: !1
@@ -4388,18 +4395,18 @@ async function Br({ force: e = !1, allowCookieRefresh: t = !1 } = {}) {
 	} catch (e) {
 		console.debug?.(e);
 	}
-	if (n !== A()) return "";
+	if (n !== j()) return "";
 	if (e && i?.ok && !i?.token && r) Er();
 	else if (e && !i?.ok) {
 		let e = Fr(), t = String(e?.code || "").trim().toUpperCase();
 		t && ["NETWORK_ERROR", "INVALID_RESPONSE"].includes(t) || Er();
 	}
-	J = i.ok && !i.token;
+	Y = i.ok && !i.token;
 	let a = Or();
 	return !a && t && i?.ok ? !0 : a;
 }
 function Vr() {
-	J = !1, Y.clear();
+	Y = !1, X.clear();
 }
 // ui/api/clientOps.ts
 async function Hr(e) {
@@ -4410,105 +4417,105 @@ async function Hr(e) {
 	} : $("/mjr/am/settings/probe-backend", { mode: e });
 }
 async function Ur() {
-	return Q(k.SETTINGS_METADATA_FALLBACK);
+	return Q(A.SETTINGS_METADATA_FALLBACK);
 }
 async function Wr({ image: e, media: t } = {}) {
-	return $(k.SETTINGS_METADATA_FALLBACK, {
+	return $(A.SETTINGS_METADATA_FALLBACK, {
 		image: e,
 		media: t
 	});
 }
 async function Gr() {
-	return Q(k.SETTINGS_VECTOR_SEARCH);
+	return Q(A.SETTINGS_VECTOR_SEARCH);
 }
 async function Kr(e = !0) {
 	if (e && typeof e == "object") {
 		let t = {};
-		return "enabled" in e && (t.enabled = !!e.enabled), "caption_on_index" in e && (t.caption_on_index = !!e.caption_on_index), "captionOnIndex" in e && (t.caption_on_index = !!e.captionOnIndex), "index_on_scan" in e && (t.index_on_scan = !!e.index_on_scan), "indexOnScan" in e && (t.index_on_scan = !!e.indexOnScan), "unload_after_use" in e && (t.unload_after_use = !!e.unload_after_use), "unloadAfterUse" in e && (t.unload_after_use = !!e.unloadAfterUse), "concurrency" in e && (t.concurrency = Number(e.concurrency) || 1), "vectorConcurrency" in e && (t.concurrency = Number(e.vectorConcurrency) || 1), $(k.SETTINGS_VECTOR_SEARCH, t);
+		return "enabled" in e && (t.enabled = !!e.enabled), "caption_on_index" in e && (t.caption_on_index = !!e.caption_on_index), "captionOnIndex" in e && (t.caption_on_index = !!e.captionOnIndex), "index_on_scan" in e && (t.index_on_scan = !!e.index_on_scan), "indexOnScan" in e && (t.index_on_scan = !!e.indexOnScan), "unload_after_use" in e && (t.unload_after_use = !!e.unload_after_use), "unloadAfterUse" in e && (t.unload_after_use = !!e.unloadAfterUse), "concurrency" in e && (t.concurrency = Number(e.concurrency) || 1), "vectorConcurrency" in e && (t.concurrency = Number(e.vectorConcurrency) || 1), $(A.SETTINGS_VECTOR_SEARCH, t);
 	}
-	return $(k.SETTINGS_VECTOR_SEARCH, { enabled: !!e });
+	return $(A.SETTINGS_VECTOR_SEARCH, { enabled: !!e });
 }
 async function qr() {
-	return $(k.SETTINGS_VECTOR_SEARCH_UNLOAD, {});
+	return $(A.SETTINGS_VECTOR_SEARCH_UNLOAD, {});
 }
 async function Jr() {
-	return Q(k.SETTINGS_EXECUTION_GROUPING);
+	return Q(A.SETTINGS_EXECUTION_GROUPING);
 }
 async function Yr(e = !0) {
-	return $(k.SETTINGS_EXECUTION_GROUPING, { enabled: !!e });
+	return $(A.SETTINGS_EXECUTION_GROUPING, { enabled: !!e });
 }
 async function Xr() {
-	return Q(k.SETTINGS_BROWSER_SHOW_FOLDERS);
+	return Q(A.SETTINGS_BROWSER_SHOW_FOLDERS);
 }
 async function Zr(e = !0) {
-	return $(k.SETTINGS_BROWSER_SHOW_FOLDERS, { enabled: !!e });
+	return $(A.SETTINGS_BROWSER_SHOW_FOLDERS, { enabled: !!e });
 }
 async function Qr() {
-	return Q(k.SETTINGS_HUGGINGFACE);
+	return Q(A.SETTINGS_HUGGINGFACE);
 }
 async function $r(e = "") {
-	return $(k.SETTINGS_HUGGINGFACE, { token: String(e ?? "").trim() });
+	return $(A.SETTINGS_HUGGINGFACE, { token: String(e ?? "").trim() });
 }
 async function ei() {
-	return Q(k.SETTINGS_AI_LOGGING);
+	return Q(A.SETTINGS_AI_LOGGING);
 }
 async function ti(e = !1) {
-	return $(k.SETTINGS_AI_LOGGING, { enabled: !!e });
+	return $(A.SETTINGS_AI_LOGGING, { enabled: !!e });
 }
 async function ni() {
-	return Q(k.SETTINGS_ROUTE_LOGGING);
+	return Q(A.SETTINGS_ROUTE_LOGGING);
 }
 async function ri(e = !1) {
-	return $(k.SETTINGS_ROUTE_LOGGING, { enabled: !!e });
+	return $(A.SETTINGS_ROUTE_LOGGING, { enabled: !!e });
 }
 async function ii() {
-	return Q(k.SETTINGS_STARTUP_LOGGING);
+	return Q(A.SETTINGS_STARTUP_LOGGING);
 }
 async function ai(e = !1) {
-	return $(k.SETTINGS_STARTUP_LOGGING, { enabled: !!e });
+	return $(A.SETTINGS_STARTUP_LOGGING, { enabled: !!e });
 }
 async function oi() {
-	return Q(k.SETTINGS_LTXAV_RGB_FALLBACK);
+	return Q(A.SETTINGS_LTXAV_RGB_FALLBACK);
 }
 async function si(e = !1) {
-	return $(k.SETTINGS_LTXAV_RGB_FALLBACK, { enabled: !!e });
+	return $(A.SETTINGS_LTXAV_RGB_FALLBACK, { enabled: !!e });
 }
 async function ci() {
-	return Q(k.SETTINGS_JXL);
+	return Q(A.SETTINGS_JXL);
 }
 async function li(e = !1) {
-	return $(k.SETTINGS_JXL, { enabled: !!e });
+	return $(A.SETTINGS_JXL, { enabled: !!e });
 }
 async function ui() {
-	return Q(k.SETTINGS_OUTPUT_DIRECTORY);
+	return Q(A.SETTINGS_OUTPUT_DIRECTORY);
 }
 async function di() {
-	return Q(k.SETTINGS_INPUT_DIRECTORY);
+	return Q(A.SETTINGS_INPUT_DIRECTORY);
 }
 async function fi(e, t = {}) {
 	let n = String(e ?? "").trim();
-	return $(k.SETTINGS_INPUT_DIRECTORY, { input_directory: n }, t);
+	return $(A.SETTINGS_INPUT_DIRECTORY, { input_directory: n }, t);
 }
 async function pi(e, t = {}) {
 	let n = String(e ?? "").trim();
-	return $(k.SETTINGS_OUTPUT_DIRECTORY, { output_directory: n }, t);
+	return $(A.SETTINGS_OUTPUT_DIRECTORY, { output_directory: n }, t);
 }
 async function mi() {
-	return Q(k.SETTINGS_INDEX_DIRECTORY);
+	return Q(A.SETTINGS_INDEX_DIRECTORY);
 }
 async function hi(e, t = {}) {
 	let n = String(e ?? "").trim();
-	return $(k.SETTINGS_INDEX_DIRECTORY, { index_directory: n }, t);
+	return $(A.SETTINGS_INDEX_DIRECTORY, { index_directory: n }, t);
 }
 async function gi(e = {}) {
-	return Q(k.SETTINGS_WORKFLOW_ROOTS, e);
+	return Q(A.SETTINGS_WORKFLOW_ROOTS, e);
 }
 async function _i(e, t = {}) {
 	let n = Array.isArray(e) ? e.map((e) => String(e ?? "").trim()).filter(Boolean) : String(e ?? "").trim();
-	return $(k.SETTINGS_WORKFLOW_ROOTS, { workflow_roots: n }, t);
+	return $(A.SETTINGS_WORKFLOW_ROOTS, { workflow_roots: n }, t);
 }
 async function vi(e = {}) {
-	return $(k.WORKFLOWS_OPEN_ROOT, {}, e);
+	return $(A.WORKFLOWS_OPEN_ROOT, {}, e);
 }
 async function yi() {
 	return Q("/mjr/am/settings/security");
@@ -4529,13 +4536,13 @@ async function xi() {
 async function Si(e) {
 	if (e && typeof e == "object") {
 		let t = String(e.filepath || e.path || e?.file_info?.filepath || "").trim();
-		return t ? $("/mjr/am/open-in-folder", { filepath: t }) : $("/mjr/am/open-in-folder", { asset_id: E(e.id) });
+		return t ? $("/mjr/am/open-in-folder", { filepath: t }) : $("/mjr/am/open-in-folder", { asset_id: D(e.id) });
 	}
-	return $("/mjr/am/open-in-folder", { asset_id: E(e) });
+	return $("/mjr/am/open-in-folder", { asset_id: D(e) });
 }
 async function Ci(e) {
 	let t = "";
-	return t = e && typeof e == "object" ? String(e.filepath || e.path || e?.file_info?.filepath || "").trim() : String(e || "").trim(), t ? $(k.COLLECT_FILES, { filepath: t }) : {
+	return t = e && typeof e == "object" ? String(e.filepath || e.path || e?.file_info?.filepath || "").trim() : String(e || "").trim(), t ? $(A.COLLECT_FILES, { filepath: t }) : {
 		ok: !1,
 		data: null,
 		error: "Missing file path",
@@ -4547,7 +4554,7 @@ async function wi({ op: e = "", path: t = "", name: n = "", destination: r = "",
 		op: String(e || "").trim().toLowerCase(),
 		path: String(t || "").trim()
 	};
-	return n != null && String(n).trim() && (o.name = String(n).trim()), r != null && String(r).trim() && (o.destination = String(r).trim()), o.op === "delete" && (o.recursive = !!i), $(k.BROWSER_FOLDER_OP, o, a);
+	return n != null && String(n).trim() && (o.name = String(n).trim()), r != null && String(r).trim() && (o.destination = String(r).trim()), o.op === "delete" && (o.recursive = !!i), $(A.BROWSER_FOLDER_OP, o, a);
 }
 async function Ti(e = {}) {
 	let t = (e, t) => e == null ? t : !!e, n = String(e.scope || "output").trim().toLowerCase() || "output", r = e.customRootId ?? e.custom_root_id ?? e.rootId ?? e.root_id ?? e.customRoot ?? null, i = {
@@ -4565,48 +4572,48 @@ async function Ti(e = {}) {
 		background_metadata: t(e.backgroundMetadata ?? e.background_metadata, !0),
 		maintenance_force: t(e.maintenanceForce ?? e.maintenance_force, !1)
 	};
-	return r && (i.custom_root_id = String(r)), $(k.INDEX_RESET, i);
+	return r && (i.custom_root_id = String(r)), $(A.INDEX_RESET, i);
 }
 async function Ei({ scope: e = "output", customRootId: t = "" } = {}) {
 	let n = String(e || "output").trim().toLowerCase() || "output", r = String(t || "").trim(), i = { scope: n };
-	return r && (i.custom_root_id = r), $(k.WATCHER_SCOPE, i);
+	return r && (i.custom_root_id = r), $(A.WATCHER_SCOPE, i);
 }
 async function Di(e = {}) {
-	return Q(k.WATCHER_STATUS, e);
+	return Q(A.WATCHER_STATUS, e);
 }
 async function Oi(e = !0) {
-	return $(k.WATCHER_TOGGLE, { enabled: !!e });
+	return $(A.WATCHER_TOGGLE, { enabled: !!e });
 }
 async function ki() {
-	return Q(k.WATCHER_SETTINGS);
+	return Q(A.WATCHER_SETTINGS);
 }
 async function Ai(e = {}) {
-	return $(k.WATCHER_SETTINGS, e);
+	return $(A.WATCHER_SETTINGS, e);
 }
 async function ji(e = {}) {
-	return Q(k.TOOLS_STATUS, e);
+	return Q(A.TOOLS_STATUS, e);
 }
 async function Mi(e = {}) {
-	return Q(k.STATUS, e);
+	return Q(A.STATUS, e);
 }
 async function Ni() {
 	return $("/mjr/am/db/force-delete", {});
 }
 async function Pi(e = {}) {
-	return Q(k.DB_BACKUPS, e);
+	return Q(A.DB_BACKUPS, e);
 }
 async function Fi() {
-	return $(k.DB_BACKUP_SAVE, {});
+	return $(A.DB_BACKUP_SAVE, {});
 }
 async function Ii({ name: e = "", useLatest: t = !1 } = {}) {
 	let n = {};
-	return e && (n.name = String(e)), t && (n.use_latest = !0), $(k.DB_BACKUP_RESTORE, n);
+	return e && (n.name = String(e)), t && (n.use_latest = !0), $(A.DB_BACKUP_RESTORE, n);
 }
 async function Li() {
-	return Q(k.TRASH);
+	return Q(A.TRASH);
 }
 async function Ri() {
-	return $(k.TRASH_EMPTY, {});
+	return $(A.TRASH_EMPTY, {});
 }
 async function zi(e = 250) {
 	return $("/mjr/am/duplicates/analyze", { limit: Math.max(10, Math.min(5e3, Number(e) || 250)) });
@@ -4624,15 +4631,15 @@ async function Vi(e, t = []) {
 async function Hi(e) {
 	let t, n;
 	if (e && typeof e == "object") {
-		t = E(e.id);
+		t = D(e.id);
 		let r = String(e.filepath || e.path || e?.file_info?.filepath || "").trim();
 		n = t ? { asset_id: t } : { filepath: r };
-	} else t = E(e), n = { asset_id: t };
+	} else t = D(e), n = { asset_id: t };
 	let r = await $("/mjr/am/asset/delete", n);
 	return r?.ok && t && Wi([t]), r;
 }
 async function Ui(e) {
-	let t = Array.isArray(e) ? e.map((e) => E(e)).filter(Boolean) : [], n = await $("/mjr/am/assets/delete", { ids: t });
+	let t = Array.isArray(e) ? e.map((e) => D(e)).filter(Boolean) : [], n = await $("/mjr/am/assets/delete", { ids: t });
 	if (n?.ok) {
 		let e = n?.data || {}, r = Array.isArray(e?.failed_ids) ? e.failed_ids : [];
 		Array.isArray(e?.deleted_ids) ? Wi(e.deleted_ids) : r.length || Wi(t);
@@ -4651,7 +4658,7 @@ function Wi(e) {
 async function Gi(e, t) {
 	let n;
 	if (e && typeof e == "object") {
-		n = E(e.id);
+		n = D(e.id);
 		let r = String(e.filepath || e.path || e?.file_info?.filepath || "").trim(), i = n ? await $("/mjr/am/asset/rename", {
 			asset_id: n,
 			new_name: t
@@ -4660,7 +4667,7 @@ async function Gi(e, t) {
 			new_name: t
 		});
 		if (i?.ok && n) try {
-			let e = await za(n);
+			let e = await Ba(n);
 			e?.ok && e?.data && (i.data = {
 				...i.data || {},
 				asset: e.data
@@ -4670,13 +4677,13 @@ async function Gi(e, t) {
 		}
 		return i;
 	}
-	n = E(e);
+	n = D(e);
 	let r = await $("/mjr/am/asset/rename", {
 		asset_id: n,
 		new_name: t
 	});
 	if (r?.ok && n) try {
-		let e = await za(n);
+		let e = await Ba(n);
 		e?.ok && e?.data && (r.data = {
 			...r.data || {},
 			asset: e.data
@@ -4719,7 +4726,7 @@ async function Qi(e, t = 20) {
 		ok: !1,
 		error: "Empty query"
 	};
-	let r = t && typeof t == "object" ? t : { topK: Number(t) }, i = Math.max(1, Math.min(200, Number(r?.topK ?? 20) || 20)), a = String(r?.scope || "").trim(), o = String(r?.customRootId || "").trim(), s = `${k.VECTOR_SEARCH}?q=${encodeURIComponent(n)}&top_k=${i}`;
+	let r = t && typeof t == "object" ? t : { topK: Number(t) }, i = Math.max(1, Math.min(200, Number(r?.topK ?? 20) || 20)), a = String(r?.scope || "").trim(), o = String(r?.customRootId || "").trim(), s = `${A.VECTOR_SEARCH}?q=${encodeURIComponent(n)}&top_k=${i}`;
 	return a && (s += `&scope=${encodeURIComponent(a)}`), o && (s += `&custom_root_id=${encodeURIComponent(o)}`), s = yt(s, {
 		subfolder: r?.subfolder ?? null,
 		kind: r?.kind ?? null,
@@ -4743,28 +4750,28 @@ async function $i(e, t = 20) {
 		ok: !1,
 		error: "Missing asset ID"
 	};
-	let r = t && typeof t == "object" ? t : { topK: Number(t) }, i = Math.max(1, Math.min(200, Number(r?.topK ?? 20) || 20)), a = String(r?.scope || "").trim(), o = String(r?.customRootId || "").trim(), s = `${k.VECTOR_SIMILAR}/${encodeURIComponent(n)}?top_k=${i}`;
+	let r = t && typeof t == "object" ? t : { topK: Number(t) }, i = Math.max(1, Math.min(200, Number(r?.topK ?? 20) || 20)), a = String(r?.scope || "").trim(), o = String(r?.customRootId || "").trim(), s = `${A.VECTOR_SIMILAR}/${encodeURIComponent(n)}?top_k=${i}`;
 	return a && (s += `&scope=${encodeURIComponent(a)}`), o && (s += `&custom_root_id=${encodeURIComponent(o)}`), Q(s, { dedupeKey: `vec:${n}:${i}:${a}:${o}` });
 }
 async function ea(e) {
 	let t = String(e || "").trim();
-	return t ? Q(`${k.VECTOR_ALIGNMENT}/${encodeURIComponent(t)}`) : {
+	return t ? Q(`${A.VECTOR_ALIGNMENT}/${encodeURIComponent(t)}`) : {
 		ok: !1,
 		error: "Missing asset ID"
 	};
 }
 async function ta(e) {
 	let t = String(e || "").trim();
-	return t ? $(`${k.VECTOR_INDEX}/${encodeURIComponent(t)}`, {}) : {
+	return t ? $(`${A.VECTOR_INDEX}/${encodeURIComponent(t)}`, {}) : {
 		ok: !1,
 		error: "Missing asset ID"
 	};
 }
 async function na() {
-	return Q(k.VECTOR_STATS);
+	return Q(A.VECTOR_STATS);
 }
 async function ra(e = 64, t = {}) {
-	let n = Math.max(1, Math.min(200, e)), r = typeof t?.onProgress == "function" ? t.onProgress : null, i = String(t?.scope || "").trim().toLowerCase(), a = String(t?.customRootId ?? t?.custom_root_id ?? "").trim(), o = `${k.VECTOR_BACKFILL}?batch_size=${n}&async=1`;
+	let n = Math.max(1, Math.min(200, e)), r = typeof t?.onProgress == "function" ? t.onProgress : null, i = String(t?.scope || "").trim().toLowerCase(), a = String(t?.customRootId ?? t?.custom_root_id ?? "").trim(), o = `${A.VECTOR_BACKFILL}?batch_size=${n}&async=1`;
 	i && (o += `&scope=${encodeURIComponent(i)}`), a && (o += `&custom_root_id=${encodeURIComponent(a)}`);
 	let s = await $(o, {}, { timeoutMs: 3e4 });
 	if (!s?.ok) return s;
@@ -4782,7 +4789,7 @@ async function ra(e = 64, t = {}) {
 	let d = Number(t?.pollIntervalMs), f = Number(t?.pollTimeoutMs), p = Number.isFinite(d) ? Math.max(500, Math.min(1e4, Math.floor(d))) : ha, m = Number.isFinite(f) ? Math.max(1e4, Math.min(_a, Math.floor(f))) : ga, h = Date.now(), g = null;
 	for (; Date.now() - h < m;) {
 		await qt(p);
-		let e = await Q(`${k.VECTOR_BACKFILL_STATUS}?backfill_id=${encodeURIComponent(u)}`, { timeoutMs: 3e4 });
+		let e = await Q(`${A.VECTOR_BACKFILL_STATUS}?backfill_id=${encodeURIComponent(u)}`, { timeoutMs: 3e4 });
 		if (!e?.ok) {
 			g = e;
 			continue;
@@ -4808,7 +4815,7 @@ async function ra(e = 64, t = {}) {
 			status: 500
 		};
 	}
-	let _ = await Q(`${k.VECTOR_BACKFILL_STATUS}?backfill_id=${encodeURIComponent(u)}`, { timeoutMs: 3e4 }), v = _?.data || g?.data || {}, y = String(v?.status || "").toLowerCase();
+	let _ = await Q(`${A.VECTOR_BACKFILL_STATUS}?backfill_id=${encodeURIComponent(u)}`, { timeoutMs: 3e4 }), v = _?.data || g?.data || {}, y = String(v?.status || "").toLowerCase();
 	if (_?.ok && [
 		"queued",
 		"running",
@@ -4850,14 +4857,14 @@ async function ra(e = 64, t = {}) {
 }
 async function ia(e) {
 	let t = String(e || "").trim();
-	return t ? Q(`${k.VECTOR_AUTO_TAGS}/${encodeURIComponent(t)}`) : {
+	return t ? Q(`${A.VECTOR_AUTO_TAGS}/${encodeURIComponent(t)}`) : {
 		ok: !1,
 		error: "Missing asset ID"
 	};
 }
 async function aa(e) {
 	let t = String(e || "").trim();
-	return t ? $(`${k.VECTOR_CAPTION}/${encodeURIComponent(t)}`, {}) : {
+	return t ? $(`${A.VECTOR_CAPTION}/${encodeURIComponent(t)}`, {}) : {
 		ok: !1,
 		error: "Missing asset ID"
 	};
@@ -4871,7 +4878,7 @@ async function sa(e, { topK: t = 50, scope: n = "output", customRootId: r = "", 
 		ok: !1,
 		error: "Empty query"
 	};
-	let y = `${k.HYBRID_SEARCH}?q=${encodeURIComponent(v)}&top_k=${Math.max(1, Math.min(200, t))}&scope=${encodeURIComponent(n)}`;
+	let y = `${A.HYBRID_SEARCH}?q=${encodeURIComponent(v)}&top_k=${Math.max(1, Math.min(200, t))}&scope=${encodeURIComponent(n)}`;
 	return r && (y += `&custom_root_id=${encodeURIComponent(r)}`), y = yt(y, {
 		subfolder: i,
 		kind: a,
@@ -4890,11 +4897,11 @@ async function sa(e, { topK: t = 50, scope: n = "output", customRootId: r = "", 
 	}), Q(y, { timeoutMs: 12e4 });
 }
 async function ca({ filter: e = "incomplete", sort: t = "alignment_asc", scope: n = "output", customRootId: r = "", limit: i = 200 } = {}) {
-	let a = `${k.AUDIT}?filter=${encodeURIComponent(e)}&sort=${encodeURIComponent(t)}&scope=${encodeURIComponent(n)}&limit=${Math.max(1, Math.min(500, i))}`;
+	let a = `${A.AUDIT}?filter=${encodeURIComponent(e)}&sort=${encodeURIComponent(t)}&scope=${encodeURIComponent(n)}&limit=${Math.max(1, Math.min(500, i))}`;
 	return r && (a += `&custom_root_id=${encodeURIComponent(r)}`), Q(a);
 }
 async function la(e = 8) {
-	return $(k.VECTOR_SUGGEST_COLLECTIONS, { k: Math.max(2, Math.min(20, e)) });
+	return $(A.VECTOR_SUGGEST_COLLECTIONS, { k: Math.max(2, Math.min(20, e)) });
 }
 // ui/api/client.ts
 var ua = /* @__PURE__ */ e({
@@ -4909,24 +4916,24 @@ var ua = /* @__PURE__ */ e({
 	deleteAsset: () => Hi,
 	deleteAssets: () => Ui,
 	deleteCollection: () => Ji,
-	deleteWorkflow: () => Ya,
-	diffWorkflow: () => Ga,
-	duplicateWorkflow: () => qa,
+	deleteWorkflow: () => Xa,
+	diffWorkflow: () => Ka,
+	duplicateWorkflow: () => Ja,
 	emptyTrash: () => Ri,
 	ensureWriteAuthToken: () => Br,
 	forceDeleteDb: () => Ni,
 	get: () => Q,
 	getAiLoggingSettings: () => ei,
-	getAssetMetadata: () => za,
-	getAssetsBatch: () => Va,
+	getAssetMetadata: () => Ba,
+	getAssetsBatch: () => Ha,
 	getAuditAssets: () => ca,
-	getAvailableTags: () => Ra,
+	getAvailableTags: () => za,
 	getBrowserShowFolders: () => Xr,
 	getCollectionAssets: () => Zi,
 	getDuplicateAlerts: () => Bi,
 	getExecutionGroupingSettings: () => Jr,
-	getFileMetadataScoped: () => io,
-	getFolderInfo: () => ao,
+	getFileMetadataScoped: () => ao,
+	getFolderInfo: () => oo,
 	getHuggingFaceSettings: () => Qr,
 	getIndexDirectorySetting: () => mi,
 	getInputDirectorySetting: () => di,
@@ -4941,23 +4948,23 @@ var ua = /* @__PURE__ */ e({
 	getToolsStatus: () => ji,
 	getTrashStatus: () => Li,
 	getVectorSearchSettings: () => Gr,
-	getViewerInfo: () => Ba,
+	getViewerInfo: () => Va,
 	getWatcherSettings: () => ki,
 	getWatcherStatus: () => Di,
-	getWorkflowContent: () => Ha,
+	getWorkflowContent: () => Ua,
 	getWorkflowRootsSetting: () => gi,
 	hasRuntimeSecurityToken: () => Nr,
 	hybridSearch: () => sa,
-	hydrateAssetRatingTags: () => ro,
+	hydrateAssetRatingTags: () => io,
 	listCollections: () => Ki,
 	listDbBackups: () => Pi,
-	listWorkflowModelFamilies: () => eo,
-	listWorkflowThumbnailCandidates: () => $a,
-	listWorkflowVersions: () => Wa,
-	listWorkflows: () => to,
-	markWorkflowLoaded: () => Xa,
+	listWorkflowModelFamilies: () => to,
+	listWorkflowThumbnailCandidates: () => eo,
+	listWorkflowVersions: () => Ga,
+	listWorkflows: () => no,
+	markWorkflowLoaded: () => Za,
 	mergeDuplicateTags: () => Vi,
-	moveWorkflow: () => Ja,
+	moveWorkflow: () => Ya,
 	openInFolder: () => Si,
 	openWorkflowRoot: () => vi,
 	post: () => $,
@@ -4966,7 +4973,7 @@ var ua = /* @__PURE__ */ e({
 	resetIndex: () => Ti,
 	restoreDbBackup: () => Ii,
 	saveDbBackup: () => Fi,
-	saveWorkflow: () => Ka,
+	saveWorkflow: () => qa,
 	setAiLoggingSettings: () => ti,
 	setBrowserShowFolders: () => Zr,
 	setExecutionGroupingSettings: () => Yr,
@@ -4984,19 +4991,19 @@ var ua = /* @__PURE__ */ e({
 	setStartupLoggingSettings: () => ai,
 	setVectorSearchSettings: () => Kr,
 	setWatcherScope: () => Ei,
-	setWorkflowFavorite: () => Za,
-	setWorkflowInfo: () => Qa,
+	setWorkflowFavorite: () => Qa,
+	setWorkflowInfo: () => $a,
 	setWorkflowRootsSetting: () => _i,
-	setWorkflowThumbnail: () => no,
+	setWorkflowThumbnail: () => ro,
 	startDuplicatesAnalysis: () => zi,
 	toggleWatcher: () => Oi,
 	unloadVectorModels: () => qr,
-	updateAssetRating: () => Pa,
-	updateAssetTags: () => Ia,
-	updateAssetsRatingBulk: () => Fa,
-	updateAssetsTagsBulk: () => La,
+	updateAssetRating: () => Fa,
+	updateAssetTags: () => La,
+	updateAssetsRatingBulk: () => Ia,
+	updateAssetsTagsBulk: () => Ra,
 	updateWatcherSettings: () => Ai,
-	validateWorkflow: () => Ua,
+	validateWorkflow: () => Wa,
 	vectorBackfill: () => ra,
 	vectorFindSimilar: () => $i,
 	vectorGenerateCaption: () => aa,
@@ -5007,37 +5014,37 @@ var ua = /* @__PURE__ */ e({
 	vectorSearch: () => Qi,
 	vectorStats: () => na,
 	vectorSuggestCollections: () => la
-}), da = 3e4, fa = "__MJR_API_CLIENT__", pa = 2e3, ma = 200, ha = 1e3, ga = 18e5, _a = 432e5, X = "settings", va = "available-tags", ya = M({
+}), da = 3e4, fa = "__MJR_API_CLIENT__", pa = 2e3, ma = 200, ha = 1e3, ga = 18e5, _a = 432e5, Z = "settings", va = "available-tags", ya = N({
 	ttlMs: pa,
 	maxSize: 1
-}), Z = M({
+}), ba = N({
 	ttlMs: pa,
 	maxSize: 1
-}), ba = M({
-	ttlMs: () => wa(),
+}), xa = N({
+	ttlMs: () => Ta(),
 	maxSize: 1
-}), xa = /* @__PURE__ */ new Set([
+}), Sa = /* @__PURE__ */ new Set([
 	"1",
 	"true",
 	"yes",
 	"on"
-]), Sa = /* @__PURE__ */ new Set([
+]), Ca = /* @__PURE__ */ new Set([
 	"0",
 	"false",
 	"no",
 	"off"
 ]);
-function Ca(e, t = !1) {
+function wa(e, t = !1) {
 	if (typeof e == "boolean") return e;
 	if (typeof e == "number") return e !== 0;
 	if (typeof e == "string") {
 		let t = e.trim().toLowerCase();
-		if (xa.has(t)) return !0;
-		if (Sa.has(t)) return !1;
+		if (Sa.has(t)) return !0;
+		if (Ca.has(t)) return !1;
 	}
 	return !!t;
 }
-function wa() {
+function Ta() {
 	try {
 		let e = localStorage?.getItem?.("mjrSettings") || "{}", t = JSON.parse(e), n = t?.cache?.tagsTTLms ?? t?.cache?.tagsTTL ?? t?.cache?.tags_ttl_ms ?? null, r = Number(n);
 		return Number.isFinite(r) ? Math.max(1e3, Math.min(6e5, Math.floor(r))) : da;
@@ -5045,24 +5052,24 @@ function wa() {
 		return da;
 	}
 }
-function Ta() {
-	ya.clear();
-}
 function Ea() {
-	Z.clear();
+	ya.clear();
 }
 function Da() {
 	ba.clear();
 }
-function Oa(e) {
-	return String(e ?? "").trim().toLowerCase() || "";
+function Oa() {
+	xa.clear();
 }
 function ka(e) {
+	return String(e ?? "").trim().toLowerCase() || "";
+}
+function Aa(e) {
 	let t = [], n = /* @__PURE__ */ new Set();
 	for (let r of Array.isArray(e) ? e : []) {
 		let e = String(r ?? "").trim();
 		if (!e) continue;
-		let i = Oa(e);
+		let i = ka(e);
 		i && !n.has(i) && (n.add(i), t.push(e));
 	}
 	return t;
@@ -5071,55 +5078,55 @@ try {
 	let e = typeof window < "u" ? window : null;
 	e && !e[fa] && (e[fa] = { initialized: !0 }, e.addEventListener?.("storage", (e) => {
 		try {
-			e?.key === "mjrSettings" && (Ta(), Ea(), Da(), Vr());
+			e?.key === "mjrSettings" && (Ea(), Da(), Oa(), Vr());
 		} catch (e) {
 			console.debug?.(e);
 		}
 	}), e.addEventListener?.("mjr-settings-changed", () => {
-		Ta(), Ea(), Da(), Vr();
+		Ea(), Da(), Oa(), Vr();
 	}));
 } catch (e) {
 	console.debug?.(e);
 }
-var Aa = () => {
-	let e = ya.get(X);
+var ja = () => {
+	let e = ya.get(Z);
 	if (e !== void 0) return e;
 	let t = Date.now();
 	try {
-		let e = localStorage?.getItem?.(T);
-		if (!e) return ya.set(X, !1, { at: t }), !1;
+		let e = localStorage?.getItem?.(E);
+		if (!e) return ya.set(Z, !1, { at: t }), !1;
 		let n = !!JSON.parse(e)?.observability?.enabled;
-		return ya.set(X, n, { at: t }), n;
+		return ya.set(Z, n, { at: t }), n;
 	} catch {
-		return ya.set(X, !1, { at: t }), !1;
+		return ya.set(Z, !1, { at: t }), !1;
 	}
-}, ja = () => {
-	let e = Z.get(X);
+}, Ma = () => {
+	let e = ba.get(Z);
 	if (e !== void 0) return e;
 	let t = Date.now();
 	try {
-		let e = localStorage?.getItem?.(T);
-		if (!e) return Z.set(X, !0, { at: t }), !0;
-		let n = JSON.parse(e)?.ratingTagsSync?.enabled, r = n == null || Ca(n, !0);
-		return Z.set(X, r, { at: t }), r;
+		let e = localStorage?.getItem?.(E);
+		if (!e) return ba.set(Z, !0, { at: t }), !0;
+		let n = JSON.parse(e)?.ratingTagsSync?.enabled, r = n == null || wa(n, !0);
+		return ba.set(Z, r, { at: t }), r;
 	} catch {
-		return Z.set(X, !0, { at: t }), !0;
+		return ba.set(Z, !0, { at: t }), !0;
 	}
-}, Ma = cn({
-	readObsEnabled: Aa,
+}, Na = cn({
+	readObsEnabled: ja,
 	readAuthToken: Or,
 	ensureWriteAuthToken: Br,
 	normalizeWriteAuthFailure: Rr
-}), Na = Ma.fetchAPI;
+}), Pa = Na.fetchAPI;
 async function Q(e, t = {}) {
-	return Ma.get(e, t);
+	return Na.get(e, t);
 }
 async function $(e, t, n = {}) {
-	return Ma.post(e, t, n);
+	return Na.post(e, t, n);
 }
-async function Pa(e, t, n = {}) {
-	let r = ja(), i = e && typeof e == "object" ? e : null, a = E(i ? i.id : e), o = { rating: Math.max(0, Math.min(5, Number(t) || 0)) };
-	return a ? o.asset_id = a : i && (o.filepath = i.filepath || i.path || i?.file_info?.filepath || "", o.type = i.type || "output", o.root_id = D(i)), Na("/mjr/am/asset/rating", {
+async function Fa(e, t, n = {}) {
+	let r = Ma(), i = e && typeof e == "object" ? e : null, a = D(i ? i.id : e), o = { rating: Math.max(0, Math.min(5, Number(t) || 0)) };
+	return a ? o.asset_id = a : i && (o.filepath = i.filepath || i.path || i?.file_info?.filepath || "", o.type = i.type || "output", o.root_id = O(i)), Pa("/mjr/am/asset/rating", {
 		...n,
 		method: "POST",
 		headers: {
@@ -5129,9 +5136,9 @@ async function Pa(e, t, n = {}) {
 		body: JSON.stringify(o)
 	});
 }
-async function Fa(e, t, n = {}) {
-	let r = ja(), i = (Array.isArray(e) ? e : [e]).map((e) => E(e)).filter(Boolean);
-	return Na(k.ASSETS_RATING, {
+async function Ia(e, t, n = {}) {
+	let r = Ma(), i = (Array.isArray(e) ? e : [e]).map((e) => D(e)).filter(Boolean);
+	return Pa(A.ASSETS_RATING, {
 		...n,
 		method: "POST",
 		headers: {
@@ -5144,10 +5151,10 @@ async function Fa(e, t, n = {}) {
 		})
 	});
 }
-async function Ia(e, t, n = {}) {
-	let r = ja(), i = e && typeof e == "object" ? e : null, a = E(i ? i.id : e), o = String(i?.kind || i?.type || "").trim().toLowerCase() === "workflow", s = String(i?.filepath || i?.path || i?.file_info?.filepath || "").trim(), c = { tags: Array.isArray(t) ? t : [] };
-	o && s ? c.filepath = s : a ? c.asset_id = a : i && (c.filepath = i.filepath || i.path || i?.file_info?.filepath || "", c.type = i.type || "output", c.root_id = D(i));
-	let l = await Na(o && s ? k.WORKFLOWS_TAGS : "/mjr/am/asset/tags", {
+async function La(e, t, n = {}) {
+	let r = Ma(), i = e && typeof e == "object" ? e : null, a = D(i ? i.id : e), o = String(i?.kind || i?.type || "").trim().toLowerCase() === "workflow", s = String(i?.filepath || i?.path || i?.file_info?.filepath || "").trim(), c = { tags: Array.isArray(t) ? t : [] };
+	o && s ? c.filepath = s : a ? c.asset_id = a : i && (c.filepath = i.filepath || i.path || i?.file_info?.filepath || "", c.type = i.type || "output", c.root_id = O(i));
+	let l = await Pa(o && s ? A.WORKFLOWS_TAGS : "/mjr/am/asset/tags", {
 		...n,
 		method: "POST",
 		headers: {
@@ -5156,9 +5163,9 @@ async function Ia(e, t, n = {}) {
 		},
 		body: JSON.stringify(c)
 	});
-	return l?.ok && Da(), l;
+	return l?.ok && Oa(), l;
 }
-async function La(e, { add: t = [], remove: n = [] } = {}, r = {}) {
+async function Ra(e, { add: t = [], remove: n = [] } = {}, r = {}) {
 	let i = [], a = /* @__PURE__ */ new Set();
 	for (let t of Array.isArray(e) ? e : []) {
 		let e = Number(t);
@@ -5177,7 +5184,7 @@ async function La(e, { add: t = [], remove: n = [] } = {}, r = {}) {
 		error: "Nothing to update",
 		code: "INVALID_INPUT"
 	};
-	let c = ja(), l = await Na(k.ASSETS_TAGS, {
+	let c = Ma(), l = await Pa(A.ASSETS_TAGS, {
 		...r,
 		method: "POST",
 		headers: {
@@ -5186,10 +5193,10 @@ async function La(e, { add: t = [], remove: n = [] } = {}, r = {}) {
 		},
 		body: JSON.stringify(s)
 	});
-	return l?.ok && Da(), l;
+	return l?.ok && Oa(), l;
 }
-async function Ra() {
-	let e = ba.get(va);
+async function za() {
+	let e = xa.get(va);
 	if (Array.isArray(e)) return {
 		ok: !0,
 		data: e,
@@ -5199,23 +5206,23 @@ async function Ra() {
 	};
 	let t = await Q("/mjr/am/tags");
 	if (t?.ok && Array.isArray(t.data)) {
-		let e = ka(t.data);
-		return ba.set(va, e), {
+		let e = Aa(t.data);
+		return xa.set(va, e), {
 			...t,
 			data: e
 		};
 	}
 	return t;
 }
-async function za(e, t = {}) {
-	let n = encodeURIComponent(E(e));
+async function Ba(e, t = {}) {
+	let n = encodeURIComponent(D(e));
 	return Q(`/mjr/am/asset/${n}`, {
 		...t,
 		dedupeKey: t?.dedupeKey || `meta:${n}`
 	});
 }
-async function Ba(e, t = {}) {
-	let n = E(e);
+async function Va(e, t = {}) {
+	let n = D(e);
 	if (!n) return {
 		ok: !1,
 		data: null,
@@ -5227,7 +5234,7 @@ async function Ba(e, t = {}) {
 	let { refresh: i, ...a } = t;
 	return Q(r, a);
 }
-async function Va(e, t = {}) {
+async function Ha(e, t = {}) {
 	let n = Array.isArray(e) ? e : [], r = [];
 	for (let e of n) {
 		let t = Number(e);
@@ -5240,7 +5247,7 @@ async function Va(e, t = {}) {
 		code: "OK"
 	};
 }
-async function Ha(e, t = {}) {
+async function Ua(e, t = {}) {
 	let n = Mt(e);
 	return n ? Q(n, t) : {
 		ok: !1,
@@ -5249,7 +5256,7 @@ async function Ha(e, t = {}) {
 		code: "INVALID_INPUT"
 	};
 }
-async function Ua(e, t = {}) {
+async function Wa(e, t = {}) {
 	let n = Nt(e);
 	return n ? Q(n, t) : {
 		ok: !1,
@@ -5258,7 +5265,7 @@ async function Ua(e, t = {}) {
 		code: "INVALID_INPUT"
 	};
 }
-async function Wa(e, t = {}) {
+async function Ga(e, t = {}) {
 	let n = Pt(e);
 	return n ? Q(n, t) : {
 		ok: !1,
@@ -5267,7 +5274,7 @@ async function Wa(e, t = {}) {
 		code: "INVALID_INPUT"
 	};
 }
-async function Ga(e, t = "", n = {}) {
+async function Ka(e, t = "", n = {}) {
 	let r = Ft(e, t);
 	return r ? Q(r, n) : {
 		ok: !1,
@@ -5276,8 +5283,8 @@ async function Ga(e, t = "", n = {}) {
 		code: "INVALID_INPUT"
 	};
 }
-async function Ka({ workflow: e = null, name: t = "", category: n = "", overwrite: r = !1, filepath: i = "", task: a = "", model_family: o = "", provider: s = "", runs_on: c = "", notes: l = "" } = {}, u = {}) {
-	return $(k.WORKFLOWS_SAVE, {
+async function qa({ workflow: e = null, name: t = "", category: n = "", overwrite: r = !1, filepath: i = "", task: a = "", model_family: o = "", provider: s = "", runs_on: c = "", notes: l = "" } = {}, u = {}) {
+	return $(A.WORKFLOWS_SAVE, {
 		workflow: e,
 		name: t,
 		category: n,
@@ -5290,33 +5297,33 @@ async function Ka({ workflow: e = null, name: t = "", category: n = "", overwrit
 		notes: l
 	}, u);
 }
-async function qa({ filepath: e = "", name: t = "" } = {}, n = {}) {
-	return $(k.WORKFLOWS_DUPLICATE, {
+async function Ja({ filepath: e = "", name: t = "" } = {}, n = {}) {
+	return $(A.WORKFLOWS_DUPLICATE, {
 		filepath: e,
 		name: t
 	}, n);
 }
-async function Ja({ filepath: e = "", name: t = "", category: n = "" } = {}, r = {}) {
-	return $(k.WORKFLOWS_MOVE, {
+async function Ya({ filepath: e = "", name: t = "", category: n = "" } = {}, r = {}) {
+	return $(A.WORKFLOWS_MOVE, {
 		filepath: e,
 		name: t,
 		category: n
 	}, r);
 }
-async function Ya({ filepath: e = "" } = {}, t = {}) {
-	return $(k.WORKFLOWS_DELETE, { filepath: e }, t);
-}
 async function Xa({ filepath: e = "" } = {}, t = {}) {
-	return $(k.WORKFLOWS_MARK_LOADED, { filepath: e }, t);
+	return $(A.WORKFLOWS_DELETE, { filepath: e }, t);
 }
-async function Za({ filepath: e = "", favorite: t = !1 } = {}, n = {}) {
-	return $(k.WORKFLOWS_FAVORITE, {
+async function Za({ filepath: e = "" } = {}, t = {}) {
+	return $(A.WORKFLOWS_MARK_LOADED, { filepath: e }, t);
+}
+async function Qa({ filepath: e = "", favorite: t = !1 } = {}, n = {}) {
+	return $(A.WORKFLOWS_FAVORITE, {
 		filepath: e,
 		favorite: !!t
 	}, n);
 }
-async function Qa({ filepath: e = "", task: t = "", model_family: n = "", provider: r = "", runs_on: i = "", notes: a = "" } = {}, o = {}) {
-	return $(k.WORKFLOWS_INFO, {
+async function $a({ filepath: e = "", task: t = "", model_family: n = "", provider: r = "", runs_on: i = "", notes: a = "" } = {}, o = {}) {
+	return $(A.WORKFLOWS_INFO, {
 		filepath: e,
 		task: t,
 		model_family: n,
@@ -5325,31 +5332,31 @@ async function Qa({ filepath: e = "", task: t = "", model_family: n = "", provid
 		notes: a
 	}, o);
 }
-async function $a({ filepath: e = "", limit: t = 12 } = {}, n = {}) {
+async function eo({ filepath: e = "", limit: t = 12 } = {}, n = {}) {
 	let r = Math.max(1, Math.min(50, Number(t) || 12));
-	return Q(`${k.WORKFLOWS_THUMBNAIL_CANDIDATES}?filepath=${encodeURIComponent(String(e || "").trim())}&limit=${encodeURIComponent(String(r))}`, n);
+	return Q(`${A.WORKFLOWS_THUMBNAIL_CANDIDATES}?filepath=${encodeURIComponent(String(e || "").trim())}&limit=${encodeURIComponent(String(r))}`, n);
 }
-async function eo(e = {}) {
-	return Q(k.WORKFLOWS_MODEL_FAMILIES, e);
+async function to(e = {}) {
+	return Q(A.WORKFLOWS_MODEL_FAMILIES, e);
 }
-async function to({ q: e = "*", limit: t = 100, offset: n = 0, sort: r = "mtime" } = {}, i = {}) {
+async function no({ q: e = "*", limit: t = 100, offset: n = 0, sort: r = "mtime" } = {}, i = {}) {
 	let a = Math.max(1, Math.min(500, Number(t) || 100)), o = Math.max(0, Number(n) || 0);
-	return Q(`${k.LIST}?scope=workflow&q=${encodeURIComponent(String(e || "*"))}&limit=${encodeURIComponent(String(a))}&offset=${encodeURIComponent(String(o))}&sort=${encodeURIComponent(String(r || "mtime"))}`, i);
+	return Q(`${A.LIST}?scope=workflow&q=${encodeURIComponent(String(e || "*"))}&limit=${encodeURIComponent(String(a))}&offset=${encodeURIComponent(String(o))}&sort=${encodeURIComponent(String(r || "mtime"))}`, i);
 }
-async function no({ filepath: e = "", source_filepath: t = "" } = {}, n = {}) {
-	return $(k.WORKFLOWS_THUMBNAIL_SET, {
+async function ro({ filepath: e = "", source_filepath: t = "" } = {}, n = {}) {
+	return $(A.WORKFLOWS_THUMBNAIL_SET, {
 		filepath: e,
 		source_filepath: t
 	}, n);
 }
-async function ro(e) {
-	let t = E(e);
+async function io(e) {
+	let t = D(e);
 	return t ? Q(`/mjr/am/asset/${encodeURIComponent(t)}?hydrate=rating_tags`) : {
 		ok: !1,
 		error: "Missing assetId"
 	};
 }
-async function io({ type: e = "output", filename: t = "", subfolder: n = "", root_id: r = "", rootId: i = "", filepath: a = "" } = {}, o = {}) {
+async function ao({ type: e = "output", filename: t = "", subfolder: n = "", root_id: r = "", rootId: i = "", filepath: a = "" } = {}, o = {}) {
 	let s = String(e || "output").trim().toLowerCase() || "output", c = String(t || "").trim(), l = String(n || "").trim(), u = String(r || i || "").trim(), d = String(a || "").trim();
 	if (!c) return {
 		ok: !1,
@@ -5360,7 +5367,7 @@ async function io({ type: e = "output", filename: t = "", subfolder: n = "", roo
 	let f = `/mjr/am/metadata?type=${encodeURIComponent(s)}&filename=${encodeURIComponent(c)}`;
 	return d && (f += `&filepath=${encodeURIComponent(d)}`), l && (f += `&subfolder=${encodeURIComponent(l)}`), u && (f += `&root_id=${encodeURIComponent(u)}`), Q(f, o);
 }
-async function ao({ filepath: e = "", root_id: t = "", subfolder: n = "" } = {}, r = {}) {
+async function oo({ filepath: e = "", root_id: t = "", subfolder: n = "" } = {}, r = {}) {
 	try {
 		if (globalThis.__mjrFolderInfoSupported === !1) return {
 			ok: !1,
@@ -5383,7 +5390,7 @@ async function ao({ filepath: e = "", root_id: t = "", subfolder: n = "" } = {},
 	} catch (e) {
 		console.debug?.(e);
 	}
-	let i = String(e || "").trim(), a = String(t || "").trim(), o = String(n || "").trim(), s = k.FOLDER_INFO, c = [];
+	let i = String(e || "").trim(), a = String(t || "").trim(), o = String(n || "").trim(), s = A.FOLDER_INFO, c = [];
 	i ? (c.push(`filepath=${encodeURIComponent(i)}`), c.push("browser_mode=1")) : (a && c.push(`root_id=${encodeURIComponent(a)}`), o && c.push(`subfolder=${encodeURIComponent(o)}`)), c.length && (s += `?${c.join("&")}`);
 	let l = await Q(s, r);
 	try {
@@ -5393,4 +5400,4 @@ async function ao({ filepath: e = "", root_id: t = "", subfolder: n = "" } = {},
 	}
 	return l;
 }
-export { ji as $, We as $n, Ln as $t, xi as A, Ce as An, _i as At, Bi as B, Pe as Bn, Qi as Bt, no as C, O as Cn, pi as Ct, La as D, D as Dn, ai as Dt, Fa as E, E as En, bi as Et, Ui as F, qe as Fn, ra as Ft, ci as G, Ee as Gn, lr as Gt, Qr as H, Fe as Hn, la as Ht, Ji as I, ke as In, $i as It, ui as J, Xe as Jn, Hn as Jt, oi as K, He as Kn, gr as Kt, Ni as L, tt as Ln, aa as Lt, Ci as M, Ge as Mn, Oi as Mt, qi as N, ot as Nn, qr as Nt, Ua as O, ct as On, Kr as Ot, Hi as P, nt as Pn, Ai as Pt, ii as Q, ye as Qn, nr as Qt, ei as R, Ue as Rn, ea as Rt, Qa as S, Ot as Sn, Wr as St, Ia as T, pt as Tn, ri as Tt, mi as U, me as Un, Nr as Ut, Jr as V, he as Vn, na as Vt, di as W, De as Wn, jr as Wt, Mi as X, Me as Xn, tr as Xt, ni as Y, Ze as Yn, rr as Yt, yi as Z, $e as Zn, er as Zt, Xa as _, St as _n, $r as _t, Q as a, V as an, ve as ar, Ki as at, Ka as b, xt as bn, li as bt, Ra as c, A as cn, _e as cr, Si as ct, Ba as d, At as dn, Oe as dr, Ti as dt, Rn as en, je as er, Gr as et, Ha as f, wt as fn, p as fr, Ii as ft, to as g, jt as gn, ue as gr, Yr as gt, Wa as h, kt as hn, de as hr, Zr as ht, qa as i, In as in, Te as ir, sa as it, wi as j, Se as jn, zi as jt, Yi as k, T as kn, Ei as kt, io as l, Lt as ln, pe as lr, Xi as lt, $a as m, Ct as mn, d as mr, ti as mt, Ya as n, Fn as nn, w as nr, Di as nt, za as o, F as on, xe as or, Pi as ot, eo as p, It as pn, f as pr, Fi as pt, Ur as q, ge as qn, or as qt, Ga as r, B as rn, we as rr, gi as rt, Va as s, M as sn, Qe as sr, Vi as st, ua as t, Pn as tn, et as tr, ki as tt, ao as u, k as un, be as ur, Gi as ut, Ja as v, Dt as vn, hi as vt, Pa as w, ft as wn, Hr as wt, Za as x, bt as xn, si as xt, $ as y, Et as yn, fi as yt, Zi as z, st as zn, ta as zt };
+export { ji as $, ve as $n, Ln as $t, xi as A, Se as An, _i as At, Bi as B, De as Bn, Qi as Bt, ro as C, k as Cn, pi as Ct, Ra as D, O as Dn, ai as Dt, Ia as E, D as En, bi as Et, Ui as F, qe as Fn, ra as Ft, ci as G, Ee as Gn, lr as Gt, Qr as H, me as Hn, la as Ht, Ji as I, ke as In, $i as It, ui as J, he as Jn, Hn as Jt, oi as K, Te as Kn, gr as Kt, Ni as L, tt as Ln, aa as Lt, Ci as M, Ge as Mn, Oi as Mt, qi as N, ot as Nn, qr as Nt, Wa as O, ct as On, Kr as Ot, Hi as P, nt as Pn, Ai as Pt, ii as Q, $e as Qn, nr as Qt, ei as R, Ue as Rn, ea as Rt, $a as S, Ot as Sn, Wr as St, La as T, pt as Tn, ri as Tt, mi as U, Fe as Un, Nr as Ut, Jr as V, Pe as Vn, na as Vt, di as W, pe as Wn, jr as Wt, Mi as X, Ze as Xn, tr as Xt, ni as Y, Xe as Yn, rr as Yt, yi as Z, Me as Zn, er as Zt, Za as _, St as _n, le as _r, $r as _t, Q as a, H as an, we as ar, Ki as at, qa as b, xt as bn, li as bt, za as c, j as cn, Qe as cr, Si as ct, Va as d, At as dn, ye as dr, Ti as dt, Rn as en, We as er, Gr as et, Ua as f, wt as fn, Oe as fr, Ii as ft, no as g, jt as gn, ue as gr, Yr as gt, Ga as h, kt as hn, d as hr, Zr as ht, Ja as i, In as in, Ce as ir, sa as it, wi as j, xe as jn, zi as jt, Yi as k, E as kn, Ei as kt, ao as l, Lt as ln, ge as lr, Xi as lt, eo as m, Ct as mn, f as mr, ti as mt, Xa as n, Fn as nn, et as nr, Di as nt, Ba as o, I as on, _e as or, Pi as ot, to as p, It as pn, p as pr, Fi as pt, Ur as q, He as qn, or as qt, Ka as r, V as rn, T as rr, gi as rt, Ha as s, N as sn, be as sr, Vi as st, ua as t, Pn as tn, je as tr, ki as tt, oo as u, A as un, fe as ur, Gi as ut, Ya as v, Dt as vn, hi as vt, Fa as w, ft as wn, Hr as wt, Qa as x, bt as xn, si as xt, $ as y, Et as yn, fi as yt, Zi as z, st as zn, ta as zt };

@@ -1,9 +1,9 @@
 import { $ as e, A as t, B as n, C as r, D as i, E as a, H as o, J as s, K as c, M as l, O as u, P as d, Q as f, S as p, T as m, U as h, V as ee, W as g, X as _, Y as v, b as y, gt as b, ht as x, j as S, k as C, lt as w, mt as T, ot as E, pt as D, q as O, rt as k, st as A, w as te, z as j } from "./mjr-primevue-DsQqTbK4.mjs";
 import { i as M, r as N, t as P } from "./events-1iwo5blr.mjs";
-import { a as F, i as I, r as L } from "./floatingViewerManager-BgoDVBQr.mjs";
-import { Gt as R, an as z, bn as ne, d as re, dn as ie, l as ae, o as oe, w as se } from "./client-D4e1ehEI.mjs";
-import { a as ce, d as le, f as ue, i as de, n as fe, p as pe, r as me, t as he } from "./TagsEditor-DWL0zQwZ.mjs";
-import { C as B, _ as V, a as ge, b as _e, c as H, d as U, f as W, g as ve, h as ye, i as be, l as xe, m as Se, n as Ce, o as G, p as we, r as Te, s as Ee, t as De, u as Oe, v as ke, x as Ae, y as je } from "./genInfo-CAIOcVtC.mjs";
+import { a as F, i as I, r as L } from "./floatingViewerManager-BhglpwvG.mjs";
+import { Gt as R, an as z, bn as ne, d as re, dn as ie, l as ae, o as oe, w as se } from "./client-CjER9Taz.mjs";
+import { a as ce, d as le, f as ue, i as de, n as fe, p as pe, r as me, t as he } from "./TagsEditor-C4quFkmR.mjs";
+import { C as B, _ as V, a as ge, b as _e, c as H, d as U, f as W, g as ve, h as ye, i as be, l as xe, m as Se, n as Ce, o as G, p as we, r as Te, s as Ee, t as De, u as Oe, v as ke, x as Ae, y as je } from "./genInfo-Cfj5mlOa.mjs";
 // ui/vue/components/viewer/FloatingViewerHost.vue
 var K = /* @__PURE__ */ d({
 	__name: "FloatingViewerHost",

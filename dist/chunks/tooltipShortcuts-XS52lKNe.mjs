@@ -1,6 +1,6 @@
-import { $n as e, Bn as t, Gn as n, In as r, Pn as i, Wn as a, an as o, dr as s } from "./client-D4e1ehEI.mjs";
+import { Gn as e, In as t, Kn as n, Pn as r, Vn as i, an as a, er as o, fr as s } from "./client-CjER9Taz.mjs";
 import { a as c, n as l } from "./graphTraversal-DTdQWkn5.mjs";
-import { C as u, S as d, b as f, x as p, y as m } from "./generationSectionState-DFzOrGgc.mjs";
+import { C as u, S as d, b as f, x as p, y as m } from "./generationSectionState-BrKEjsNQ.mjs";
 import { _ as ee, a as te, c as ne, d as re, f as ie, g as ae, h as oe, i as se, l as ce, m as le, n as ue, o as de, p as fe, r as pe, s as me, t as he, u as ge } from "./mjr-primevue-DsQqTbK4.mjs";
 import { t as _e } from "./mjr-vue-vendor-A1Iry7-T.mjs";
 // ui/features/viewer/floatingViewerProgress.ts
@@ -63,8 +63,8 @@ var be = class {
 		this.errorDetails = e || null;
 	}
 }, xe = class extends EventTarget {
-	constructor({ getApi: e = (e) => a(e), getApp: t = () => n(), needsDetails: r = () => !0, waitForApi: i = (e) => s(e) } = {}) {
-		super(), this.needsDetails = r, this._getApi = e, this._getApp = t, this._waitForApi = i, this.promptsMap = /* @__PURE__ */ new Map(), this.currentExecution = null, this.lastQueueRemaining = 0, this._api = null, this._listenerEntries = [], this._initPromise = null, this._hydrations = /* @__PURE__ */ new Map();
+	constructor({ getApi: t = (t) => e(t), getApp: r = () => n(), needsDetails: i = () => !0, waitForApi: a = (e) => s(e) } = {}) {
+		super(), this.needsDetails = i, this._getApi = t, this._getApp = r, this._waitForApi = a, this.promptsMap = /* @__PURE__ */ new Map(), this.currentExecution = null, this.lastQueueRemaining = 0, this._api = null, this._listenerEntries = [], this._initPromise = null, this._hydrations = /* @__PURE__ */ new Map();
 	}
 	getSnapshot() {
 		return {
@@ -248,10 +248,10 @@ function x(e, t) {
 	}
 }
 function we(e, t) {
-	let r = String(t || "").trim();
-	if (!r) return !1;
+	let i = String(t || "").trim();
+	if (!i) return !1;
 	try {
-		return i(r, n());
+		return r(i, n());
 	} catch (e) {
 		return console.debug?.(e), !1;
 	}
@@ -320,9 +320,9 @@ async function Ae(e) {
 // ui/features/viewer/workflowGraphMap/workflowGraphMapData.ts
 var S = /* @__PURE__ */ new Map(), C = null;
 async function je(e) {
-	let t = Array.from(new Set(w(e).map((e) => D(e)).filter(Boolean)));
-	if (t.length && t.filter((e) => !S.has(e)).length) try {
-		C ||= r("/object_info").then((e) => e?.ok ? e.json() : null).then((e) => {
+	let n = Array.from(new Set(w(e).map((e) => D(e)).filter(Boolean)));
+	if (n.length && n.filter((e) => !S.has(e)).length) try {
+		C ||= t("/object_info").then((e) => e?.ok ? e.json() : null).then((e) => {
 			if (e && typeof e == "object") for (let [t, n] of Object.entries(e)) S.set(String(t), n);
 			return e;
 		}).catch(() => null), await C;
@@ -869,18 +869,18 @@ function dt(e, t, n = null) {
 		default: return _t(e);
 	}
 }
-function G(n, r, i = null) {
-	if (!n) return !1;
-	let a = String(n.type || "").toLowerCase();
-	if (a === "number" || a === "int" || a === "float") {
-		let e = Number(r);
-		if (Number.isNaN(e)) return !1;
-		let t = n.options ?? {}, i = t.min ?? -Infinity, o = t.max ?? Infinity, s = Math.min(o, Math.max(i, e));
-		(a === "int" || t.precision === 0 || t.round === 1) && (s = Math.round(s)), n.value = s;
-	} else n.value = a === "toggle" || a === "boolean" ? !!r : r;
+function G(e, t, n = null) {
+	if (!e) return !1;
+	let r = String(e.type || "").toLowerCase();
+	if (r === "number" || r === "int" || r === "float") {
+		let n = Number(t);
+		if (Number.isNaN(n)) return !1;
+		let i = e.options ?? {}, a = i.min ?? -Infinity, o = i.max ?? Infinity, s = Math.min(o, Math.max(a, n));
+		(r === "int" || i.precision === 0 || i.round === 1) && (s = Math.round(s)), e.value = s;
+	} else e.value = r === "toggle" || r === "boolean" ? !!t : t;
 	try {
-		let r = t(), o = i ?? n?.parent ?? null, s = n.value;
-		n.callback?.(n.value, r, o, null, n), (a === "number" || a === "int" || a === "float") && (n.value = s), ft(n), e(o);
+		let t = i(), a = n ?? e?.parent ?? null, s = e.value;
+		e.callback?.(e.value, t, a, null, e), (r === "number" || r === "int" || r === "float") && (e.value = s), ft(e), o(a);
 	} catch (e) {
 		console.debug?.("[MFV] writeWidgetValue", e);
 	}
@@ -1299,15 +1299,15 @@ function Dt() {
 	let n = document.createElement("div");
 	n.className = "mjr-settings-head";
 	let r = document.createElement("div");
-	r.className = "mjr-settings-title", r.textContent = o("settings.majoor.title", "Majoor Assets Manager Settings");
+	r.className = "mjr-settings-title", r.textContent = a("settings.majoor.title", "Majoor Assets Manager Settings");
 	let i = document.createElement("button");
-	i.type = "button", i.className = "mjr-settings-close", i.textContent = "X", i.setAttribute("aria-label", o("btn.close", "Close")), i.addEventListener("click", Z), n.append(r, i);
-	let a = document.createElement("div");
-	a.className = "mjr-settings-tools";
+	i.type = "button", i.className = "mjr-settings-close", i.textContent = "X", i.setAttribute("aria-label", a("btn.close", "Close")), i.addEventListener("click", Z), n.append(r, i);
+	let o = document.createElement("div");
+	o.className = "mjr-settings-tools";
 	let s = document.createElement("input");
-	s.type = "search", s.className = "mjr-settings-search", s.placeholder = o("placeholder.searchSettings", "Search settings"), a.appendChild(s);
+	s.type = "search", s.className = "mjr-settings-search", s.placeholder = a("placeholder.searchSettings", "Search settings"), o.appendChild(s);
 	let c = document.createElement("div");
-	return c.className = "mjr-settings-body", t.append(n, a, c), e.appendChild(t), document.body.appendChild(e), {
+	return c.className = "mjr-settings-body", t.append(n, o, c), e.appendChild(t), document.body.appendChild(e), {
 		body: c,
 		root: e,
 		search: s

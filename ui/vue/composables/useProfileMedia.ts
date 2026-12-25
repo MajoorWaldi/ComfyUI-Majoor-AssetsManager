@@ -1,6 +1,6 @@
 import { ref, watch } from "vue";
 import type { ObjectDirective } from "vue";
-import { getComfyApi } from "../../app/comfyApiBridge.js";
+import { getHostApiUrl } from "../../app/hostAdapter.js";
 import { activeProfile } from "../../api/profile.js";
 import { MediaBlobCache } from "../../features/grid/MediaBlobCache.js";
 
@@ -12,7 +12,7 @@ function bindSource(src: string, apply: (url: string) => void) {
     const owner = activeProfile();
     if (!owner && !src.startsWith("/mjr/am/thumbnail?")) {
         // Keep Range streaming for unprofiled originals.
-        apply(getComfyApi()?.apiURL?.(src) || src);
+        apply(getHostApiUrl(src));
         return () => {};
     }
     const controller = new AbortController();
