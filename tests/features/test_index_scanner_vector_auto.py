@@ -1,11 +1,17 @@
 import asyncio
 import sqlite3
 from pathlib import Path
+from typing import Any
 
 import pytest
 from mjr_am_backend.features.index import scanner as scanner_mod
 from mjr_am_backend.features.index.scanner import IndexScanner
 from mjr_am_backend.shared import Result
+
+
+def _scanner(db: Any) -> IndexScanner:
+    metadata: Any = object()
+    return IndexScanner(db, metadata_service=metadata, scan_lock=asyncio.Lock())
 
 
 class _DbStub:
@@ -35,7 +41,7 @@ class _SqliteVectorDb:
         self.conn.execute(
             "CREATE TABLE asset_metadata (asset_id INTEGER, positive_prompt TEXT, metadata_raw TEXT)"
         )
-        self.conn.execute("CREATE TABLE vec.asset_embeddings (asset_id INTEGER, vector BLOB)")
+        self.conn.execute("CREATE TABLE vec.active_embeddings (asset_id INTEGER, vector BLOB, native_caption TEXT)")
 
     async def aquery_in(self, sql, column, asset_ids):
         placeholders = ", ".join("?" for _ in asset_ids)
@@ -58,7 +64,7 @@ async def test_index_added_vectors_includes_image_and_video(monkeypatch, tmp_pat
         {"id": 1, "filepath": str(image_path), "kind": "image", "metadata_raw": "{}"},
         {"id": 2, "filepath": str(video_path), "kind": "video", "metadata_raw": "{}"},
     ]
-    scanner = IndexScanner(_DbStub(rows), metadata_service=object(), scan_lock=asyncio.Lock())
+    scanner = _scanner(_DbStub(rows))
     searcher = _SearcherStub()
     scanner.set_vector_services(vector_service=object(), vector_searcher=searcher)
 
@@ -102,7 +108,7 @@ async def test_query_unindexed_vector_rows_prefers_denormalized_positive_prompt(
         db.conn.execute(
             "INSERT INTO asset_metadata(asset_id, positive_prompt, metadata_raw) VALUES (1, 'denormalized prompt', '{bad')"
         )
-        scanner = IndexScanner(db, metadata_service=object(), scan_lock=asyncio.Lock())
+        scanner = _scanner(db)
 
         rows = await scanner._query_unindexed_vector_rows([1])
 
@@ -114,7 +120,7 @@ async def test_query_unindexed_vector_rows_prefers_denormalized_positive_prompt(
 
 @pytest.mark.asyncio
 async def test_schedule_added_vectors_respects_scan_toggle(monkeypatch) -> None:
-    scanner = IndexScanner(_DbStub([]), metadata_service=object(), scan_lock=asyncio.Lock())
+    scanner = _scanner(_DbStub([]))
     scanner.set_vector_services(vector_service=object(), vector_searcher=None)
 
     called = {"n": 0}
@@ -137,7 +143,7 @@ async def test_schedule_added_vectors_respects_scan_toggle(monkeypatch) -> None:
 
 @pytest.mark.asyncio
 async def test_schedule_prepared_vectors_includes_refreshed_and_updated_assets(monkeypatch) -> None:
-    scanner = IndexScanner(_DbStub([]), metadata_service=object(), scan_lock=asyncio.Lock())
+    scanner = _scanner(_DbStub([]))
     scanner.set_vector_services(vector_service=object(), vector_searcher=None)
     monkeypatch.setattr(
         "mjr_am_backend.features.index.scanner.is_vector_index_on_scan_enabled",

@@ -277,6 +277,7 @@ class TestGetActiveOrLatestJob:
 
     def test_returns_latest_by_created_at_when_no_active(self, monkeypatch):
         _reset(monkeypatch)
+        monkeypatch.setattr(bj, "utc_now_iso", lambda: "2026-12-27T00:00:00+00:00")
         j1 = bj.register_job(batch_size=10)
         bj.complete_job(j1["backfill_id"], scope="output", custom_root_id="", payload={})
         bj.clear_active_job_id(j1["backfill_id"])

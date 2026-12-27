@@ -414,7 +414,7 @@ _BACKFILL_SCOPE_TOTALS_SQL = """
                 0
             ) AS candidate_total
         FROM assets a
-        LEFT JOIN vec.asset_embeddings ae ON ae.asset_id = a.id
+        LEFT JOIN vec.active_embeddings ae ON ae.asset_id = a.id
         WHERE a.kind IN ('image', 'video')
         """
 
@@ -1084,11 +1084,11 @@ def register_db_maintenance_routes(routes: web.RouteTableDef) -> None:
         vector_service = svc.get("vector_service") if isinstance(svc, dict) else None
         if vector_service is None:
             try:
-                from ...features.index.vector_service import VectorService
+                from ...features.index.vector_runtime import ensure_vector_runtime
 
-                vector_service = VectorService()
-                if isinstance(svc, dict):
-                    svc["vector_service"] = vector_service
+                vector_service, _ = await ensure_vector_runtime(svc, reason="backfill")
+                if vector_service is None:
+                    return _json_response(Result.Ok({"ran": False, "indexed": 0, "reason": "AI unavailable"}))
             except Exception as exc:
                 return _json_response(Result.Err("SERVICE_UNAVAILABLE", safe_error_message(exc, "Vector service unavailable")))
 

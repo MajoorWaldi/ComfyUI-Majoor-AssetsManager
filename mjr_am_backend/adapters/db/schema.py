@@ -252,6 +252,14 @@ async def _ensure_schema(db) -> Result[bool]:
     if not result.ok:
         return result
 
+    from .schema_native_ai import NATIVE_SCHEMA
+
+    result = await db.aexecutescript(NATIVE_SCHEMA)
+    if not result.ok:
+        return result
+    for table in ("ai_vectors", "ai_labels", "ai_ids"):
+        await db.aexecute(f"DELETE FROM vec.{table} WHERE asset_id NOT IN (SELECT id FROM assets)")
+
     # Purge orphan embeddings (no cascade trigger across attached DBs).
     await purge_orphan_vec_embeddings(db)
 

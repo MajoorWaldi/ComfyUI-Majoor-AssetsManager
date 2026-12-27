@@ -270,9 +270,10 @@ async def init_backfill_counters(
     scope_params: list[Any],
     batch_size: int,
     on_progress: Any | None,
+    vector_service: Any = None,
 ) -> Result[BackfillCounters]:
     counters = BackfillCounters(batch_size=batch_size)
-    totals_res = await count_backfill_scope_totals(db=db, scope_sql=scope_sql, scope_params=scope_params)
+    totals_res = await count_backfill_scope_totals(db=db, scope_sql=scope_sql, scope_params=scope_params, vector_service=vector_service)
     if not totals_res.ok:
         return Result.Err(totals_res.code, totals_res.error or "Failed to count backfill totals")
     totals = totals_res.data or {}
@@ -307,7 +308,7 @@ async def backfill_missing_asset_vectors(
         return Result.Err("INVALID_INPUT", "Missing custom_root_id for custom scope")
 
     scope_sql, scope_params = build_backfill_scope_clause(normalized_scope, normalized_custom_root)
-    counters_res = await init_backfill_counters(db, scope_sql, scope_params, size, on_progress)
+    counters_res = await init_backfill_counters(db, scope_sql, scope_params, size, on_progress, vector_service)
     if not counters_res.ok:
         return Result.Err(counters_res.code, counters_res.error or "Failed to initialize backfill counters")
     counters = counters_res.data
@@ -344,14 +345,14 @@ _BACKFILL_SCOPE_TOTALS_SQL = """
             COALESCE(
                 SUM(
                     CASE
-                        WHEN ae.asset_id IS NULL OR ae.vector IS NULL OR length(ae.vector) = 0 THEN 1
+                        WHEN {PENDING} THEN 1
                         ELSE 0
                     END
                 ),
                 0
             ) AS candidate_total
         FROM assets a
-        LEFT JOIN vec.asset_embeddings ae ON ae.asset_id = a.id
+        LEFT JOIN vec.active_embeddings ae ON ae.asset_id = a.id
         WHERE a.kind IN ('image', 'video')
         """
 
@@ -368,9 +369,12 @@ async def count_backfill_scope_totals(
     db: Any,
     scope_sql: str,
     scope_params: list[Any],
+    vector_service: Any = None,
 ) -> Result[dict[str, int]]:
+    from ...features.index.native_index import pending_sql
+
     count_res = await db.aquery(
-        _BACKFILL_SCOPE_TOTALS_SQL + scope_sql,
+        _BACKFILL_SCOPE_TOTALS_SQL.replace("{PENDING}", pending_sql(vector_service)) + scope_sql,
         tuple(scope_params),
     )
     if not count_res.ok:
@@ -443,6 +447,7 @@ async def run_backfill_vector_query_loop(
             scope_sql=scope_sql,
             scope_params=scope_params,
             batch_size=counters.batch_size,
+            vector_service=vector_service,
         )
         if not rows_res.ok:
             return Result.Err(rows_res.code, rows_res.error or "Failed to query missing vector rows")
@@ -458,7 +463,7 @@ async def run_backfill_vector_query_loop(
             on_progress,
             wait_for_priority_window_fn=wait_for_priority_window_fn,
         )
-        if len(rows) < counters.batch_size:
+        if last_id <= 0 or len(rows) < counters.batch_size:
             break
         emit_backfill_progress(on_progress, counters)
     emit_backfill_progress(on_progress, counters)
@@ -472,17 +477,20 @@ async def query_missing_vector_rows(
     scope_sql: str,
     scope_params: list[Any],
     batch_size: int,
+    vector_service: Any = None,
 ) -> Result[list[dict[str, Any]]]:
+    from ...features.index.native_index import pending_sql
+
     rows_res = await db.aquery(
         """
         SELECT a.id, a.filepath, a.kind, m.metadata_raw
         FROM assets a
-        LEFT JOIN vec.asset_embeddings ae ON ae.asset_id = a.id
+        LEFT JOIN vec.active_embeddings ae ON ae.asset_id = a.id
         LEFT JOIN asset_metadata m ON m.asset_id = a.id
         WHERE a.id > ?
           AND a.kind IN ('image', 'video')
-          AND (ae.asset_id IS NULL OR ae.vector IS NULL OR length(ae.vector) = 0)
-        """
+          AND {PENDING}
+        """.replace("{PENDING}", pending_sql(vector_service))
         + scope_sql
         + """
         ORDER BY a.id ASC
@@ -505,8 +513,20 @@ async def process_backfill_rows(
     *,
     wait_for_priority_window_fn: Any,
 ) -> int:
+    import asyncio
+
+    from ...config import is_vector_search_enabled
+    from ...runtime_activity import is_generation_busy
+
     last_id = 0
     for row in rows:
+        if getattr(vector_service, "retired", False) is True:
+            return -1
+        if getattr(vector_service, "native", False) is True:
+            while is_generation_busy() and not vector_service.retired and is_vector_search_enabled():
+                await asyncio.sleep(0.5)
+            if vector_service.retired or not is_vector_search_enabled():
+                return -1
         outcome, row_asset_id = await process_backfill_row(
             db,
             vector_service,

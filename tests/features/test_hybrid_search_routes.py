@@ -28,6 +28,7 @@ async def test_hybrid_search_rejects_invalid_scope(monkeypatch) -> None:
     match = await app.router.resolve(req)
     req._match_info = match
     resp = await match.handler(req)
+    assert isinstance(resp, web.Response) and resp.text is not None
     body = json.loads(resp.text)
 
     assert body.get("ok") is False
@@ -72,6 +73,7 @@ async def test_hybrid_search_filters_semantic_hits_by_scope(monkeypatch) -> None
     match = await app.router.resolve(req)
     req._match_info = match
     resp = await match.handler(req)
+    assert isinstance(resp, web.Response) and resp.text is not None
     body = json.loads(resp.text)
 
     assert body.get("ok") is True
@@ -125,6 +127,7 @@ async def test_hybrid_search_filters_weak_semantic_tail(monkeypatch) -> None:
     match = await app.router.resolve(req)
     req._match_info = match
     resp = await match.handler(req)
+    assert isinstance(resp, web.Response) and resp.text is not None
     body = json.loads(resp.text)
 
     assert body.get("ok") is True
@@ -180,6 +183,7 @@ async def test_hybrid_search_applies_explicit_asset_filters(monkeypatch) -> None
     match = await app.router.resolve(req)
     req._match_info = match
     resp = await match.handler(req)
+    assert isinstance(resp, web.Response) and resp.text is not None
     body = json.loads(resp.text)
 
     assert body.get("ok") is True
@@ -217,6 +221,7 @@ async def test_hybrid_search_scope_all_does_not_force_source_all(monkeypatch) ->
     match = await app.router.resolve(req)
     req._match_info = match
     resp = await match.handler(req)
+    assert isinstance(resp, web.Response) and resp.text is not None
     body = json.loads(resp.text)
 
     assert body.get("ok") is True
@@ -231,7 +236,7 @@ async def test_hybrid_search_can_match_ai_caption_or_auto_tags(monkeypatch) -> N
 
     class _DB:
         async def aquery(self, sql: str, params=()):
-            if "LOWER(COALESCE(a.enhanced_caption" in sql and "COALESCE(ae.auto_tags" in sql:
+            if "LOWER(COALESCE(NULLIF(a.enhanced_caption" in sql and "COALESCE(ae.auto_tags" in sql:
                 seen["ai_text_path"] = True
                 assert "%green%" in tuple(params)
                 return Result.Ok([{"asset_id": 77, "_rank": 25.0}])
@@ -252,6 +257,7 @@ async def test_hybrid_search_can_match_ai_caption_or_auto_tags(monkeypatch) -> N
     match = await app.router.resolve(req)
     req._match_info = match
     resp = await match.handler(req)
+    assert isinstance(resp, web.Response) and resp.text is not None
     body = json.loads(resp.text)
 
     assert body.get("ok") is True

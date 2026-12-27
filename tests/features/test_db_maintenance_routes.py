@@ -911,3 +911,12 @@ async def test_trash_status_rate_limited(monkeypatch):
         _reset_trash_rate_limit()
     assert codes[:20] == ["OK"] * 20
     assert codes[20] == "RATE_LIMITED"
+
+
+def test_freedesktop_trash_without_unix_uid(monkeypatch):
+    from mjr_am_backend.features.assets import trash_service
+
+    monkeypatch.delattr(trash_service.os, "getuid", raising=False)
+    assert trash_service.trash_dirs([]) == []
+    result = trash_service.empty([])
+    assert not result.ok and result.code == "UNSUPPORTED"

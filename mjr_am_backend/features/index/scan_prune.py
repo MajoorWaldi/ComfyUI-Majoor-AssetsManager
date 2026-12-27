@@ -133,10 +133,10 @@ async def _delete_asset_ids(scanner: Any, asset_ids: list[int]) -> Result[int]:
         batch = asset_ids[start : start + _DELETE_BATCH_SIZE]
         placeholders = ",".join("?" for _ in batch)
         try:
-            await scanner.db.aexecute(
-                f"DELETE FROM vec.asset_embeddings WHERE asset_id IN ({placeholders})",
-                tuple(batch),
-            )
+            for table in ("asset_embeddings", "ai_vectors", "ai_labels", "ai_ids"):
+                await scanner.db.aexecute(
+                    f"DELETE FROM vec.{table} WHERE asset_id IN ({placeholders})", tuple(batch)
+                )
         except Exception:
             logger.debug("_delete_asset_ids: suppressed exception", exc_info=True)
         res = await scanner.db.aexecute(

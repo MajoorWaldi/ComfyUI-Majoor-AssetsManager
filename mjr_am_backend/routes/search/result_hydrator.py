@@ -130,7 +130,7 @@ async def query_browser_rows(db: Any, filepaths: list[str]) -> list[dict] | None
                     END
                 ) AS generation_time_ms,
                 CASE
-                    WHEN LENGTH(TRIM(COALESCE(a.enhanced_caption, ''))) > 0 THEN 1
+                    WHEN LENGTH(TRIM(COALESCE(NULLIF(a.enhanced_caption, ''), e.native_caption, ''))) > 0 THEN 1
                     ELSE 0
                 END AS has_ai_enhanced_caption,
                 CASE
@@ -142,7 +142,7 @@ async def query_browser_rows(db: Any, filepaths: list[str]) -> list[dict] | None
                     ELSE 0
                 END AS has_ai_vector,
                 CASE
-                    WHEN LENGTH(TRIM(COALESCE(a.enhanced_caption, ''))) > 0
+                    WHEN LENGTH(TRIM(COALESCE(NULLIF(a.enhanced_caption, ''), e.native_caption, ''))) > 0
                          OR TRIM(COALESCE(e.auto_tags, '[]')) NOT IN ('', '[]', '[ ]', 'null', 'NULL')
                          OR (e.vector IS NOT NULL AND LENGTH(e.vector) > 0)
                     THEN 1
@@ -150,7 +150,7 @@ async def query_browser_rows(db: Any, filepaths: list[str]) -> list[dict] | None
                 END AS has_ai_info
             FROM assets a
             LEFT JOIN asset_metadata m ON m.asset_id = a.id
-            LEFT JOIN vec.asset_embeddings e ON e.asset_id = a.id
+            LEFT JOIN vec.active_embeddings e ON e.asset_id = a.id
             WHERE {IN_CLAUSE}
             """,
             "a.filepath",

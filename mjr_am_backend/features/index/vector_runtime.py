@@ -28,11 +28,14 @@ def _get_vector_runtime_lock(services: dict[str, Any]) -> asyncio.Lock:
     return lock
 
 
-def _build_vector_runtime(db: Any) -> tuple[Any, Any]:
+def _build_vector_runtime(db: Any, selection=None) -> tuple[Any, Any]:
+    from .native_ai import NativeAI
+    from .native_config import Preferences, catalog, resolve
     from .vector_searcher import VectorSearcher
     from .vector_service import VectorService
 
-    vector_service = VectorService()
+    selection = selection or resolve(Preferences(), catalog())
+    vector_service = VectorService() if selection.prefs.engine == "legacy" else NativeAI(selection)
     vector_searcher = VectorSearcher(db, vector_service)
     return vector_service, vector_searcher
 
@@ -188,7 +191,8 @@ async def ensure_vector_runtime(
             return runtime
         vector_service, vector_searcher = _store_runtime(
             services,
-            _build_vector_runtime(services["db"]),
+            _build_vector_runtime(services["db"], services["ai_selection"])
+            if services.get("ai_selection") else _build_vector_runtime(services["db"]),
         )
         if logger is not None:
             try:

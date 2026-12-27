@@ -27,6 +27,26 @@ Examples:
 - `av`
 - `send2trash`
 
+### Shared ComfyUI environments
+
+Run these checks with the Python interpreter that starts ComfyUI before
+upgrading an existing installation.
+
+```sh
+python -m pip check
+python -m pip install --dry-run -r requirements.txt
+```
+
+Check the proposed versions against the other installed nodes. For example,
+Gradio 5.49.0 requires Pillow below 12 and some rembg releases require
+Pillow below 13. Neither range overlaps Majoor's Pillow requirement on
+Python 3.11 or later. A successful dry run for Majoor alone can still leave
+unrelated packages incompatible. Use separate ComfyUI environments for
+incompatible nodes and keep the Pillow security constraints in place.
+
+On Windows, verify Explorer integration in the same interpreter with
+`python -c "import pythoncom, win32com.client"`.
+
 ### Optional AI / Vector
 
 Put a dependency in `requirements-vector.txt` only if it is required for optional AI, vector search, captioning, clustering, or related enrichment features.

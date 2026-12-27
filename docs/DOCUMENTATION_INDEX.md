@@ -8,8 +8,8 @@ Majoor is best understood as one workflow:
 2. **Inspect** prompts, metadata, workflows, and visual details.
 3. **Reuse** useful assets and workflow context back in ComfyUI.
 
-**Current Version**: 2.5.4
-**Last Updated**: November 9, 2026
+**Current Version**: 2.6.0
+**Last Updated**: December 27, 2026
 
 ## Start Here
 

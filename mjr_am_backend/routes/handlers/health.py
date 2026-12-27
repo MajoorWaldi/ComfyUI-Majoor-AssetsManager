@@ -1113,6 +1113,19 @@ def register_health_routes(routes: web.RouteTableDef) -> None:
         if not settings_service:
             return _json_response(Result.Err("SERVICE_UNAVAILABLE", "Settings service unavailable"))
 
+        if request.query.get("models") == "1":
+            from ...features.index.native_config import catalog, public_config
+
+            selection = svc.get("ai_selection")
+            if not selection:
+                return _json_response(Result.Err("SERVICE_UNAVAILABLE", "AI settings unavailable"))
+            data = public_config(selection, await asyncio.to_thread(catalog))
+            data["runtime"] = _vector_runtime_diagnostics(svc)
+            data["test"] = svc.get("native_test_status")
+            data["caption_on_index"] = await settings_service.get_vector_caption_on_index_enabled()
+            data["enabled"] = await settings_service.get_vector_search_enabled()
+            return _json_response(Result.Ok(data))
+
         enabled = await settings_service.get_vector_search_enabled()
         caption_on_index = await settings_service.get_vector_caption_on_index_enabled()
         index_on_scan = await settings_service.get_vector_index_on_scan_enabled()
@@ -1153,6 +1166,38 @@ def register_health_routes(routes: web.RouteTableDef) -> None:
         if not body_res.ok:
             return _json_response(body_res)
         body = body_res.data or {}
+
+        if "ai" in body:
+            from ...features.index.native_config import configure
+
+            result = await configure(svc, body["ai"])
+            await _audit_settings_write(svc, request, "settings_vector_search", "settings:vector_search", result)
+            return _json_response(result)
+        if body.get("ai_test") is True:
+            from ...features.index.vector_runtime import (
+                ensure_vector_runtime,
+                maybe_unload_vector_runtime_after_use,
+            )
+
+            service, _ = await ensure_vector_runtime(svc, reason="test")
+            if not getattr(service, "native", False):
+                return _json_response(Result.Err("UNSUPPORTED", "Enable native AI and wait for an idle queue"))
+            task = svc.get("_native_test")
+            if task is None or task.done():
+                async def run_probe():
+                    try:
+                        result = await service.test_models()
+                        outcome = result.data
+                    except Exception:
+                        logger.warning("Native model test failed", exc_info=True)
+                        outcome = {"status": "failed"}
+                    if svc.get("vector_service") is service:
+                        svc["native_test_status"] = {"running": False, "result": outcome}
+                        await maybe_unload_vector_runtime_after_use(svc)
+
+                svc["native_test_status"] = {"running": True}
+                svc["_native_test"] = asyncio.create_task(run_probe())
+            return _json_response(Result.Ok(svc["native_test_status"]))
 
         enabled = _extract_vector_search_payload(body)
         caption_on_index = _extract_vector_caption_on_index_payload(body)
@@ -1260,7 +1305,7 @@ def register_health_routes(routes: web.RouteTableDef) -> None:
             return _json_response(error_result)
         from ...features.index.vector_runtime import unload_vector_runtime_models
 
-        result = unload_vector_runtime_models(svc, purge_comfy_models=True)
+        result = unload_vector_runtime_models(svc, purge_comfy_models=False)
         await _audit_settings_write(
             svc,
             request,

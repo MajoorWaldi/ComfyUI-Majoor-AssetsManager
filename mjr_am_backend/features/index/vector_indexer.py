@@ -176,6 +176,7 @@ async def index_asset_vector(
     kind: FileKind,
     *,
     metadata_raw: dict[str, Any] | None = None,
+    force: bool = False,
 ) -> Result[bool]:
     """Compute and persist the multimodal embedding for a single asset.
 
@@ -204,6 +205,14 @@ async def index_asset_vector(
 
     if kind not in ("image", "video"):
         return Result.Ok(False)
+
+    if getattr(vs, "retired", False) is True:
+        return Result.Ok(False)
+    if getattr(vs, "native", False) is True:
+        from .native_index import index_native
+
+        prompt = _extract_prompt_from_metadata(metadata_raw or {}) or ""
+        return await index_native(db, vs, asset_id, str(filepath), kind, prompt, force)
 
     # 1. Generate embedding
     if kind == "image":
@@ -643,6 +652,19 @@ async def generate_enhanced_prompt(
     asset_id: int,
 ) -> Result[str]:
     """Generate and persist an enhanced Florence-2 caption for one image asset."""
+    if getattr(vs, "native", False) is True:
+        from .native_index import describe
+
+        row = await db.aquery("SELECT filepath,kind FROM assets WHERE id=?", (asset_id,))
+        if not row.ok or not row.data:
+            return Result.Err("NOT_FOUND", "Missing asset")
+        asset = row.data[0]
+        if asset["kind"] not in ("image", "video"):
+            return Result.Err("UNSUPPORTED", "Expected an image or video")
+        result = await describe(db, vs, asset_id, asset["filepath"], asset["kind"] == "video")
+        if result.ok and not result.data:
+            return Result.Err("UNSUPPORTED", "Description skipped. Check the model and ComfyUI queue.")
+        return result
     source = await _resolve_image_caption_source(db, asset_id)
     if not source.ok or not source.data:
         return Result.Err(source.code or "METADATA_FAILED", source.error or "Enhanced caption generation failed")

@@ -13,6 +13,21 @@ let _loaded = false;
 let _messages: any[] = [];
 const BUILTIN_PANEL_MESSAGES = Object.freeze([
     {
+        id: "whats-new-2026-12-27-native-ai",
+        title: "Use local ComfyUI models in Majoor",
+        titleKey: "msg.whatsNew.title.nativeAI",
+        emoji: "Info",
+        category: "Release",
+        categoryKey: "msg.category.release",
+        level: "info",
+        createdAt: Date.parse("2026-12-27T09:00:00Z"),
+        body: "In Majoor settings, open Configure models to choose local ComfyUI models for visual similarity and captions. Save your choices, enable AI search, then test the models. Run backfill to process missing items. Switching back to a previous model reuses its index.",
+        bodyKey: "msg.whatsNew.body.nativeAI",
+        actionLabel: "Changelog",
+        actionLabelKey: "label.changelog",
+        actionUrl: "CHANGELOG.md",
+    },
+    {
         id: "whats-new-2026-11-09-version-2-5-4-curation-trash",
         title: "New Version 2.5.4 - Bulk Curation & Empty Trash",
         titleKey: "msg.whatsNew.title.version254",

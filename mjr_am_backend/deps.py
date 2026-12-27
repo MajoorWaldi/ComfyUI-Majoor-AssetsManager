@@ -282,6 +282,14 @@ async def build_services(db_path: str | None = None) -> Result[dict]:
         index_service,
         settings_service,
     )
+    try:
+        from .features.index.native_config import configure
+
+        configured = await configure(services)
+        if not configured.ok:
+            logger.warning("AI settings unavailable: %s", configured.error)
+    except Exception as exc:
+        logger.warning("AI initialization skipped: %s", exc)
     if callable(getattr(index_service, "set_vector_services_resolver", None)):
         index_service.set_vector_services_resolver(
             lambda: ensure_vector_runtime(

@@ -1,4 +1,4 @@
-import { $n as e, $t as t, A as n, At as r, Ct as i, Dt as a, Et as o, Ft as s, G as c, Gt as l, H as u, Hn as d, J as f, Jn as p, K as m, Kn as h, Mt as g, Nt as _, Ot as v, Pt as y, Q as b, R as x, St as S, Tt as C, U as ee, Ut as te, V as w, Vt as ne, W as re, Wn as T, Wt as E, X as D, Y as ie, Z as O, _t as ae, an as k, bt as A, dr as j, en as oe, et as se, gt as ce, ht as M, in as le, kn as ue, lr as de, mt as fe, nn as pe, nt as me, on as he, or as ge, q as _e, qt as ve, rn as ye, rt as be, tn as xe, tt as Se, vt as Ce, wt as we, xn as Te, xt as Ee, yt as De, zn as Oe } from "./client-CjER9Taz.mjs";
+import { $n as e, $t as t, A as n, At as r, Ct as i, Dt as a, Et as o, Ft as s, G as c, Gt as l, H as u, Hn as d, J as f, Jn as p, K as m, Kn as h, Mt as g, Nt as _, Ot as v, Pt as y, Q as b, R as x, St as S, Tt as C, U as ee, Ut as te, V as w, Vt as ne, W as re, Wn as T, Wt as E, X as D, Y as ie, Z as O, _t as ae, an as k, bt as A, dr as j, en as oe, et as se, gt as ce, ht as M, in as le, kn as ue, lr as de, mt as fe, nn as pe, nt as me, on as he, or as ge, q as _e, qt as ve, rn as ye, rt as be, tn as xe, tt as Se, vt as Ce, wt as we, xn as Te, xt as Ee, yt as De, zn as Oe } from "./client-B2Gv39nl.mjs";
 import { n as N, t as P } from "./config-BFDzOF1N.mjs";
 // ui/utils/events.ts
 function ke(e, t, { target: n = null, warnPrefix: r = "[Majoor]" } = {}) {
@@ -920,9 +920,26 @@ function ht() {
 		console.debug?.(e);
 	}
 }
+// ui/app/settings/nativeModels.ts
+function gt(e) {
+	let n = document.createElement("button");
+	n.type = "button", n.className = "mjr-ai-configure";
+	let r = t().startsWith("fr");
+	n.textContent = r ? "Configurer les modèles" : "Configure models", n.onclick = async (e) => {
+		e.stopPropagation(), n.disabled = !0;
+		try {
+			let { openNativeModels: e } = await import("./openNativeModels-DjqHNCko.mjs");
+			n.isConnected && e(n, r);
+		} catch (e) {
+			console.error("[Majoor] AI settings", e), n.textContent = r ? "Réessayer" : "Retry";
+		} finally {
+			n.disabled = !1;
+		}
+	}, e.replaceChildren(n);
+}
 // ui/utils/debounce.ts
-var gt = 300;
-function _t(e, t = gt) {
+var _t = 300;
+function vt(e, t = _t) {
 	let n, r = (...r) => {
 		clearTimeout(n), n = setTimeout(() => e(...r), t);
 	};
@@ -933,63 +950,63 @@ function _t(e, t = gt) {
 	}, r;
 }
 // ui/features/runtime/nativeAssetsTab.ts
-var vt = /* @__PURE__ */ new Set([
+var yt = /* @__PURE__ */ new Set([
 	"assets",
 	"media-assets",
 	"assets-sidebar"
-]), yt = [
+]), bt = [
 	500,
 	2e3,
 	6e3
-], bt = !1, xt = /* @__PURE__ */ new Map(), St = [];
-function Ct(e) {
+], xt = !1, St = /* @__PURE__ */ new Map(), Ct = [];
+function wt(e) {
 	let t = String(e?.id || "").trim().toLowerCase();
-	return !t || t.startsWith("majoor") || t.startsWith("mjr") ? !1 : vt.has(t);
-}
-function wt() {
-	for (let e of St.splice(0)) clearTimeout(e);
+	return !t || t.startsWith("majoor") || t.startsWith("mjr") ? !1 : yt.has(t);
 }
 function Tt() {
+	for (let e of Ct.splice(0)) clearTimeout(e);
+}
+function Et() {
 	let t = 0;
 	for (let n of e()) {
-		if (!Ct(n)) continue;
+		if (!wt(n)) continue;
 		let e = String(n.id);
-		j(e) && (xt.set(e, n), t += 1);
+		j(e) && (St.set(e, n), t += 1);
 	}
 	return t;
 }
-function Et() {
-	for (let [t, n] of [...xt.entries()]) (e().some((e) => String(e?.id || "") === t) || ge(n)) && xt.delete(t);
+function Dt() {
+	for (let [t, n] of [...St.entries()]) (e().some((e) => String(e?.id || "") === t) || ge(n)) && St.delete(t);
 }
-function Dt(e) {
-	if (bt = !!e, wt(), !bt) Et();
+function Ot(e) {
+	if (xt = !!e, Tt(), !xt) Dt();
 	else {
-		Tt();
-		for (let e of yt) St.push(setTimeout(() => {
-			bt && Tt();
+		Et();
+		for (let e of bt) Ct.push(setTimeout(() => {
+			xt && Et();
 		}, e));
 	}
 }
-function Ot() {
-	bt = !1, wt(), Et();
+function kt() {
+	xt = !1, Tt(), Dt();
 }
 // ui/app/settings/settingsGrid.ts
-var H = "Majoor", kt = "Majoor Assets Manager";
-function At(e, t, n) {
+var H = "Majoor", At = "Majoor Assets Manager";
+function jt(e, t, n) {
 	let r = (e, t) => [
-		kt,
+		At,
 		e,
 		t
 	], i = (e) => [
-		kt,
+		At,
 		k("cat.cards", "Cards"),
 		e
 	], a = (e) => [
-		kt,
+		At,
 		k("cat.badges", "Badges"),
 		e
 	], o = (e) => [
-		kt,
+		At,
 		k("cat.badges", "Badges"),
 		e
 	], s = (e, t) => {
@@ -1299,7 +1316,7 @@ function At(e, t, n) {
 		type: "boolean",
 		defaultValue: !!t.integration?.hideNativeAssetsTab,
 		onChange: (e) => {
-			t.integration = t.integration || {}, t.integration.hideNativeAssetsTab = !!e, B(t), Dt(!!e), n("integration.hideNativeAssetsTab");
+			t.integration = t.integration || {}, t.integration.hideNativeAssetsTab = !!e, B(t), Ot(!!e), n("integration.hideNativeAssetsTab");
 		}
 	}), e({
 		id: `${H}.Sidebar.WidthPx`,
@@ -1398,15 +1415,15 @@ function At(e, t, n) {
 	});
 }
 // ui/app/settings/settingsViewer.ts
-var jt = "Majoor", Mt = "Majoor Assets Manager";
-function Nt(e, t, n, r = (e) => e()) {
+var Mt = "Majoor", Nt = "Majoor Assets Manager";
+function Pt(e, t, n, r = (e) => e()) {
 	let i = (e, t) => [
-		Mt,
+		Nt,
 		e,
 		t
 	], a = (e) => i(k("cat.viewer", "Viewer"), e), o = (e) => i(k("cat.floatingViewer", "Floating Viewer"), e);
 	e({
-		id: `${jt}.Viewer.PauseDuringExecution`,
+		id: `${Mt}.Viewer.PauseDuringExecution`,
 		category: a(k("setting.viewer.pauseExecution.name").replace("Majoor: ", "")),
 		name: k("setting.viewer.pauseExecution.name"),
 		tooltip: k("setting.viewer.pauseExecution.desc"),
@@ -1416,7 +1433,7 @@ function Nt(e, t, n, r = (e) => e()) {
 			t.viewer = t.viewer || {}, t.viewer.pauseDuringExecution = !!e, B(t), V(t), n("viewer.pauseDuringExecution");
 		}
 	}), e({
-		id: `${jt}.Viewer.FloatingPauseDuringExecution`,
+		id: `${Mt}.Viewer.FloatingPauseDuringExecution`,
 		category: o(k("setting.viewer.floatingPauseExecution.name").replace("Majoor: ", "")),
 		name: k("setting.viewer.floatingPauseExecution.name"),
 		tooltip: k("setting.viewer.floatingPauseExecution.desc"),
@@ -1426,7 +1443,7 @@ function Nt(e, t, n, r = (e) => e()) {
 			t.viewer = t.viewer || {}, t.viewer.floatingPauseDuringExecution = !!e, B(t), V(t), n("viewer.floatingPauseDuringExecution");
 		}
 	}), e({
-		id: `${jt}.Browser.ShowFolders`,
+		id: `${Mt}.Browser.ShowFolders`,
 		category: a("Browser"),
 		name: "Show folders in Input / Output panels",
 		tooltip: "When enabled, subdirectories under the Input and Output roots are shown as folder cards in the browser grid. Disable to see only files.",
@@ -1443,7 +1460,7 @@ function Nt(e, t, n, r = (e) => e()) {
 			}
 		}
 	}), e({
-		id: `${jt}.Viewer.MfvLiveDefault`,
+		id: `${Mt}.Viewer.MfvLiveDefault`,
 		category: o(k("setting.viewer.mfvLiveDefault.name").replace("Majoor: ", "")),
 		name: k("setting.viewer.mfvLiveDefault.name"),
 		tooltip: k("setting.viewer.mfvLiveDefault.desc"),
@@ -1453,7 +1470,7 @@ function Nt(e, t, n, r = (e) => e()) {
 			t.viewer = t.viewer || {}, t.viewer.mfvLiveDefault = !!e, B(t), V(t), n("viewer.mfvLiveDefault");
 		}
 	}), e({
-		id: `${jt}.Viewer.MfvPreviewDefault`,
+		id: `${Mt}.Viewer.MfvPreviewDefault`,
 		category: o(k("setting.viewer.mfvPreviewDefault.name").replace("Majoor: ", "")),
 		name: k("setting.viewer.mfvPreviewDefault.name"),
 		tooltip: k("setting.viewer.mfvPreviewDefault.desc"),
@@ -1463,7 +1480,7 @@ function Nt(e, t, n, r = (e) => e()) {
 			t.viewer = t.viewer || {}, t.viewer.mfvPreviewDefault = !!e, B(t), V(t), n("viewer.mfvPreviewDefault");
 		}
 	}), e({
-		id: `${jt}.Viewer.MfvTopbarButton`,
+		id: `${Mt}.Viewer.MfvTopbarButton`,
 		category: o("Top bar Viewer button"),
 		name: "Show Viewer button in the top bar",
 		tooltip: "Show a Viewer toggle button in the ComfyUI top bar next to the queue controls. Disable to hide it (the V shortcut keeps working).",
@@ -1473,7 +1490,7 @@ function Nt(e, t, n, r = (e) => e()) {
 			t.viewer = t.viewer || {}, t.viewer.mfvTopbarButton = !!e, B(t), V(t), n("viewer.mfvTopbarButton");
 		}
 	}), e({
-		id: `${jt}.Viewer.MfvSidebarPosition`,
+		id: `${Mt}.Viewer.MfvSidebarPosition`,
 		category: o("Node Parameters sidebar position"),
 		name: "Node Parameters sidebar position",
 		tooltip: "Position of the Node Parameters sidebar in the Floating Viewer (right, left, or bottom).",
@@ -1493,7 +1510,7 @@ function Nt(e, t, n, r = (e) => e()) {
 			t.viewer = t.viewer || {}, t.viewer.mfvSidebarPosition = r, B(t), V(t), n("viewer.mfvSidebarPosition");
 		}
 	}), e({
-		id: `${jt}.Viewer.MfvPreviewMethod`,
+		id: `${Mt}.Viewer.MfvPreviewMethod`,
 		category: o(k("setting.viewer.mfvPreviewMethod.name").replace("Majoor: ", "")),
 		name: k("setting.viewer.mfvPreviewMethod.name"),
 		tooltip: k("setting.viewer.mfvPreviewMethod.desc"),
@@ -1517,7 +1534,7 @@ function Nt(e, t, n, r = (e) => e()) {
 			t.viewer = t.viewer || {}, t.viewer.mfvPreviewMethod = r, B(t), V(t), n("viewer.mfvPreviewMethod");
 		}
 	}), e({
-		id: `${jt}.Viewer.MfvKjPreviewOverrideEnabled`,
+		id: `${Mt}.Viewer.MfvKjPreviewOverrideEnabled`,
 		category: o(k("setting.viewer.mfvKjPreviewOverride.name").replace("Majoor: ", "")),
 		name: k("setting.viewer.mfvKjPreviewOverride.name"),
 		tooltip: k("setting.viewer.mfvKjPreviewOverride.desc"),
@@ -1527,7 +1544,7 @@ function Nt(e, t, n, r = (e) => e()) {
 			t.viewer = t.viewer || {}, t.viewer.mfvKjPreviewOverrideEnabled = !!e, B(t), V(t), n("viewer.mfvKjPreviewOverrideEnabled");
 		}
 	}), e({
-		id: `${jt}.Viewer.LtxavRgbFallback`,
+		id: `${Mt}.Viewer.LtxavRgbFallback`,
 		category: o("LTXAV preview fallback"),
 		name: "Majoor: LTXAV RGB Preview Fallback (experimental)",
 		tooltip: "Reuse LTXV RGB projection for LTXAV when native latent preview is unavailable. Experimental; quality may be approximate.",
@@ -1551,7 +1568,7 @@ function Nt(e, t, n, r = (e) => e()) {
 		}).catch(() => {});
 	}), ((r, i, o, s) => {
 		e({
-			id: `${jt}.WorkflowMinimap.${r}`,
+			id: `${Mt}.WorkflowMinimap.${r}`,
 			category: a(k(o).replace("Majoor: ", "")),
 			name: k(o),
 			tooltip: k(s),
@@ -1564,10 +1581,10 @@ function Nt(e, t, n, r = (e) => e()) {
 	})("Enabled", "enabled", "setting.minimap.enabled.name", "setting.minimap.enabled.desc");
 }
 // ui/app/settings/settingsScanning.ts
-var U = "Majoor", Pt = "Majoor Assets Manager";
-function Ft(e, t, n, r = (e) => e()) {
+var U = "Majoor", Ft = "Majoor Assets Manager";
+function It(e, t, n, r = (e) => e()) {
 	let i = (e, t) => [
-		Pt,
+		Ft,
 		e,
 		t
 	];
@@ -1795,17 +1812,17 @@ function Ft(e, t, n, r = (e) => e()) {
 	});
 }
 // ui/app/settings/settingsFeed.ts
-var It = "Majoor", Lt = "Majoor Assets Manager";
-function Rt(e, t, n) {
+var Lt = "Majoor", Rt = "Majoor Assets Manager";
+function zt(e, t, n) {
 	let r = (e) => [
-		Lt,
+		Rt,
 		k("cat.feed", "Generated Feed"),
 		e
 	], i = () => {
 		t.feed = t.feed || {};
 	};
 	e({
-		id: `${It}.Feed.CardSize`,
+		id: `${Lt}.Feed.CardSize`,
 		category: r("Card size"),
 		name: "Feed card size (px)",
 		tooltip: "Set the minimum card width used by the Generated Feed layout (60-600 px).",
@@ -1820,7 +1837,7 @@ function Rt(e, t, n) {
 			i(), t.feed.minSize = Math.max(60, Math.min(600, Math.round(Number(e) || 120))), B(t), V(t), n("feed.minSize");
 		}
 	}), e({
-		id: `${It}.Feed.ShowInfo`,
+		id: `${Lt}.Feed.ShowInfo`,
 		category: r("Show info section"),
 		name: "Show card info section",
 		tooltip: "Show or hide the entire info section (filename, metadata, dots) below thumbnails in the Generated Feed.",
@@ -1830,7 +1847,7 @@ function Rt(e, t, n) {
 			i(), t.feed.showInfo = !!e, B(t), V(t), n("feed.showInfo");
 		}
 	}), e({
-		id: `${It}.Feed.ShowFilename`,
+		id: `${Lt}.Feed.ShowFilename`,
 		category: r("Show filename"),
 		name: "Show filename",
 		tooltip: "Display the filename on feed cards.",
@@ -1840,7 +1857,7 @@ function Rt(e, t, n) {
 			i(), t.feed.showFilename = !!e, B(t), V(t), n("feed.showFilename");
 		}
 	}), e({
-		id: `${It}.Feed.ShowDimensions`,
+		id: `${Lt}.Feed.ShowDimensions`,
 		category: r("Show dimensions"),
 		name: "Show dimensions",
 		tooltip: "Display resolution (WxH) and duration on feed cards.",
@@ -1850,7 +1867,7 @@ function Rt(e, t, n) {
 			i(), t.feed.showDimensions = !!e, B(t), V(t), n("feed.showDimensions");
 		}
 	}), e({
-		id: `${It}.Feed.ShowDate`,
+		id: `${Lt}.Feed.ShowDate`,
 		category: r("Show date/time"),
 		name: "Show date/time",
 		tooltip: "Display date and time on feed cards.",
@@ -1860,7 +1877,7 @@ function Rt(e, t, n) {
 			i(), t.feed.showDate = !!e, B(t), V(t), n("feed.showDate");
 		}
 	}), e({
-		id: `${It}.Feed.ShowGenTime`,
+		id: `${Lt}.Feed.ShowGenTime`,
 		category: r("Show generation time"),
 		name: "Show generation time",
 		tooltip: "Display the generation time badge on feed cards.",
@@ -1870,7 +1887,7 @@ function Rt(e, t, n) {
 			i(), t.feed.showGenTime = !!e, B(t), V(t), n("feed.showGenTime");
 		}
 	}), e({
-		id: `${It}.Feed.ShowWorkflowDot`,
+		id: `${Lt}.Feed.ShowWorkflowDot`,
 		category: r("Show workflow dot"),
 		name: "Show workflow indicator",
 		tooltip: "Display the workflow availability dot on feed cards.",
@@ -1880,7 +1897,7 @@ function Rt(e, t, n) {
 			i(), t.feed.showWorkflowDot = !!e, B(t), V(t), n("feed.showWorkflowDot");
 		}
 	}), e({
-		id: `${It}.Feed.ShowExtBadge`,
+		id: `${Lt}.Feed.ShowExtBadge`,
 		category: r("Show format badges"),
 		name: "Show format badges",
 		tooltip: "Display format badges (e.g. JPG, MP4) on feed card thumbnails.",
@@ -1890,7 +1907,7 @@ function Rt(e, t, n) {
 			i(), t.feed.showExtBadge = !!e, B(t), V(t), n("feed.showExtBadge");
 		}
 	}), e({
-		id: `${It}.Feed.ShowRatingBadge`,
+		id: `${Lt}.Feed.ShowRatingBadge`,
 		category: r("Show rating badges"),
 		name: "Show ratings",
 		tooltip: "Display star ratings on feed card thumbnails.",
@@ -1900,7 +1917,7 @@ function Rt(e, t, n) {
 			i(), t.feed.showRatingBadge = !!e, B(t), V(t), n("feed.showRatingBadge");
 		}
 	}), e({
-		id: `${It}.Feed.ShowTagsBadge`,
+		id: `${Lt}.Feed.ShowTagsBadge`,
 		category: r("Show tags badges"),
 		name: "Show tags",
 		tooltip: "Display tag indicators on feed card thumbnails.",
@@ -1912,7 +1929,7 @@ function Rt(e, t, n) {
 	});
 }
 // ui/app/settings/settingsSecurity.ts
-var zt = "Majoor", Bt = "Majoor Assets Manager", Vt = 16, Ht = {
+var Bt = "Majoor", Vt = "Majoor Assets Manager", Ht = 16, Ut = {
 	safeMode: !1,
 	allowWrite: !0,
 	allowDelete: !0,
@@ -1920,54 +1937,54 @@ var zt = "Majoor", Bt = "Majoor Assets Manager", Vt = 16, Ht = {
 	allowOpenInFolder: !0,
 	allowResetIndex: !0
 };
-function Ut(e) {
+function Wt(e) {
 	return !!e;
 }
-function Wt(e, t) {
-	return Ut(e) === Ut(t);
-}
-function Gt(e) {
-	return typeof e == "string" ? e.trim() : "";
+function Gt(e, t) {
+	return Wt(e) === Wt(t);
 }
 function Kt(e) {
+	return typeof e == "string" ? e.trim() : "";
+}
+function qt(e) {
 	let t = String(e || "").trim().toLowerCase();
 	return t === "localhost" || t === "127.0.0.1" || t === "::1";
 }
-function qt() {
+function Jt() {
 	return globalThis.location || globalThis.window?.location || null;
 }
-function Jt() {
-	let e = qt();
+function Yt() {
+	let e = Jt();
 	if (!e) return !1;
 	let t = String(e.protocol || "").toLowerCase(), n = String(e.hostname || "").trim();
-	return t === "http:" && !Kt(n);
+	return t === "http:" && !qt(n);
 }
-function Yt(e) {
+function Xt(e) {
 	let t = globalThis.crypto;
 	if (!t?.getRandomValues) throw Error("Secure token generation requires crypto.getRandomValues().");
 	return t.getRandomValues(e);
 }
-function Xt(e) {
+function Zt(e) {
 	let t = Math.max(4, Number(e) || 0), n = new Uint8Array(t);
-	return Yt(n), Array.from(n, (e) => e.toString(16).padStart(2, "0")).join("");
+	return Xt(n), Array.from(n, (e) => e.toString(16).padStart(2, "0")).join("");
 }
-function Zt() {
-	return `mjr_${Xt(18)}`;
-}
-function Qt(e) {
-	return String(e?.apiToken || "").trim().length >= Vt && F(e?.allowWrite, !0) && F(e?.requireAuth, !1) && !F(e?.allowRemoteWrite, !1);
+function Qt() {
+	return `mjr_${Zt(18)}`;
 }
 function $t(e) {
+	return String(e?.apiToken || "").trim().length >= Ht && F(e?.allowWrite, !0) && F(e?.requireAuth, !1) && !F(e?.allowRemoteWrite, !1);
+}
+function en(e) {
 	let t = String((e && typeof e == "object" ? e : {}).apiToken || "").trim();
 	return {
-		apiToken: t.length >= Vt ? t : Zt(),
+		apiToken: t.length >= Ht ? t : Qt(),
 		allowWrite: !0,
 		requireAuth: !0,
 		allowRemoteWrite: !1,
-		allowInsecureTokenTransport: Jt()
+		allowInsecureTokenTransport: Yt()
 	};
 }
-function en(e) {
+function tn(e) {
 	let t = e || {};
 	return {
 		safe_mode: F(t.safeMode, !1),
@@ -1982,43 +1999,43 @@ function en(e) {
 		...String(t.apiToken || "").trim() ? { api_token: String(t.apiToken || "").trim() } : {}
 	};
 }
-function tn(e) {
-	return o(en(e));
-}
 function nn(e) {
+	return o(tn(e));
+}
+function rn(e) {
 	let t = String(e?.security?.tokenHint || "").trim();
 	return t ? k("setting.sec.token.placeholderConfigured", "Token configured on server ({tokenHint}). Leave blank to keep the current server token.", { tokenHint: t }) : e?.security?.tokenConfigured ? k("setting.sec.token.placeholderConfiguredGeneric", "Token configured on server. Leave blank to keep the current server token.") : k("setting.sec.token.placeholder", "Auto-generated for this browser session.");
 }
-function rn(e, t, n) {
+function an(e, t, n) {
 	let r = (e, t) => [
-		Bt,
+		Vt,
 		e,
 		t
 	];
 	e({
-		id: `${zt}.Safety.ConfirmDeletion`,
+		id: `${Bt}.Safety.ConfirmDeletion`,
 		category: r(k("cat.security"), "Confirm before deleting"),
 		name: "Confirm before deleting",
 		tooltip: "Show a confirmation dialog before deleting files. Disabling this allows instant deletion.",
 		type: "boolean",
 		defaultValue: t.safety?.confirmDeletion !== !1,
 		onChange: (e) => {
-			Wt(t.safety?.confirmDeletion !== !1, e) || (t.safety = t.safety || {}, t.safety.confirmDeletion = !!e, B(t), V(t), n("safety.confirmDeletion"));
+			Gt(t.safety?.confirmDeletion !== !1, e) || (t.safety = t.safety || {}, t.safety.confirmDeletion = !!e, B(t), V(t), n("safety.confirmDeletion"));
 		}
 	});
 	let i = (i, a, o, s = "cat.security") => {
 		e({
-			id: `${zt}.Security.${i}`,
+			id: `${Bt}.Security.${i}`,
 			category: r(k(s), k(a).replace("Majoor: ", "")),
 			name: k(a),
 			tooltip: k(o),
 			type: "boolean",
-			defaultValue: F(t.security?.[i], Ht[i] ?? !1),
+			defaultValue: F(t.security?.[i], Ut[i] ?? !1),
 			onChange: (e) => {
-				if (!Wt(t.security?.[i], e)) {
+				if (!Gt(t.security?.[i], e)) {
 					t.security = t.security || {}, t.security[i] = !!e, B(t), n(`security.${i}`);
 					try {
-						tn(t.security).then((e) => {
+						nn(t.security).then((e) => {
 							e?.ok && e.data?.prefs ? rt() : e && e.ok === !1 && console.warn("[Majoor] backend security settings update failed", e.error || e);
 						}).catch(() => {});
 					} catch (e) {
@@ -2029,28 +2046,28 @@ function rn(e, t, n) {
 		});
 	};
 	i("safeMode", "setting.sec.safe.name", "setting.sec.safe.desc"), i("allowWrite", "setting.sec.write.name", "setting.sec.write.desc"), i("allowDelete", "setting.sec.del.name", "setting.sec.del.desc"), i("allowRename", "setting.sec.ren.name", "setting.sec.ren.desc"), i("allowOpenInFolder", "setting.sec.open.name", "setting.sec.open.desc"), i("allowResetIndex", "setting.sec.reset.name", "setting.sec.reset.desc"), e({
-		id: `${zt}.Security.RemoteLanPreset`,
+		id: `${Bt}.Security.RemoteLanPreset`,
 		category: r(k("cat.remote"), k("setting.sec.remoteLanPreset.name").replace("Majoor: ", "")),
 		name: k("setting.sec.remoteLanPreset.name"),
 		tooltip: k("setting.sec.remoteLanPreset.desc"),
 		type: "boolean",
-		defaultValue: Qt(t.security),
+		defaultValue: $t(t.security),
 		onChange: (e) => {
-			if (t.security = t.security || {}, Wt(t.security.remoteLanPreset, e)) return;
+			if (t.security = t.security || {}, Gt(t.security.remoteLanPreset, e)) return;
 			if (t.security.remoteLanPreset = !!e, !e) {
 				B(t), n("security.remoteLanPreset");
 				return;
 			}
 			let r;
 			try {
-				r = $t(t.security);
+				r = en(t.security);
 			} catch (e) {
 				l(e?.message || k("toast.remoteLanPresetFailed", "Failed to apply the recommended remote LAN setup."), "error");
 				return;
 			}
 			Object.assign(t.security, r), t.security.tokenConfigured = !0, t.security.tokenHint = String(r.apiToken || "").trim() ? `...${String(r.apiToken).trim().slice(-4)}` : "", r.apiToken && E(r.apiToken), B(t), n("security.remoteLanPreset"), n("security.apiToken"), n("security.allowWrite"), n("security.requireAuth"), n("security.allowRemoteWrite"), n("security.allowInsecureTokenTransport");
 			try {
-				tn(t.security).then((e) => {
+				nn(t.security).then((e) => {
 					e?.ok && e.data?.prefs ? (rt(), l(k("toast.remoteLanPresetApplied", "Recommended remote LAN setup applied. This browser session is now authorized for Majoor write operations."), "success")) : e && e.ok === !1 && (l(e.error || k("toast.remoteLanPresetFailed", "Failed to apply the recommended remote LAN setup."), "error"), console.warn("[Majoor] backend remote LAN preset update failed", e.error || e));
 				}).catch((e) => {
 					l(e?.message || k("toast.remoteLanPresetFailed", "Failed to apply the recommended remote LAN setup."), "error");
@@ -2060,17 +2077,17 @@ function rn(e, t, n) {
 			}
 		}
 	}), e({
-		id: `${zt}.Security.ApiToken`,
+		id: `${Bt}.Security.ApiToken`,
 		category: r(k("cat.remote"), k("setting.sec.token.name").replace("Majoor: ", "")),
 		name: k("setting.sec.token.name", "Majoor: API Token"),
 		tooltip: k("setting.sec.token.desc", "Store the API token used for write operations. Majoor sends it via X-MJR-Token and Authorization headers."),
 		type: "text",
 		defaultValue: t.security?.apiToken || "",
-		attrs: { placeholder: nn(t) },
+		attrs: { placeholder: rn(t) },
 		onChange: (e) => {
 			t.security = t.security || {};
-			let r = Gt(e);
-			if (Gt(t.security.apiToken) !== r && (t.security.apiToken = r, t.security.apiToken && (t.security.tokenConfigured = !0, t.security.tokenHint = `...${t.security.apiToken.slice(-4)}`, E(t.security.apiToken)), B(t), n("security.apiToken"), t.security.apiToken)) try {
+			let r = Kt(e);
+			if (Kt(t.security.apiToken) !== r && (t.security.apiToken = r, t.security.apiToken && (t.security.tokenConfigured = !0, t.security.tokenHint = `...${t.security.apiToken.slice(-4)}`, E(t.security.apiToken)), B(t), n("security.apiToken"), t.security.apiToken)) try {
 				o({ api_token: t.security.apiToken }).then((e) => {
 					e?.ok && e.data?.prefs ? rt() : e && e.ok === !1 && console.warn("[Majoor] backend token update failed", e.error || e);
 				}).catch(() => {});
@@ -2081,10 +2098,10 @@ function rn(e, t, n) {
 	}), i("requireAuth", "setting.sec.requireAuth.name", "setting.sec.requireAuth.desc", "cat.remote"), i("allowRemoteWrite", "setting.sec.remote.name", "setting.sec.remote.desc", "cat.remote"), i("allowInsecureTokenTransport", "setting.sec.insecureTransport.name", "setting.sec.insecureTransport.desc", "cat.remote");
 }
 // ui/app/settings/settingsAdvanced.ts
-var W = "Majoor", an = "Majoor Assets Manager";
-function on(e, n, o, c, d = (e) => e()) {
+var W = "Majoor", on = "Majoor Assets Manager";
+function sn(e, n, o, c, d = (e) => e()) {
 	let p = (e, t) => [
-		an,
+		on,
 		e,
 		t
 	], m = String(n.paths?.outputDirectory || ""), h = null, g = 0, _ = null;
@@ -2584,16 +2601,16 @@ function on(e, n, o, c, d = (e) => e()) {
 	}
 	e({
 		id: `${W}.AI.VectorStats`,
-		category: p(k("cat.advanced"), "AI / Vector Search"),
-		name: "Vector Index Status",
-		tooltip: "Current status of the SigLIP2/X-CLIP vector index used for semantic search",
+		category: p(k("cat.advanced"), "AI models"),
+		name: k("setting.ai.models", "AI models"),
+		tooltip: k("setting.ai.models.help", "Choose local models for similarity, descriptions and tags."),
 		type: "text",
-		defaultValue: "Loading vector status..."
+		defaultValue: "ComfyUI"
 	}), e({
 		id: `${W}.AI.VectorBackfillAction`,
 		category: p(k("cat.advanced"), "AI / Vector Search"),
 		name: "Vector Index Action",
-		tooltip: "Compute CLIP embeddings for all assets that don't have them yet.\nThis is required for AI semantic search to work.\n\nChoose 'Run backfill now' to start indexing.\nThis may take several minutes for large libraries.\n\nNote: New assets are indexed automatically during scanning.",
+		tooltip: "Compute CLIP embeddings for all assets that don't have them yet.\nThis is required for AI semantic search to work.\n\nChoose 'Run backfill now' to start indexing.\nThis may take several minutes for large libraries.\n\nNew assets are processed during scans only if automatic indexing is enabled.",
 		type: "combo",
 		defaultValue: "Idle",
 		options: ["Idle", "Run backfill now"],
@@ -2613,7 +2630,7 @@ function on(e, n, o, c, d = (e) => e()) {
 					detail: "Starting vector backfill... This may take a while."
 				} });
 				let e = await s(64, { onProgress: (e) => {
-					let n = String(e?.status || "running").toLowerCase() || "running", r = e?.progress || e?.result || {}, i = Number(r?.candidates ?? r?.processed ?? 0), a = Number(r?.indexed ?? 0), o = Number(r?.skipped ?? 0), s = Number(r?.errors ?? 0), c = Math.max(i, a + o + s), l = c > 0 ? Math.round((a + o + s) / c * 100) : null, u = n === "queued" ? "Vector backfill queued" : `Candidates ${i}, indexed ${a}, skipped ${o}, errors ${s}`;
+					let n = String(e?.status || "running").toLowerCase() || "running", r = e?.progress || e?.result || {}, i = Number(r?.candidates ?? r?.processed ?? 0), a = Number(r?.indexed ?? 0), o = Number(r?.skipped ?? 0), s = Number(r?.errors ?? 0), c = Math.max(Number(r?.candidate_total || 0), i, a + o + s), l = c > 0 ? Math.round((a + o + s) / c * 100) : null, u = n === "queued" ? "Vector backfill queued" : `Candidates ${i}, indexed ${a}, skipped ${o}, errors ${s}`;
 					ve({
 						summary: "Vector Backfill",
 						detail: u
@@ -2692,18 +2709,18 @@ function on(e, n, o, c, d = (e) => e()) {
 	});
 }
 // ui/app/settings/settingsSearch.ts
-var sn = "Majoor", cn = "Majoor Assets Manager";
-function ln(e, t, n) {
+var cn = "Majoor", ln = "Majoor Assets Manager";
+function un(e, t, n) {
 	let r = (e, t) => [
-		cn,
+		ln,
 		e,
 		t
 	];
 	e({
-		id: `${sn}.AI.VectorSearchEnabled`,
-		category: r(k("cat.search", "Search"), "AI"),
+		id: `${cn}.AI.VectorSearchEnabled`,
+		category: r(k("cat.search", "Search"), "AI search"),
 		name: k("setting.ai.vector.enabled.name", "Enable AI semantic search"),
-		tooltip: k("setting.ai.vector.enabled.desc", "Enable/disable AI vector search features (SigLIP2/X-CLIP: description search, prompt alignment, AI tag suggestions, smart collections)."),
+		tooltip: k("setting.ai.vector.enabled.desc", "Enable AI search, descriptions and suggested tags."),
 		type: "boolean",
 		defaultValue: !!(t.ai?.vectorSearchEnabled ?? !0),
 		onChange: async (e) => {
@@ -2722,10 +2739,10 @@ function ln(e, t, n) {
 			}
 		}
 	}), e({
-		id: `${sn}.AI.VectorCaptionOnIndex`,
-		category: r(k("cat.search", "Search"), "AI"),
+		id: `${cn}.AI.VectorCaptionOnIndex`,
+		category: r(k("cat.search", "Search"), "AI descriptions"),
 		name: k("setting.ai.vector.captionOnIndex.name", "Generate AI captions during indexing"),
-		tooltip: k("setting.ai.vector.captionOnIndex.desc", "Allow automatic vector indexing and backfill to run Florence-2 captions for image assets. This is slower and can use significant VRAM/CPU; leave it off for faster grid startup."),
+		tooltip: k("setting.ai.vector.captionOnIndex.desc", "Generate descriptions and suggested tags during indexing and backfill. Fast mode skips this step."),
 		type: "boolean",
 		defaultValue: !!(t.ai?.vectorCaptionOnIndex ?? !1),
 		onChange: async (e) => {
@@ -2744,10 +2761,10 @@ function ln(e, t, n) {
 			}
 		}
 	}), e({
-		id: `${sn}.AI.VectorIndexOnScan`,
-		category: r(k("cat.search", "Search"), "AI"),
+		id: `${cn}.AI.VectorIndexOnScan`,
+		category: r(k("cat.search", "Search"), "Automatic indexing"),
 		name: k("setting.ai.vector.indexOnScan.name", "Index vectors during scans"),
-		tooltip: k("setting.ai.vector.indexOnScan.desc", "Compute SigLIP/X-CLIP embeddings while assets are scanned. Disable to avoid surprise VRAM use; run vector backfill manually when needed."),
+		tooltip: k("setting.ai.vector.indexOnScan.desc", "Run the selected AI models during scans. Disable to run backfill manually."),
 		type: "boolean",
 		defaultValue: !!(t.ai?.vectorIndexOnScan ?? !1),
 		onChange: async (e) => {
@@ -2766,8 +2783,8 @@ function ln(e, t, n) {
 			}
 		}
 	}), e({
-		id: `${sn}.AI.VectorConcurrency`,
-		category: r(k("cat.search", "Search"), "AI"),
+		id: `${cn}.AI.VectorConcurrency`,
+		category: r(k("cat.search", "Search"), "AI concurrency"),
 		name: k("setting.ai.vector.concurrency.name", "Vector indexing concurrency"),
 		tooltip: k("setting.ai.vector.concurrency.desc", "Maximum concurrent vector embedding workers. Use 1 to minimize transient VRAM spikes."),
 		type: "number",
@@ -2789,10 +2806,10 @@ function ln(e, t, n) {
 			}
 		}
 	}), e({
-		id: `${sn}.AI.VectorUnloadAfterUse`,
-		category: r(k("cat.search", "Search"), "AI"),
+		id: `${cn}.AI.VectorUnloadAfterUse`,
+		category: r(k("cat.search", "Search"), "Automatic unload"),
 		name: k("setting.ai.vector.unloadAfterUse.name", "Unload AI models after use"),
-		tooltip: k("setting.ai.vector.unloadAfterUse.desc", "Unload Majoor SigLIP/X-CLIP/Florence models after heavy AI actions and call torch CUDA cache cleanup. This frees VRAM but makes the next AI action slower."),
+		tooltip: k("setting.ai.vector.unloadAfterUse.desc", "Release Majoor models after AI tasks. The next request may be slower."),
 		type: "boolean",
 		defaultValue: !!(t.ai?.vectorUnloadAfterUse ?? !1),
 		onChange: async (e) => {
@@ -2811,10 +2828,10 @@ function ln(e, t, n) {
 			}
 		}
 	}), e({
-		id: `${sn}.AI.VectorUnloadNow`,
-		category: r(k("cat.search", "Search"), "AI"),
+		id: `${cn}.AI.VectorUnloadNow`,
+		category: r(k("cat.search", "Search"), "Manual unload"),
 		name: k("setting.ai.vector.unloadNow.name", "Memory purge now"),
-		tooltip: k("setting.ai.vector.unloadNow.desc", "Immediately unload Majoor AI vector/caption models, ask ComfyUI to unload loaded models, and clear torch CUDA cache when idle."),
+		tooltip: k("setting.ai.vector.unloadNow.desc", "Release Majoor models when idle. ComfyUI manages its own cache."),
 		type: "combo",
 		options: ["Idle", "Unload now"],
 		defaultValue: "Idle",
@@ -2827,7 +2844,7 @@ function ln(e, t, n) {
 			}
 		}
 	}), e({
-		id: `${sn}.Search.MaxResults`,
+		id: `${cn}.Search.MaxResults`,
 		category: r(k("cat.search", "Search")),
 		name: k("setting.search.maxResults.name", "Max search results (client)"),
 		tooltip: k("setting.search.maxResults.desc", "Maximum number of results requested per search. The backend still enforces MAJOOR_SEARCH_MAX_LIMIT; increase that env var if you need a higher hard cap."),
@@ -2842,16 +2859,16 @@ function ln(e, t, n) {
 			t.search = t.search || {}, t.search.maxResults = Math.max(10, Math.min(N.MAX_PAGE_SIZE || 2e3, Number(e) || N.SEARCH_DEFAULT_LIMIT)), B(t), V(t), n("search.maxResults");
 		}
 	}), e({
-		id: `${sn}.EnvVars.Reference`,
+		id: `${cn}.EnvVars.Reference`,
 		category: r(k("cat.advanced"), "Environment variables"),
 		name: "Environment variables reference",
-		tooltip: "Set these env vars before starting ComfyUI to override defaults:\n\nMAJOOR_OUTPUT_DIRECTORY - Override output root directory\nMAJOOR_EXIFTOOL_PATH - Path to exiftool binary\nMAJOOR_FFPROBE_PATH - Path to ffprobe binary\nMAJOOR_MEDIA_PROBE_BACKEND - Probe mode: auto|exiftool|ffprobe|both\nMAJOOR_EXIFTOOL_TIMEOUT - ExifTool timeout in seconds (default: 15)\nMAJOOR_FFPROBE_TIMEOUT - FFprobe timeout in seconds (default: 10)\nMAJOOR_DB_TIMEOUT - Database timeout in seconds (default: 30)\nMAJOOR_DB_MAX_CONNECTIONS - Max DB connections (default: 8)\nMAJOOR_METADATA_CACHE_MAX - Metadata cache max entries (default: 100000)\nMAJOOR_METADATA_EXTRACT_CONCURRENCY - Parallel metadata workers (default: 1)\nMJR_ENABLE_WATCHER - Enable file watcher: 1|0 (default: 1)\nMJR_WATCHER_DEBOUNCE_MS - Watcher debounce delay in ms (default: 3000)\nMJR_WATCHER_DEDUPE_TTL_MS - Watcher dedupe window in ms (default: 3000)\nMJR_WATCHER_MAX_FILE_SIZE_BYTES - Max file size to index (default: 512MB)\nMJR_WATCHER_FLUSH_MAX_FILES - Max files per flush batch (default: 256)\nMJR_WATCHER_PENDING_MAX - Max pending watcher queue (default: 5000)\nMJR_AM_ENABLE_VECTOR_SEARCH - Enable AI vector/semantic search: 1|0 (default: 1)\nMJR_AM_VECTOR_INDEX_ON_SCAN - Compute vectors during scans: 1|0 (default: 0)\nMJR_AM_VECTOR_CAPTION_ON_INDEX - Generate Florence captions during vector indexing: 1|0 (default: 0)\nMJR_VECTOR_CONCURRENCY - Concurrent vector workers (default: 2, use 1 for lower VRAM spikes)\nMJR_AM_VECTOR_UNLOAD_AFTER_USE - Unload Majoor AI models after heavy vector actions: 1|0 (default: 0)\nMAJOOR_SEARCH_MAX_LIMIT - Max search results (default: 500)\nMAJOOR_BG_SCAN_ON_LIST - Scan on directory list: 0|1 (default: 0)",
+		tooltip: "Set these env vars before starting ComfyUI to override defaults:\n\nMAJOOR_OUTPUT_DIRECTORY - Override output root directory\nMAJOOR_EXIFTOOL_PATH - Path to exiftool binary\nMAJOOR_FFPROBE_PATH - Path to ffprobe binary\nMAJOOR_MEDIA_PROBE_BACKEND - Probe mode: auto|exiftool|ffprobe|both\nMAJOOR_EXIFTOOL_TIMEOUT - ExifTool timeout in seconds (default: 15)\nMAJOOR_FFPROBE_TIMEOUT - FFprobe timeout in seconds (default: 10)\nMAJOOR_DB_TIMEOUT - Database timeout in seconds (default: 30)\nMAJOOR_DB_MAX_CONNECTIONS - Max DB connections (default: 8)\nMAJOOR_METADATA_CACHE_MAX - Metadata cache max entries (default: 100000)\nMAJOOR_METADATA_EXTRACT_CONCURRENCY - Parallel metadata workers (default: 1)\nMJR_ENABLE_WATCHER - Enable file watcher: 1|0 (default: 1)\nMJR_WATCHER_DEBOUNCE_MS - Watcher debounce delay in ms (default: 3000)\nMJR_WATCHER_DEDUPE_TTL_MS - Watcher dedupe window in ms (default: 3000)\nMJR_WATCHER_MAX_FILE_SIZE_BYTES - Max file size to index (default: 512MB)\nMJR_WATCHER_FLUSH_MAX_FILES - Max files per flush batch (default: 256)\nMJR_WATCHER_PENDING_MAX - Max pending watcher queue (default: 5000)\nMJR_AM_ENABLE_VECTOR_SEARCH - Enable AI vector/semantic search: 1|0 (default: 1)\nMJR_AM_VECTOR_INDEX_ON_SCAN - Compute vectors during scans: 1|0 (default: 0)\nMJR_AM_VECTOR_CAPTION_ON_INDEX - Generate AI descriptions during vector indexing: 1|0 (default: 0)\nMJR_VECTOR_CONCURRENCY - Concurrent vector workers (default: 2, use 1 for lower VRAM spikes)\nMJR_AM_VECTOR_UNLOAD_AFTER_USE - Unload Majoor AI models after heavy vector actions: 1|0 (default: 0)\nMAJOOR_SEARCH_MAX_LIMIT - Max search results (default: 500)\nMAJOOR_BG_SCAN_ON_LIST - Scan on directory list: 0|1 (default: 0)",
 		type: "text",
 		defaultValue: "Hover for full list of environment variables"
 	});
 }
 // ui/app/settings/SettingsPanel.ts
-var un = "Majoor Assets Manager", dn = /^\s*Majoor:\s*/i, fn = Object.freeze({
+var dn = "Majoor Assets Manager", fn = /^\s*Majoor:\s*/i, pn = Object.freeze({
 	ASSETS_PANEL: "Assets Panel",
 	GENERATED_FEED: "Generated Feed",
 	VIEWER: "Viewer & Floating Viewer",
@@ -2860,7 +2877,7 @@ var un = "Majoor Assets Manager", dn = /^\s*Majoor:\s*/i, fn = Object.freeze({
 	GENERAL: "General",
 	ADVANCED: "Advanced",
 	SECURITY: "Security"
-}), pn = /* @__PURE__ */ new Set([
+}), mn = /* @__PURE__ */ new Set([
 	"grid.starColor",
 	"grid.badgeImageColor",
 	"grid.badgeVideoColor",
@@ -2871,73 +2888,73 @@ var un = "Majoor Assets Manager", dn = /^\s*Majoor:\s*/i, fn = Object.freeze({
 	"ui.cardSelectionColor",
 	"ui.ratingColor",
 	"ui.tagColor"
-]), mn = "Majoor.General.ResetAllSettings", hn = "mjr-settings-reset-btn", gn = null, _n = null;
-function vn(e) {
-	let t = String(e || "").trim();
-	return !t || t === mn || t === "Majoor.Language" ? fn.GENERAL : /^Majoor\.(Safety|Security)\./.test(t) ? fn.SECURITY : /^Majoor\.(Paths|Db|ProbeBackend|MetadataFallback|Observability)\./.test(t) || t === "Majoor.EnvVars.Reference" ? fn.ADVANCED : /^Majoor\.(Viewer|WorkflowMinimap)\./.test(t) ? fn.VIEWER : /^Majoor\.Feed\./.test(t) ? fn.GENERATED_FEED : /^Majoor\.(AutoScan|Scan|Watcher|ExecutionGrouping|RatingTagsSync)\./.test(t) || t === "Majoor.RtHydrate.Concurrency" ? fn.INDEXING : /^Majoor\.AI\.(HuggingFaceTokenVisible|HuggingFaceToken|VerboseLogs|VectorStats|VectorBackfillAction|VectorSearchEnabled|VectorCaptionOnIndex|VectorIndexOnScan|VectorConcurrency|VectorUnloadAfterUse|VectorUnloadNow)$/.test(t) || /^Majoor\.Search\./.test(t) ? fn.SEARCH_AI : /^Majoor\.(Grid|Cards|Badges|Sidebar|InfiniteScroll|General)\./.test(t) ? fn.ASSETS_PANEL : fn.GENERAL;
-}
+]), hn = "Majoor.General.ResetAllSettings", gn = "mjr-settings-reset-btn", _n = null, vn = null;
 function yn(e) {
-	let t = Array.isArray(e?.category) ? e.category.filter(Boolean) : [], n = vn(e?.id), r = String(t[1] || t[0] || "").trim(), i = String(t[2] || "").trim(), a = String(e?.name || "").replace(dn, "").trim();
+	let t = String(e || "").trim();
+	return !t || t === hn || t === "Majoor.Language" ? pn.GENERAL : /^Majoor\.(Safety|Security)\./.test(t) ? pn.SECURITY : /^Majoor\.(Paths|Db|ProbeBackend|MetadataFallback|Observability)\./.test(t) || t === "Majoor.EnvVars.Reference" ? pn.ADVANCED : /^Majoor\.(Viewer|WorkflowMinimap)\./.test(t) ? pn.VIEWER : /^Majoor\.Feed\./.test(t) ? pn.GENERATED_FEED : /^Majoor\.(AutoScan|Scan|Watcher|ExecutionGrouping|RatingTagsSync)\./.test(t) || t === "Majoor.RtHydrate.Concurrency" ? pn.INDEXING : /^Majoor\.AI\.(HuggingFaceTokenVisible|HuggingFaceToken|VerboseLogs|VectorStats|VectorBackfillAction|VectorSearchEnabled|VectorCaptionOnIndex|VectorIndexOnScan|VectorConcurrency|VectorUnloadAfterUse|VectorUnloadNow)$/.test(t) || /^Majoor\.Search\./.test(t) ? pn.SEARCH_AI : /^Majoor\.(Grid|Cards|Badges|Sidebar|InfiniteScroll|General)\./.test(t) ? pn.ASSETS_PANEL : pn.GENERAL;
+}
+function bn(e) {
+	let t = Array.isArray(e?.category) ? e.category.filter(Boolean) : [], n = yn(e?.id), r = String(t[1] || t[0] || "").trim(), i = String(t[2] || "").trim(), a = String(e?.name || "").replace(fn, "").trim();
 	return [
-		un,
+		dn,
 		n,
 		i || r || a || n
 	];
 }
-var bn = !1, xn = null, Sn = null, Cn = !1, wn = /* @__PURE__ */ new Set();
-function Tn(e) {
+var xn = !1, Sn = null, Cn = null, wn = !1, Tn = /* @__PURE__ */ new Set();
+function En(e) {
 	if (!e || typeof e != "object") return null;
 	let t = { ...e };
 	try {
-		typeof t.name == "string" && (t.name = t.name.replace(dn, "").trim());
+		typeof t.name == "string" && (t.name = t.name.replace(fn, "").trim());
 	} catch (e) {
 		console.debug?.(e);
 	}
 	try {
-		t.category = yn(t);
+		t.category = bn(t);
 	} catch {
-		t.category = [un, fn.GENERAL];
+		t.category = [dn, pn.GENERAL];
 	}
 	return !t.tooltip && typeof t.name == "string" && t.name.trim() && (t.tooltip = t.name.trim()), t;
 }
-function En(e, t, n) {
+function Dn(e, t, n) {
 	let r = String(t?.id || "").trim();
-	if (!r || wn.has(r)) return !1;
-	wn.add(r);
+	if (!r || Tn.has(r)) return !1;
+	Tn.add(r);
 	try {
 		return de(e, r, n);
 	} finally {
-		wn.delete(r);
+		Tn.delete(r);
 	}
 }
-function Dn(e, t) {
+function On(e, t) {
 	if (!t || typeof t != "object") return t;
 	let n = { ...t }, r = n.defaultValue, i = n.onChange;
 	return n.onChange = (t, ...a) => {
-		if (!(wn.has(n.id) || jn(r, t)) && (r = t, Cn)) {
-			if (En(e, n, t), typeof i == "function") return i(t, ...a);
+		if (!(Tn.has(n.id) || Mn(r, t)) && (r = t, wn)) {
+			if (Dn(e, n, t), typeof i == "function") return i(t, ...a);
 			n.defaultValue = t;
 		}
 	}, n;
 }
-function On(e) {
+function kn(e) {
 	try {
 		return JSON.parse(JSON.stringify(e || {}));
 	} catch {
 		return { ...R };
 	}
 }
-var kn = [];
-function An(e, t, n, { wrapForComfy: r = !0 } = {}) {
+var An = [];
+function jn(e, t, n, { wrapForComfy: r = !0 } = {}) {
 	let i = [], a = (e) => {
-		r && kn.push(e);
+		r && An.push(e);
 	}, o = (e) => {
-		let n = Tn(e);
-		n && i.push(r ? Dn(t, n) : n);
+		let n = En(e);
+		n && i.push(r ? On(t, n) : n);
 	};
-	return At(o, e, n), Rt(o, e, n), Nt(o, e, n, a), Ft(o, e, n, a), rn(o, e, n), on(o, e, n, t, a), ln(o, e, n), i;
+	return jt(o, e, n), zt(o, e, n), Pt(o, e, n, a), It(o, e, n, a), an(o, e, n), sn(o, e, n, t, a), un(o, e, n), i;
 }
-function jn(e, t) {
+function Mn(e, t) {
 	if (e === t) return !0;
 	try {
 		return JSON.stringify(e) === JSON.stringify(t);
@@ -2945,60 +2962,65 @@ function jn(e, t) {
 		return !1;
 	}
 }
-function Mn(e) {
+function Nn(e) {
 	return e ? e.querySelector(".form-input") || e.querySelector(".p-inputgroup") || e.querySelector(".setting-input") || e.querySelector("[class*='input']") : null;
 }
-function Nn(e, t) {
+function Pn(e, t) {
 	let n = document.createElement("button");
-	return n.type = "button", n.className = hn, n.textContent = e, n.title = t, n.style.marginLeft = "8px", n.style.minWidth = e.length > 2 ? "auto" : "24px", n.style.height = "24px", n.style.padding = e.length > 2 ? "0 10px" : "0", n.style.borderRadius = "6px", n.style.border = "1px solid var(--border-color, #555)", n.style.background = "var(--comfy-input-bg, #2b2b2b)", n.style.color = "var(--input-text, inherit)", n.style.cursor = "pointer", n.style.fontSize = "12px", n.style.lineHeight = "22px", n.style.flexShrink = "0", n;
+	return n.type = "button", n.className = gn, n.textContent = e, n.title = t, n.style.marginLeft = "8px", n.style.minWidth = e.length > 2 ? "auto" : "24px", n.style.height = "24px", n.style.padding = e.length > 2 ? "0 10px" : "0", n.style.borderRadius = "6px", n.style.border = "1px solid var(--border-color, #555)", n.style.background = "var(--comfy-input-bg, #2b2b2b)", n.style.color = "var(--input-text, inherit)", n.style.cursor = "pointer", n.style.fontSize = "12px", n.style.lineHeight = "22px", n.style.flexShrink = "0", n;
 }
-function Pn(e, t, n) {
-	String(e?.id || "").trim() && (En(n, e, t), typeof e?.onChange == "function" && e.onChange(t));
+function Fn(e, t, n) {
+	String(e?.id || "").trim() && (Dn(n, e, t), typeof e?.onChange == "function" && e.onChange(t));
 }
-function Fn(e, t, n, r) {
-	let i = !jn(p(r, t.id, t.defaultValue), n);
+function In(e, t, n, r) {
+	let i = !Mn(p(r, t.id, t.defaultValue), n);
 	e.disabled = !i, e.style.opacity = i ? "1" : "0.45";
 }
-function In() {
-	if (typeof document > "u" || !_n || !document.querySelector("[data-setting-id^=\"Majoor.\"]")) return;
-	for (let e of kn.splice(0)) e();
-	let { app: e, definitions: t, defaultValues: n } = _n, r = document.querySelector(`[data-setting-id="${mn}"]`), i = Mn(r);
-	if (r && i && !r.getAttribute("data-mjr-reset-injected")) {
-		r.setAttribute("data-mjr-reset-injected", "true"), i.innerHTML = "";
-		let a = Nn("Reset all settings", "Reset all Majoor settings to defaults");
-		a.onclick = (r) => {
+function Ln() {
+	if (typeof document > "u" || !vn || !document.querySelector("[data-setting-id^=\"Majoor.\"]")) return;
+	for (let e of An.splice(0)) e();
+	let { app: e, definitions: t, defaultValues: n } = vn, r = document.querySelector("[data-setting-id=\"Majoor.AI.VectorStats\"]");
+	if (r && !r.querySelector(".mjr-ai-configure")) {
+		let e = Nn(r) || r.querySelector("input")?.parentElement;
+		e && gt(e);
+	}
+	let i = document.querySelector(`[data-setting-id="${hn}"]`), a = Nn(i);
+	if (i && a && !i.getAttribute("data-mjr-reset-injected")) {
+		i.setAttribute("data-mjr-reset-injected", "true"), a.innerHTML = "";
+		let r = Pn("Reset all settings", "Reset all Majoor settings to defaults");
+		r.onclick = (r) => {
 			r.preventDefault(), r.stopPropagation();
-			for (let r of t) r.id !== mn && n.has(r.id) && Pn(r, n.get(r.id), e);
-			In();
-		}, i.appendChild(a);
+			for (let r of t) r.id !== hn && r.id !== "Majoor.AI.VectorStats" && n.has(r.id) && Fn(r, n.get(r.id), e);
+			Ln();
+		}, a.appendChild(r);
 	}
 	for (let r of t) {
-		if (!r?.id || r.id === mn || !n.has(r.id)) continue;
+		if (!r?.id || r.id === hn || r.id === "Majoor.AI.VectorStats" || !n.has(r.id)) continue;
 		let t = document.querySelector(`[data-setting-id="${r.id}"]`);
 		if (!t || t.getAttribute("data-mjr-reset-injected")) continue;
-		let i = Mn(t);
+		let i = Nn(t);
 		if (!i) continue;
 		t.setAttribute("data-mjr-reset-injected", "true");
-		let a = Nn("Reset", "Reset this setting to default");
-		Fn(a, r, n.get(r.id), e), a.onclick = (t) => {
+		let a = Pn("Reset", "Reset this setting to default");
+		In(a, r, n.get(r.id), e), a.onclick = (t) => {
 			t.preventDefault(), t.stopPropagation();
 			let i = n.get(r.id);
-			Pn(r, i, e), Fn(a, r, i, e);
+			Fn(r, i, e), In(a, r, i, e);
 		}, i.appendChild(a);
 	}
 }
-function Ln(e, t, n) {
-	typeof document < "u" && typeof MutationObserver < "u" && (_n = {
+function Rn(e, t, n) {
+	typeof document < "u" && typeof MutationObserver < "u" && (vn = {
 		app: e,
 		definitions: t,
-		defaultValues: new Map(n.filter((e) => e?.id && e.id !== mn).map((e) => [e.id, e.defaultValue]))
-	}, In(), gn || (gn = new MutationObserver(() => In()), gn.observe(document.body, {
+		defaultValues: new Map(n.filter((e) => e?.id && e.id !== hn).map((e) => [e.id, e.defaultValue]))
+	}, Ln(), !_n && (_n = new MutationObserver(() => Ln()), _n.observe(document.body, {
 		childList: !0,
 		subtree: !0
 	})));
 }
-function Rn(e, t, { initRuntime: n = !1 } = {}) {
-	if (Sn) typeof t == "function" && Sn.onAppliedListeners.add(t), e && !Sn.app && (Sn.app = e);
+function zn(e, t, { initRuntime: n = !1 } = {}) {
+	if (Cn) typeof t == "function" && Cn.onAppliedListeners.add(t), e && !Cn.app && (Cn.app = e);
 	else {
 		let n = z();
 		n.i18n = n.i18n || {}, typeof n.i18n.followComfyLanguage == "boolean" ? pe(!!n.i18n.followComfyLanguage) : (n.i18n.followComfyLanguage = !0, pe(!0), B(n));
@@ -3014,7 +3036,7 @@ function Rn(e, t, { initRuntime: n = !1 } = {}) {
 			let e = Array.from(a);
 			a.clear();
 			for (let t of e) ke("mjr-settings-changed", { key: t }, { warnPrefix: "[Majoor]" });
-		}, c = _t(o, 120), l = _t(s, 450), u = (e) => {
+		}, c = vt(o, 120), l = vt(s, 450), u = (e) => {
 			typeof e == "string" && i.add(e), c();
 		}, d = (e) => {
 			typeof e == "string" && a.add(e), l();
@@ -3024,19 +3046,19 @@ function Rn(e, t, { initRuntime: n = !1 } = {}) {
 		}, p = (e) => {
 			e && e.key === "mjrSettings" && e.newValue !== e.oldValue && f();
 		};
-		if (!bn) {
-			if (xn && typeof window < "u") try {
-				window.removeEventListener("storage", xn);
+		if (!xn) {
+			if (Sn && typeof window < "u") try {
+				window.removeEventListener("storage", Sn);
 			} catch (e) {
 				console.debug?.(e);
 			}
 			try {
-				window.addEventListener("storage", p), bn = !0, xn = p;
+				window.addEventListener("storage", p), xn = !0, Sn = p;
 			} catch (e) {
 				console.debug?.(e);
 			}
 		}
-		Sn = {
+		Cn = {
 			app: e,
 			notifyApplied: (e) => {
 				for (let t of r) try {
@@ -3044,39 +3066,39 @@ function Rn(e, t, { initRuntime: n = !1 } = {}) {
 				} catch (e) {
 					console.debug?.(e);
 				}
-				pn.has(String(e || "")) ? d(e) : u(e);
+				mn.has(String(e || "")) ? d(e) : u(e);
 			},
 			onAppliedListeners: r,
 			refreshFromStorage: f,
 			settings: n
 		};
 	}
-	if (n && !Cn) {
-		let t = e || Sn.app, n = Sn.settings;
-		xe(t), V(n), le(t), rt(), it(), at(), Vn(), ht(), Cn = !0;
+	if (n && !wn) {
+		let t = e || Cn.app, n = Cn.settings;
+		xe(t), V(n), le(t), rt(), it(), at(), Hn(), ht(), wn = !0;
 	}
-	return Sn;
+	return Cn;
 }
-var zn = (e, t) => Rn(e, t, { initRuntime: !0 }).settings, Bn = (e, t) => {
-	let n = Rn(e, t, { initRuntime: !1 });
+var Bn = (e, t) => zn(e, t, { initRuntime: !0 }).settings, Vn = (e, t) => {
+	let n = zn(e, t, { initRuntime: !1 });
 	Object.assign(n.settings, z());
 	let r = e || n.app;
-	kn.length = 0;
-	let i = An(n.settings, r, n.notifyApplied), a = An(On(R), r, () => {}, { wrapForComfy: !1 });
-	return i.unshift(Dn(r, {
-		id: mn,
+	An.length = 0;
+	let i = jn(n.settings, r, n.notifyApplied), a = jn(kn(R), r, () => {}, { wrapForComfy: !1 });
+	return i.unshift(On(r, {
+		id: hn,
 		category: [
-			un,
-			fn.GENERAL,
+			dn,
+			pn.GENERAL,
 			"Reset"
 		],
 		name: "Reset all settings to defaults",
 		tooltip: "Reset every Majoor Assets Manager setting to its default value.",
 		type: "text",
 		defaultValue: ""
-	})), Ln(r, i, a), i;
+	})), Rn(r, i, a), i;
 };
-function Vn() {
+function Hn() {
 	try {
 		let e = z();
 		e?.watcher && typeof e.watcher.enabled == "boolean" && me().then((e) => {
@@ -3089,34 +3111,34 @@ function Vn() {
 	}
 }
 // ui/features/viewer/workflowGraphMap/workflowNodeLabeling.ts
-var Hn = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i, Un = /^[0-9a-f]{20,}$/i;
-function Wn(...e) {
+var Un = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i, Wn = /^[0-9a-f]{20,}$/i;
+function Gn(...e) {
 	for (let t of e) {
 		let e = String(t || "").trim();
 		if (e) return e;
 	}
 	return "";
 }
-function Gn(e) {
-	let t = String(e || "").trim();
-	return !!t && (Hn.test(t) || Un.test(t));
-}
 function Kn(e) {
-	return String(e?.type || e?.class_type || e?.comfyClass || e?.classType || "").trim();
+	let t = String(e || "").trim();
+	return !!t && (Un.test(t) || Wn.test(t));
 }
 function qn(e) {
-	return Wn(e?.properties?.subgraph_name, e?.title, e?.properties?.title, e?.properties?.name, e?.properties?.label, e?.name, e?.subgraph?.name, e?.subgraph_instance?.name);
+	return String(e?.type || e?.class_type || e?.comfyClass || e?.classType || "").trim();
 }
 function Jn(e) {
-	let t = Kn(e), n = qn(e);
-	return n && (!t || Gn(t) || n !== t) ? n : t && !Gn(t) ? t : n || (t ? "Subgraph" : String(e?.id || "Node").trim() || "Node");
+	return Gn(e?.properties?.subgraph_name, e?.title, e?.properties?.title, e?.properties?.name, e?.properties?.label, e?.name, e?.subgraph?.name, e?.subgraph_instance?.name);
 }
 function Yn(e) {
-	let t = Kn(e);
-	return t && !Gn(t) ? t : t ? "Subgraph" : "Node";
+	let t = qn(e), n = Jn(e);
+	return n && (!t || Kn(t) || n !== t) ? n : t && !Kn(t) ? t : n || (t ? "Subgraph" : String(e?.id || "Node").trim() || "Node");
+}
+function Xn(e) {
+	let t = qn(e);
+	return t && !Kn(t) ? t : t ? "Subgraph" : "Node";
 }
 // ui/components/sidebar/utils/minimap.ts
-var Xn = 6, Zn = 1, Qn = 64, $n = 74, er = 42, tr = [
+var Zn = 6, Qn = 1, $n = 64, er = 74, tr = 42, nr = [
 	["sampler", "#8e5cff"],
 	["ksampler", "#8e5cff"],
 	["loader", "#4f8cff"],
@@ -3133,20 +3155,20 @@ var Xn = 6, Zn = 1, Qn = 64, $n = 74, er = 42, tr = [
 	["save", "#4aa37c"],
 	["preview", "#4aa37c"],
 	["api", "#3aa6a6"]
-], nr = (e, t, n) => {
+], rr = (e, t, n) => {
 	let r = Number(e);
 	return Number.isFinite(r) ? Math.max(t, Math.min(n, r)) : t;
-}, rr = (e, t = !1) => {
+}, ir = (e, t = !1) => {
 	let n = String(e || "").toUpperCase();
 	return n.includes("IMAGE") ? "rgba(145,198,99,0.9)" : n.includes("LATENT") ? "rgba(89,178,118,0.9)" : n.includes("MODEL") ? "rgba(112,155,255,0.9)" : n.includes("CONDITIONING") ? "rgba(191,123,226,0.9)" : n.includes("CLIP") ? "rgba(220,178,77,0.9)" : n.includes("VAE") ? "rgba(72,184,214,0.9)" : n.includes("MASK") ? "rgba(190,190,190,0.88)" : n.includes("STRING") || n.includes("TEXT") ? "rgba(230,230,230,0.86)" : n.includes("INT") || n.includes("FLOAT") || n.includes("NUMBER") ? "rgba(130,210,220,0.88)" : t ? "rgba(170,220,255,0.82)" : "rgba(255,255,255,0.72)";
-}, ir = (e, t, n) => {
+}, ar = (e, t, n) => {
 	let r = String(t || "").replace(/\s+/g, " ").trim(), i = Math.max(1, Number(n) || 1);
 	if (!r || e.measureText(r).width <= i) return r;
 	let a = r;
 	for (; a.length > 3 && e.measureText(`${a}...`).width > i;) a = a.slice(0, -1);
 	return a.length > 3 ? `${a}...` : r.slice(0, 3);
 };
-function ar(e, t, n = null) {
+function or(e, t, n = null) {
 	if (!e) return;
 	let r = e.getContext?.("2d");
 	if (!r) return;
@@ -3160,7 +3182,7 @@ function ar(e, t, n = null) {
 		showNodeLabels: !1,
 		expandSubgraphs: !0,
 		...n && typeof n == "object" ? n : {}
-	}, a = i.expandSubgraphs === !1 ? t : or(t), o = Array.isArray(a?.nodes) ? a.nodes : [], s = Array.isArray(a?.groups) && a.groups || Array.isArray(a?.extra?.groups) && a.extra.groups || Array.isArray(a?.extra?.groupNodes) && a.extra.groupNodes || Array.isArray(a?.extra?.group_nodes) && a.extra.group_nodes || [], c = Array.isArray(a?.links) && a.links || Array.isArray(a?.extra?.links) && a.extra.links || [], l = Math.max(1, e.clientWidth || e.width || 1), u = Math.max(1, e.clientHeight || e.height || 1);
+	}, a = i.expandSubgraphs === !1 ? t : sr(t), o = Array.isArray(a?.nodes) ? a.nodes : [], s = Array.isArray(a?.groups) && a.groups || Array.isArray(a?.extra?.groups) && a.extra.groups || Array.isArray(a?.extra?.groupNodes) && a.extra.groupNodes || Array.isArray(a?.extra?.group_nodes) && a.extra.group_nodes || [], c = Array.isArray(a?.links) && a.links || Array.isArray(a?.extra?.links) && a.extra.links || [], l = Math.max(1, e.clientWidth || e.width || 1), u = Math.max(1, e.clientHeight || e.height || 1);
 	if ((!o || o.length === 0) && (!s || s.length === 0)) return r.clearRect(0, 0, l, u), null;
 	let d = (e, t) => {
 		if (!e || typeof e != "string") return `rgba(255,255,255,${t})`;
@@ -3197,7 +3219,7 @@ function ar(e, t, n = null) {
 		let t = e?.bgcolor || e?.color || null;
 		if (t) return t;
 		let n = String(e?.category || e?.type || e?.comfyClass || e?.class_type || e?.title || "").toLowerCase();
-		for (let [e, t] of tr) if (n.includes(e)) return t;
+		for (let [e, t] of nr) if (n.includes(e)) return t;
 		let r = 0;
 		for (let e = 0; e < n.length; e += 1) r = r * 31 + n.charCodeAt(e) | 0;
 		return `hsl(${Math.abs(r) % 360} 42% 42%)`;
@@ -3206,7 +3228,7 @@ function ar(e, t, n = null) {
 		if (n) {
 			for (let [e, r] of Object.entries(n)) if (!(Array.isArray(r) || r && typeof r == "object") && (t.push([e, r]), t.length >= 3)) return t;
 		}
-		let r = Array.isArray(e?.widgets_values) ? e.widgets_values : [], i = Array.isArray(e?.widgets) ? e.widgets : [], a = Array.isArray(e?.inputs) ? e.inputs : [], o = a.filter((e) => e?.widget === !0 || e?.widget && typeof e.widget == "object" || typeof e?.widget == "string" && e.widget.trim()), s = a.filter((e) => e?.link == null && mr(e?.type)), c = (o.length ? o : s.length ? s : a).map((e) => String(e?.label || e?.localized_name || e?.name || e?.widget?.name || e?.widget?.label || "").trim());
+		let r = Array.isArray(e?.widgets_values) ? e.widgets_values : [], i = Array.isArray(e?.widgets) ? e.widgets : [], a = Array.isArray(e?.inputs) ? e.inputs : [], o = a.filter((e) => e?.widget === !0 || e?.widget && typeof e.widget == "object" || typeof e?.widget == "string" && e.widget.trim()), s = a.filter((e) => e?.link == null && hr(e?.type)), c = (o.length ? o : s.length ? s : a).map((e) => String(e?.label || e?.localized_name || e?.name || e?.widget?.name || e?.widget?.label || "").trim());
 		return r.forEach((e, n) => {
 			let r = i[n]?.name || i[n]?.label || c[n] || `p${n + 1}`;
 			t.push([r, e]);
@@ -3249,7 +3271,7 @@ function ar(e, t, n = null) {
 			outputs: C,
 			inputCount: S.length || (e?.inputs && typeof e.inputs == "object" ? Object.keys(e.inputs).length : 0),
 			outputCount: C.length,
-			label: Jn(e).replace(/\s+/g, " ").trim()
+			label: Yn(e).replace(/\s+/g, " ").trim()
 		}), n && h.set(n, m[m.length - 1]);
 	}
 	if (i.showGroups) for (let e of s || []) {
@@ -3269,21 +3291,21 @@ function ar(e, t, n = null) {
 	if (!m.length) return r.clearRect(0, 0, l, u), null;
 	let v = m[0].x, y = m[0].y, b = m[0].x + m[0].w, x = m[0].y + m[0].h;
 	for (let e of m) v = Math.min(v, e.x), y = Math.min(y, e.y), b = Math.max(b, e.x + e.w), x = Math.max(x, e.y + e.h);
-	let S = Math.max(1, b - v), C = Math.max(1, x - y), ee = v + S / 2, te = y + C / 2, w = i.view && typeof i.view == "object" ? i.view : Object.create(null), ne = nr(w.zoom ?? 1, Zn, Qn), re = Math.max(1, S / ne), T = Math.max(1, C / ne), E = re / 2, D = T / 2, ie = re >= S ? ee : nr(w.centerX ?? ee, v + E, b - E), O = T >= C ? te : nr(w.centerY ?? te, y + D, x - D), ae = ie - E, k = O - D, A = Xn, j = Math.min((l - 12) / re, (u - 12) / T), oe = w.hoveredNodeId !== null && w.hoveredNodeId !== void 0 ? String(w.hoveredNodeId) : null;
+	let S = Math.max(1, b - v), C = Math.max(1, x - y), ee = v + S / 2, te = y + C / 2, w = i.view && typeof i.view == "object" ? i.view : Object.create(null), ne = rr(w.zoom ?? 1, Qn, $n), re = Math.max(1, S / ne), T = Math.max(1, C / ne), E = re / 2, D = T / 2, ie = re >= S ? ee : rr(w.centerX ?? ee, v + E, b - E), O = T >= C ? te : rr(w.centerY ?? te, y + D, x - D), ae = ie - E, k = O - D, A = Zn, j = Math.min((l - 12) / re, (u - 12) / T), oe = w.hoveredNodeId !== null && w.hoveredNodeId !== void 0 ? String(w.hoveredNodeId) : null;
 	r.clearRect(0, 0, l, u), r.fillStyle = "rgba(0,0,0,0.22)", r.fillRect(0, 0, l, u);
 	let se = (e, t) => ({
 		x: A + (e - ae) * j,
 		y: A + (t - k) * j
 	}), ce = (e, t) => ({
-		x: nr(ae + (Number(e) - A) / j, v, b),
-		y: nr(k + (Number(t) - A) / j, y, x)
+		x: rr(ae + (Number(e) - A) / j, v, b),
+		y: rr(k + (Number(t) - A) / j, y, x)
 	}), M = (e) => ({
 		x: A + (e.x - ae) * j,
 		y: A + (e.y - k) * j,
 		w: Math.max(1, e.w * j),
 		h: Math.max(1, e.h * j)
 	}), le = (e) => Math.max(10, Math.min(24, Math.floor(Number(e) * .2))), ue = (e, t, n) => {
-		let r = M(e), i = le(r.h), a = n === "output" ? e.outputs : e.inputs, o = Math.max(1, Array.isArray(a) ? a.length : Number(e[`${n}Count`]) || 0), s = nr(t, 0, Math.max(0, o - 1));
+		let r = M(e), i = le(r.h), a = n === "output" ? e.outputs : e.inputs, o = Math.max(1, Array.isArray(a) ? a.length : Number(e[`${n}Count`]) || 0), s = rr(t, 0, Math.max(0, o - 1));
 		return r.y + i + (r.h - i) * (s + 1) / (o + 1);
 	}, de = (e) => Array.isArray(e) && e.length >= 5 ? {
 		originId: e[1],
@@ -3320,7 +3342,7 @@ function ar(e, t, n = null) {
 			r.restore();
 		}
 	}, me = (e) => {
-		let { x: t, y: n, w: a, h: o } = M(e), s = e.kind === "node", c = e.kind === "group", l = !!e.bypassed, u = !!e.errored, f = c ? .18 : l && i.renderBypassState ? .14 : .62, p = c ? .55 : l && i.renderBypassState ? .32 : .8, m = d(e.fill, f), h = d(e.stroke, p), g = s && i.showNodeLabels && a >= $n && o >= er, _ = Math.max(2, Math.min(g ? 7 : 8, Math.floor(Math.min(a, o) * .08))), v = s ? le(o) : 0;
+		let { x: t, y: n, w: a, h: o } = M(e), s = e.kind === "node", c = e.kind === "group", l = !!e.bypassed, u = !!e.errored, f = c ? .18 : l && i.renderBypassState ? .14 : .62, p = c ? .55 : l && i.renderBypassState ? .32 : .8, m = d(e.fill, f), h = d(e.stroke, p), g = s && i.showNodeLabels && a >= er && o >= tr, _ = Math.max(2, Math.min(g ? 7 : 8, Math.floor(Math.min(a, o) * .08))), v = s ? le(o) : 0;
 		if (r.save(), r.globalAlpha = 1, typeof m == "string" && (m.startsWith("#") || m.startsWith("rgb") || m.startsWith("hsl")) ? (r.fillStyle = m, r.globalAlpha = f) : (r.fillStyle = typeof m == "string" ? m : "rgba(82,88,96,0.72)", r.globalAlpha = f), typeof r.roundRect == "function" ? (r.beginPath(), r.roundRect(t, n, a, o, _), r.fill()) : r.fillRect(t, n, a, o), r.restore(), s && (r.save(), r.fillStyle = d(e.stroke || e.fill, l ? .34 : .9), typeof r.roundRect == "function" ? (r.beginPath(), r.roundRect(t, n, a, v, [
 			_,
 			_,
@@ -3341,11 +3363,11 @@ function ar(e, t, n = null) {
 			r.save(), r.strokeStyle = "rgba(0,0,0,0.48)", r.lineWidth = 1;
 			for (let i = 0; i < n; i += 1) {
 				let n = ue(e, i, "input");
-				r.fillStyle = rr(e.inputs?.[i]?.type, !1), r.beginPath(), r.arc(t, n, g ? 3 : 2.2, 0, Math.PI * 2), r.fill(), r.stroke();
+				r.fillStyle = ir(e.inputs?.[i]?.type, !1), r.beginPath(), r.arc(t, n, g ? 3 : 2.2, 0, Math.PI * 2), r.fill(), r.stroke();
 			}
 			for (let n = 0; n < i; n += 1) {
 				let i = ue(e, n, "output");
-				r.fillStyle = rr(e.outputs?.[n]?.type, !0), r.beginPath(), r.arc(t + a, i, g ? 3 : 2.2, 0, Math.PI * 2), r.fill(), r.stroke();
+				r.fillStyle = ir(e.outputs?.[n]?.type, !0), r.beginPath(), r.arc(t + a, i, g ? 3 : 2.2, 0, Math.PI * 2), r.fill(), r.stroke();
 			}
 			r.restore();
 		}
@@ -3388,12 +3410,12 @@ function ar(e, t, n = null) {
 			let i = Math.max(24, a * .34);
 			for (let a = 0; a < Math.min(8, e.inputs?.length || 0); a += 1) {
 				let o = e.inputs[a], s = String(o?.label || o?.localized_name || o?.name || "").trim();
-				s && r.fillText(ir(r, s, i), t + 7, ue(e, a, "input") + n * .35, i);
+				s && r.fillText(ar(r, s, i), t + 7, ue(e, a, "input") + n * .35, i);
 			}
 			for (let o = 0; o < Math.min(8, e.outputs?.length || 0); o += 1) {
 				let s = e.outputs[o], c = String(s?.label || s?.localized_name || s?.name || "").trim();
 				if (!c) continue;
-				let l = ir(r, c, i);
+				let l = ar(r, c, i);
 				r.fillText(l, t + a - 7 - Math.min(i, r.measureText(l).width), ue(e, o, "output") + n * .35, i);
 			}
 			r.restore();
@@ -3443,16 +3465,16 @@ function ar(e, t, n = null) {
 		}
 	};
 }
-function or(e, t = null) {
+function sr(e, t = null) {
 	if (!e || typeof e != "object") return e;
-	let n = Array.isArray(e.nodes) ? e.nodes.filter(Boolean) : [], r = sr(e, t);
+	let n = Array.isArray(e.nodes) ? e.nodes.filter(Boolean) : [], r = cr(e, t);
 	if (!n.length) return e;
 	let i = [], a = Array.isArray(e.links) ? [...e.links] : [], o = [...Array.isArray(e.groups) ? e.groups : [], ...Array.isArray(e.extra?.groups) ? e.extra.groups : []];
 	for (let e of n) {
 		i.push(e);
-		let t = cr(e, r);
+		let t = lr(e, r);
 		if (!t || !Array.isArray(t.nodes) || !t.nodes.length) continue;
-		let n = ur(e, or(t, r));
+		let n = dr(e, sr(t, r));
 		i.push(...n.nodes), a.push(...n.links), n.group && o.push(n.group);
 	}
 	return {
@@ -3466,16 +3488,16 @@ function or(e, t = null) {
 		}
 	};
 }
-function sr(e, t = null) {
+function cr(e, t = null) {
 	let n = [
 		...Array.isArray(e?.definitions?.subgraphs) ? e.definitions.subgraphs : [],
 		...Array.isArray(e?.subgraphs) ? e.subgraphs : [],
 		...Array.isArray(e?.rootGraph?.subgraphs) ? e.rootGraph.subgraphs : []
 	], r = new Map(t || []);
-	for (let e of n) for (let t of lr(e)) t != null && r.set(String(t), e);
+	for (let e of n) for (let t of ur(e)) t != null && r.set(String(t), e);
 	return r;
 }
-function cr(e, t) {
+function lr(e, t) {
 	let n = [
 		e?.type,
 		e?.comfyClass,
@@ -3503,7 +3525,7 @@ function cr(e, t) {
 		e?.subgraph_graph
 	].find((e) => e && typeof e == "object" && Array.isArray(e.nodes)) || null;
 }
-function lr(e) {
+function ur(e) {
 	return [
 		e?.id,
 		e?.name,
@@ -3515,9 +3537,9 @@ function lr(e) {
 		e?.properties?.subgraphId
 	].filter((e) => e != null && String(e).trim());
 }
-function ur(e, t) {
-	let n = String(e?.id ?? e?.ID ?? ""), r = fr(e?.pos) || [0, 0], i = pr(e?.size) || [260, 180], a = t.nodes.filter(Boolean), o = dr(a), s = Math.min(22, Math.max(8, i[0] * .08)), c = Math.min(34, Math.max(18, i[1] * .18)), l = Math.min(18, Math.max(8, i[1] * .08)), u = Math.max(40, i[0] - s * 2), d = Math.max(34, i[1] - c - l), f = Math.min(1, u / o.width, d / o.height), p = r[0] + s + (u - o.width * f) / 2, m = r[1] + c + (d - o.height * f) / 2, h = a.map((r) => {
-		let i = fr(r?.pos) || [o.minX, o.minY], a = pr(r?.size) || [140, 60];
+function dr(e, t) {
+	let n = String(e?.id ?? e?.ID ?? ""), r = pr(e?.pos) || [0, 0], i = mr(e?.size) || [260, 180], a = t.nodes.filter(Boolean), o = fr(a), s = Math.min(22, Math.max(8, i[0] * .08)), c = Math.min(34, Math.max(18, i[1] * .18)), l = Math.min(18, Math.max(8, i[1] * .08)), u = Math.max(40, i[0] - s * 2), d = Math.max(34, i[1] - c - l), f = Math.min(1, u / o.width, d / o.height), p = r[0] + s + (u - o.width * f) / 2, m = r[1] + c + (d - o.height * f) / 2, h = a.map((r) => {
+		let i = pr(r?.pos) || [o.minX, o.minY], a = mr(r?.size) || [140, 60];
 		return {
 			...r,
 			id: `${n}::${r?.id ?? r?.ID ?? ""}`,
@@ -3557,12 +3579,12 @@ function ur(e, t) {
 		}
 	};
 }
-function dr(e) {
+function fr(e) {
 	let t = Infinity, n = Infinity, r = -Infinity, i = -Infinity;
 	for (let a of e) {
-		let e = fr(a?.pos);
+		let e = pr(a?.pos);
 		if (!e) continue;
-		let o = pr(a?.size) || [140, 60];
+		let o = mr(a?.size) || [140, 60];
 		t = Math.min(t, e[0]), n = Math.min(n, e[1]), r = Math.max(r, e[0] + o[0]), i = Math.max(i, e[1] + o[1]);
 	}
 	return Number.isFinite(t) ? {
@@ -3577,7 +3599,7 @@ function dr(e) {
 		height: 1
 	};
 }
-function fr(e) {
+function pr(e) {
 	if (Array.isArray(e) && e.length >= 2) return [Number(e[0]), Number(e[1])];
 	if (e && typeof e == "object") {
 		let t = e[0] ?? e[0] ?? e.x ?? e.left ?? null, n = e[1] ?? e[1] ?? e.y ?? e.top ?? null;
@@ -3585,7 +3607,7 @@ function fr(e) {
 	}
 	return null;
 }
-function pr(e) {
+function mr(e) {
 	if (Array.isArray(e) && e.length >= 2) return [Number(e[0]), Number(e[1])];
 	if (e && typeof e == "object") {
 		let t = e[0] ?? e[0] ?? e.w ?? e.width ?? null, n = e[1] ?? e[1] ?? e.h ?? e.height ?? null;
@@ -3593,12 +3615,12 @@ function pr(e) {
 	}
 	return null;
 }
-function mr(e) {
+function hr(e) {
 	if (Array.isArray(e)) return !0;
 	let t = String(e || "").trim().toUpperCase();
 	return t === "INT" || t === "FLOAT" || t === "STRING" || t === "BOOLEAN" || t === "BOOL" || t === "COMBO" || t === "ENUM";
 }
-function hr(e, t = null) {
+function gr(e, t = null) {
 	if (!e || typeof e != "object") return null;
 	let n = {
 		maxNodes: 220,
@@ -3668,44 +3690,44 @@ function hr(e, t = null) {
 	};
 }
 // ui/utils/safeCall.ts
-var gr = () => {};
-function _r(e) {
+var _r = () => {};
+function vr(e) {
 	try {
 		return !!P?.[e];
 	} catch {
 		return !1;
 	}
 }
-function vr(e, t) {
+function yr(e, t) {
 	try {
 		console.warn(`[Majoor] ${e}`, t);
 	} catch (e) {
 		console.debug?.(e);
 	}
 }
-function yr(e, t = "safeCall") {
+function br(e, t = "safeCall") {
 	try {
 		return e?.();
 	} catch (e) {
-		_r("DEBUG_SAFE_CALL") && vr(t, e);
+		vr("DEBUG_SAFE_CALL") && yr(t, e);
 		return;
 	}
 }
-function br(e, t, n, r, i = "safeAddListener") {
+function xr(e, t, n, r, i = "safeAddListener") {
 	try {
 		return e?.addEventListener?.(t, n, r), () => {
 			try {
 				e?.removeEventListener?.(t, n, r);
 			} catch (e) {
-				_r("DEBUG_SAFE_LISTENERS") && vr(`${i}:remove:${String(t || "")}`, e);
+				vr("DEBUG_SAFE_LISTENERS") && yr(`${i}:remove:${String(t || "")}`, e);
 			}
 		};
 	} catch (e) {
-		return _r("DEBUG_SAFE_LISTENERS") && vr(`${i}:add:${String(t || "")}`, e), gr;
+		return vr("DEBUG_SAFE_LISTENERS") && yr(`${i}:add:${String(t || "")}`, e), _r;
 	}
 }
 // ui/utils/mediaFps.ts
-function xr(e) {
+function Sr(e) {
 	try {
 		let t = Number(e);
 		if (Number.isFinite(t) && t > 0) return t;
@@ -3724,15 +3746,15 @@ function xr(e) {
 		return null;
 	}
 }
-function Sr(e) {
+function Cr(e) {
 	try {
 		let t = e, n = t.metadata_raw || {}, r = (n.raw_ffprobe || {}).video_stream || {};
-		return xr(r.avg_frame_rate) ?? xr(r.r_frame_rate) ?? xr(n.fps_raw) ?? xr(n.fps) ?? xr(n.frame_rate) ?? xr(t.fps);
+		return Sr(r.avg_frame_rate) ?? Sr(r.r_frame_rate) ?? Sr(n.fps_raw) ?? Sr(n.fps) ?? Sr(n.frame_rate) ?? Sr(t.fps);
 	} catch {
 		return null;
 	}
 }
-function Cr(e, t) {
+function wr(e, t) {
 	try {
 		let n = e, r = n.metadata_raw || {}, i = (r.raw_ffprobe || {}).video_stream || {}, a = Number(n.frame_count) || Number(r.frame_count) || Number(r.frames) || Number(i.nb_frames) || Number(i.nb_read_frames) || 0;
 		if (Number.isFinite(a) && a > 0) return Math.floor(a);
@@ -3743,12 +3765,12 @@ function Cr(e, t) {
 	}
 	return null;
 }
-function wr(e) {
+function Tr(e) {
 	let t = Number(e);
 	return !Number.isFinite(t) || t <= 0 ? "" : Math.abs(t - Math.round(t)) < .001 ? `${Math.round(t)} fps` : `${t.toFixed(3).replace(/\.?0+$/, "")} fps`;
 }
 // ui/components/sidebar/parsers/a1111ParamsParser.ts
-function Tr(e) {
+function Er(e) {
 	if (!e || typeof e != "string") return null;
 	let t = {}, n = e.split(/\nNegative prompt:\s*/i);
 	if (n[0] && (t.prompt = n[0].trim()), n[1]) {
@@ -3765,7 +3787,7 @@ function Tr(e) {
 	return Object.keys(t).length > 0 ? t : null;
 }
 // ui/components/sidebar/parsers/comfyWorkflowParser.ts
-function Er(e) {
+function Dr(e) {
 	try {
 		let t = Object.entries(e || {});
 		if (!t.length) return !1;
@@ -3776,12 +3798,12 @@ function Er(e) {
 		return !1;
 	}
 }
-function Dr(e) {
+function Or(e) {
 	if (!e || typeof e != "object") return null;
-	let t = {}, n = [], r = Hr(e), i = [], a = Zr(e);
+	let t = {}, n = [], r = Ur(e), i = [], a = Qr(e);
 	for (let e of a) {
 		if (!e || typeof e != "object") continue;
-		let a = ti(e);
+		let a = ni(e);
 		if (!a || typeof a != "object") continue;
 		let o = String(e?.class_type || e?.type || "").toLowerCase(), s = String(e?.title || e?._meta?.title || "").toLowerCase(), c = (e, n) => {
 			if (t[e] || typeof n != "string") return;
@@ -3797,8 +3819,8 @@ function Dr(e) {
 			(o.includes("prompt") || o.includes("encode") || o.includes("positive") || o.includes("negative") || s.includes("prompt") || s.includes("positive") || s.includes("negative")) && e.length >= 12 && /[a-zA-Z]/.test(e) && c("prompt", e);
 		}
 		let l = K(a.seed, r), u = K(a.steps, r), d = K(a.cfg, r), f = K(a.denoise, r);
-		if (l !== void 0 && t.seed === void 0 && (t.seed = l), u !== void 0 && t.steps === void 0 && (t.steps = u), d !== void 0 && t.cfg === void 0 && (t.cfg = d), a.sampler_name && !t.sampler && (t.sampler = a.sampler_name), a.scheduler && !t.scheduler && (t.scheduler = a.scheduler), f !== void 0 && t.denoise === void 0 && (t.denoise = f), Ur(o)) {
-			let t = Wr(e, r), n = Jr(e, r), o = Yr(e?.inputs?.model, r) || Yr(n.model_link, r);
+		if (l !== void 0 && t.seed === void 0 && (t.seed = l), u !== void 0 && t.steps === void 0 && (t.steps = u), d !== void 0 && t.cfg === void 0 && (t.cfg = d), a.sampler_name && !t.sampler && (t.sampler = a.sampler_name), a.scheduler && !t.scheduler && (t.scheduler = a.scheduler), f !== void 0 && t.denoise === void 0 && (t.denoise = f), Wr(o)) {
+			let t = Gr(e, r), n = Yr(e, r), o = Xr(e?.inputs?.model, r) || Xr(n.model_link, r);
 			i.push({
 				sampler_name: a.sampler_name || n.sampler_name || a.sampler,
 				scheduler: a.scheduler || n.scheduler,
@@ -3839,21 +3861,21 @@ function Dr(e) {
 			}
 		}
 	}
-	let o = Vr(n), s = Vr(i, Br);
+	let o = Hr(n), s = Hr(i, Vr);
 	if (o.length && (t.loras = o), s.length > 1 && (t.all_samplers = s), t.seed === void 0) {
 		let e = s.find((e) => e?.seed !== void 0 && e?.seed !== null)?.seed;
 		e != null && (t.seed = e);
 	}
-	return Ar(t, a, r), Or(t, a), Object.keys(t).length > 0 ? t : null;
+	return jr(t, a, r), kr(t, a), Object.keys(t).length > 0 ? t : null;
 }
-function Or(e, t) {
+function kr(e, t) {
 	if (e.ideogram) return;
 	let n = t.find((e) => {
 		let t = String(e?.class_type || e?.type || e?.comfyClass || "").toLowerCase();
 		return t.includes("ideogram4promptbuilderkj") || t.includes("ideogram4promptbuilder");
 	});
 	if (!n) return;
-	let r = ti(n) || {}, i = kr(G(r.elements_data, r.elements, r.bboxes)), a = kr(G(r.style_palette_data, r.palette, r.color_palette)), o = Rr({
+	let r = ni(n) || {}, i = Ar(G(r.elements_data, r.elements, r.bboxes)), a = Ar(G(r.style_palette_data, r.palette, r.color_palette)), o = zr({
 		width: G(r.width, r.custom_width),
 		height: G(r.height, r.custom_height),
 		high_level_description: r.high_level_description,
@@ -3871,7 +3893,7 @@ function Or(e, t) {
 	});
 	if (!Object.keys(o).length) return;
 	let s = JSON.stringify(o, null, 2);
-	e.ideogram = Rr({
+	e.ideogram = zr({
 		title: String(n?._meta?.title || n?.title || "Ideogram 4").trim(),
 		json: s,
 		payload: o,
@@ -3881,7 +3903,7 @@ function Or(e, t) {
 		color_palette: Array.isArray(a) ? a : []
 	}), e.prompt = s, e.workflow_type = e.workflow_type || "ideogram";
 }
-function kr(e) {
+function Ar(e) {
 	if (e && typeof e == "object" || typeof e != "string" || !e.trim()) return e;
 	try {
 		return JSON.parse(e);
@@ -3889,15 +3911,15 @@ function kr(e) {
 		return e;
 	}
 }
-function Ar(e, t, n) {
+function jr(e, t, n) {
 	if (e.ltx_director) return;
 	let r = t.find((e) => {
 		let t = String(e?.class_type || e?.type || e?.comfyClass || "").toLowerCase();
 		return t === "ltxdirector" || t === "ltxdirectorguide";
 	});
 	if (!r) return;
-	let i = ti(r) || {}, a = r?.properties && typeof r.properties == "object" ? r.properties : {}, o = jr(G(i.timeline_data, a.timeline_data)), s = G(i.frame_rate, a.frame_rate, o.frame_rate, 0), c = Number(s), l = Number.isFinite(c) && c > 0 ? c : null, u = Mr(o.segments, l), d = String(G(o.global_prompt, i.global_prompt, a.global_prompt, "") || "").trim(), f = Lr(t, r, n), p = G(i.custom_width, a.custom_width, i.width), m = G(i.custom_height, a.custom_height, i.height);
-	e.ltx_director = Rr({
+	let i = ni(r) || {}, a = r?.properties && typeof r.properties == "object" ? r.properties : {}, o = Mr(G(i.timeline_data, a.timeline_data)), s = G(i.frame_rate, a.frame_rate, o.frame_rate, 0), c = Number(s), l = Number.isFinite(c) && c > 0 ? c : null, u = Nr(o.segments, l), d = String(G(o.global_prompt, i.global_prompt, a.global_prompt, "") || "").trim(), f = Rr(t, r, n), p = G(i.custom_width, a.custom_width, i.width), m = G(i.custom_height, a.custom_height, i.height);
+	e.ltx_director = zr({
 		title: String(r?._meta?.title || r?.title || "LTX Director").trim(),
 		global_prompt: d,
 		frame_rate: s,
@@ -3914,7 +3936,7 @@ function Ar(e, t, n) {
 function G(...e) {
 	return e.find((e) => e != null && e !== "");
 }
-function jr(e) {
+function Mr(e) {
 	if (e && typeof e == "object") return e;
 	if (typeof e != "string" || !e.trim()) return {};
 	try {
@@ -3924,48 +3946,48 @@ function jr(e) {
 		return {};
 	}
 }
-function Mr(e, t) {
-	return Array.isArray(e) ? e.map((e, n) => Nr(e, n, t)).filter((e) => e.prompt || e.filename || e.in !== "" || e.out !== "") : [];
+function Nr(e, t) {
+	return Array.isArray(e) ? e.map((e, n) => Pr(e, n, t)).filter((e) => e.prompt || e.filename || e.in !== "" || e.out !== "") : [];
 }
-function Nr(e, t, n) {
-	let r = G(e?.start, e?.startFrame, e?.in, e?.from, e?.start_frame), i = G(e?.end, e?.endFrame, e?.out, e?.to, e?.end_frame), a = G(e?.length, e?.duration, e?.frames, e?.duration_frames), o = i === void 0 ? Pr(r, a) : i, s = String(G(e?.prompt, e?.text, e?.caption, "") || "").trim(), c = String(G(e?.imageFile, e?.videoFile, e?.audioFile, e?.filename, e?.file, e?.path, "") || "").trim();
-	return Rr({
+function Pr(e, t, n) {
+	let r = G(e?.start, e?.startFrame, e?.in, e?.from, e?.start_frame), i = G(e?.end, e?.endFrame, e?.out, e?.to, e?.end_frame), a = G(e?.length, e?.duration, e?.frames, e?.duration_frames), o = i === void 0 ? Fr(r, a) : i, s = String(G(e?.prompt, e?.text, e?.caption, "") || "").trim(), c = String(G(e?.imageFile, e?.videoFile, e?.audioFile, e?.filename, e?.file, e?.path, "") || "").trim();
+	return zr({
 		index: t + 1,
 		id: e?.id,
 		prompt: s,
-		in: Fr(r, n),
-		out: Fr(o, n),
+		in: Ir(r, n),
+		out: Ir(o, n),
 		in_frame: r,
 		out_frame: o,
 		filename: c,
 		type: e?.type
 	});
 }
-function Pr(e, t) {
+function Fr(e, t) {
 	let n = Number(e), r = Number(t);
 	if (Number.isFinite(n) && Number.isFinite(r)) return n + r;
 }
-function Fr(e, t) {
+function Ir(e, t) {
 	if (e == null || e === "") return "";
 	let n = Number(e);
-	return !Number.isFinite(n) || !t ? String(e) : Ir(n / t);
+	return !Number.isFinite(n) || !t ? String(e) : Lr(n / t);
 }
-function Ir(e) {
+function Lr(e) {
 	if (!Number.isFinite(e)) return "";
 	let t = Math.max(0, e);
 	if (t < 60) return `${t < 10 && Math.abs(t - Math.round(t)) > .05 ? Math.round(t * 10) / 10 : Math.round(t)}s`;
 	let n = Math.floor(t / 60), r = Math.round(t % 60);
 	return r === 0 ? `${n}m` : `${n}m ${r}s`;
 }
-function Lr(e, t, n) {
+function Rr(e, t, n) {
 	let r = {}, i = (e, t) => {
 		if (r[e] || typeof t != "string") return;
 		let n = t.trim();
 		n && (r[e] = n);
-	}, a = ti(t) || {};
-	i("unet", Yr(a.model, n)), i("clip", Yr(a.clip, n)), i("audio_vae", Yr(a.audio_vae, n)), i("video_vae", Yr(a.video_vae, n));
+	}, a = ni(t) || {};
+	i("unet", Xr(a.model, n)), i("clip", Xr(a.clip, n)), i("audio_vae", Xr(a.audio_vae, n)), i("video_vae", Xr(a.video_vae, n));
 	for (let t of e) {
-		let e = ti(t) || {}, n = String(t?.class_type || t?.type || "").toLowerCase();
+		let e = ni(t) || {}, n = String(t?.class_type || t?.type || "").toLowerCase();
 		if (n.includes("unet") && i("unet", e.unet_name || e.model_name), n.includes("latentupscale") && i("upscaler", e.model_name || e.upscale_model), n.includes("clip") && i("clip", e.clip_name || e.clip_name1), n.includes("vae")) {
 			let t = e.vae_name || e.model_name;
 			/audio/i.test(String(t || "")) || n.includes("audio") ? i("audio_vae", t) : /tae|tiny/i.test(String(t || "")) ? i("tiny_vae", t) : i("video_vae", t);
@@ -3973,12 +3995,12 @@ function Lr(e, t, n) {
 	}
 	return r;
 }
-function Rr(e) {
+function zr(e) {
 	let t = {};
 	for (let [n, r] of Object.entries(e || {})) r != null && r !== "" && (Array.isArray(r) && r.length === 0 || (!r || typeof r != "object" || Array.isArray(r) || Object.keys(r).length !== 0) && (t[n] = r));
 	return t;
 }
-function zr(e) {
+function Br(e) {
 	if (!e || typeof e != "object") return JSON.stringify(e);
 	let t = {};
 	for (let n of Object.keys(e).sort()) {
@@ -3987,8 +4009,8 @@ function zr(e) {
 	}
 	return JSON.stringify(t);
 }
-function Br(e) {
-	return !e || typeof e != "object" ? zr(e) : [
+function Vr(e) {
+	return !e || typeof e != "object" ? Br(e) : [
 		e.sampler_name || e.sampler || "",
 		e.scheduler || "",
 		e.steps ?? "",
@@ -3999,7 +4021,7 @@ function Br(e) {
 		e.end_at_step ?? ""
 	].map((e) => String(e)).join("::");
 }
-function Vr(e, t = zr) {
+function Hr(e, t = Br) {
 	let n = /* @__PURE__ */ new Set(), r = [];
 	for (let i of e) {
 		let e = t(i);
@@ -4007,7 +4029,7 @@ function Vr(e, t = zr) {
 	}
 	return r;
 }
-function Hr(e) {
+function Ur(e) {
 	if (!e || typeof e != "object") return null;
 	let t = e.prompt;
 	if (typeof t == "string" && t.trim()) try {
@@ -4016,31 +4038,31 @@ function Hr(e) {
 		t = null;
 	}
 	let n = t && typeof t == "object" ? t : e;
-	return Er(n) ? n : null;
+	return Dr(n) ? n : null;
 }
-function Ur(e) {
+function Wr(e) {
 	return e.includes("ksamplerselect") || e.includes("samplerselect") ? !1 : e.includes("ksampler") || e.includes("samplercustom") || e.includes("sampler_custom");
 }
-function Wr(e, t) {
+function Gr(e, t) {
 	if (!t) return "";
-	let n = Yr(e?.inputs?.model, t).toLowerCase();
-	if (Gr(n)) return "high";
-	if (Kr(n)) return "low";
+	let n = Xr(e?.inputs?.model, t).toLowerCase();
+	if (Kr(n)) return "high";
+	if (qr(n)) return "low";
 	if (/\b(upscale|upscaler|_to_\d{3,5}|to[_-]?\d{3,5})\b/i.test(n)) return "upscale";
-	let r = qr(e, t).join(" ");
-	if (Gr(r)) return "high";
-	if (Kr(r)) return "low";
+	let r = Jr(e, t).join(" ");
+	if (Kr(r)) return "high";
+	if (qr(r)) return "low";
 	if (/\b(pidconditioning|imageupscalewithmodel|ultimate|supir|esrgan|realesrgan)\b/i.test(r)) return "upscale";
-	let i = qr(e, t, "latent_image").join(" ");
-	return /\b(inpaint|vaeencodeforinpaint|setlatentnoise mask|masktoimage)\b/i.test(i) ? "inpaint" : /\b(latentupscale|latentupsampler|imageupscalewithmodel|ultimate|supir|esrgan|realesrgan)\b/i.test(i) && !Gr(r) && !Kr(r) ? "upscale" : /\b(vaeencode|loadimage|imagebatch|imagetolatent)\b/i.test(i) ? "img2img" : /\b(emptylatentimage|emptysd3latentimage|emptychromaradiancelatentimage|empty latent)\b/i.test(i) ? "txt2img" : "";
-}
-function Gr(e) {
-	return /(?:^|[^a-z0-9])high[_\s-]?noise(?:[^a-z0-9]|$)/i.test(String(e || ""));
+	let i = Jr(e, t, "latent_image").join(" ");
+	return /\b(inpaint|vaeencodeforinpaint|setlatentnoise mask|masktoimage)\b/i.test(i) ? "inpaint" : /\b(latentupscale|latentupsampler|imageupscalewithmodel|ultimate|supir|esrgan|realesrgan)\b/i.test(i) && !Kr(r) && !qr(r) ? "upscale" : /\b(vaeencode|loadimage|imagebatch|imagetolatent)\b/i.test(i) ? "img2img" : /\b(emptylatentimage|emptysd3latentimage|emptychromaradiancelatentimage|empty latent)\b/i.test(i) ? "txt2img" : "";
 }
 function Kr(e) {
+	return /(?:^|[^a-z0-9])high[_\s-]?noise(?:[^a-z0-9]|$)/i.test(String(e || ""));
+}
+function qr(e) {
 	return /(?:^|[^a-z0-9])low[_\s-]?noise(?:[^a-z0-9]|$)/i.test(String(e || ""));
 }
-function qr(e, t, n) {
+function Jr(e, t, n) {
 	let r = n ? [e?.inputs?.[n]] : Object.values(e?.inputs || {}), i = [], a = /* @__PURE__ */ new Set(), o = (e) => {
 		let n = String(e?._mjrPromptId || e?.id || "");
 		if (n && a.has(n)) return;
@@ -4049,26 +4071,26 @@ function qr(e, t, n) {
 		r && i.push(r.toLowerCase());
 		let s = e?.inputs && typeof e.inputs == "object" ? e.inputs : {};
 		for (let e of Object.values(s)) {
-			let n = Xr(e, t);
+			let n = Zr(e, t);
 			n && o(n);
 		}
 	};
 	for (let e of r) {
-		let n = Xr(e, t);
+		let n = Zr(e, t);
 		n && o(n);
 	}
 	return i;
 }
-function Jr(e, t) {
+function Yr(e, t) {
 	let n = {};
 	if (!t) return n;
-	let r = Xr(e?.inputs?.noise, t)?.inputs || {};
+	let r = Zr(e?.inputs?.noise, t)?.inputs || {};
 	r.noise_seed !== void 0 && (n.seed = r.noise_seed), r.seed !== void 0 && (n.seed = r.seed);
-	let i = Xr(e?.inputs?.guider, t)?.inputs || {};
+	let i = Zr(e?.inputs?.guider, t)?.inputs || {};
 	i.cfg !== void 0 && (n.cfg = i.cfg), i.model !== void 0 && (n.model_link = i.model);
-	let a = Xr(e?.inputs?.sampler, t)?.inputs || {};
+	let a = Zr(e?.inputs?.sampler, t)?.inputs || {};
 	a.sampler_name && (n.sampler_name = a.sampler_name);
-	let o = Xr(e?.inputs?.sigmas, t)?.inputs || {};
+	let o = Zr(e?.inputs?.sigmas, t)?.inputs || {};
 	if (o.scheduler && (n.scheduler = o.scheduler), o.steps !== void 0 && (n.steps = K(o.steps, t)), o.denoise !== void 0 && (n.denoise = K(o.denoise, t)), n.steps === void 0 && typeof o.sigmas == "string") {
 		let e = o.sigmas.split(",").map((e) => e.trim()).filter(Boolean).length;
 		e > 1 && (n.steps = Math.max(1, e - 1));
@@ -4078,7 +4100,7 @@ function Jr(e, t) {
 function K(e, t, n = /* @__PURE__ */ new Set()) {
 	if (e == null || !Array.isArray(e)) return e;
 	if (!t) return;
-	let r = Xr(e, t);
+	let r = Zr(e, t);
 	if (!r) return;
 	let i = String(r?._mjrPromptId || r?.id || e[0] || "");
 	if (i && n.has(i)) return;
@@ -4095,10 +4117,10 @@ function K(e, t, n = /* @__PURE__ */ new Set()) {
 		"cfg"
 	]) if (Object.prototype.hasOwnProperty.call(a, e)) return a[e];
 }
-function Yr(e, t) {
+function Xr(e, t) {
 	if (!t) return "";
 	let n = /* @__PURE__ */ new Set(), r = (e) => {
-		let i = Xr(e, t);
+		let i = Zr(e, t);
 		if (!i) return "";
 		let a = String(i?._mjrPromptId || i?.id || "");
 		if (a && n.has(a)) return "";
@@ -4118,7 +4140,7 @@ function Yr(e, t) {
 	};
 	return r(e);
 }
-function Xr(e, t) {
+function Zr(e, t) {
 	if (!Array.isArray(e) || e.length < 1) return null;
 	let n = String(e[0]), r = t[n];
 	if (!r || typeof r != "object") return null;
@@ -4130,7 +4152,7 @@ function Xr(e, t) {
 	} catch {}
 	return r;
 }
-function Zr(e, t = /* @__PURE__ */ new WeakSet()) {
+function Qr(e, t = /* @__PURE__ */ new WeakSet()) {
 	if (!e || typeof e != "object" || t.has(e)) return [];
 	t.add(e);
 	let n = e.prompt;
@@ -4140,18 +4162,18 @@ function Zr(e, t = /* @__PURE__ */ new WeakSet()) {
 		n = null;
 	}
 	let r = n && typeof n == "object" ? n : null;
-	if (r && Er(r)) return Object.values(r);
+	if (r && Dr(r)) return Object.values(r);
 	let i = [];
-	Er(e) && i.push(...Object.values(e));
-	for (let n of Qr(e)) {
+	Dr(e) && i.push(...Object.values(e));
+	for (let n of $r(e)) {
 		let e = Array.isArray(n?.nodes) ? n.nodes.filter(Boolean) : [];
 		i.push(...e);
-		for (let n of e) for (let e of ei(n)) i.push(...Zr(e, t));
-		for (let e of $r(n)) i.push(...Zr(e, t));
+		for (let n of e) for (let e of ti(n)) i.push(...Qr(e, t));
+		for (let e of ei(n)) i.push(...Qr(e, t));
 	}
 	return i;
 }
-function Qr(e) {
+function $r(e) {
 	if (!e || typeof e != "object") return [];
 	let t = [], n = (e) => {
 		e && typeof e == "object" && Array.isArray(e.nodes) && t.push(e);
@@ -4169,14 +4191,14 @@ function Qr(e) {
 	]) n(e?.[t]);
 	return t;
 }
-function $r(e) {
+function ei(e) {
 	return [
 		...Array.isArray(e?.definitions?.subgraphs) ? e.definitions.subgraphs : [],
 		...Array.isArray(e?.subgraphs) ? e.subgraphs : [],
 		...Array.isArray(e?.rootGraph?.subgraphs) ? e.rootGraph.subgraphs : []
 	].filter((e) => e && typeof e == "object" && Array.isArray(e.nodes));
 }
-function ei(e) {
+function ti(e) {
 	return [
 		e?.subgraph,
 		e?._subgraph,
@@ -4189,7 +4211,7 @@ function ei(e) {
 		e?.subgraph_graph
 	].filter((e) => e && typeof e == "object" && Array.isArray(e.nodes));
 }
-function ti(e) {
+function ni(e) {
 	let t = e?.inputs;
 	if (t && typeof t == "object" && !Array.isArray(t)) return t;
 	let n = e?.widgets_values, r = {};
@@ -4198,14 +4220,14 @@ function ti(e) {
 		return r;
 	}
 	if (!Array.isArray(t) || !Array.isArray(n)) return null;
-	let i = t.filter(ni);
+	let i = t.filter(ri);
 	for (let e = 0; e < n.length; e += 1) {
 		let a = i[e] || t[e] || null, o = String(a?.label || a?.localized_name || a?.name || a?.widget?.name || a?.widget?.label || "").trim();
 		r[o || `param_${e + 1}`] = n[e];
 	}
 	return r;
 }
-function ni(e) {
+function ri(e) {
 	if (!e || typeof e != "object") return !1;
 	if (e.widget === !0 || e.widget && typeof e.widget == "object" || typeof e.widget == "string" && e.widget.trim()) return !0;
 	if (e.link != null) return !1;
@@ -4221,14 +4243,14 @@ function ni(e) {
 	].includes(t);
 }
 // ui/components/sidebar/parsers/geninfoParser.ts
-var ri = /^(?:[a-z]:[\\/]|[\\/]{1,2}|\.{1,2}[\\/]|~[\\/]).+?[\\/][^\\/\n]+\.(?:png|jpe?g|webp|gif|bmp|tiff?|avif|heic|heif|apng|hdr|svg|mp4|webm|mov|mkv|avi|m4v|mp3|wav|flac|ogg|glb|gltf|obj|fbx|ply|stl|ckpt|safetensors|pt|pth|bin|gguf|json|ya?ml)$/i, ii = /^(?!.*[,;])(?!.*\b(?:cinematic|portrait|landscape|lighting|style|detailed|masterpiece|photo|render)\b).*(?:[\\/][^\\/\n]+){2,}\.(?:png|jpe?g|webp|gif|bmp|tiff?|avif|heic|heif|apng|hdr|svg|mp4|webm|mov|mkv|avi|m4v|mp3|wav|flac|ogg|glb|gltf|obj|fbx|ply|stl|ckpt|safetensors|pt|pth|bin|gguf|json|ya?ml)$/i, ai = /* @__PURE__ */ new Set([
+var ii = /^(?:[a-z]:[\\/]|[\\/]{1,2}|\.{1,2}[\\/]|~[\\/]).+?[\\/][^\\/\n]+\.(?:png|jpe?g|webp|gif|bmp|tiff?|avif|heic|heif|apng|hdr|svg|mp4|webm|mov|mkv|avi|m4v|mp3|wav|flac|ogg|glb|gltf|obj|fbx|ply|stl|ckpt|safetensors|pt|pth|bin|gguf|json|ya?ml)$/i, ai = /^(?!.*[,;])(?!.*\b(?:cinematic|portrait|landscape|lighting|style|detailed|masterpiece|photo|render)\b).*(?:[\\/][^\\/\n]+){2,}\.(?:png|jpe?g|webp|gif|bmp|tiff?|avif|heic|heif|apng|hdr|svg|mp4|webm|mov|mkv|avi|m4v|mp3|wav|flac|ogg|glb|gltf|obj|fbx|ply|stl|ckpt|safetensors|pt|pth|bin|gguf|json|ya?ml)$/i, oi = /* @__PURE__ */ new Set([
 	"workflow",
 	"quicktime:workflow",
 	"keys:workflow",
 	"comfyui:workflow",
 	"comfy_workflow",
 	"comfyuiworkflow"
-]), oi = /* @__PURE__ */ new Set([
+]), si = /* @__PURE__ */ new Set([
 	"prompt",
 	"quicktime:prompt",
 	"keys:prompt",
@@ -4236,7 +4258,7 @@ var ri = /^(?:[a-z]:[\\/]|[\\/]{1,2}|\.{1,2}[\\/]|~[\\/]).+?[\\/][^\\/\n]+\.(?:p
 	"comfy_prompt",
 	"comfyuiprompt"
 ]);
-function si(e) {
+function ci(e) {
 	if (!e) return null;
 	if (typeof e == "object") {
 		let t = e.geninfo || e.GenInfo || e.generation || null;
@@ -4328,15 +4350,15 @@ function si(e) {
 			let me = t.notes?.value ?? t.workflow_notes?.value ?? t.notes ?? t.workflow_notes ?? null;
 			typeof me == "string" && me.trim() && (n.workflow_notes = me.trim()), i(["workflow_notes", "notes"], t.notes ?? t.workflow_notes), Array.isArray(t.custom_info) && (n.custom_info = t.custom_info), Array.isArray(t.custom_info) && t.engine?.mode === "override" && r.add("custom_info"), Array.isArray(t.all_positive_prompts) && t.all_positive_prompts.length > 1 && (n.all_positive_prompts = t.all_positive_prompts), Array.isArray(t.all_negative_prompts) && t.all_negative_prompts.length > 1 && (n.all_negative_prompts = t.all_negative_prompts), Array.isArray(t.all_samplers) && t.all_samplers.length > 1 && (n.all_samplers = t.all_samplers), Array.isArray(t.chained_passes) && t.chained_passes.length > 1 && (n.chained_passes = t.chained_passes), Array.isArray(t.all_checkpoints) && t.all_checkpoints.length > 1 && (n.all_checkpoints = t.all_checkpoints);
 			let he = t.size || null;
-			if (he && typeof he == "object" && (he.width !== void 0 && (n.width = he.width), he.height !== void 0 && (n.height = he.height)), t.engine && typeof t.engine == "object" && (n.engine = t.engine, (t.engine.mode === "override" || t.engine.parser_version === "geninfo-override-v1" || t.engine.source === "majoor_geninfo") && (n.is_override = !0)), r.size && (n.override_fields = Array.from(r)), fi(n, hi(e)), gi(n, e), Object.keys(n).length) return n;
+			if (he && typeof he == "object" && (he.width !== void 0 && (n.width = he.width), he.height !== void 0 && (n.height = he.height)), t.engine && typeof t.engine == "object" && (n.engine = t.engine, (t.engine.mode === "override" || t.engine.parser_version === "geninfo-override-v1" || t.engine.source === "majoor_geninfo") && (n.is_override = !0)), r.size && (n.override_fields = Array.from(r)), pi(n, gi(e)), _i(n, e), Object.keys(n).length) return n;
 		}
-		let n = Dr(e);
+		let n = Or(e);
 		if (n) return n;
-		if (Er(e)) {
-			let t = Dr({ prompt: e });
+		if (Dr(e)) {
+			let t = Or({ prompt: e });
 			if (t) return t;
 		}
-		let r = hi(e);
+		let r = gi(e);
 		if (r) return r;
 		if ([
 			"prompt",
@@ -4353,12 +4375,12 @@ function si(e) {
 		].some((t) => Object.prototype.hasOwnProperty.call(e, t))) return e;
 		let i = e.parameters || e["PNG:Parameters"] || e["EXIF:UserComment"] || e.UserComment || e.ImageDescription || null;
 		if (typeof i == "string") {
-			let e = Tr(i);
+			let e = Er(i);
 			if (e) return e;
 		}
 		let a = e.workflow || e.Workflow || e.comfy || e.comfyui || e.ComfyUI || null;
 		if (a && typeof a == "object") {
-			let e = Dr(a);
+			let e = Or(a);
 			if (e) return e;
 		}
 		return e;
@@ -4366,10 +4388,10 @@ function si(e) {
 	if (typeof e == "string") {
 		let t = e.trim();
 		if (!t) return null;
-		let n = Tr(t);
+		let n = Er(t);
 		if (n) return n;
 		if (t.startsWith("{") && t.endsWith("}") || t.startsWith("[") && t.endsWith("]")) try {
-			return si(JSON.parse(t));
+			return ci(JSON.parse(t));
 		} catch {
 			return null;
 		}
@@ -4377,10 +4399,10 @@ function si(e) {
 	}
 	return null;
 }
-function ci(e) {
+function li(e) {
 	return String(e || "").trim().replace(/\\/g, "/").toLowerCase();
 }
-function li(e) {
+function ui(e) {
 	if (!e) return null;
 	if (typeof e == "object") return e;
 	if (typeof e != "string") return null;
@@ -4392,7 +4414,7 @@ function li(e) {
 		return null;
 	}
 }
-function ui(e) {
+function di(e) {
 	if (!e || typeof e != "object") return [];
 	let t = [], n = (e) => {
 		e && typeof e == "object" && !t.includes(e) && t.push(e);
@@ -4410,43 +4432,43 @@ function ui(e) {
 	for (let e of r) if (Array.isArray(e)) for (let t of e) n(t?.tags);
 	return t;
 }
-function di(e, t) {
+function fi(e, t) {
 	if (!e || typeof e != "object") return null;
-	for (let [n, r] of Object.entries(e)) if (t.has(ci(n))) return r;
+	for (let [n, r] of Object.entries(e)) if (t.has(li(n))) return r;
 	return null;
 }
-function fi(e, t) {
-	if (t && typeof t == "object") for (let [n, r] of Object.entries(t)) r != null && r !== "" && (Array.isArray(r) && Array.isArray(e[n]) ? e[n] = mi(e[n], r) : r && typeof r == "object" && !Array.isArray(r) && e[n] && typeof e[n] == "object" && !Array.isArray(e[n]) ? e[n] = {
+function pi(e, t) {
+	if (t && typeof t == "object") for (let [n, r] of Object.entries(t)) r != null && r !== "" && (Array.isArray(r) && Array.isArray(e[n]) ? e[n] = hi(e[n], r) : r && typeof r == "object" && !Array.isArray(r) && e[n] && typeof e[n] == "object" && !Array.isArray(e[n]) ? e[n] = {
 		...r,
 		...e[n]
 	} : (e[n] === void 0 || e[n] === null || e[n] === "") && (e[n] = r));
 }
-function pi(e) {
+function mi(e) {
 	if (!e || typeof e != "object") return JSON.stringify(e);
 	let t = e.name || e.lora_name || e.model || e.sampler_name || e.sampler || "", n = e.key || e.pass_stage || e.source || "";
 	return t || n ? `${String(n).toLowerCase()}::${String(t).toLowerCase()}` : JSON.stringify(e);
 }
-function mi(e, t) {
-	let n = [...e], r = new Set(n.map((e) => pi(e)));
+function hi(e, t) {
+	let n = [...e], r = new Set(n.map((e) => mi(e)));
 	for (let e of t) {
-		let t = pi(e);
+		let t = mi(e);
 		r.has(t) || (r.add(t), n.push(e));
 	}
 	return n;
 }
-function hi(e) {
+function gi(e) {
 	let t = null, n = null;
-	for (let r of ui(e)) if (t ||= li(di(r, ai)), n ||= li(di(r, oi)), t && n) break;
+	for (let r of di(e)) if (t ||= ui(fi(r, oi)), n ||= ui(fi(r, si)), t && n) break;
 	let r = {};
-	return (t || n) && (fi(r, Dr({
+	return (t || n) && (pi(r, Or({
 		workflow: t,
 		prompt: n
-	})), fi(r, Dr(t)), n && Er(n) && fi(r, Dr({ prompt: n }))), Object.keys(r).length ? r : null;
+	})), pi(r, Or(t)), n && Dr(n) && pi(r, Or({ prompt: n }))), Object.keys(r).length ? r : null;
 }
-function gi(e, t) {
+function _i(e, t) {
 	let n = t?.workflow || t?.Workflow || t?.comfy_workflow || t?.comfy || t?.comfyui || t?.ComfyUI || null;
 	if (!n || typeof n != "object") return;
-	let r = Dr(n), i = Array.isArray(r?.all_samplers) ? r.all_samplers : [];
+	let r = Or(n), i = Array.isArray(r?.all_samplers) ? r.all_samplers : [];
 	if (i.length) {
 		for (let t of ["all_samplers", "chained_passes"]) {
 			let n = Array.isArray(e[t]) ? e[t] : [];
@@ -4461,15 +4483,15 @@ function gi(e, t) {
 		!Array.isArray(e.all_samplers) && i.length > 1 && (e.all_samplers = i);
 	}
 }
-function _i(e) {
+function vi(e) {
 	let t = typeof e == "string" ? e.trim() : "";
-	return !t || t.includes("\n") ? !1 : ri.test(t) || ii.test(t);
+	return !t || t.includes("\n") ? !1 : ii.test(t) || ai.test(t);
 }
 function q(e) {
 	let t = typeof e == "string" ? e.trim() : "";
-	return t ? _i(t) ? "" : t : "";
+	return t ? vi(t) ? "" : t : "";
 }
-function vi(e, t) {
+function yi(e, t) {
 	let n = q(e), r = q(t);
 	if (n) {
 		let e = /(?:^|\n)\s*Negative prompt:\s*/i;
@@ -4488,11 +4510,11 @@ function J(e) {
 	let t = String(e).trim().replace(/\\/g, "/");
 	return (t.split("/").pop() || t).replace(/\.(safetensors|ckpt|pt|pth|bin|gguf|json)$/i, "");
 }
-function yi(e) {
+function bi(e) {
 	let t = Number(e);
 	return Number.isFinite(t) ? Math.abs(t - Math.round(t)) < 1e-9 ? String(Math.round(t)) : t.toFixed(2).replace(/0+$/g, "").replace(/\.$/, "") : String(e ?? "").trim();
 }
-function bi(e) {
+function xi(e) {
 	if (!e) return "";
 	if (typeof e == "string") return J(e);
 	let t = J(e.name || e.lora_name || "");
@@ -4500,15 +4522,15 @@ function bi(e) {
 	let n = e.weight ?? e.strength ?? null, r = e.strength_model ?? null, i = e.strength_clip ?? null;
 	if (r !== null || i !== null) {
 		let e = [];
-		return r != null && e.push(`m=${yi(r)}`), i != null && e.push(`c=${yi(i)}`), e.length ? `${t} (${e.join(", ")})` : t;
+		return r != null && e.push(`m=${bi(r)}`), i != null && e.push(`c=${bi(i)}`), e.length ? `${t} (${e.join(", ")})` : t;
 	}
-	return n == null ? t : `${t} (${yi(n)})`;
+	return n == null ? t : `${t} (${bi(n)})`;
 }
-function xi(e) {
+function Si(e) {
 	let t = String(e || "").trim().toLowerCase();
 	return t ? t === "img2vid" ? "Image-to-Video" : t === "txt2vid" ? "Text-to-Video" : t === "img2img" ? "Image-to-Image" : t === "txt2img" ? "Text-to-Image" : t === "vid2vid" ? "Video-to-Video" : t === "tts" ? "Text-to-Speech" : t === "audio" ? "Audio" : t.split(/[_\s-]+/).filter(Boolean).map((e) => e.charAt(0).toUpperCase() + e.slice(1)).join(" ") : "";
 }
-function Si(e) {
+function Ci(e) {
 	let t = String(e || "").trim().toLowerCase();
 	if (!t || t === "api") return "";
 	let n = {
@@ -4530,8 +4552,8 @@ function Si(e) {
 	};
 	return n[t] ? n[t] : t.split(/[_\s-]+/).filter(Boolean).map((e) => e.charAt(0).toUpperCase() + e.slice(1)).join(" ");
 }
-function Ci(e) {
-	let t = e?.engine && typeof e.engine == "object" ? e.engine : null, n = String(t?.type || "").trim(), r = String(t?.sampler_mode || "").trim().toLowerCase(), i = xi(n) || n, a = Si(t?.api_provider), o = r === "api" ? `API ${i || "Workflow"}` : i;
+function wi(e) {
+	let t = e?.engine && typeof e.engine == "object" ? e.engine : null, n = String(t?.type || "").trim(), r = String(t?.sampler_mode || "").trim().toLowerCase(), i = Si(n) || n, a = Ci(t?.api_provider), o = r === "api" ? `API ${i || "Workflow"}` : i;
 	return {
 		workflowType: n,
 		workflowLabel: String(o || n).trim(),
@@ -4539,7 +4561,7 @@ function Ci(e) {
 	};
 }
 // ui/vue/components/panel/sidebar/generationSectionState.ts
-var wi = /* @__PURE__ */ new Set([
+var Ti = /* @__PURE__ */ new Set([
 	"png",
 	"jpg",
 	"jpeg",
@@ -4556,31 +4578,31 @@ var wi = /* @__PURE__ */ new Set([
 	"hdr",
 	"svg"
 ]);
-function Ti(e) {
+function Ei(e) {
 	let t = String(e?.filename || e?.name || e?.filepath || e?.path || "").trim().toLowerCase();
 	return !t || !t.includes(".") ? "" : t.split(".").pop() || "";
 }
-function Ei(e) {
-	return String(e?.kind || "").trim().toLowerCase() === "image" || String(e?.mime || e?.mimetype || "").trim().toLowerCase().startsWith("image/") ? !0 : wi.has(Ti(e));
-}
 function Di(e) {
-	let t = Ti(e);
+	return String(e?.kind || "").trim().toLowerCase() === "image" || String(e?.mime || e?.mimetype || "").trim().toLowerCase().startsWith("image/") ? !0 : Ti.has(Ei(e));
+}
+function Oi(e) {
+	let t = Ei(e);
 	return t === "jpg" || t === "jpeg";
 }
-function Oi() {
+function ki() {
 	try {
 		return !!(z()?.ai?.vectorSearchEnabled ?? !0);
 	} catch {
 		return !0;
 	}
 }
-function ki(e) {
+function Ai(e) {
 	return e >= .75 ? "#4CAF50" : e >= .5 ? "#8BC34A" : e >= .3 ? "#FF9800" : "#F44336";
 }
-function Ai(e) {
+function ji(e) {
 	return e >= .85 ? "Excellent" : e >= .7 ? "Good" : e >= .5 ? "Fair" : e >= .3 ? "Low" : "Very Low";
 }
-function ji(e) {
+function Mi(e) {
 	let t = String(e || "").trim();
 	if (!t) return "";
 	let n = [];
@@ -4590,7 +4612,7 @@ function ji(e) {
 	}
 	return (n.length ? n.join(" ") : t).replace(/\s+/g, " ").replace(/:{2,}\s*$/, "").trim();
 }
-function Mi(e) {
+function Ni(e) {
 	let t = String(e?.filename || "").trim();
 	if (!t) return [];
 	let n = String(e?.subfolder || "").trim(), r = String(e?.folder_type || "input").trim().toLowerCase(), i = [], a = (e) => {
@@ -4600,11 +4622,11 @@ function Mi(e) {
 	};
 	return (r === "input" || r === "output") && a(r), a("input"), a("output"), i;
 }
-function Ni(e) {
+function Pi(e) {
 	let t = String(e?.filepath || "").trim(), n = String(e?.filename || "").trim();
 	return !t || t === n ? "" : t;
 }
-function Pi(e) {
+function Fi(e) {
 	let t = String(e || "").trim();
 	if (!t) return !1;
 	if (t.startsWith("/")) return !0;
@@ -4618,7 +4640,7 @@ function Pi(e) {
 function Y(e) {
 	return e == null || e === "" ? "-" : String(e);
 }
-function Fi(e, t) {
+function Ii(e, t) {
 	let n = String(e?.pass_stage || e?.stage || e?.kind || "").trim().toLowerCase();
 	if (n === "txt2img" || n === "text_to_image" || n === "text-to-image") return k("sidebar.generation.stageTextToImage", "Text-to-Image");
 	if (n === "img2img" || n === "image_to_image" || n === "image-to-image") return k("sidebar.generation.stageImageToImage", "Image-to-Image");
@@ -4630,22 +4652,22 @@ function Fi(e, t) {
 	let i = Number(e?.denoise);
 	return t === 0 || i === 1 ? k("sidebar.generation.stageBase", "Base") : Number.isFinite(i) && i < 1 ? k("sidebar.generation.stageRefineUpscale", "Refine / Upscale") : k("sidebar.generation.stagePassN", "Pass {n}", { n: t + 1 });
 }
-function Ii(e) {
+function Li(e) {
 	let t = [];
 	return e?.metadata_raw && t.push(e.metadata_raw), e?.workflow && t.push(e.workflow), e?.metadata_raw?.workflow && t.push(e.metadata_raw.workflow), e?.metadata_raw?.raw_ffprobe?.format?.tags && t.push(e.metadata_raw.raw_ffprobe.format.tags), e?.metadata_raw?.ffprobe?.format?.tags && t.push(e.metadata_raw.ffprobe.format.tags), e?.geninfo && typeof e.geninfo == "object" && t.push({ geninfo: e.geninfo }), e?.metadata && (typeof e.metadata == "object" || typeof e.metadata == "string") && t.push(e.metadata), e?.prompt && (typeof e.prompt == "object" || typeof e.prompt == "string") && t.push(e.prompt), e?.exif && t.push(e.exif), e && typeof e == "object" && t.push(e), t;
 }
-function Li(e, t) {
+function Ri(e, t) {
 	for (let [n, r] of Object.entries(t)) r != null && r !== "" && (e[n] === void 0 || e[n] === null || e[n] === "") && (e[n] = r);
 }
-function Ri(e) {
-	let t = Ii(e), n = {};
+function zi(e) {
+	let t = Li(e), n = {};
 	for (let e of t) {
-		let t = si(e);
-		t && typeof t == "object" && Li(n, t);
+		let t = ci(e);
+		t && typeof t == "object" && Ri(n, t);
 	}
 	return Object.keys(n).length ? n : null;
 }
-function zi(e) {
+function Bi(e) {
 	try {
 		if (!e || typeof e != "object") return !1;
 		if (e.is_override || typeof e.workflow_notes == "string" && e.workflow_notes.trim() || typeof e.notes == "string" && e.notes.trim() || Array.isArray(e.custom_info) && e.custom_info.length > 0 || e.engine && typeof e.engine == "object" && e.engine.type || q(e.prompt) || typeof (e.negative_prompt || e.negativePrompt) == "string" && q(e.negative_prompt || e.negativePrompt) || e.models || e.model || e.checkpoint || e.loras || e.ltx_director && typeof e.ltx_director == "object" || e.ideogram && typeof e.ideogram == "object" || e.sampler || e.sampler_name || e.steps || e.cfg || e.cfg_scale || e.cfg_high_noise || e.cfg_low_noise || e.scheduler || Array.isArray(e.chained_passes) && e.chained_passes.length > 0 || Array.isArray(e.all_samplers) && e.all_samplers.length > 0 || e.seed || e.denoise || e.denoising || e.clip_skip || e.voice || e.language || e.temperature || e.top_k || e.top_p || e.repetition_penalty || e.max_new_tokens || e.device || e.voice_preset || e.instruct || e.dtype || e.attn_implementation || e.enable_chunking !== void 0 || e.max_chars_per_chunk || e.chunk_combination_method || e.silence_between_chunks_ms || e.enable_audio_cache !== void 0 || e.batch_size !== void 0 || e.use_torch_compile !== void 0 || e.use_cuda_graphs !== void 0 || e.compile_mode || typeof e.lyrics == "string" && e.lyrics.trim()) return !0;
@@ -4666,15 +4688,15 @@ function Z(e, t, n, r) {
 		value: i
 	}));
 }
-function Bi(e) {
+function Vi(e) {
 	let t = `${String(e?.source || "").toLowerCase()} ${String(e?.name || e?.lora_name || "").toLowerCase()}`;
 	return t.includes("high_noise") || t.includes("high noise") ? "high_noise" : t.includes("low_noise") || t.includes("low noise") ? "low_noise" : "";
 }
-function Vi(e) {
+function Hi(e) {
 	let t = [], n = Array.isArray(e.model_groups) ? e.model_groups : [];
 	if (n.length) return n.forEach((e) => {
 		if (!e || typeof e != "object") return;
-		let n = X(e.model), r = Array.isArray(e.loras) ? e.loras.map((e) => bi(e)).filter(Boolean) : [];
+		let n = X(e.model), r = Array.isArray(e.loras) ? e.loras.map((e) => xi(e)).filter(Boolean) : [];
 		(n || r.length) && t.push({
 			key: String(e.key || "").trim() || `group-${t.length + 1}`,
 			label: String(e.label || "").trim() || `Group ${t.length + 1}`,
@@ -4692,14 +4714,14 @@ function Vi(e) {
 		label: k("sidebar.generation.lowNoise", "Low Noise"),
 		model: X(r.unet_low_noise)
 	}].forEach((e) => {
-		let n = i.filter((t) => Bi(t) === e.key).map((e) => bi(e)).filter(Boolean);
+		let n = i.filter((t) => Vi(t) === e.key).map((e) => xi(e)).filter(Boolean);
 		(e.model || n.length) && t.push({
 			...e,
 			loras: n
 		});
 	}), t;
 }
-function Hi(e, t) {
+function Ui(e, t) {
 	return t == null ? null : {
 		label: e,
 		value: t ? k("state.on", "on") : k("state.off", "off")
@@ -4708,74 +4730,74 @@ function Hi(e, t) {
 function Q(e) {
 	return e != null && String(e).trim() !== "";
 }
-function Ui(e) {
+function Wi(e) {
 	let t = String(e || "").toLowerCase();
 	return t.includes("high") ? "#52ffe8" : t.includes("low") ? "#42A5F5" : t.includes("refine") ? "#AB47BC" : t.includes("upscale") ? "#66BB6A" : t.includes("interpolation") || t.includes("video") ? "#dace26" : "#9C27B0";
 }
-function Wi(e) {
+function Gi(e) {
 	return String(e || "").trim().toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "");
 }
-function Gi(e, t) {
+function Ki(e, t) {
 	let n = String(t || e || "").trim(), r = String(e || n).toLowerCase(), i = r.match(/^pass_(\d+)$/);
 	return i ? k("sidebar.generation.stagePassN", "Pass {n}", { n: Number(i[1]) }) : r.includes("high") ? "High" : r.includes("low") ? "Low" : r.includes("refine") ? "Refiner" : r.includes("upscale") ? "Upscale" : r.includes("text_to_image") || r.includes("image_to_image") || r === "base" ? "Base" : n || "Branch";
 }
-function Ki(e, t) {
+function qi(e, t) {
 	let n = new Set(t.map((e) => String(e).toLowerCase()));
 	return e.find((e) => n.has(String(e.label || "").toLowerCase())) || null;
 }
-function qi(e, t) {
+function Ji(e, t) {
 	return Q(t) ? {
 		label: e,
 		value: t
 	} : null;
 }
-function Ji(e) {
+function Yi(e) {
 	let t = String(e || "").toLowerCase();
 	return t.includes("high_noise") || t.includes("high-noise") || t.includes("high noise") ? "high" : t.includes("low_noise") || t.includes("low-noise") || t.includes("low noise") ? "low" : "";
 }
-function Yi(e) {
+function Xi(e) {
 	return Array.isArray(e) || e && typeof e == "object" ? !1 : Q(e) && String(e).trim() !== "-";
 }
-function Xi(e) {
+function Zi(e) {
 	return typeof e == "number" ? Math.abs(e - Math.round(e)) < 1e-9 ? String(Math.round(e)) : e.toFixed(2).replace(/0+$/g, "").replace(/\.$/, "") : String(e ?? "").trim();
 }
-function Zi(e) {
+function Qi(e) {
 	if (!Q(e)) return null;
 	let t = Number(e);
 	return !Number.isFinite(t) || t <= 0 ? null : e;
 }
-function Qi(e, t) {
-	let n = Zi(e.seed);
+function $i(e, t) {
+	let n = Qi(e.seed);
 	if (n !== null) return n;
 	let r = [Array.isArray(e.chained_passes) ? e.chained_passes : [], Array.isArray(e.all_samplers) ? e.all_samplers : []];
 	for (let e of r) for (let t of e) {
-		let e = Zi(t?.seed_val ?? t?.seed);
+		let e = Qi(t?.seed_val ?? t?.seed);
 		if (e !== null) return e;
 	}
 	for (let e of t || []) {
-		let t = Zi(Ki(e.fields || [], ["Seed"])?.value);
+		let t = Qi(qi(e.fields || [], ["Seed"])?.value);
 		if (t !== null) return t;
 	}
 	return null;
 }
-function $i(e, t) {
-	if (!t || !Yi(t.value)) return;
-	let n = `${String(t.label || "").toLowerCase()}::${Xi(t.value)}`;
-	e.some((e) => `${String(e.label || "").toLowerCase()}::${Xi(e.value)}` === n) || e.push({
+function ea(e, t) {
+	if (!t || !Xi(t.value)) return;
+	let n = `${String(t.label || "").toLowerCase()}::${Zi(t.value)}`;
+	e.some((e) => `${String(e.label || "").toLowerCase()}::${Zi(e.value)}` === n) || e.push({
 		...t,
-		value: Xi(t.value)
+		value: Zi(t.value)
 	});
 }
-function ea(e, t, n, r) {
+function ta(e, t, n, r) {
 	let i = /* @__PURE__ */ new Map(), a = (e, t) => {
-		let n = Wi(e || t || "branch") || "branch";
+		let n = Gi(e || t || "branch") || "branch";
 		n.includes("high") && (n = "high"), n.includes("low") && (n = "low");
 		let r = i.get(n);
 		if (r) return r;
 		let a = {
 			key: n,
-			label: Gi(n, t),
-			accent: Ui(n),
+			label: Ki(n, t),
+			accent: Wi(n),
 			modelFields: [],
 			samplingFields: [],
 			loras: []
@@ -4798,7 +4820,7 @@ function ea(e, t, n, r) {
 	}
 	let c = e.models && typeof e.models == "object" ? e.models : null;
 	if (c) {
-		let t = X(c.unet), n = Ji(t), r = X(c.checkpoint || (n ? null : c.unet) || e.model || e.checkpoint), i = X(c.unet_high_noise) || (n === "high" ? t : ""), l = X(c.unet_low_noise) || (n === "low" ? t : ""), u = X(c.clip), d = X(c.vae), f = Array.isArray(e.loras) ? e.loras.map((e) => bi(e)).filter(Boolean) : [], p = !!(i || l), m = !p && (r || u || d || f.length) ? a("base", "Base") : null, h = p && (u || d) ? a("shared", "Shared") : null, g = i ? a("high", "High") : null, _ = l ? a("low", "Low") : null;
+		let t = X(c.unet), n = Yi(t), r = X(c.checkpoint || (n ? null : c.unet) || e.model || e.checkpoint), i = X(c.unet_high_noise) || (n === "high" ? t : ""), l = X(c.unet_low_noise) || (n === "low" ? t : ""), u = X(c.clip), d = X(c.vae), f = Array.isArray(e.loras) ? e.loras.map((e) => xi(e)).filter(Boolean) : [], p = !!(i || l), m = !p && (r || u || d || f.length) ? a("base", "Base") : null, h = p && (u || d) ? a("shared", "Shared") : null, g = i ? a("high", "High") : null, _ = l ? a("low", "Low") : null;
 		if (m) {
 			r && o(m, e.model || e.checkpoint || c.checkpoint ? "Model" : "UNet", r), u && o(m, "CLIP", u), d && o(m, "VAE", d);
 			for (let e of f) s(m, e);
@@ -4806,17 +4828,17 @@ function ea(e, t, n, r) {
 		h && (u && o(h, "CLIP", u), d && o(h, "VAE", d)), g && o(g, "UNet", i), _ && o(_, "UNet", l);
 	}
 	let l = i.get("high") || i.get("high_noise"), u = i.get("low") || i.get("low_noise"), d = [
-		Ki(n, ["Sampler"]),
-		Ki(n, ["Scheduler"]),
-		Ki(n, ["Steps"]),
-		Ki(n, ["Seed"])
-	].filter(Boolean), f = qi("CFG", e.cfg_high_noise), p = qi("CFG", e.cfg_low_noise);
-	l && [...d, ...f ? [f] : []].forEach((e) => $i(l.samplingFields, e)), u && [...d, ...p ? [p] : []].forEach((e) => $i(u.samplingFields, e));
-	let m = (r || []).some((e) => Wi(e.label).includes("upscale")), h = (r || []).length === 2 && (r || []).every((e) => ["base", "pass_2"].includes(Wi(e.label)));
+		qi(n, ["Sampler"]),
+		qi(n, ["Scheduler"]),
+		qi(n, ["Steps"]),
+		qi(n, ["Seed"])
+	].filter(Boolean), f = Ji("CFG", e.cfg_high_noise), p = Ji("CFG", e.cfg_low_noise);
+	l && [...d, ...f ? [f] : []].forEach((e) => ea(l.samplingFields, e)), u && [...d, ...p ? [p] : []].forEach((e) => ea(u.samplingFields, e));
+	let m = (r || []).some((e) => Gi(e.label).includes("upscale")), h = (r || []).length === 2 && (r || []).every((e) => ["base", "pass_2"].includes(Gi(e.label)));
 	for (let [e, t] of (r || []).entries()) {
-		let n = Wi(t.label);
+		let n = Gi(t.label);
 		if (!n) continue;
-		let i = (r || []).filter((e) => Wi(e.label) === Wi(t.label)).length, o = Wi(t.stage), s = o ? (r || []).filter((e) => Wi(e.stage) === o).length : 0, c = Ki(t.fields || [], ["Model"]), d = Ji(c?.value);
+		let i = (r || []).filter((e) => Gi(e.label) === Gi(t.label)).length, o = Gi(t.stage), s = o ? (r || []).filter((e) => Gi(e.stage) === o).length : 0, c = qi(t.fields || [], ["Model"]), d = Yi(c?.value);
 		["high", "low"].includes(n) || (d ? n = d : s > 1 || i > 1 ? n = `pass_${e + 1}` : h ? n = e === 0 ? "high" : "low" : n === "base" && l && u ? n = "high" : ["text_to_image", "image_to_image"].includes(n) && (n = m ? "low" : "base")), n.includes("upscale") && m && (n = "high");
 		let f = a(n, t.label);
 		if (!/^pass_\d+$/i.test(n) && c && String(c.value || "") !== "-") {
@@ -4832,11 +4854,11 @@ function ea(e, t, n, r) {
 			"Seed",
 			"Start",
 			"End"
-		].includes(String(e.label || "")) && $i(f.samplingFields, e);
+		].includes(String(e.label || "")) && ea(f.samplingFields, e);
 	}
 	return Array.from(i.values()).filter((e) => e.modelFields.length || e.samplingFields.length || e.loras.length);
 }
-function ta(e, t, n, r) {
+function na(e, t, n, r) {
 	let i = [], a = (e, t, n, r) => {
 		let a = r.filter((e) => e && Q(e.value) && String(e.value) !== "-");
 		a.length && i.push({
@@ -4847,24 +4869,24 @@ function ta(e, t, n, r) {
 		});
 	};
 	for (let n of t || []) {
-		let t = Wi(n.label), r = (n.fields || []).some((e) => {
+		let t = Gi(n.label), r = (n.fields || []).some((e) => {
 			let t = String(e?.label || "").toLowerCase(), n = String(e?.value || "").toLowerCase();
 			return t.includes("upscaler") || n.includes("upscale") || n.includes("upscaler") || /(?:^|[_\s-])to[_\s-]?\d{3,5}(?:[_\s.-]|$)/i.test(n);
 		});
 		t.includes("upscale") && (e.upscaler || r) && a("upscale", "Upscale", "#66BB6A", n.fields || []), (t.includes("interpolation") || t.includes("rife") || t.includes("film")) && a("interpolation", "Interpolation", "#26C6DA", n.fields || []);
 	}
 	a("audio", "MMAudio", "#26A69A", [
-		qi("Voice", e.voice),
-		qi("Language", e.language),
-		qi("Temperature", e.temperature),
-		qi("Lyrics Strength", e.lyrics_strength)
+		Ji("Voice", e.voice),
+		Ji("Language", e.language),
+		Ji("Temperature", e.temperature),
+		Ji("Lyrics Strength", e.lyrics_strength)
 	].filter(Boolean)), a("interpolation", "Interpolation", "#26C6DA", [
-		qi("Engine", e.interpolation_engine || e.frame_interpolation || e.interpolator),
-		qi("Source FPS", e.source_fps || e.input_fps),
-		qi("Final FPS", e.final_fps || e.output_fps || e.fps)
+		Ji("Engine", e.interpolation_engine || e.frame_interpolation || e.interpolator),
+		Ji("Source FPS", e.source_fps || e.input_fps),
+		Ji("Final FPS", e.final_fps || e.output_fps || e.fps)
 	].filter(Boolean));
 	for (let e of n || []) i.push({
-		key: Wi(e.title) || `module_${i.length}`,
+		key: Gi(e.title) || `module_${i.length}`,
 		title: e.title,
 		accent: e.color || "#2196F3",
 		fields: [{
@@ -4872,32 +4894,32 @@ function ta(e, t, n, r) {
 			value: e.content
 		}]
 	});
-	r && !i.some((e) => String(e.title).toLowerCase() === String(r).toLowerCase()) && a("workflow_engine", r, "#2196F3", [qi("Engine", r)].filter(Boolean));
+	r && !i.some((e) => String(e.title).toLowerCase() === String(r).toLowerCase()) && a("workflow_engine", r, "#2196F3", [Ji("Engine", r)].filter(Boolean));
 	let o = /* @__PURE__ */ new Set();
 	return i.filter((e) => {
 		let t = `${e.key}:${e.title}:${JSON.stringify(e.fields)}`;
 		return !o.has(t) && (o.add(t), !0);
 	});
 }
-function na(e) {
+function ra(e) {
 	return new Set(Array.isArray(e.override_fields) ? e.override_fields.map((e) => String(e || "").trim()).filter(Boolean) : []);
 }
 function $(e, ...t) {
 	return t.some((t) => e.has(t));
 }
-function ra(e) {
+function ia(e) {
 	return Array.isArray(e) ? e.filter((e) => e && typeof e == "object").map((e, t) => ({
 		title: String(e.title || k("sidebar.generation.customInfoN", "Custom Info {n}", { n: t + 1 })).trim(),
 		content: String(e.content ?? e.value ?? "").trim(),
 		color: /^#[0-9a-fA-F]{6}$/.test(String(e.color || "").trim()) ? String(e.color).trim() : "#2196F3"
 	})).filter((e) => e.content) : [];
 }
-function ia(e) {
+function aa(e) {
 	if (!e || typeof e != "object") return null;
 	let t = [], n = (e, n) => {
 		Q(n) && t.push({
 			label: e,
-			value: Xi(n)
+			value: Zi(n)
 		});
 	};
 	n("FPS", e.frame_rate), n("Frames", e.duration_frames), n("Duration", e.duration_seconds), (Q(e.width) || Q(e.height)) && t.push({
@@ -4920,7 +4942,7 @@ function ia(e) {
 			type: String(e.type || "").trim(),
 			isVideo: c,
 			isAudio: l,
-			previewCandidates: r ? Mi({
+			previewCandidates: r ? Ni({
 				filename: r,
 				filepath: i,
 				folder_type: String(e.folder_type || e.folderType || "input").trim(),
@@ -4935,12 +4957,12 @@ function ia(e) {
 		segments: r
 	};
 }
-function aa(e) {
+function oa(e) {
 	if (!e || typeof e != "object") return null;
 	let t = e.payload && typeof e.payload == "object" ? e.payload : e, n = typeof e.json == "string" && e.json.trim() ? e.json.trim() : JSON.stringify(t, null, 2), r = q(e.high_level_description || e.highLevelDescription || t.high_level_description || ""), i = q(e.background || t.background || ""), a = [], o = (e, t) => {
 		Q(t) && a.push({
 			label: e,
-			value: Xi(t)
+			value: Zi(t)
 		});
 	};
 	o("Style", t.style), o("Photo Style", t.photo_style || t["style.photo"]), o("Medium", t.medium), o("Lighting", t.lighting), o("Aesthetics", t.aesthetics), o("BG Brightness", t.bg_brightness), (Q(t.width) || Q(t.height)) && a.push({
@@ -4974,8 +4996,8 @@ function aa(e) {
 		colorPalette: c.map((e) => String(e || "").trim()).filter(Boolean)
 	};
 }
-function oa(e) {
-	let t = Ri(e), n = {
+function sa(e) {
+	let t = zi(e), n = {
 		kind: "empty",
 		title: k("sidebar.generation.title", "Generation"),
 		workflowType: "",
@@ -4991,7 +5013,7 @@ function oa(e) {
 		showAlignment: !1,
 		captionLabel: k("sidebar.generation.imageDescription", "Image Description"),
 		emptyCaptionText: k("sidebar.generation.noImageDescription", "No image description yet."),
-		isImageAsset: Ei(e),
+		isImageAsset: Di(e),
 		lyrics: "",
 		modelFields: [],
 		modelGroups: [],
@@ -5014,26 +5036,26 @@ function oa(e) {
 		ltxDirector: null,
 		ideogram: null
 	};
-	if (!t || typeof t == "object" && Object.keys(t).length === 0 || !zi(t)) {
+	if (!t || typeof t == "object" && Object.keys(t).length === 0 || !Bi(t)) {
 		let t = e?.metadata_raw?.geninfo_status || e?.geninfo_status;
 		return t && typeof t == "object" && t.kind === "media_pipeline" ? {
 			...n,
 			kind: "media-only",
 			mediaOnlyMessage: k("sidebar.generation.mediaOnlyPipeline", "This file looks like a media-only pipeline (e.g. LoadVideo/VideoCombine) and does not contain generation parameters.")
-		} : Ei(e) || Di(e) ? {
+		} : Di(e) || Oi(e) ? {
 			...n,
 			kind: "caption-only",
 			showAlignment: !1
 		} : n;
 	}
-	let r = t, i = ia(r.ltx_director), a = aa(r.ideogram), o = na(r), s = r.engine && typeof r.engine == "object" ? r.engine : null, c = !!(r.is_override || s?.mode === "override" || s?.parser_version === "geninfo-override-v1" || s?.source === "majoor_geninfo"), l = Ci(r), u = vi(typeof r.prompt == "string" ? r.prompt : null, typeof (r.negative_prompt || r.negativePrompt) == "string" ? r.negative_prompt || r.negativePrompt : null), d = Array.isArray(r.all_positive_prompts) && r.all_positive_prompts.length > 1 ? r.all_positive_prompts.map((e, t) => {
-		let n = vi(typeof e == "string" ? e : "", typeof r.all_negative_prompts?.[t] == "string" ? r.all_negative_prompts[t] : "");
+	let r = t, i = aa(r.ltx_director), a = oa(r.ideogram), o = ra(r), s = r.engine && typeof r.engine == "object" ? r.engine : null, c = !!(r.is_override || s?.mode === "override" || s?.parser_version === "geninfo-override-v1" || s?.source === "majoor_geninfo"), l = wi(r), u = yi(typeof r.prompt == "string" ? r.prompt : null, typeof (r.negative_prompt || r.negativePrompt) == "string" ? r.negative_prompt || r.negativePrompt : null), d = Array.isArray(r.all_positive_prompts) && r.all_positive_prompts.length > 1 ? r.all_positive_prompts.map((e, t) => {
+		let n = yi(typeof e == "string" ? e : "", typeof r.all_negative_prompts?.[t] == "string" ? r.all_negative_prompts[t] : "");
 		return {
 			label: k("sidebar.generation.promptN", "Prompt {n}", { n: t + 1 }),
 			positive: q(n.positive),
 			negative: q(n.negative)
 		};
-	}).filter((e) => e.positive) : [], f = [], p = /* @__PURE__ */ new Set(), m = r.models && typeof r.models == "object" ? r.models : null, h = Vi(r), g = new Set(h.map((e) => String(e.model || "").trim()).filter(Boolean)), _ = Array.isArray(r.all_checkpoints) && r.all_checkpoints.length > 1 ? r.all_checkpoints : null;
+	}).filter((e) => e.positive) : [], f = [], p = /* @__PURE__ */ new Set(), m = r.models && typeof r.models == "object" ? r.models : null, h = Hi(r), g = new Set(h.map((e) => String(e.model || "").trim()).filter(Boolean)), _ = Array.isArray(r.all_checkpoints) && r.all_checkpoints.length > 1 ? r.all_checkpoints : null;
 	if (m) {
 		let e = new Set([
 			X(m.unet_high_noise),
@@ -5059,7 +5081,7 @@ function oa(e) {
 		});
 	} else (r.model || r.checkpoint) && Z(f, p, k("sidebar.generation.model", "Model"), J(r.model || r.checkpoint));
 	if (Array.isArray(r.loras) && r.loras.length > 0) {
-		let e = r.loras.map((e) => bi(e)).filter(Boolean).join("\n");
+		let e = r.loras.map((e) => xi(e)).filter(Boolean).join("\n");
 		e && Z(f, p, r.loras.length > 1 ? k("sidebar.generation.loras", "LoRAs") : "LoRA", e);
 	}
 	!m && r.clip && Z(f, p, "CLIP", J(r.clip)), !m && r.vae && Z(f, p, "VAE", J(r.vae)), !m && r.unet && Z(f, p, "UNet", J(r.unet)), !m && r.diffusion && Z(f, p, "Diffusion", J(r.diffusion)), !m && r.upscaler && Z(f, p, k("sidebar.generation.upscaler", "Upscaler"), J(r.upscaler)), m && r.clip && Z(f, p, "CLIP", J(r.clip)), m && r.vae && Z(f, p, "VAE", J(r.vae));
@@ -5105,7 +5127,7 @@ function oa(e) {
 	});
 	let x = [];
 	Array.isArray(r.chained_passes) && r.chained_passes.length > 1 ? x = r.chained_passes.filter((e) => e && typeof e == "object").map((e, t) => ({
-		label: Fi(e, t),
+		label: Ii(e, t),
 		stage: String(e?.pass_stage || "").trim(),
 		fields: [
 			{
@@ -5146,7 +5168,7 @@ function oa(e) {
 			}
 		]
 	})) : Array.isArray(r.all_samplers) && r.all_samplers.length > 1 && (x = r.all_samplers.filter((e) => e && typeof e == "object").map((e, t) => ({
-		label: Fi(e, t),
+		label: Ii(e, t),
 		stage: String(e?.pass_stage || "").trim(),
 		fields: [
 			{
@@ -5227,13 +5249,13 @@ function oa(e) {
 		label: k("sidebar.generation.compileMode", "Compile Mode"),
 		value: r.compile_mode
 	}), [
-		Hi(k("sidebar.generation.torchCompile", "Torch Compile"), r.use_torch_compile),
-		Hi(k("sidebar.generation.cudaGraphs", "CUDA Graphs"), r.use_cuda_graphs),
-		Hi(k("sidebar.generation.xVectorOnly", "X-Vector Only"), r.x_vector_only_mode)
+		Ui(k("sidebar.generation.torchCompile", "Torch Compile"), r.use_torch_compile),
+		Ui(k("sidebar.generation.cudaGraphs", "CUDA Graphs"), r.use_cuda_graphs),
+		Ui(k("sidebar.generation.xVectorOnly", "X-Vector Only"), r.x_vector_only_mode)
 	].filter(Boolean).forEach((e) => C.push(e));
 	let ee = [];
 	[
-		Hi(k("sidebar.generation.chunking", "Chunking"), r.enable_chunking),
+		Ui(k("sidebar.generation.chunking", "Chunking"), r.enable_chunking),
 		r.max_chars_per_chunk !== void 0 && r.max_chars_per_chunk !== null ? {
 			label: k("sidebar.generation.maxCharsChunk", "Max Chars/Chunk"),
 			value: r.max_chars_per_chunk
@@ -5246,7 +5268,7 @@ function oa(e) {
 			label: k("sidebar.generation.silenceBetweenChunks", "Silence Between Chunks (ms)"),
 			value: r.silence_between_chunks_ms
 		} : null,
-		Hi(k("sidebar.generation.audioCache", "Audio Cache"), r.enable_audio_cache),
+		Ui(k("sidebar.generation.audioCache", "Audio Cache"), r.enable_audio_cache),
 		r.batch_size !== void 0 && r.batch_size !== null ? {
 			label: k("sidebar.generation.batchSize", "Batch Size"),
 			value: r.batch_size
@@ -5271,19 +5293,19 @@ function oa(e) {
 		value: re,
 		override: $(o, "workflow_notes", "notes")
 	});
-	let T = ra(r.custom_info), E = ea(r, h, v, x), D = ta(r, x, T, l.workflowType), ie = Qi(r, x), O = Array.isArray(r.inputs) ? r.inputs.filter((e) => e && typeof e == "object" && e.filename).map((e, t) => ({
+	let T = ia(r.custom_info), E = ta(r, h, v, x), D = na(r, x, T, l.workflowType), ie = $i(r, x), O = Array.isArray(r.inputs) ? r.inputs.filter((e) => e && typeof e == "object" && e.filename).map((e, t) => ({
 		id: `${e.filename}-${t}`,
 		filename: String(e.filename || "").trim(),
 		subfolder: String(e.subfolder || "").trim(),
 		type: String(e.folder_type || "input").trim().toLowerCase(),
 		root_id: String(e.root_id || e.rootId || "").trim(),
 		kind: String(e.kind || e.media_kind || e.type || "").trim().toLowerCase(),
-		filepath: Ni(e),
+		filepath: Pi(e),
 		role: String(e.role || "").trim(),
 		roleLabel: String(e.role || "").trim().replace(/_/g, " "),
 		isVideo: String(e.type || "").toLowerCase() === "video" || /\.(mp4|mov|webm)$/i.test(String(e.filename || "")),
 		isAudio: String(e.type || "").toLowerCase() === "audio" || /\.(wav|mp3|flac|ogg|m4a|aac|opus)$/i.test(String(e.filename || "")),
-		previewCandidates: Mi(e)
+		previewCandidates: Ni(e)
 	})) : [];
 	return {
 		...n,
@@ -5299,7 +5321,7 @@ function oa(e) {
 		negativePromptOverride: $(o, "negative_prompt", "negative", "negativePrompt"),
 		promptTabs: d,
 		showAlignment: !!e?.id && (!!String(u.positive || "").trim() || d.length > 0),
-		isImageAsset: Ei(e),
+		isImageAsset: Di(e),
 		lyrics: String(r.lyrics || "").trim(),
 		modelFields: f,
 		modelGroups: h,
@@ -5323,4 +5345,4 @@ function oa(e) {
 		ideogram: a
 	};
 }
-export { B as A, Bn as C, _t as D, Ot as E, Ve as M, ke as N, V as O, Yn as S, Dt as T, yr as _, Pi as a, Jn as b, J as c, wr as d, xr as f, br as g, gr as h, Oi as i, Be as j, z as k, si as l, Cr as m, ki as n, ji as o, Sr as p, Ai as r, Ci as s, oa as t, q as u, ar as v, zn as w, Kn as x, hr as y };
+export { B as A, Vn as C, vt as D, kt as E, Ve as M, ke as N, V as O, Xn as S, Ot as T, br as _, Fi as a, Yn as b, J as c, Tr as d, Sr as f, xr as g, _r as h, ki as i, Be as j, z as k, ci as l, wr as m, Ai as n, Mi as o, Cr as p, ji as r, wi as s, sa as t, q as u, or as v, Bn as w, qn as x, gr as y };

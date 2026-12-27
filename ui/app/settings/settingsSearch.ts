@@ -23,11 +23,11 @@ export function registerSearchSettings(safeAddSetting: (def: any) => void, setti
 
     safeAddSetting({
         id: `${SETTINGS_PREFIX}.AI.VectorSearchEnabled`,
-        category: cat(t("cat.search", "Search"), "AI"),
+        category: cat(t("cat.search", "Search"), "AI search"),
         name: t("setting.ai.vector.enabled.name", "Enable AI semantic search"),
         tooltip: t(
             "setting.ai.vector.enabled.desc",
-            "Enable/disable AI vector search features (SigLIP2/X-CLIP: description search, prompt alignment, AI tag suggestions, smart collections).",
+            "Enable AI search, descriptions and suggested tags.",
         ),
         type: "boolean",
         defaultValue: !!(settings.ai?.vectorSearchEnabled ?? true),
@@ -66,11 +66,11 @@ export function registerSearchSettings(safeAddSetting: (def: any) => void, setti
 
     safeAddSetting({
         id: `${SETTINGS_PREFIX}.AI.VectorCaptionOnIndex`,
-        category: cat(t("cat.search", "Search"), "AI"),
+        category: cat(t("cat.search", "Search"), "AI descriptions"),
         name: t("setting.ai.vector.captionOnIndex.name", "Generate AI captions during indexing"),
         tooltip: t(
             "setting.ai.vector.captionOnIndex.desc",
-            "Allow automatic vector indexing and backfill to run Florence-2 captions for image assets. This is slower and can use significant VRAM/CPU; leave it off for faster grid startup.",
+            "Generate descriptions and suggested tags during indexing and backfill. Fast mode skips this step.",
         ),
         type: "boolean",
         defaultValue: !!(settings.ai?.vectorCaptionOnIndex ?? false),
@@ -113,11 +113,11 @@ export function registerSearchSettings(safeAddSetting: (def: any) => void, setti
 
     safeAddSetting({
         id: `${SETTINGS_PREFIX}.AI.VectorIndexOnScan`,
-        category: cat(t("cat.search", "Search"), "AI"),
+        category: cat(t("cat.search", "Search"), "Automatic indexing"),
         name: t("setting.ai.vector.indexOnScan.name", "Index vectors during scans"),
         tooltip: t(
             "setting.ai.vector.indexOnScan.desc",
-            "Compute SigLIP/X-CLIP embeddings while assets are scanned. Disable to avoid surprise VRAM use; run vector backfill manually when needed.",
+            "Run the selected AI models during scans. Disable to run backfill manually.",
         ),
         type: "boolean",
         defaultValue: !!(settings.ai?.vectorIndexOnScan ?? false),
@@ -152,7 +152,7 @@ export function registerSearchSettings(safeAddSetting: (def: any) => void, setti
 
     safeAddSetting({
         id: `${SETTINGS_PREFIX}.AI.VectorConcurrency`,
-        category: cat(t("cat.search", "Search"), "AI"),
+        category: cat(t("cat.search", "Search"), "AI concurrency"),
         name: t("setting.ai.vector.concurrency.name", "Vector indexing concurrency"),
         tooltip: t(
             "setting.ai.vector.concurrency.desc",
@@ -190,11 +190,11 @@ export function registerSearchSettings(safeAddSetting: (def: any) => void, setti
 
     safeAddSetting({
         id: `${SETTINGS_PREFIX}.AI.VectorUnloadAfterUse`,
-        category: cat(t("cat.search", "Search"), "AI"),
+        category: cat(t("cat.search", "Search"), "Automatic unload"),
         name: t("setting.ai.vector.unloadAfterUse.name", "Unload AI models after use"),
         tooltip: t(
             "setting.ai.vector.unloadAfterUse.desc",
-            "Unload Majoor SigLIP/X-CLIP/Florence models after heavy AI actions and call torch CUDA cache cleanup. This frees VRAM but makes the next AI action slower.",
+            "Release Majoor models after AI tasks. The next request may be slower.",
         ),
         type: "boolean",
         defaultValue: !!(settings.ai?.vectorUnloadAfterUse ?? false),
@@ -229,11 +229,11 @@ export function registerSearchSettings(safeAddSetting: (def: any) => void, setti
 
     safeAddSetting({
         id: `${SETTINGS_PREFIX}.AI.VectorUnloadNow`,
-        category: cat(t("cat.search", "Search"), "AI"),
+        category: cat(t("cat.search", "Search"), "Manual unload"),
         name: t("setting.ai.vector.unloadNow.name", "Memory purge now"),
         tooltip: t(
             "setting.ai.vector.unloadNow.desc",
-            "Immediately unload Majoor AI vector/caption models, ask ComfyUI to unload loaded models, and clear torch CUDA cache when idle.",
+            "Release Majoor models when idle. ComfyUI manages its own cache.",
         ),
         type: "combo",
         options: ["Idle", "Unload now"],
@@ -309,7 +309,7 @@ export function registerSearchSettings(safeAddSetting: (def: any) => void, setti
             "MJR_WATCHER_PENDING_MAX - Max pending watcher queue (default: 5000)",
             "MJR_AM_ENABLE_VECTOR_SEARCH - Enable AI vector/semantic search: 1|0 (default: 1)",
             "MJR_AM_VECTOR_INDEX_ON_SCAN - Compute vectors during scans: 1|0 (default: 0)",
-            "MJR_AM_VECTOR_CAPTION_ON_INDEX - Generate Florence captions during vector indexing: 1|0 (default: 0)",
+            "MJR_AM_VECTOR_CAPTION_ON_INDEX - Generate AI descriptions during vector indexing: 1|0 (default: 0)",
             "MJR_VECTOR_CONCURRENCY - Concurrent vector workers (default: 2, use 1 for lower VRAM spikes)",
             "MJR_AM_VECTOR_UNLOAD_AFTER_USE - Unload Majoor AI models after heavy vector actions: 1|0 (default: 0)",
             "MAJOOR_SEARCH_MAX_LIMIT - Max search results (default: 500)",

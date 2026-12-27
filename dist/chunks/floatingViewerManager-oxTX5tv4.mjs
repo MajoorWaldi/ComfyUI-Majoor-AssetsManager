@@ -1,22 +1,22 @@
 import { t as e } from "./rolldown-runtime-CGnMp29N.mjs";
-import { r as t } from "./events-1iwo5blr.mjs";
-import { t as n } from "./config-BFDzOF1N.mjs";
-import { Gt as r, s as i, tr as a } from "./client-CjER9Taz.mjs";
+import { Gt as t, s as n, tr as r } from "./client-B2Gv39nl.mjs";
+import { t as i } from "./config-BFDzOF1N.mjs";
+import { r as a } from "./events-1iwo5blr.mjs";
 // ui/utils/logging.ts
 function o(e, ...t) {
 	try {
-		n.DEBUG_VERBOSE_ERRORS && console.debug(e, ...t);
+		i.DEBUG_VERBOSE_ERRORS && console.debug(e, ...t);
 	} catch {}
 }
-function s(e, t = "Majoor", { showToast: i = !1, toastType: a = "error" } = {}) {
+function s(e, n = "Majoor", { showToast: r = !1, toastType: a = "error" } = {}) {
 	let o = e?.message || String(e || "Unknown error");
 	try {
-		n.DEBUG_VERBOSE_ERRORS ? console.error(`[Majoor][${t}]`, o, e) : console.debug(`[Majoor][${t}]`, o);
+		i.DEBUG_VERBOSE_ERRORS ? console.error(`[Majoor][${n}]`, o, e) : console.debug(`[Majoor][${n}]`, o);
 	} catch (e) {
 		console.debug?.(e);
 	}
-	if (i && n.DEBUG_VERBOSE_ERRORS) try {
-		r(`${t}: ${o}`, a, 4e3);
+	if (r && i.DEBUG_VERBOSE_ERRORS) try {
+		t(`${n}: ${o}`, a, 4e3);
 	} catch (e) {
 		console.debug?.(e);
 	}
@@ -202,11 +202,11 @@ var he = /* @__PURE__ */ e({
 	teardownFloatingViewerManager: () => Ue
 }), S = null, ge = null;
 async function _e() {
-	return S || (ge ||= import("./FloatingViewer-TOOk-HYu.mjs").then((e) => (S = e.FloatingViewer, S)), ge);
+	return S || (ge ||= import("./FloatingViewer-3BQNHm4z.mjs").then((e) => (S = e.FloatingViewer, S)), ge);
 }
 var C = null, ve = null;
 async function ye() {
-	if (!C) return ve ||= import("./NodeStreamController-CgXvXp6z.mjs").then((e) => {
+	if (!C) return ve ||= import("./NodeStreamController-D6WmRkgK.mjs").then((e) => {
 		C = e.setNodeStreamActive;
 	}), ve;
 }
@@ -223,10 +223,10 @@ function be(e) {
 }
 var T = null;
 function E() {
-	return n.MFV_LIVE_DEFAULT !== !1;
+	return i.MFV_LIVE_DEFAULT !== !1;
 }
 function D() {
-	return n.MFV_PREVIEW_DEFAULT !== !1;
+	return i.MFV_PREVIEW_DEFAULT !== !1;
 }
 var O = E(), k = D(), A = !1, j = null, M = !1, N = null, P = 0;
 function xe() {
@@ -284,7 +284,7 @@ function Se() {
 	}
 }
 function R(e) {
-	typeof window < "u" && window.dispatchEvent(new CustomEvent(t.MFV_VISIBILITY_CHANGED, { detail: { visible: !!e } }));
+	typeof window < "u" && window.dispatchEvent(new CustomEvent(a.MFV_VISIBILITY_CHANGED, { detail: { visible: !!e } }));
 }
 function z(e) {
 	e && (e.setLiveActive(O), e.setPreviewActive(k), e.setNodeStreamActive?.(A));
@@ -335,8 +335,8 @@ function Ce(e) {
 async function H(e, t = []) {
 	if (!e.length || !T) return;
 	I();
-	let n = ++P, r = typeof AbortController < "u" ? new AbortController() : null;
-	N = r;
+	let r = ++P, i = typeof AbortController < "u" ? new AbortController() : null;
+	N = i;
 	try {
 		let a = T.getPinnedSlots(), o = a.size > 0, s = T._mode, c = s === w.GRID, l = s === w.AB || s === w.SIDE, u = c ? 4 : 2, d = e.slice(0, u);
 		if (o && (l || c)) {
@@ -346,11 +346,11 @@ async function H(e, t = []) {
 			let e = Ce(d[0]);
 			e && (d = [d[0], e]);
 		}
-		let f = L(), p = f?._mjrGetAssets?.() || f?._mjrGetSelectedAssets?.() || [], m = new Map([...p, ...t].filter((e) => e && e.kind !== "folder").map((e) => [String(e.id), e])), h = d.filter((e) => Number.isSafeInteger(Number(e)) && Number(e) > 0), g = h.length ? await i(h, r ? { signal: r.signal } : {}) : {
+		let f = L(), p = f?._mjrGetAssets?.() || f?._mjrGetSelectedAssets?.() || [], m = new Map([...p, ...t].filter((e) => e && e.kind !== "folder").map((e) => [String(e.id), e])), h = d.filter((e) => Number.isSafeInteger(Number(e)) && Number(e) > 0), g = h.length ? await n(h, i ? { signal: i.signal } : {}) : {
 			ok: !0,
 			data: []
 		};
-		if (r?.signal.aborted || P !== n || !T) return;
+		if (i?.signal.aborted || P !== r || !T) return;
 		let _ = new Map((g?.ok && Array.isArray(g.data) ? g.data : []).map((e) => [String(e.id), e])), v = d.map((e) => _.get(String(e)) || m.get(String(e))).filter(Boolean);
 		if (!v.length) return;
 		if (c) {
@@ -376,7 +376,7 @@ async function H(e, t = []) {
 	} catch (e) {
 		e?.name !== "AbortError" && s(e, "floatingViewerManager._loadFromIds");
 	} finally {
-		N === r && (N = null);
+		N === i && (N = null);
 	}
 }
 function U() {
@@ -405,10 +405,10 @@ function we(e) {
 	}
 }
 function W() {
-	M || typeof window < "u" && (window.addEventListener(t.SELECTION_CHANGED, we), M = !0);
+	M || typeof window < "u" && (window.addEventListener(a.SELECTION_CHANGED, we), M = !0);
 }
 function Te() {
-	typeof window < "u" && window.removeEventListener(t.SELECTION_CHANGED, we), M = !1, I();
+	typeof window < "u" && window.removeEventListener(a.SELECTION_CHANGED, we), M = !1, I();
 }
 var G = !1, K = null, q = null, J = "";
 function Ee() {
@@ -435,7 +435,7 @@ function Oe() {
 }
 function Y() {
 	if (!G) try {
-		K = a(De, { includePointerFallback: !0 }), G = typeof K == "function";
+		K = r(De, { includePointerFallback: !0 }), G = typeof K == "function";
 	} catch (e) {
 		console.debug?.("[MFV] _bindNodeSelectionListener error", e);
 	}
@@ -499,8 +499,8 @@ var X = {
 		e.setMode(t), t !== w.SIMPLE && U();
 	},
 	async upsertWithContent(e) {
-		let t = await F(), r = !!t.isVisible;
-		(r || n.MFV_LIVE_AUTO_OPEN !== !1) && (t.show(), z(t), W(), V(t, e), r || R(!0));
+		let t = await F(), n = !!t.isVisible;
+		(n || i.MFV_LIVE_AUTO_OPEN !== !1) && (t.show(), z(t), W(), V(t, e), n || R(!0));
 	},
 	setLiveActive(e) {
 		O = !!e, T?.setLiveActive(O);
@@ -519,12 +519,12 @@ var X = {
 		return k;
 	},
 	canAcceptPreviewBlob() {
-		return k ? T?.isVisible ? !0 : n.MFV_PREVIEW_AUTO_OPEN !== !1 : !1;
+		return k ? T?.isVisible ? !0 : i.MFV_PREVIEW_AUTO_OPEN !== !1 : !1;
 	},
 	async feedPreviewBlob(e, t = {}) {
 		if (!X.canAcceptPreviewBlob()) return;
-		let r = await F(), i = !!r.isVisible;
-		(i || n.MFV_PREVIEW_AUTO_OPEN !== !1) && (r.isVisible || r.show(), z(r), r.loadPreviewBlob(e, ...Object.keys(t).length ? [t] : []), i || R(!0));
+		let n = await F(), r = !!n.isVisible;
+		(r || i.MFV_PREVIEW_AUTO_OPEN !== !1) && (n.isVisible || n.show(), z(n), n.loadPreviewBlob(e, ...Object.keys(t).length ? [t] : []), r || R(!0));
 	},
 	toggleNodeStream() {
 		X.setNodeStreamActive(!A);
@@ -548,8 +548,8 @@ var X = {
 	},
 	async feedNodeStream(e) {
 		if (!A) return;
-		let t = await F(), r = !!t.isVisible;
-		(r || n.MFV_NODE_STREAM_AUTO_OPEN !== !1) && (t.isVisible || (t.show(), W()), z(t), B(t), V(t, e), r || R(!0));
+		let t = await F(), n = !!t.isVisible;
+		(n || i.MFV_NODE_STREAM_AUTO_OPEN !== !1) && (t.isVisible || (t.show(), W()), z(t), B(t), V(t, e), n || R(!0));
 	}
 }, Z = !1, Ae = () => X.open(), je = () => X.close(), Me = () => X.toggle(), Ne = () => X.toggleLive(), Pe = () => X.togglePreview(), Fe = () => X.toggleNodeStream(), Ie = () => X.popOut(), Le = () => {
 	try {
@@ -623,10 +623,10 @@ var Q = (e, { forwarded: t = !1 } = {}) => {
 	}
 };
 function $() {
-	Z || typeof window < "u" && window?.addEventListener && (window.addEventListener(t.MFV_OPEN, Ae), window.addEventListener(t.MFV_CLOSE, je), window.addEventListener(t.MFV_TOGGLE, Me), window.addEventListener(t.MFV_LIVE_TOGGLE, Ne), window.addEventListener(t.MFV_PREVIEW_TOGGLE, Pe), window.addEventListener(t.MFV_NODESTREAM_TOGGLE, Fe), window.addEventListener(t.MFV_POPOUT, Ie), window.addEventListener(t.SETTINGS_CHANGED, Re), window.addEventListener("keydown", Q, !0), window.addEventListener("beforeunload", Le), Z = !0);
+	Z || typeof window < "u" && window?.addEventListener && (window.addEventListener(a.MFV_OPEN, Ae), window.addEventListener(a.MFV_CLOSE, je), window.addEventListener(a.MFV_TOGGLE, Me), window.addEventListener(a.MFV_LIVE_TOGGLE, Ne), window.addEventListener(a.MFV_PREVIEW_TOGGLE, Pe), window.addEventListener(a.MFV_NODESTREAM_TOGGLE, Fe), window.addEventListener(a.MFV_POPOUT, Ie), window.addEventListener(a.SETTINGS_CHANGED, Re), window.addEventListener("keydown", Q, !0), window.addEventListener("beforeunload", Le), Z = !0);
 }
 function He() {
-	typeof window > "u" || !window?.removeEventListener || (window.removeEventListener(t.MFV_OPEN, Ae), window.removeEventListener(t.MFV_CLOSE, je), window.removeEventListener(t.MFV_TOGGLE, Me), window.removeEventListener(t.MFV_LIVE_TOGGLE, Ne), window.removeEventListener(t.MFV_PREVIEW_TOGGLE, Pe), window.removeEventListener(t.MFV_NODESTREAM_TOGGLE, Fe), window.removeEventListener(t.MFV_POPOUT, Ie), window.removeEventListener(t.SETTINGS_CHANGED, Re), window.removeEventListener("keydown", Q, !0), window.removeEventListener("beforeunload", Le)), Z = !1;
+	typeof window > "u" || !window?.removeEventListener || (window.removeEventListener(a.MFV_OPEN, Ae), window.removeEventListener(a.MFV_CLOSE, je), window.removeEventListener(a.MFV_TOGGLE, Me), window.removeEventListener(a.MFV_LIVE_TOGGLE, Ne), window.removeEventListener(a.MFV_PREVIEW_TOGGLE, Pe), window.removeEventListener(a.MFV_NODESTREAM_TOGGLE, Fe), window.removeEventListener(a.MFV_POPOUT, Ie), window.removeEventListener(a.SETTINGS_CHANGED, Re), window.removeEventListener("keydown", Q, !0), window.removeEventListener("beforeunload", Le)), Z = !1;
 }
 function Ue({ reinstallGlobalHandlers: e = !1 } = {}) {
 	let t = !!T?.isVisible;

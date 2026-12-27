@@ -1042,11 +1042,11 @@ export function registerAdvancedSettings(safeAddSetting: (def: any) => void, set
     // when async calls fail or time out during startup.
     safeAddSetting({
         id: `${SETTINGS_PREFIX}.AI.VectorStats`,
-        category: cat(t("cat.advanced"), "AI / Vector Search"),
-        name: "Vector Index Status",
-        tooltip: "Current status of the SigLIP2/X-CLIP vector index used for semantic search",
+        category: cat(t("cat.advanced"), "AI models"),
+        name: t("setting.ai.models", "AI models"),
+        tooltip: t("setting.ai.models.help", "Choose local models for similarity, descriptions and tags."),
         type: "text",
-        defaultValue: "Loading vector status...",
+        defaultValue: "ComfyUI",
     });
 
     safeAddSetting({
@@ -1060,7 +1060,7 @@ export function registerAdvancedSettings(safeAddSetting: (def: any) => void, set
             "Choose 'Run backfill now' to start indexing.",
             "This may take several minutes for large libraries.",
             "",
-            "Note: New assets are indexed automatically during scanning.",
+            "New assets are processed during scans only if automatic indexing is enabled.",
         ].join("\n"),
         type: "combo",
         defaultValue: "Idle",
@@ -1103,7 +1103,7 @@ export function registerAdvancedSettings(safeAddSetting: (def: any) => void, set
                         const indexed = Number(progress?.indexed ?? 0);
                         const skipped = Number(progress?.skipped ?? 0);
                         const errors = Number(progress?.errors ?? 0);
-                        const total = Math.max(candidates, indexed + skipped + errors);
+                        const total = Math.max(Number(progress?.candidate_total || 0), candidates, indexed + skipped + errors);
                         const percent =
                             total > 0
                                 ? Math.round(((indexed + skipped + errors) / total) * 100)

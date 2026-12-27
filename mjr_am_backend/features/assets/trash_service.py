@@ -181,7 +181,10 @@ def trash_dirs(
     ``info/``), and results are deduplicated by real path.
     """
     if uid is None:
-        uid = os.getuid()
+        getuid = getattr(os, "getuid", None)
+        if getuid is None:
+            return []
+        uid = getuid()
     if home is None:
         home = Path.home()
     if xdg_data_home is None:
@@ -436,7 +439,10 @@ def empty(
     counted in ``skipped_dirs``.
     """
     if uid is None:
-        uid = os.getuid()
+        getuid = getattr(os, "getuid", None)
+        if getuid is None:
+            return Result.Err("UNSUPPORTED", "Freedesktop trash requires Unix user IDs")
+        uid = getuid()
     scan_result = scan(roots, uid=uid, home=home, xdg_data_home=xdg_data_home)
     removed = 0
     freed = 0

@@ -109,12 +109,18 @@ async def _merge_group(db: Any, keep_id: int, dup_ids: list[int], other_tables: 
         )
     try:
         await db.aexecute(
-            f"UPDATE OR IGNORE vec.asset_embeddings SET asset_id = ? WHERE asset_id IN ({placeholders})",
+            f"INSERT OR IGNORE INTO vec.ai_ids SELECT ? FROM vec.ai_ids WHERE asset_id IN ({placeholders})",
             (keep_id, *dup_ids),
         )
-        await db.aexecute(
-            f"DELETE FROM vec.asset_embeddings WHERE asset_id IN ({placeholders})", tuple(dup_ids)
-        )
+        for table in ("asset_embeddings", "ai_vectors", "ai_labels"):
+            await db.aexecute(
+                f"UPDATE OR IGNORE vec.{table} SET asset_id = ? WHERE asset_id IN ({placeholders})",
+                (keep_id, *dup_ids),
+            )
+            await db.aexecute(
+                f"DELETE FROM vec.{table} WHERE asset_id IN ({placeholders})", tuple(dup_ids)
+            )
+        await db.aexecute(f"DELETE FROM vec.ai_ids WHERE asset_id IN ({placeholders})", tuple(dup_ids))
     except Exception:
         logger.debug("vector embeddings merge skipped", exc_info=True)
     await db.aexecute(f"DELETE FROM assets WHERE id IN ({placeholders})", tuple(dup_ids))

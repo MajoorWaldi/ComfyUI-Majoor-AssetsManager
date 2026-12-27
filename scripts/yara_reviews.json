@@ -1,0 +1,44 @@
+[
+  {
+    "file": ".gitignore",
+    "source": "unprotect/network_evasion.yar",
+    "rule": "spreading_file",
+    "sha256": "ec124350fd55c49b7b80ce61b0fb7773e05b381471a8eff5b90a6d6fc904f74b",
+    "reason": "desktop.ini is an ignored Windows filename."
+  },
+  {
+    "file": "mjr_am_backend/features/index/searcher.py",
+    "source": "si-falcon/Obfuscation/powershell_obfuscation.yar",
+    "rule": "OBFUS_PowerShell_Common_Replace",
+    "sha256": "2257dee9966f0295512afd602b5e9d8da2a93dd93351af5bcc5120e0345757c8",
+    "reason": "Python string replacements escape SQL LIKE wildcards and backslashes."
+  },
+  {
+    "file": "user_guide.html",
+    "source": "unprotect/network_evasion.yar",
+    "rule": "network_tcp_listen",
+    "sha256": "2fa0fe8edcf7ff1d3f327c2468fae7b3addc564da5f5c504950b93fd00cdbb89",
+    "reason": "The HTML guide contains a Chocolatey example and unrelated prose about networking. No listener is created by the matched text."
+  },
+  {
+    "file": "vendor/three/addons/libs/fflate.module.js",
+    "source": "unprotect/findcrypt.yar",
+    "rule": "Big_Numbers1",
+    "sha256": "209a4412eb48ce609edb4391992a792ffcc3983d30ee7e2b0b89a8c470f3cd8a",
+    "reason": "A source comment links to a Gist with a 32-character ID."
+  },
+  {
+    "file": "vendor/three/addons/loaders/FBXLoader.js",
+    "source": "unprotect/findcrypt.yar",
+    "rule": "Big_Numbers1",
+    "sha256": "c54cd35d41c449a09a0f770113a56a1b4e05db22fc61e299f8d4903a6f0ff987",
+    "reason": "A source comment links to an Autodesk documentation anchor."
+  },
+  {
+    "file": "vendor/three/addons/loaders/OBJLoader.js",
+    "source": "jipegit/RAT/Cerberus.yar",
+    "rule": "Cerberus",
+    "sha256": "3e974c6ed7b7de535ad1cf833e559a120d1efeeb5c88b43d9050639399e1905a",
+    "reason": "A comment names the Cerberus.obj example asset."
+  }
+]
