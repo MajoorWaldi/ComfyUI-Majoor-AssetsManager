@@ -1,6 +1,9 @@
 import asyncio
 import json
 import sqlite3
+import sys
+from contextlib import nullcontext
+from types import SimpleNamespace
 
 import pytest
 from mjr_am_backend.adapters.db.schema_native_ai import NATIVE_SCHEMA
@@ -118,6 +121,8 @@ async def test_retired_service_and_missing_file_never_load_fallback(db, monkeypa
         calls.append(role)
         raise FileNotFoundError()
 
+    # Reach the missing-file path even on CI runners without ComfyUI's torch.
+    monkeypatch.setitem(sys.modules, "torch", SimpleNamespace(inference_mode=nullcontext))
     monkeypatch.setattr(ai, "_load", fail)
     monkeypatch.setattr(native_ai, "_images", lambda *_args: [None])
     monkeypatch.setattr(native_ai, "is_generation_busy", lambda **_: False)
