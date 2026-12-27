@@ -1,6 +1,6 @@
 import { Gn as e, In as t, Kn as n, Pn as r, Vn as i, an as a, er as o, fr as s } from "./client-B2Gv39nl.mjs";
 import { a as c, n as l } from "./graphTraversal-DTdQWkn5.mjs";
-import { C as u, S as d, b as f, x as p, y as m } from "./generationSectionState-CgZyQU0J.mjs";
+import { C as u, S as d, b as f, x as p, y as m } from "./generationSectionState-DvwMoX8z.mjs";
 // ui/features/viewer/floatingViewerProgress.ts
 var h = "progress-update", g = "__MJR_MFV_PROGRESS_SERVICE__";
 function ee() {

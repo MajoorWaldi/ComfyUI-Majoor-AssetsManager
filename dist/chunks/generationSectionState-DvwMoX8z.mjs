@@ -928,7 +928,7 @@ function gt(e) {
 	n.textContent = r ? "Configurer les modèles" : "Configure models", n.onclick = async (e) => {
 		e.stopPropagation(), n.disabled = !0;
 		try {
-			let { openNativeModels: e } = await import("./openNativeModels-DjqHNCko.mjs");
+			let { openNativeModels: e } = await import("./openNativeModels-CoI8yjiZ.mjs");
 			n.isConnected && e(n, r);
 		} catch (e) {
 			console.error("[Majoor] AI settings", e), n.textContent = r ? "Réessayer" : "Retry";
@@ -3014,7 +3014,7 @@ function Rn(e, t, n) {
 		app: e,
 		definitions: t,
 		defaultValues: new Map(n.filter((e) => e?.id && e.id !== hn).map((e) => [e.id, e.defaultValue]))
-	}, Ln(), !_n && (_n = new MutationObserver(() => Ln()), _n.observe(document.body, {
+	}, Ln(), _n || (_n = new MutationObserver(() => Ln()), _n.observe(document.body, {
 		childList: !0,
 		subtree: !0
 	})));
