@@ -72,8 +72,10 @@ As of 2026-12-25, Pillow has no published release fixing
 [CVE-2026-137940](https://github.com/advisories/GHSA-rr9w-vmjp-9cg9).
 The affected operation is integer division or modulo through `PIL.ImageMath`;
 this repository does not directly use that API. Other extensions in the same
-Python environment may still use it. The runtime audit remains enabled and will
-report the vulnerability until a fixed release is available.
+Python environment may still use it. The quality gate temporarily ignores only
+this advisory; the runtime audit remains enabled for all other vulnerabilities.
+This exception does not fix Pillow or protect other extensions. Update Pillow and
+remove the exception when a compatible fixed release is available.
 
 ## Non-Goals
 

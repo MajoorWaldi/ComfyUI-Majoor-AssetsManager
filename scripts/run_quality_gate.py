@@ -9,9 +9,13 @@ import subprocess
 import sys
 from pathlib import Path
 
-import tomllib
 from packaging.specifiers import SpecifierSet
 from packaging.version import Version
+
+if sys.version_info >= (3, 11):
+    import tomllib
+else:
+    import tomli as tomllib
 
 ROOT = Path(__file__).resolve().parents[1]
 PYTHON_TEXT_PATHS = [
@@ -140,7 +144,7 @@ def _existing_paths(values: list[str]) -> list[str]:
 
 def _pip_audit_cmd() -> list[str]:
     requirement_files = _existing_paths(PIP_AUDIT_REQUIREMENTS)
-    cmd = _python_cmd("pip_audit", "--strict", "--skip-editable")
+    cmd = _python_cmd("pip_audit", "--strict", "--skip-editable", "--ignore-vuln", "CVE-2026-137940")
     if requirement_files:
         for requirement_file in requirement_files:
             cmd.extend(["-r", requirement_file])
