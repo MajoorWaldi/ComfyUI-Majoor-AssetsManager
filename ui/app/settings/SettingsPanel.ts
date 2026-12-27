@@ -6,6 +6,7 @@
  * - build the static `settings:` extension payload used by ComfyUI_frontend
  */
 
+import { mountAISettings } from "./nativeModels.js";
 import { safeDispatchCustomEvent } from "../../utils/events.js";
 import { initI18n, setFollowComfyLanguage, startComfyLanguageSync } from "../i18n.js";
 import { debounce } from "../../utils/debounce.js";
@@ -277,6 +278,11 @@ function injectSettingsResetButtons() {
     for (const load of pendingSettingsReads.splice(0)) load();
     const { app, definitions, defaultValues } = _settingsResetBindings;
 
+    const modelRow = document.querySelector<HTMLElement>('[data-setting-id="Majoor.AI.VectorStats"]');
+    if (modelRow && !modelRow.querySelector(".mjr-ai-configure")) {
+        const container = findSettingInputContainer(modelRow) || modelRow.querySelector("input")?.parentElement;
+        if (container) mountAISettings(container);
+    }
     const globalRow = document.querySelector(`[data-setting-id="${GLOBAL_RESET_SETTING_ID}"]`);
     const globalContainer = findSettingInputContainer(globalRow);
     if (globalRow && globalContainer && !globalRow.getAttribute("data-mjr-reset-injected")) {
@@ -287,7 +293,7 @@ function injectSettingsResetButtons() {
             event.preventDefault();
             event.stopPropagation();
             for (const definition of definitions) {
-                if (definition.id === GLOBAL_RESET_SETTING_ID) continue;
+                if (definition.id === GLOBAL_RESET_SETTING_ID || definition.id === "Majoor.AI.VectorStats") continue;
                 if (!defaultValues.has(definition.id)) continue;
                 applySettingDefault(definition, defaultValues.get(definition.id), app);
             }
@@ -297,7 +303,7 @@ function injectSettingsResetButtons() {
     }
 
     for (const definition of definitions) {
-        if (!definition?.id || definition.id === GLOBAL_RESET_SETTING_ID) continue;
+        if (!definition?.id || definition.id === GLOBAL_RESET_SETTING_ID || definition.id === "Majoor.AI.VectorStats") continue;
         if (!defaultValues.has(definition.id)) continue;
         const row = document.querySelector(`[data-setting-id="${definition.id}"]`);
         if (!row || row.getAttribute("data-mjr-reset-injected")) continue;

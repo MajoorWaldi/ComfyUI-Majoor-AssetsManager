@@ -553,7 +553,8 @@ async def _hydrate_vector_results(
             f"""
             SELECT a.id, a.filepath, a.filename, a.subfolder, a.kind,
                      a.source AS type,
-                                         a.size AS file_size, a.width, a.height, a.mtime, a.enhanced_caption,
+                   a.size AS file_size, a.width, a.height, a.mtime,
+                   COALESCE(NULLIF(a.enhanced_caption, ''), ae.native_caption, '') AS enhanced_caption,
                    m.rating,
                    COALESCE((
                        SELECT '[' || group_concat(json_quote(name)) || ']'
@@ -568,6 +569,7 @@ async def _hydrate_vector_results(
                    m.has_workflow, m.has_generation_data
             FROM assets a
             LEFT JOIN asset_metadata m ON a.id = m.asset_id
+            LEFT JOIN vec.active_embeddings ae ON a.id = ae.asset_id
             WHERE a.id IN ({placeholders})
             """,
             tuple(asset_ids),
@@ -797,6 +799,8 @@ def register_vector_search_routes(routes: web.RouteTableDef) -> None:
 
         vs = services_dict.get("vector_service")
         if vs is None:
+            vs, _ = await ensure_vector_runtime(services_dict, reason="manual")
+        if vs is None:
             return _json_response(
                 Result.Err("SERVICE_UNAVAILABLE", "Vector search is not enabled.")
             )
@@ -821,7 +825,7 @@ def register_vector_search_routes(routes: web.RouteTableDef) -> None:
         from ...features.index.vector_indexer import index_asset_vector
 
         try:
-            result = await index_asset_vector(db, vs, asset_id, filepath, kind)
+            result = await index_asset_vector(db, vs, asset_id, filepath, kind, force=True)
 
             # Invalidate in-memory Faiss index
             searcher = services_dict.get("vector_searcher")
@@ -865,6 +869,8 @@ def register_vector_search_routes(routes: web.RouteTableDef) -> None:
 
         db = services_dict.get("db")
         vs = services_dict.get("vector_service")
+        if vs is None:
+            vs, _ = await ensure_vector_runtime(services_dict, reason="manual")
         if db is None or vs is None:
             return _json_response(Result.Err("SERVICE_UNAVAILABLE", "Vector services are unavailable"))
 
@@ -912,6 +918,8 @@ def register_vector_search_routes(routes: web.RouteTableDef) -> None:
 
         db = services_dict.get("db")
         vs = services_dict.get("vector_service")
+        if vs is None:
+            vs, _ = await ensure_vector_runtime(services_dict, reason="manual")
         if db is None or vs is None:
             return _json_response(Result.Err("SERVICE_UNAVAILABLE", "Vector services are unavailable"))
 
@@ -984,7 +992,7 @@ def register_vector_search_routes(routes: web.RouteTableDef) -> None:
         if db is None:
             return _json_response(Result.Err("SERVICE_UNAVAILABLE", "Database service unavailable"))
         row = await db.aquery(
-            "SELECT auto_tags FROM vec.asset_embeddings WHERE asset_id = ?", (asset_id,)
+            "SELECT auto_tags FROM vec.active_embeddings WHERE asset_id = ?", (asset_id,)
         )
         if not row.ok or not row.data:
             return _json_response(Result.Ok([]))
@@ -1046,7 +1054,7 @@ def register_vector_search_routes(routes: web.RouteTableDef) -> None:
 
         rows = await db.aquery(
             "SELECT ae.asset_id, ae.vector, ae.auto_tags "
-            "FROM vec.asset_embeddings ae WHERE ae.vector IS NOT NULL"
+            "FROM vec.active_embeddings ae WHERE ae.vector IS NOT NULL"
         )
         if not rows.ok or not rows.data or len(rows.data) < k:
             return _json_response(

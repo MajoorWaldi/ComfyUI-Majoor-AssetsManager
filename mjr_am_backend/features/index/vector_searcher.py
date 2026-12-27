@@ -27,7 +27,7 @@ from __future__ import annotations
 
 import asyncio
 import math
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from ...adapters.db.sqlite import Sqlite
 from ...config import (
@@ -37,6 +37,9 @@ from ...config import (
 )
 from ...shared import Result, get_logger
 from .vector_service import VectorService, blob_to_vector
+
+if TYPE_CHECKING:
+    from .native_ai import NativeAI
 
 logger = get_logger(__name__)
 
@@ -52,10 +55,10 @@ _IVF_NPROBE = 16
 class VectorSearcher:
     """Faiss-backed nearest-neighbour searcher over asset embeddings."""
 
-    def __init__(self, db: Sqlite, vector_service: VectorService) -> None:
+    def __init__(self, db: Sqlite, vector_service: VectorService | NativeAI) -> None:
         self.db = db
         self.vs = vector_service
-        self._dim = VECTOR_EMBEDDING_DIM
+        self._dim = vector_service.dim if getattr(vector_service, "native", False) is True else VECTOR_EMBEDDING_DIM
         self._index: Any | None = None  # faiss.IndexFlatIP or faiss.IndexIVFFlat
         self._id_map: list[int] = []   # position → asset_id
         self._lock = asyncio.Lock()
@@ -69,6 +72,8 @@ class VectorSearcher:
 
     async def prewarm_index(self) -> Result[dict[str, Any]]:
         """Build the in-memory Faiss index ahead of the first semantic query."""
+        if not self._dim:
+            return Result.Ok({"loaded": False, "total": 0})
         try:
             await self._ensure_index()
         except Exception as exc:
@@ -111,9 +116,9 @@ class VectorSearcher:
         # freshest assets are always searchable.
         _MAX_ROWS = 100_000
         rows = await self.db.aquery(
-            "SELECT asset_id, vector FROM vec.asset_embeddings "
+            "SELECT asset_id, vector FROM vec.active_embeddings "
             "WHERE vector IS NOT NULL "
-            "ORDER BY rowid DESC "
+            "ORDER BY asset_id DESC "
             f"LIMIT {_MAX_ROWS}"
         )
         if not rows.ok or not rows.data:
@@ -126,7 +131,7 @@ class VectorSearcher:
         if len(rows.data) >= _MAX_ROWS:
             try:
                 total_res = await self.db.aquery(
-                    "SELECT COUNT(*) AS c FROM vec.asset_embeddings WHERE vector IS NOT NULL"
+                    "SELECT COUNT(*) AS c FROM vec.active_embeddings WHERE vector IS NOT NULL"
                 )
                 total = int((total_res.data or [{}])[0].get("c") or 0) if total_res.ok else _MAX_ROWS
             except Exception:
@@ -209,6 +214,10 @@ class VectorSearcher:
             return Result.Err("SERVICE_UNAVAILABLE", "Vector search is disabled")
 
         top_k = top_k or VECTOR_SIMILAR_TOPK
+        if getattr(self.vs, "native", False) is True:
+            from .native_ai import search_labels
+
+            return await search_labels(self.db, query, top_k)
         variants = self._semantic_query_variants(query)
         last_error: Result | None = None
 
@@ -340,7 +349,7 @@ class VectorSearcher:
         top_k = top_k or VECTOR_SIMILAR_TOPK
 
         row = await self.db.aquery(
-            "SELECT vector FROM vec.asset_embeddings WHERE asset_id = ?",
+            "SELECT vector FROM vec.active_embeddings WHERE asset_id = ?",
             (asset_id,),
         )
         if not row.ok or not row.data:
@@ -358,7 +367,7 @@ class VectorSearcher:
     async def get_alignment_score(self, asset_id: int) -> Result[float | None]:
         """Return the pre-computed prompt-alignment score for an asset."""
         row = await self.db.aquery(
-            "SELECT aesthetic_score FROM vec.asset_embeddings WHERE asset_id = ?",
+            "SELECT aesthetic_score FROM vec.active_embeddings WHERE asset_id = ?",
             (asset_id,),
         )
         if not row.ok or not row.data:
@@ -376,7 +385,7 @@ class VectorSearcher:
             return Result.Ok({})
         placeholders = ",".join("?" for _ in asset_ids)
         rows = await self.db.aquery(
-            f"SELECT asset_id, aesthetic_score FROM vec.asset_embeddings WHERE asset_id IN ({placeholders})",
+            f"SELECT asset_id, aesthetic_score FROM vec.active_embeddings WHERE asset_id IN ({placeholders})",
             tuple(asset_ids),
         )
         if not rows.ok:
@@ -394,8 +403,8 @@ class VectorSearcher:
         """Return basic statistics about the vector index."""
         row = await self.db.aquery(
             "SELECT "
-            "(SELECT COUNT(*) FROM vec.asset_embeddings) as total, "
-            "(SELECT AVG(aesthetic_score) FROM vec.asset_embeddings) as avg_score, "
+            "(SELECT COUNT(*) FROM vec.active_embeddings WHERE vector IS NOT NULL) as total, "
+            "(SELECT AVG(aesthetic_score) FROM vec.active_embeddings) as avg_score, "
             "(SELECT COUNT(*) FROM assets WHERE kind IN ('image', 'video')) as eligible_total"
         )
         if not row.ok or not row.data:
@@ -429,6 +438,10 @@ class VectorSearcher:
             import faiss
             import numpy as np
         except ImportError:
+            if getattr(self.vs, "native", False) is True:
+                from .native_ai import numpy_neighbors
+
+                return await numpy_neighbors(self.db, query_vec, top_k, exclude_ids)
             return Result.Err("TOOL_MISSING", "faiss-cpu is required for vector search")
 
         await self._ensure_index()

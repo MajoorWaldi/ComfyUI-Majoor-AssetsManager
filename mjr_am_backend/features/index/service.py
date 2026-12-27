@@ -133,11 +133,9 @@ def _build_runtime_vector_services(db: Sqlite) -> tuple[VectorService, VectorSea
     """
     Backward-compatible hook kept for tests and narrow monkeypatching.
     """
-    from .vector_searcher import VectorSearcher as _VS
-    from .vector_service import VectorService as _VSvc
+    from .vector_runtime import _build_vector_runtime
 
-    vector_service = _VSvc()
-    return vector_service, _VS(db, vector_service)
+    return _build_vector_runtime(db)
 
 
 class IndexService:
@@ -218,7 +216,7 @@ class IndexService:
                 return
             if vector_service is not None:
                 self.set_vector_services(vector_service, vector_searcher)
-                return
+            return
         self._ensure_vector_services()
 
     # ==================== Scanning Operations ====================

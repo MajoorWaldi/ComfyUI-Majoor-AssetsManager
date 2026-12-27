@@ -670,7 +670,7 @@ async def test_vector_mutations_require_csrf(monkeypatch, path: str) -> None:
 async def test_vector_auto_tags_route_returns_tags(monkeypatch) -> None:
     class _DB:
         async def aquery(self, sql: str, params=()):
-            assert "SELECT auto_tags FROM vec.asset_embeddings" in sql
+            assert "SELECT auto_tags FROM vec.active_embeddings" in sql
             assert params == (42,)
             return Result.Ok([{"auto_tags": '["portrait", "anime"]'}])
 
@@ -724,7 +724,7 @@ async def test_vector_suggest_collections_route_returns_clusters(monkeypatch) ->
 
     class _DB:
         async def aquery(self, sql: str, params=()):
-            if "FROM vec.asset_embeddings ae" in sql:
+            if "FROM vec.active_embeddings ae" in sql:
                 return Result.Ok([
                     {"asset_id": 1, "vector": vec_a, "auto_tags": '["portrait"]'},
                     {"asset_id": 2, "vector": vec_b, "auto_tags": '["portrait"]'},

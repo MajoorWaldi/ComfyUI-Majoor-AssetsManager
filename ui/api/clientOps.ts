@@ -750,14 +750,14 @@ export async function vectorGetAutoTags(assetId: any) {
 }
 
 /**
- * Generate and persist a Florence-2 caption for an image asset.
+ * Generate a caption using the selected engine.
  * @param {number|string} assetId
  * @returns {Promise<ApiResult<string>>}
  */
 export async function vectorGenerateCaption(assetId: any) {
     const id = String(assetId || "").trim();
     if (!id) return { ok: false, error: "Missing asset ID" };
-    return post(`${ENDPOINTS.VECTOR_CAPTION}/${encodeURIComponent(id)}`, {});
+    return post(`${ENDPOINTS.VECTOR_CAPTION}/${encodeURIComponent(id)}`, {}, { timeoutMs: 300_000 });
 }
 
 /**

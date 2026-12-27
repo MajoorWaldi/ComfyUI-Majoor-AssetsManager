@@ -132,7 +132,8 @@ def get_active_or_latest_job() -> dict[str, Any] | None:
         if not _VECTOR_BACKFILL_JOBS:
             return None
         ordered = sorted(
-            _VECTOR_BACKFILL_JOBS.values(),
+            # Stable sort keeps the most recently registered job first on ties.
+            reversed(_VECTOR_BACKFILL_JOBS.values()),
             key=lambda j: str(j.get("created_at") or ""),
             reverse=True,
         )
@@ -245,7 +246,8 @@ def prune_history() -> None:
         if _VECTOR_BACKFILL_ACTIVE_JOB_ID:
             keep_ids.add(_VECTOR_BACKFILL_ACTIVE_JOB_ID)
         ordered = sorted(
-            _VECTOR_BACKFILL_JOBS.values(),
+            # Stable sort keeps the most recently registered job first on ties.
+            reversed(_VECTOR_BACKFILL_JOBS.values()),
             key=lambda j: str(j.get("created_at") or ""),
             reverse=True,
         )

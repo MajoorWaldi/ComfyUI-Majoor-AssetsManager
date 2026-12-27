@@ -211,7 +211,7 @@ async def _run_vector_index_entry(
         return "skip", aid, None
 
     # Yield GPU/VRAM to ComfyUI sampling. Skipped entries remain unindexed
-    # in vec.asset_embeddings and will be picked up by the next call to
+    # in vec.active_embeddings and will be picked up by the next call to
     # _index_missing_asset_vectors (which queries unindexed rows).
     if is_generation_busy(include_cooldown=False):
         return "skip", aid, None
@@ -235,7 +235,7 @@ async def _run_vector_index_entry(
                     kind=entry_kind,
                     metadata_raw=entry.get("metadata_raw"),
                 ),
-                timeout=_VECTOR_INDEX_PER_ASSET_TIMEOUT_S,
+                timeout=None if getattr(vector_service, "native", False) is True else _VECTOR_INDEX_PER_ASSET_TIMEOUT_S,
             )
             return "result", aid, result
     except asyncio.TimeoutError:
@@ -425,7 +425,7 @@ class IndexScanner:
         result = await self.db.aquery(
             """
             SELECT 1
-            FROM vec.asset_embeddings
+            FROM vec.active_embeddings
             WHERE asset_id = ?
               AND vector IS NOT NULL
               AND length(vector) > 0
@@ -516,6 +516,8 @@ class IndexScanner:
         await self._index_missing_asset_vectors(asset_ids=asset_ids)
 
     async def _query_unindexed_vector_rows(self, asset_ids: list[int]) -> list[Any] | None:
+        from .native_index import pending_sql
+
         rows = await self.db.aquery_in(
             """
             SELECT
@@ -549,12 +551,12 @@ class IndexScanner:
                     ), 1, 4000)
                 ELSE NULL END AS parameters_text
             FROM assets a
-            LEFT JOIN vec.asset_embeddings ae ON ae.asset_id = a.id
+            LEFT JOIN vec.active_embeddings ae ON ae.asset_id = a.id
             LEFT JOIN asset_metadata m ON a.id = m.asset_id
             WHERE a.kind IN ('image', 'video')
-              AND (ae.asset_id IS NULL OR ae.vector IS NULL OR length(ae.vector) = 0)
+              AND {PENDING}
               AND {IN_CLAUSE}
-            """,
+            """.replace("{PENDING}", pending_sql(self._vector_service)),
             "a.id",
             asset_ids,
         )
@@ -711,10 +713,10 @@ class IndexScanner:
                 a.source,
                 a.root_id,
                 a.mtime,
-                a.enhanced_caption,
+                COALESCE(NULLIF(a.enhanced_caption, ''), ae.native_caption, '') AS enhanced_caption,
                 COALESCE(ae.auto_tags, '[]') AS auto_tags,
                 CASE
-                    WHEN LENGTH(TRIM(COALESCE(a.enhanced_caption, ''))) > 0 THEN 1
+                    WHEN LENGTH(TRIM(COALESCE(NULLIF(a.enhanced_caption, ''), ae.native_caption, ''))) > 0 THEN 1
                     ELSE 0
                 END AS has_ai_enhanced_caption,
                 CASE
@@ -726,14 +728,14 @@ class IndexScanner:
                     ELSE 0
                 END AS has_ai_vector,
                 CASE
-                    WHEN LENGTH(TRIM(COALESCE(a.enhanced_caption, ''))) > 0
+                    WHEN LENGTH(TRIM(COALESCE(NULLIF(a.enhanced_caption, ''), ae.native_caption, ''))) > 0
                          OR TRIM(COALESCE(ae.auto_tags, '[]')) NOT IN ('', '[]', '[ ]', 'null', 'NULL')
                          OR (ae.vector IS NOT NULL AND LENGTH(ae.vector) > 0)
                     THEN 1
                     ELSE 0
                 END AS has_ai_info
             FROM assets a
-            LEFT JOIN vec.asset_embeddings ae ON ae.asset_id = a.id
+            LEFT JOIN vec.active_embeddings ae ON ae.asset_id = a.id
             WHERE {IN_CLAUSE}
             """,
             "a.id",

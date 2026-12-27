@@ -4,6 +4,19 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+## [2.6.0] - 2026-12-27
+
+### Added
+- Release archives now undergo a content check and YARA scan before publication. The Registry upload verifies the SHA-256 of the audited ZIP.
+- [Native ComfyUI AI settings](docs/IA_NATIVE_COMFY.md) default to local models. Select and test installed visual and caption models independently, without downloading weights. The legacy engine remains available.
+- Visual similarity and text search use separate indexes for each model configuration. Backfill processes missing items and preserves previous indexes. Native text search uses indexed captions and suggested tags.
+
+### Fixed
+- Native captioning discards pending results when you switch models. Windows skips Unix trash discovery when user IDs are unavailable.
+- Backfill status shows the newest job even when two jobs have identical timestamps.
+- Native captioning recognizes AVI and M4V videos. Model tests report invalid output and discard results when the configuration changes.
+- The quality gate imports correctly on Python 3.10.
+
 ### Security
 - Opening media and workflow folders is enabled by default for direct local connections with write access. File downloads and ZIP exports accept supported library media. Workflow reads validate the resolved file against the configured roots.
 - Browser sessions use a scoped HttpOnly cookie by default. Majoor credentials stay on the same-origin API and authenticated API requests reject redirects.

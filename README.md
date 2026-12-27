@@ -107,6 +107,11 @@ Move useful assets and workflow context back into ComfyUI:
 - **Fixed missing `adapters.tools` module on Registry installs**: an over-broad `.comfyignore` pattern was stripping the ExifTool/FFProbe adapters out of published packages, causing a startup `ModuleNotFoundError`.
 - Search by part of a file name, sidecar JSON metadata, workflow tab cleanup, duplicate-stack and asset-sync fixes.
 
+### v2.6.0 Highlights
+- Choose installed ComfyUI models for visual similarity, descriptions and suggested tags in **Majoor settings → Configure models**. [Native AI guide](docs/IA_NATIVE_COMFY.md)
+- Switch models without losing earlier indexes. Run backfill to process missing items.
+- Release packages are checked and scanned before upload.
+
 ### v2.5.4 Highlights
 - **Bulk curation**: rate, tag and delete whole selections in one batched request (`POST /mjr/am/assets/rating`, `/assets/tags`, `/assets/delete`).
 - **Empty trash** button in the Status panel (Linux/BSD freedesktop trash, Majoor folders only).
@@ -787,5 +792,5 @@ Optional attribution request: See [`NOTICE`](NOTICE) file for details.
 
 ---
 
-*Last updated: November 9, 2026*
-*Version: 2.5.4*
+*Last updated: December 27, 2026*
+*Version: 2.6.0*

@@ -1,7 +1,7 @@
 import { t as e } from "./rolldown-runtime-CGnMp29N.mjs";
 import { r as t } from "./events-1iwo5blr.mjs";
 import { t as n } from "./config-BFDzOF1N.mjs";
-import { Gt as r, s as i, tr as a } from "./client-CjER9Taz.mjs";
+import { Gt as r, s as i, tr as a } from "./client-B2Gv39nl.mjs";
 // ui/utils/logging.ts
 function o(e, ...t) {
 	try {
@@ -202,7 +202,7 @@ var he = /* @__PURE__ */ e({
 	teardownFloatingViewerManager: () => Ue
 }), S = null, ge = null;
 async function _e() {
-	return S || (ge ||= import("./FloatingViewer-TOOk-HYu.mjs").then((e) => (S = e.FloatingViewer, S)), ge);
+	return S || (ge ||= import("./FloatingViewer-CJE5mu55.mjs").then((e) => (S = e.FloatingViewer, S)), ge);
 }
 var C = null, ve = null;
 async function ye() {

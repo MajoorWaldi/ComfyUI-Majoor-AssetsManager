@@ -9292,3 +9292,59 @@ body.mjr-mfv-popout-body {
 html[data-mjr-contain="1"] .mjr-assets-manager img.mjr-thumb-media {
     object-fit: contain !important;
 }
+
+.mjr-ai-dialog {
+    margin: auto;
+    padding: 22px;
+    width: min(490px, 94vw);
+    max-height: 90dvh;
+    overflow: auto;
+    color: var(--fg-color, #eee);
+    background: var(--interface-panel-surface, var(--comfy-menu-bg, #212124));
+    border: 1px solid var(--border-default, #8886);
+    border-radius: 14px;
+    font: 14px/1.45 var(--comfy-font, system-ui);
+}
+.mjr-ai-dialog::backdrop { background: #0008; }
+.mjr-ai-dialog :is(header, footer, .mjr-ai-check) {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+.mjr-ai-dialog header { justify-content: space-between; }
+.mjr-ai-dialog h2 { font-size: 19px; font-weight: 600; margin: 0; }
+.mjr-ai-dialog fieldset { display: grid; min-width: 0; gap: 12px; padding: 0; border: 0; }
+.mjr-ai-dialog label { min-width: 0; display: grid; gap: 4px; }
+.mjr-ai-dialog :is(small, p, output) { font-size: 12px; overflow-wrap: anywhere; }
+.mjr-ai-dialog p { margin: 6px 0 12px; }
+.mjr-ai-dialog small { opacity: .8; }
+.mjr-ai-dialog footer { flex-wrap: wrap; margin-top: 14px; }
+.mjr-ai-dialog :is(.mjr-ai-select, button), .mjr-ai-configure {
+    background: var(--comfy-input-bg, #333);
+    color: var(--input-text, #fff);
+    border: 1px solid var(--border-default, #8886);
+    padding: 7px 10px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+.mjr-ai-select { display: flex; position: relative; align-items: center; gap: 8px; min-width: 0; }
+.mjr-ai-select [role="combobox"] { flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.mjr-ai-select [data-pc-section="overlay"] {
+    background: var(--comfy-menu-bg, #28282a);
+    border: 1px solid var(--border-default, #8886);
+    border-radius: 7px;
+    box-shadow: 0 6px 24px #0004;
+    max-width: 100%;
+}
+.mjr-ai-select [role="listbox"] { padding: 4px; list-style: none; margin: 0; }
+.mjr-ai-select [role="option"] { padding: 7px; overflow-wrap: anywhere; }
+.mjr-ai-select [role="option"]:is(:hover, [data-p-focused="true"], [aria-selected="true"]) {
+    background: color-mix(in srgb, currentColor 14%, transparent);
+}
+.mjr-ai-check .mjr-checkbox { display: flex; position: relative; width: 17px; height: 17px; }
+.mjr-ai-check input { position: absolute; inset: 0; height: 100%; width: 100%; opacity: 0; cursor: pointer; }
+.mjr-ai-check [data-pc-section="box"] { border: 1px solid #8889; border-radius: 4px; width: 100%; }
+.mjr-ai-check :focus-within { outline: 2px solid #608cff; }
+.mjr-ai-dialog button.mjr-ai-save { margin-left: auto; background: #335cd6; color: white; }
+.mjr-ai-dialog :disabled { opacity: .6; cursor: default; }
+.mjr-ai-dialog button:enabled:hover, .mjr-ai-configure:hover { border-color: currentColor; }
