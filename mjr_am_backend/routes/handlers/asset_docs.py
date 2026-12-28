@@ -78,7 +78,6 @@ _ROUTES_INFO = (
     {"method": "POST", "path": "/mjr/am/assets/tags", "description": "Bulk add/remove tags across assets"},
     {"method": "POST", "path": "/mjr/am/asset/rename", "description": "Rename a single asset file"},
     {"method": "POST", "path": "/mjr/am/assets/rename", "description": "Alias: rename a single asset file"},
-    {"method": "POST", "path": "/mjr/am/open-in-folder", "description": "Open asset in OS file manager"},
     {"method": "GET", "path": "/mjr/am/tags", "description": "Get all unique tags for autocomplete"},
     {"method": "GET", "path": "/mjr/am/user-guide", "description": "Open local Assets Manager user guide"},
     {"method": "GET", "path": "/mjr/am/docs/{filename}", "description": "Serve a markdown documentation file"},

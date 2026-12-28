@@ -85,7 +85,6 @@ from ..core import (
     audit_log_write,
     get_services_error,
 )
-from ..core.security import _is_direct_local_request
 
 logger = get_logger(__name__)
 folder_paths = SimpleNamespace(get_input_directory=_get_comfy_input_directory)
@@ -331,33 +330,6 @@ def register_asset_routes(routes: web.RouteTableDef) -> None:
             check_rate_limit=_check_rate_limit,
             read_json=_read_json,
             csrf_error=_csrf_error,
-        )
-
-    @routes.post("/mjr/am/open-in-folder")
-    async def open_in_folder(request):
-        """
-        Open the asset's folder in the OS file manager and (when supported) select the file.
-
-        Body: {"asset_id": int} or {"filepath": str}
-        """
-        if not _is_direct_local_request(request):
-            return _json_response(Result.Err("FORBIDDEN", "Opening folders requires a direct local connection"))
-        return await _route_actions.handle_open_in_folder(
-            request,
-            is_resolved_path_allowed=_is_resolved_path_allowed,
-            prepare_asset_path_context=prepare_asset_path_context,
-            resolve_body_filepath=_resolve_body_filepath,
-            load_asset_filepath_by_id=_load_asset_filepath_by_id,
-            normalize_path=library_path_candidate,
-            read_json=_read_json,
-            require_services=_require_services,
-            resolve_security_prefs=_resolve_security_prefs,
-            require_operation_enabled=_require_operation_enabled,
-            require_write_access=_require_write_access,
-            check_rate_limit=_check_rate_limit,
-            csrf_error=_csrf_error,
-            json_response=_json_response,
-            logger=logger,
         )
 
     @routes.get("/mjr/am/tags")

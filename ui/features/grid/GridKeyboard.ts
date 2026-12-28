@@ -11,9 +11,9 @@
 
 import { comfyToast } from "../../app/toast.js";
 import { t } from "../../app/i18n.js";
+import { copyFolderPath } from "../../utils/copyFolderPath.js";
 import { comfyPrompt } from "../../app/dialogs.js";
 import {
-    openInFolder,
     updateAssetRating,
     renameAsset,
     removeFilepathsFromCollection,
@@ -63,7 +63,7 @@ const GRID_SHORTCUTS = {
     RENAME: { key: "F2", description: "Rename file" },
     DELETE: { key: "Delete", description: "Delete file" },
     DELETE_ALT: { key: "Backspace", description: "Delete file" },
-    OPEN_IN_FOLDER: { key: "e", ctrl: true, shift: true, description: "Open in folder (Explorer)" },
+    COPY_FOLDER_PATH: { key: "e", ctrl: true, shift: true, description: "Copy folder path" },
 
     // Selection
     SELECT_ALL: { key: "a", ctrl: true, description: "Select all" },
@@ -717,16 +717,11 @@ export function installGridKeyboard({
             }
         }
 
-        // Open in Folder (Ctrl+Shift+E)
-        if (matchesShortcut(e, GRID_SHORTCUTS.OPEN_IN_FOLDER)) {
-            if (asset?.id) {
+        // Copy folder path (Ctrl+Shift+E)
+        if (matchesShortcut(e, GRID_SHORTCUTS.COPY_FOLDER_PATH)) {
+            if (asset?.filepath) {
                 consume();
-                const res = await openInFolder(asset.id);
-                if (!res?.ok) {
-                    comfyToast(res?.error || t("toast.openFolderFailed"), "error");
-                } else {
-                    comfyToast(t("toast.openedInFolder"), "info", 2000);
-                }
+                await copyFolderPath(asset.filepath);
                 return;
             }
         }

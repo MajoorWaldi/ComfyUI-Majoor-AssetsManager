@@ -970,7 +970,6 @@ var _t = 200, vt = 0, A = {
 	WORKFLOW_QUICK: "/mjr/am/workflow-quick",
 	RETRY_SERVICES: "/mjr/am/retry-services",
 	STAGE_TO_INPUT: "/mjr/am/stage-to-input",
-	OPEN_IN_FOLDER: "/mjr/am/open-in-folder",
 	COLLECT_FILES: "/mjr/am/collect-files",
 	TOOLS_STATUS: "/mjr/am/tools/status",
 	SETTINGS_OUTPUT_DIRECTORY: "/mjr/am/settings/output-directory",
@@ -1046,8 +1045,7 @@ var _t = 200, vt = 0, A = {
 	WORKFLOWS_THUMBNAIL_CANDIDATES: "/mjr/am/workflows/thumbnail-candidates",
 	WORKFLOWS_MODEL_FAMILIES: "/mjr/am/workflows/model-families",
 	WORKFLOWS_TAGS: "/mjr/am/workflows/tags",
-	WORKFLOWS_THUMBNAIL_SET: "/mjr/am/workflows/thumbnail/set",
-	WORKFLOWS_OPEN_ROOT: "/mjr/am/workflows/open-root"
+	WORKFLOWS_THUMBNAIL_SET: "/mjr/am/workflows/thumbnail/set"
 };
 function yt(e, t = {}) {
 	let n = String(e || ""), r = () => n.includes("?") ? "&" : "?", i = (e) => {
@@ -1176,7 +1174,7 @@ function At(e) {
 	if (l === "custom") {
 		let t = String(O(e) || "").trim();
 		if (t) return n(Ct(o, s, t));
-		if (r) return n(`${A.CUSTOM_VIEW}?filepath=${encodeURIComponent(r)}&browser_mode=1`);
+		if (r) return n(`${A.CUSTOM_VIEW}?filepath=${encodeURIComponent(r)}`);
 		let i = c.type || "output";
 		return n(bt(o, s, i));
 	}
@@ -1942,8 +1940,6 @@ var I = {
 		"setting.sec.del.desc": "Allow deleting files.",
 		"setting.sec.ren.name": "Majoor: Allow Rename",
 		"setting.sec.ren.desc": "Allow renaming files.",
-		"setting.sec.open.name": "Majoor: Allow Open in Folder",
-		"setting.sec.open.desc": "Allow the local browser to reveal library media and open the workflow folder. Enabled by default.",
 		"setting.sec.reset.name": "Majoor: Allow Index Reset",
 		"setting.sec.reset.desc": "Allow resetting the index cache and triggering a full rescan.",
 		"setting.sec.token.name": "Majoor: API Token",
@@ -2072,7 +2068,7 @@ var I = {
 		"label.selectFolder": "Select folder?",
 		"label.thisFolder": "this folder",
 		"label.thisFile": "this file",
-		"label.computer": "Computer",
+		"label.computer": "Folders",
 		"search.placeholder": "Search assets...",
 		"search.title": "Search by filename, tags, or attributes (e.g. rating:5, ext:png)",
 		"search.semanticToggle": "Toggle AI semantic search (CLIP-based)",
@@ -2299,6 +2295,8 @@ var I = {
 		"msg.shortcuts.section.mfv": "Floating Viewer",
 		"msg.shortcuts.section.video": "Video Playback",
 		"msg.category.release": "Release",
+		"msg.whatsNew.title.version261": "New Version 2.6.1 - Some features were removed",
+		"msg.whatsNew.body.version261": "The Comfy Registry flagged earlier versions under its security policy, so version 2.6.1 removes some features. Removed: (1) Open in folder and Show in Explorer - use Copy folder path (Ctrl+Shift+E) instead; (2) browsing the whole computer from the Custom tab - add the folders you need; (3) adding a whole drive, a system folder or a complete home folder - choose a folder inside it; (4) choosing folders from another computer - on a remote server, set MAJOOR_ALLOW_REMOTE_LIBRARY_ROOTS=1. Folders you already added still work. Your files, ratings, tags and collections are not affected.",
 		"msg.whatsNew.title.nativeAI": "Use local ComfyUI models in Majoor",
 		"msg.whatsNew.body.nativeAI": "In Majoor settings, open Configure models to choose local ComfyUI models for visual similarity and captions. Save your choices, enable AI search, then test the models. Run backfill to process missing items. Switching back to a previous model reuses its index.",
 		"msg.whatsNew.title.version254": "New Version 2.5.4 - Bulk Curation & Empty Trash",
@@ -2615,7 +2613,7 @@ var I = {
 		"toast.workflowUpdated": "Workflow updated",
 		"toast.workflowDeleted": "Workflow deleted",
 		"ctx.copyPath": "Copy path",
-		"ctx.openInFolder": "Open in folder",
+		"ctx.copyFolderPath": "Copy folder path",
 		"ctx.rename": "Rename",
 		"ctx.delete": "Delete",
 		"ctx.addToCollection": "Add to collection",
@@ -2798,8 +2796,7 @@ var I = {
 		"toast.fileRenameFailed": "Failed to rename file.",
 		"toast.fileDeletedSuccess": "File deleted successfully!",
 		"toast.fileDeleteFailed": "Failed to delete file.",
-		"toast.openedInFolder": "Opened in folder",
-		"toast.openFolderFailed": "Failed to open folder.",
+		"toast.folderPathCopied": "Folder path copied to clipboard",
 		"toast.pathCopied": "File path copied to clipboard",
 		"toast.unableResolveFolderPath": "Unable to resolve folder path",
 		"toast.pathCopyFailed": "Failed to copy path",
@@ -3379,7 +3376,7 @@ var I = {
 		"toast.rescanUpdatingAiIndex": "Rescan du fichier + mise a jour index IA...",
 		"toast.metadataVectorUpdated": "Metadonnees + index vectoriel IA mis a jour pour cet asset.",
 		"toast.metadataUpdatedVectorFailed": "Metadonnees mises a jour. L'index vectoriel IA n'a pas pu etre mis a jour.",
-		"label.computer": "Ordinateur",
+		"label.computer": "Dossiers",
 		"label.collection": "collection",
 		"rating.title": "Note : {n}",
 		"rating.label": "Note",
@@ -3412,6 +3409,8 @@ var I = {
 		"msg.shortcuts.section.mfv": "Floating Viewer",
 		"msg.shortcuts.section.video": "Lecture video",
 		"msg.category.release": "Version",
+		"msg.whatsNew.title.version261": "Nouvelle version 2.6.1 - certaines fonctions sont retirées",
+		"msg.whatsNew.body.version261": "Le registre Comfy a signalé les versions précédentes au titre de sa politique de sécurité. La version 2.6.1 retire donc certaines fonctions. Retirées : (1) Ouvrir dans le dossier et Afficher dans l'explorateur - utilisez Copier le chemin du dossier (Ctrl+Maj+E) ; (2) la navigation dans tout l'ordinateur depuis l'onglet Custom - ajoutez les dossiers utiles ; (3) l'ajout d'un disque entier, d'un dossier système ou d'un dossier utilisateur complet - choisissez un dossier à l'intérieur ; (4) le choix de dossiers depuis un autre ordinateur - sur un serveur distant, définissez MAJOOR_ALLOW_REMOTE_LIBRARY_ROOTS=1. Les dossiers déjà ajoutés fonctionnent toujours. Vos fichiers, notes, tags et collections ne changent pas.",
 		"msg.whatsNew.title.nativeAI": "Utiliser les modèles locaux de ComfyUI dans Majoor",
 		"msg.whatsNew.body.nativeAI": "Dans les paramètres Majoor, ouvrez Configurer les modèles pour choisir les modèles locaux de ComfyUI pour la similarité visuelle et les descriptions. Enregistrez, activez la recherche IA, puis testez les modèles. Lancez le rattrapage pour traiter les éléments manquants. Si vous revenez à un modèle précédent, son index sera réutilisé.",
 		"msg.whatsNew.title.version254": "Nouvelle version 2.5.4 - curation en masse et corbeille",
@@ -3463,6 +3462,8 @@ var I = {
 		"msg.newVersionTitle": "Mise à jour disponible",
 		"msg.newVersionDetail": "La version {latest} est disponible. Version installée : {current}.",
 		"tooltip.starGithub": "Ouvrir GitHub et mettre une etoile",
+		"ctx.copyFolderPath": "Copier le chemin du dossier",
+		"toast.folderPathCopied": "Chemin du dossier copié",
 		"viewer.studio.abLoop": "Boucle A-B (I / O, U pour effacer)",
 		"viewer.studio.actualSize": "Taille réelle",
 		"viewer.studio.aspect": "Masque de format",
@@ -3597,7 +3598,7 @@ function wn() {
 	});
 }
 function Tn() {
-	return xn ? Promise.resolve() : (Sn ||= import("./i18n.generated-CezSPtOB.mjs").then(({ GENERATED_TRANSLATIONS: e }) => {
+	return xn ? Promise.resolve() : (Sn ||= import("./i18n.generated-DHNoL_IB.mjs").then(({ GENERATED_TRANSLATIONS: e }) => {
 		Cn(e);
 	}).catch((e) => {
 		console.warn("[Majoor i18n] Failed to load generated translations:", e), wn();
@@ -4522,16 +4523,13 @@ async function _i(e, t = {}) {
 	let n = Array.isArray(e) ? e.map((e) => String(e ?? "").trim()).filter(Boolean) : String(e ?? "").trim();
 	return $(A.SETTINGS_WORKFLOW_ROOTS, { workflow_roots: n }, t);
 }
-async function vi(e = {}) {
-	return $(A.WORKFLOWS_OPEN_ROOT, {}, e);
-}
-async function yi() {
+async function vi() {
 	return Q("/mjr/am/settings/security");
 }
-async function bi(e) {
+async function yi(e) {
 	return $("/mjr/am/settings/security", e && typeof e == "object" ? e : {});
 }
-async function xi() {
+async function bi() {
 	let e = await $("/mjr/am/settings/security/bootstrap-token", {});
 	if (e?.ok) try {
 		let t = String(e?.data?.token || "").trim();
@@ -4541,14 +4539,7 @@ async function xi() {
 	}
 	return e;
 }
-async function Si(e) {
-	if (e && typeof e == "object") {
-		let t = String(e.filepath || e.path || e?.file_info?.filepath || "").trim();
-		return t ? $("/mjr/am/open-in-folder", { filepath: t }) : $("/mjr/am/open-in-folder", { asset_id: D(e.id) });
-	}
-	return $("/mjr/am/open-in-folder", { asset_id: D(e) });
-}
-async function Ci(e) {
+async function xi(e) {
 	let t = "";
 	return t = e && typeof e == "object" ? String(e.filepath || e.path || e?.file_info?.filepath || "").trim() : String(e || "").trim(), t ? $(A.COLLECT_FILES, { filepath: t }) : {
 		ok: !1,
@@ -4557,14 +4548,14 @@ async function Ci(e) {
 		code: "INVALID_INPUT"
 	};
 }
-async function wi({ op: e = "", path: t = "", name: n = "", destination: r = "", recursive: i = !0 } = {}, a = {}) {
+async function Si({ op: e = "", path: t = "", name: n = "", destination: r = "", recursive: i = !0 } = {}, a = {}) {
 	let o = {
 		op: String(e || "").trim().toLowerCase(),
 		path: String(t || "").trim()
 	};
 	return n != null && String(n).trim() && (o.name = String(n).trim()), r != null && String(r).trim() && (o.destination = String(r).trim()), o.op === "delete" && (o.recursive = !!i), $(A.BROWSER_FOLDER_OP, o, a);
 }
-async function Ti(e = {}) {
+async function Ci(e = {}) {
 	let t = (e, t) => e == null ? t : !!e, n = String(e.scope || "output").trim().toLowerCase() || "output", r = e.customRootId ?? e.custom_root_id ?? e.rootId ?? e.root_id ?? e.customRoot ?? null, i = {
 		scope: n,
 		reindex: t(e.reindex, !0),
@@ -4582,61 +4573,61 @@ async function Ti(e = {}) {
 	};
 	return r && (i.custom_root_id = String(r)), $(A.INDEX_RESET, i);
 }
-async function Ei({ scope: e = "output", customRootId: t = "" } = {}) {
+async function wi({ scope: e = "output", customRootId: t = "" } = {}) {
 	let n = String(e || "output").trim().toLowerCase() || "output", r = String(t || "").trim(), i = { scope: n };
 	return r && (i.custom_root_id = r), $(A.WATCHER_SCOPE, i);
 }
-async function Di(e = {}) {
+async function Ti(e = {}) {
 	return Q(A.WATCHER_STATUS, e);
 }
-async function Oi(e = !0) {
+async function Ei(e = !0) {
 	return $(A.WATCHER_TOGGLE, { enabled: !!e });
 }
-async function ki() {
+async function Di() {
 	return Q(A.WATCHER_SETTINGS);
 }
-async function Ai(e = {}) {
+async function Oi(e = {}) {
 	return $(A.WATCHER_SETTINGS, e);
 }
-async function ji(e = {}) {
+async function ki(e = {}) {
 	return Q(A.TOOLS_STATUS, e);
 }
-async function Mi(e = {}) {
+async function Ai(e = {}) {
 	return Q(A.STATUS, e);
 }
-async function Ni() {
+async function ji() {
 	return $("/mjr/am/db/force-delete", {});
 }
-async function Pi(e = {}) {
+async function Mi(e = {}) {
 	return Q(A.DB_BACKUPS, e);
 }
-async function Fi() {
+async function Ni() {
 	return $(A.DB_BACKUP_SAVE, {});
 }
-async function Ii({ name: e = "", useLatest: t = !1 } = {}) {
+async function Pi({ name: e = "", useLatest: t = !1 } = {}) {
 	let n = {};
 	return e && (n.name = String(e)), t && (n.use_latest = !0), $(A.DB_BACKUP_RESTORE, n);
 }
-async function Li() {
+async function Fi() {
 	return Q(A.TRASH);
 }
-async function Ri() {
+async function Ii() {
 	return $(A.TRASH_EMPTY, {});
 }
-async function zi(e = 250) {
+async function Li(e = 250) {
 	return $("/mjr/am/duplicates/analyze", { limit: Math.max(10, Math.min(5e3, Number(e) || 250)) });
 }
-async function Bi({ scope: e = "output", customRootId: t = "", maxGroups: n = 6, maxPairs: r = 10 } = {}, i = {}) {
+async function Ri({ scope: e = "output", customRootId: t = "", maxGroups: n = 6, maxPairs: r = 10 } = {}, i = {}) {
 	let a = `/mjr/am/duplicates/alerts?scope=${encodeURIComponent(String(e || "output"))}`;
 	return t && (a += `&custom_root_id=${encodeURIComponent(String(t))}`), a += `&max_groups=${encodeURIComponent(String(Math.max(1, Number(n) || 6)))}`, a += `&max_pairs=${encodeURIComponent(String(Math.max(1, Number(r) || 10)))}`, Q(a, i);
 }
-async function Vi(e, t = []) {
+async function zi(e, t = []) {
 	return $("/mjr/am/duplicates/merge-tags", {
 		keep_asset_id: Number(e) || 0,
 		merge_asset_ids: Array.isArray(t) ? t.map((e) => Number(e) || 0).filter((e) => e > 0) : []
 	});
 }
-async function Hi(e) {
+async function Bi(e) {
 	let t, n;
 	if (e && typeof e == "object") {
 		t = D(e.id);
@@ -4644,17 +4635,17 @@ async function Hi(e) {
 		n = t ? { asset_id: t } : { filepath: r };
 	} else t = D(e), n = { asset_id: t };
 	let r = await $("/mjr/am/asset/delete", n);
-	return r?.ok && t && Wi([t]), r;
+	return r?.ok && t && Hi([t]), r;
 }
-async function Ui(e) {
+async function Vi(e) {
 	let t = Array.isArray(e) ? e.map((e) => D(e)).filter(Boolean) : [], n = await $("/mjr/am/assets/delete", { ids: t });
 	if (n?.ok) {
 		let e = n?.data || {}, r = Array.isArray(e?.failed_ids) ? e.failed_ids : [];
-		Array.isArray(e?.deleted_ids) ? Wi(e.deleted_ids) : r.length || Wi(t);
+		Array.isArray(e?.deleted_ids) ? Hi(e.deleted_ids) : r.length || Hi(t);
 	}
 	return n;
 }
-function Wi(e) {
+function Hi(e) {
 	try {
 		let t = (Array.isArray(e) ? e : [e]).map((e) => String(e || "").trim()).filter(Boolean);
 		if (!t.length) return;
@@ -4663,7 +4654,7 @@ function Wi(e) {
 		console.debug?.(e);
 	}
 }
-async function Gi(e, t) {
+async function Ui(e, t) {
 	let n;
 	if (e && typeof e == "object") {
 		n = D(e.id);
@@ -4675,7 +4666,7 @@ async function Gi(e, t) {
 			new_name: t
 		});
 		if (i?.ok && n) try {
-			let e = await Ba(n);
+			let e = await Ra(n);
 			e?.ok && e?.data && (i.data = {
 				...i.data || {},
 				asset: e.data
@@ -4691,7 +4682,7 @@ async function Gi(e, t) {
 		new_name: t
 	});
 	if (r?.ok && n) try {
-		let e = await Ba(n);
+		let e = await Ra(n);
 		e?.ok && e?.data && (r.data = {
 			...r.data || {},
 			asset: e.data
@@ -4701,7 +4692,7 @@ async function Gi(e, t) {
 	}
 	return r;
 }
-async function Ki() {
+async function Wi() {
 	let e = typeof AbortController < "u" ? new AbortController() : null, t = null;
 	try {
 		return e && (t = setTimeout(() => e.abort(), 1e4)), await Q("/mjr/am/collections", e ? { signal: e.signal } : {});
@@ -4709,26 +4700,26 @@ async function Ki() {
 		t && clearTimeout(t);
 	}
 }
-async function qi(e) {
+async function Gi(e) {
 	return $("/mjr/am/collections", { name: String(e || "").trim() });
 }
-async function Ji(e) {
+async function Ki(e) {
 	let t = String(e || "").trim();
 	return $(`/mjr/am/collections/${encodeURIComponent(t)}/delete`, {});
 }
-async function Yi(e, t) {
+async function qi(e, t) {
 	let n = String(e || "").trim(), r = Array.isArray(t) ? t : [];
 	return $(`/mjr/am/collections/${encodeURIComponent(n)}/add`, { assets: r });
 }
-async function Xi(e, t) {
+async function Ji(e, t) {
 	let n = String(e || "").trim(), r = Array.isArray(t) ? t : [];
 	return $(`/mjr/am/collections/${encodeURIComponent(n)}/remove`, { filepaths: r });
 }
-async function Zi(e) {
+async function Yi(e) {
 	let t = String(e || "").trim();
 	return Q(`/mjr/am/collections/${encodeURIComponent(t)}/assets`);
 }
-async function Qi(e, t = 20) {
+async function Xi(e, t = 20) {
 	let n = String(e || "").trim();
 	if (!n) return {
 		ok: !1,
@@ -4752,7 +4743,7 @@ async function Qi(e, t = 20) {
 		dateExact: r?.dateExact ?? null
 	}), Q(s, { timeoutMs: 12e4 });
 }
-async function $i(e, t = 20) {
+async function Zi(e, t = 20) {
 	let n = String(e || "").trim();
 	if (!n) return {
 		ok: !1,
@@ -4761,24 +4752,24 @@ async function $i(e, t = 20) {
 	let r = t && typeof t == "object" ? t : { topK: Number(t) }, i = Math.max(1, Math.min(200, Number(r?.topK ?? 20) || 20)), a = String(r?.scope || "").trim(), o = String(r?.customRootId || "").trim(), s = `${A.VECTOR_SIMILAR}/${encodeURIComponent(n)}?top_k=${i}`;
 	return a && (s += `&scope=${encodeURIComponent(a)}`), o && (s += `&custom_root_id=${encodeURIComponent(o)}`), Q(s, { dedupeKey: `vec:${n}:${i}:${a}:${o}` });
 }
-async function ea(e) {
+async function Qi(e) {
 	let t = String(e || "").trim();
 	return t ? Q(`${A.VECTOR_ALIGNMENT}/${encodeURIComponent(t)}`) : {
 		ok: !1,
 		error: "Missing asset ID"
 	};
 }
-async function ta(e) {
+async function $i(e) {
 	let t = String(e || "").trim();
 	return t ? $(`${A.VECTOR_INDEX}/${encodeURIComponent(t)}`, {}) : {
 		ok: !1,
 		error: "Missing asset ID"
 	};
 }
-async function na() {
+async function ea() {
 	return Q(A.VECTOR_STATS);
 }
-async function ra(e = 64, t = {}) {
+async function ta(e = 64, t = {}) {
 	let n = Math.max(1, Math.min(200, e)), r = typeof t?.onProgress == "function" ? t.onProgress : null, i = String(t?.scope || "").trim().toLowerCase(), a = String(t?.customRootId ?? t?.custom_root_id ?? "").trim(), o = `${A.VECTOR_BACKFILL}?batch_size=${n}&async=1`;
 	i && (o += `&scope=${encodeURIComponent(i)}`), a && (o += `&custom_root_id=${encodeURIComponent(a)}`);
 	let s = await $(o, {}, { timeoutMs: 3e4 });
@@ -4794,7 +4785,7 @@ async function ra(e = 64, t = {}) {
 		"running",
 		"pending"
 	].includes(l)) return s;
-	let d = Number(t?.pollIntervalMs), f = Number(t?.pollTimeoutMs), p = Number.isFinite(d) ? Math.max(500, Math.min(1e4, Math.floor(d))) : ha, m = Number.isFinite(f) ? Math.max(1e4, Math.min(_a, Math.floor(f))) : ga, h = Date.now(), g = null;
+	let d = Number(t?.pollIntervalMs), f = Number(t?.pollTimeoutMs), p = Number.isFinite(d) ? Math.max(500, Math.min(1e4, Math.floor(d))) : pa, m = Number.isFinite(f) ? Math.max(1e4, Math.min(ha, Math.floor(f))) : ma, h = Date.now(), g = null;
 	for (; Date.now() - h < m;) {
 		await qt(p);
 		let e = await Q(`${A.VECTOR_BACKFILL_STATUS}?backfill_id=${encodeURIComponent(u)}`, { timeoutMs: 3e4 });
@@ -4863,24 +4854,24 @@ async function ra(e = 64, t = {}) {
 		status: 408
 	};
 }
-async function ia(e) {
+async function na(e) {
 	let t = String(e || "").trim();
 	return t ? Q(`${A.VECTOR_AUTO_TAGS}/${encodeURIComponent(t)}`) : {
 		ok: !1,
 		error: "Missing asset ID"
 	};
 }
-async function aa(e) {
+async function ra(e) {
 	let t = String(e || "").trim();
 	return t ? $(`${A.VECTOR_CAPTION}/${encodeURIComponent(t)}`, {}, { timeoutMs: 3e5 }) : {
 		ok: !1,
 		error: "Missing asset ID"
 	};
 }
-async function oa(e) {
-	return aa(e);
+async function ia(e) {
+	return ra(e);
 }
-async function sa(e, { topK: t = 50, scope: n = "output", customRootId: r = "", subfolder: i = null, kind: a = null, hasWorkflow: o = null, minRating: s = null, minSizeMB: c = null, maxSizeMB: l = null, minWidth: u = null, minHeight: d = null, maxWidth: f = null, maxHeight: p = null, workflowType: m = null, workflowId: h = null, dateRange: g = null, dateExact: _ = null } = {}) {
+async function aa(e, { topK: t = 50, scope: n = "output", customRootId: r = "", subfolder: i = null, kind: a = null, hasWorkflow: o = null, minRating: s = null, minSizeMB: c = null, maxSizeMB: l = null, minWidth: u = null, minHeight: d = null, maxWidth: f = null, maxHeight: p = null, workflowType: m = null, workflowId: h = null, dateRange: g = null, dateExact: _ = null } = {}) {
 	let v = String(e || "").trim();
 	if (!v) return {
 		ok: !1,
@@ -4904,44 +4895,44 @@ async function sa(e, { topK: t = 50, scope: n = "output", customRootId: r = "", 
 		dateExact: _
 	}), Q(y, { timeoutMs: 12e4 });
 }
-async function ca({ filter: e = "incomplete", sort: t = "alignment_asc", scope: n = "output", customRootId: r = "", limit: i = 200 } = {}) {
+async function oa({ filter: e = "incomplete", sort: t = "alignment_asc", scope: n = "output", customRootId: r = "", limit: i = 200 } = {}) {
 	let a = `${A.AUDIT}?filter=${encodeURIComponent(e)}&sort=${encodeURIComponent(t)}&scope=${encodeURIComponent(n)}&limit=${Math.max(1, Math.min(500, i))}`;
 	return r && (a += `&custom_root_id=${encodeURIComponent(r)}`), Q(a);
 }
-async function la(e = 8) {
+async function sa(e = 8) {
 	return $(A.VECTOR_SUGGEST_COLLECTIONS, { k: Math.max(2, Math.min(20, e)) });
 }
 // ui/api/client.ts
-var ua = /* @__PURE__ */ e({
-	VECTOR_BACKFILL_DEFAULT_POLL_INTERVAL_MS: () => ha,
-	VECTOR_BACKFILL_DEFAULT_POLL_TIMEOUT_MS: () => ga,
-	VECTOR_BACKFILL_MAX_POLL_TIMEOUT_MS: () => _a,
-	addAssetsToCollection: () => Yi,
-	bootstrapSecurityToken: () => xi,
-	browserFolderOp: () => wi,
-	collectFiles: () => Ci,
-	createCollection: () => qi,
-	deleteAsset: () => Hi,
-	deleteAssets: () => Ui,
-	deleteCollection: () => Ji,
-	deleteWorkflow: () => Xa,
-	diffWorkflow: () => Ka,
-	duplicateWorkflow: () => Ja,
-	emptyTrash: () => Ri,
+var ca = /* @__PURE__ */ e({
+	VECTOR_BACKFILL_DEFAULT_POLL_INTERVAL_MS: () => pa,
+	VECTOR_BACKFILL_DEFAULT_POLL_TIMEOUT_MS: () => ma,
+	VECTOR_BACKFILL_MAX_POLL_TIMEOUT_MS: () => ha,
+	addAssetsToCollection: () => qi,
+	bootstrapSecurityToken: () => bi,
+	browserFolderOp: () => Si,
+	collectFiles: () => xi,
+	createCollection: () => Gi,
+	deleteAsset: () => Bi,
+	deleteAssets: () => Vi,
+	deleteCollection: () => Ki,
+	deleteWorkflow: () => Ja,
+	diffWorkflow: () => Wa,
+	duplicateWorkflow: () => Ka,
+	emptyTrash: () => Ii,
 	ensureWriteAuthToken: () => Br,
-	forceDeleteDb: () => Ni,
+	forceDeleteDb: () => ji,
 	get: () => Q,
 	getAiLoggingSettings: () => ei,
-	getAssetMetadata: () => Ba,
-	getAssetsBatch: () => Ha,
-	getAuditAssets: () => ca,
-	getAvailableTags: () => za,
+	getAssetMetadata: () => Ra,
+	getAssetsBatch: () => Ba,
+	getAuditAssets: () => oa,
+	getAvailableTags: () => La,
 	getBrowserShowFolders: () => Xr,
-	getCollectionAssets: () => Zi,
-	getDuplicateAlerts: () => Bi,
+	getCollectionAssets: () => Yi,
+	getDuplicateAlerts: () => Ri,
 	getExecutionGroupingSettings: () => Jr,
-	getFileMetadataScoped: () => ao,
-	getFolderInfo: () => oo,
+	getFileMetadataScoped: () => ro,
+	getFolderInfo: () => io,
 	getHuggingFaceSettings: () => Qr,
 	getIndexDirectorySetting: () => mi,
 	getInputDirectorySetting: () => di,
@@ -4950,38 +4941,36 @@ var ua = /* @__PURE__ */ e({
 	getMetadataFallbackSettings: () => Ur,
 	getOutputDirectorySetting: () => ui,
 	getRouteLoggingSettings: () => ni,
-	getRuntimeStatus: () => Mi,
-	getSecuritySettings: () => yi,
+	getRuntimeStatus: () => Ai,
+	getSecuritySettings: () => vi,
 	getStartupLoggingSettings: () => ii,
-	getToolsStatus: () => ji,
-	getTrashStatus: () => Li,
+	getToolsStatus: () => ki,
+	getTrashStatus: () => Fi,
 	getVectorSearchSettings: () => Gr,
-	getViewerInfo: () => Va,
-	getWatcherSettings: () => ki,
-	getWatcherStatus: () => Di,
-	getWorkflowContent: () => Ua,
+	getViewerInfo: () => za,
+	getWatcherSettings: () => Di,
+	getWatcherStatus: () => Ti,
+	getWorkflowContent: () => Va,
 	getWorkflowRootsSetting: () => gi,
 	hasRuntimeSecurityToken: () => Nr,
-	hybridSearch: () => sa,
-	hydrateAssetRatingTags: () => io,
-	listCollections: () => Ki,
-	listDbBackups: () => Pi,
-	listWorkflowModelFamilies: () => to,
-	listWorkflowThumbnailCandidates: () => eo,
-	listWorkflowVersions: () => Ga,
-	listWorkflows: () => no,
-	markWorkflowLoaded: () => Za,
-	mergeDuplicateTags: () => Vi,
-	moveWorkflow: () => Ya,
-	openInFolder: () => Si,
-	openWorkflowRoot: () => vi,
+	hybridSearch: () => aa,
+	hydrateAssetRatingTags: () => no,
+	listCollections: () => Wi,
+	listDbBackups: () => Mi,
+	listWorkflowModelFamilies: () => $a,
+	listWorkflowThumbnailCandidates: () => Qa,
+	listWorkflowVersions: () => Ua,
+	listWorkflows: () => eo,
+	markWorkflowLoaded: () => Ya,
+	mergeDuplicateTags: () => zi,
+	moveWorkflow: () => qa,
 	post: () => $,
-	removeFilepathsFromCollection: () => Xi,
-	renameAsset: () => Gi,
-	resetIndex: () => Ti,
-	restoreDbBackup: () => Ii,
-	saveDbBackup: () => Fi,
-	saveWorkflow: () => qa,
+	removeFilepathsFromCollection: () => Ji,
+	renameAsset: () => Ui,
+	resetIndex: () => Ci,
+	restoreDbBackup: () => Pi,
+	saveDbBackup: () => Ni,
+	saveWorkflow: () => Ga,
 	setAiLoggingSettings: () => ti,
 	setBrowserShowFolders: () => Zr,
 	setExecutionGroupingSettings: () => Yr,
@@ -4995,146 +4984,146 @@ var ua = /* @__PURE__ */ e({
 	setProbeBackendMode: () => Hr,
 	setRouteLoggingSettings: () => ri,
 	setRuntimeSecurityToken: () => jr,
-	setSecuritySettings: () => bi,
+	setSecuritySettings: () => yi,
 	setStartupLoggingSettings: () => ai,
 	setVectorSearchSettings: () => Kr,
-	setWatcherScope: () => Ei,
-	setWorkflowFavorite: () => Qa,
-	setWorkflowInfo: () => $a,
+	setWatcherScope: () => wi,
+	setWorkflowFavorite: () => Xa,
+	setWorkflowInfo: () => Za,
 	setWorkflowRootsSetting: () => _i,
-	setWorkflowThumbnail: () => ro,
-	startDuplicatesAnalysis: () => zi,
-	toggleWatcher: () => Oi,
+	setWorkflowThumbnail: () => to,
+	startDuplicatesAnalysis: () => Li,
+	toggleWatcher: () => Ei,
 	unloadVectorModels: () => qr,
-	updateAssetRating: () => Fa,
-	updateAssetTags: () => La,
-	updateAssetsRatingBulk: () => Ia,
-	updateAssetsTagsBulk: () => Ra,
-	updateWatcherSettings: () => Ai,
-	validateWorkflow: () => Wa,
-	vectorBackfill: () => ra,
-	vectorFindSimilar: () => $i,
-	vectorGenerateCaption: () => aa,
-	vectorGenerateEnhancedPrompt: () => oa,
-	vectorGetAlignment: () => ea,
-	vectorGetAutoTags: () => ia,
-	vectorIndexAsset: () => ta,
-	vectorSearch: () => Qi,
-	vectorStats: () => na,
-	vectorSuggestCollections: () => la
-}), da = 3e4, fa = "__MJR_API_CLIENT__", pa = 2e3, ma = 200, ha = 1e3, ga = 18e5, _a = 432e5, Z = "settings", va = "available-tags", ya = N({
-	ttlMs: pa,
+	updateAssetRating: () => Na,
+	updateAssetTags: () => Fa,
+	updateAssetsRatingBulk: () => Pa,
+	updateAssetsTagsBulk: () => Ia,
+	updateWatcherSettings: () => Oi,
+	validateWorkflow: () => Ha,
+	vectorBackfill: () => ta,
+	vectorFindSimilar: () => Zi,
+	vectorGenerateCaption: () => ra,
+	vectorGenerateEnhancedPrompt: () => ia,
+	vectorGetAlignment: () => Qi,
+	vectorGetAutoTags: () => na,
+	vectorIndexAsset: () => $i,
+	vectorSearch: () => Xi,
+	vectorStats: () => ea,
+	vectorSuggestCollections: () => sa
+}), la = 3e4, ua = "__MJR_API_CLIENT__", da = 2e3, fa = 200, pa = 1e3, ma = 18e5, ha = 432e5, Z = "settings", ga = "available-tags", _a = N({
+	ttlMs: da,
 	maxSize: 1
-}), ba = N({
-	ttlMs: pa,
+}), va = N({
+	ttlMs: da,
 	maxSize: 1
-}), xa = N({
-	ttlMs: () => Ta(),
+}), ya = N({
+	ttlMs: () => Ca(),
 	maxSize: 1
-}), Sa = /* @__PURE__ */ new Set([
+}), ba = /* @__PURE__ */ new Set([
 	"1",
 	"true",
 	"yes",
 	"on"
-]), Ca = /* @__PURE__ */ new Set([
+]), xa = /* @__PURE__ */ new Set([
 	"0",
 	"false",
 	"no",
 	"off"
 ]);
-function wa(e, t = !1) {
+function Sa(e, t = !1) {
 	if (typeof e == "boolean") return e;
 	if (typeof e == "number") return e !== 0;
 	if (typeof e == "string") {
 		let t = e.trim().toLowerCase();
-		if (Sa.has(t)) return !0;
-		if (Ca.has(t)) return !1;
+		if (ba.has(t)) return !0;
+		if (xa.has(t)) return !1;
 	}
 	return !!t;
 }
-function Ta() {
+function Ca() {
 	try {
 		let e = localStorage?.getItem?.("mjrSettings") || "{}", t = JSON.parse(e), n = t?.cache?.tagsTTLms ?? t?.cache?.tagsTTL ?? t?.cache?.tags_ttl_ms ?? null, r = Number(n);
-		return Number.isFinite(r) ? Math.max(1e3, Math.min(6e5, Math.floor(r))) : da;
+		return Number.isFinite(r) ? Math.max(1e3, Math.min(6e5, Math.floor(r))) : la;
 	} catch {
-		return da;
+		return la;
 	}
+}
+function wa() {
+	_a.clear();
+}
+function Ta() {
+	va.clear();
 }
 function Ea() {
 	ya.clear();
 }
-function Da() {
-	ba.clear();
-}
-function Oa() {
-	xa.clear();
-}
-function ka(e) {
+function Da(e) {
 	return String(e ?? "").trim().toLowerCase() || "";
 }
-function Aa(e) {
+function Oa(e) {
 	let t = [], n = /* @__PURE__ */ new Set();
 	for (let r of Array.isArray(e) ? e : []) {
 		let e = String(r ?? "").trim();
 		if (!e) continue;
-		let i = ka(e);
+		let i = Da(e);
 		i && !n.has(i) && (n.add(i), t.push(e));
 	}
 	return t;
 }
 try {
 	let e = typeof window < "u" ? window : null;
-	e && !e[fa] && (e[fa] = { initialized: !0 }, e.addEventListener?.("storage", (e) => {
+	e && !e[ua] && (e[ua] = { initialized: !0 }, e.addEventListener?.("storage", (e) => {
 		try {
-			e?.key === "mjrSettings" && (Ea(), Da(), Oa(), Vr());
+			e?.key === "mjrSettings" && (wa(), Ta(), Ea(), Vr());
 		} catch (e) {
 			console.debug?.(e);
 		}
 	}), e.addEventListener?.("mjr-settings-changed", () => {
-		Ea(), Da(), Oa(), Vr();
+		wa(), Ta(), Ea(), Vr();
 	}));
 } catch (e) {
 	console.debug?.(e);
 }
-var ja = () => {
-	let e = ya.get(Z);
+var ka = () => {
+	let e = _a.get(Z);
 	if (e !== void 0) return e;
 	let t = Date.now();
 	try {
 		let e = localStorage?.getItem?.(E);
-		if (!e) return ya.set(Z, !1, { at: t }), !1;
+		if (!e) return _a.set(Z, !1, { at: t }), !1;
 		let n = !!JSON.parse(e)?.observability?.enabled;
-		return ya.set(Z, n, { at: t }), n;
+		return _a.set(Z, n, { at: t }), n;
 	} catch {
-		return ya.set(Z, !1, { at: t }), !1;
+		return _a.set(Z, !1, { at: t }), !1;
 	}
-}, Ma = () => {
-	let e = ba.get(Z);
+}, Aa = () => {
+	let e = va.get(Z);
 	if (e !== void 0) return e;
 	let t = Date.now();
 	try {
 		let e = localStorage?.getItem?.(E);
-		if (!e) return ba.set(Z, !0, { at: t }), !0;
-		let n = JSON.parse(e)?.ratingTagsSync?.enabled, r = n == null || wa(n, !0);
-		return ba.set(Z, r, { at: t }), r;
+		if (!e) return va.set(Z, !0, { at: t }), !0;
+		let n = JSON.parse(e)?.ratingTagsSync?.enabled, r = n == null || Sa(n, !0);
+		return va.set(Z, r, { at: t }), r;
 	} catch {
-		return ba.set(Z, !0, { at: t }), !0;
+		return va.set(Z, !0, { at: t }), !0;
 	}
-}, Na = cn({
-	readObsEnabled: ja,
+}, ja = cn({
+	readObsEnabled: ka,
 	readAuthToken: Or,
 	ensureWriteAuthToken: Br,
 	normalizeWriteAuthFailure: Rr
-}), Pa = Na.fetchAPI;
+}), Ma = ja.fetchAPI;
 async function Q(e, t = {}) {
-	return Na.get(e, t);
+	return ja.get(e, t);
 }
 async function $(e, t, n = {}) {
-	return Na.post(e, t, n);
+	return ja.post(e, t, n);
 }
-async function Fa(e, t, n = {}) {
-	let r = Ma(), i = e && typeof e == "object" ? e : null, a = D(i ? i.id : e), o = { rating: Math.max(0, Math.min(5, Number(t) || 0)) };
-	return a ? o.asset_id = a : i && (o.filepath = i.filepath || i.path || i?.file_info?.filepath || "", o.type = i.type || "output", o.root_id = O(i)), Pa("/mjr/am/asset/rating", {
+async function Na(e, t, n = {}) {
+	let r = Aa(), i = e && typeof e == "object" ? e : null, a = D(i ? i.id : e), o = { rating: Math.max(0, Math.min(5, Number(t) || 0)) };
+	return a ? o.asset_id = a : i && (o.filepath = i.filepath || i.path || i?.file_info?.filepath || "", o.type = i.type || "output", o.root_id = O(i)), Ma("/mjr/am/asset/rating", {
 		...n,
 		method: "POST",
 		headers: {
@@ -5144,9 +5133,9 @@ async function Fa(e, t, n = {}) {
 		body: JSON.stringify(o)
 	});
 }
-async function Ia(e, t, n = {}) {
-	let r = Ma(), i = (Array.isArray(e) ? e : [e]).map((e) => D(e)).filter(Boolean);
-	return Pa(A.ASSETS_RATING, {
+async function Pa(e, t, n = {}) {
+	let r = Aa(), i = (Array.isArray(e) ? e : [e]).map((e) => D(e)).filter(Boolean);
+	return Ma(A.ASSETS_RATING, {
 		...n,
 		method: "POST",
 		headers: {
@@ -5159,10 +5148,10 @@ async function Ia(e, t, n = {}) {
 		})
 	});
 }
-async function La(e, t, n = {}) {
-	let r = Ma(), i = e && typeof e == "object" ? e : null, a = D(i ? i.id : e), o = String(i?.kind || i?.type || "").trim().toLowerCase() === "workflow", s = String(i?.filepath || i?.path || i?.file_info?.filepath || "").trim(), c = { tags: Array.isArray(t) ? t : [] };
+async function Fa(e, t, n = {}) {
+	let r = Aa(), i = e && typeof e == "object" ? e : null, a = D(i ? i.id : e), o = String(i?.kind || i?.type || "").trim().toLowerCase() === "workflow", s = String(i?.filepath || i?.path || i?.file_info?.filepath || "").trim(), c = { tags: Array.isArray(t) ? t : [] };
 	o && s ? c.filepath = s : a ? c.asset_id = a : i && (c.filepath = i.filepath || i.path || i?.file_info?.filepath || "", c.type = i.type || "output", c.root_id = O(i));
-	let l = await Pa(o && s ? A.WORKFLOWS_TAGS : "/mjr/am/asset/tags", {
+	let l = await Ma(o && s ? A.WORKFLOWS_TAGS : "/mjr/am/asset/tags", {
 		...n,
 		method: "POST",
 		headers: {
@@ -5171,9 +5160,9 @@ async function La(e, t, n = {}) {
 		},
 		body: JSON.stringify(c)
 	});
-	return l?.ok && Oa(), l;
+	return l?.ok && Ea(), l;
 }
-async function Ra(e, { add: t = [], remove: n = [] } = {}, r = {}) {
+async function Ia(e, { add: t = [], remove: n = [] } = {}, r = {}) {
 	let i = [], a = /* @__PURE__ */ new Set();
 	for (let t of Array.isArray(e) ? e : []) {
 		let e = Number(t);
@@ -5192,7 +5181,7 @@ async function Ra(e, { add: t = [], remove: n = [] } = {}, r = {}) {
 		error: "Nothing to update",
 		code: "INVALID_INPUT"
 	};
-	let c = Ma(), l = await Pa(A.ASSETS_TAGS, {
+	let c = Aa(), l = await Ma(A.ASSETS_TAGS, {
 		...r,
 		method: "POST",
 		headers: {
@@ -5201,10 +5190,10 @@ async function Ra(e, { add: t = [], remove: n = [] } = {}, r = {}) {
 		},
 		body: JSON.stringify(s)
 	});
-	return l?.ok && Oa(), l;
+	return l?.ok && Ea(), l;
 }
-async function za() {
-	let e = xa.get(va);
+async function La() {
+	let e = ya.get(ga);
 	if (Array.isArray(e)) return {
 		ok: !0,
 		data: e,
@@ -5214,22 +5203,22 @@ async function za() {
 	};
 	let t = await Q("/mjr/am/tags");
 	if (t?.ok && Array.isArray(t.data)) {
-		let e = Aa(t.data);
-		return xa.set(va, e), {
+		let e = Oa(t.data);
+		return ya.set(ga, e), {
 			...t,
 			data: e
 		};
 	}
 	return t;
 }
-async function Ba(e, t = {}) {
+async function Ra(e, t = {}) {
 	let n = encodeURIComponent(D(e));
 	return Q(`/mjr/am/asset/${n}`, {
 		...t,
 		dedupeKey: t?.dedupeKey || `meta:${n}`
 	});
 }
-async function Va(e, t = {}) {
+async function za(e, t = {}) {
 	let n = D(e);
 	if (!n) return {
 		ok: !1,
@@ -5242,11 +5231,11 @@ async function Va(e, t = {}) {
 	let { refresh: i, ...a } = t;
 	return Q(r, a);
 }
-async function Ha(e, t = {}) {
+async function Ba(e, t = {}) {
 	let n = Array.isArray(e) ? e : [], r = [];
 	for (let e of n) {
 		let t = Number(e);
-		if (Number.isFinite(t) && (r.push(Math.trunc(t)), r.length >= ma)) break;
+		if (Number.isFinite(t) && (r.push(Math.trunc(t)), r.length >= fa)) break;
 	}
 	return r.length ? $("/mjr/am/assets/batch", { asset_ids: r }, t) : {
 		ok: !0,
@@ -5255,7 +5244,7 @@ async function Ha(e, t = {}) {
 		code: "OK"
 	};
 }
-async function Ua(e, t = {}) {
+async function Va(e, t = {}) {
 	let n = Mt(e);
 	return n ? Q(n, t) : {
 		ok: !1,
@@ -5264,7 +5253,7 @@ async function Ua(e, t = {}) {
 		code: "INVALID_INPUT"
 	};
 }
-async function Wa(e, t = {}) {
+async function Ha(e, t = {}) {
 	let n = Nt(e);
 	return n ? Q(n, t) : {
 		ok: !1,
@@ -5273,7 +5262,7 @@ async function Wa(e, t = {}) {
 		code: "INVALID_INPUT"
 	};
 }
-async function Ga(e, t = {}) {
+async function Ua(e, t = {}) {
 	let n = Pt(e);
 	return n ? Q(n, t) : {
 		ok: !1,
@@ -5282,7 +5271,7 @@ async function Ga(e, t = {}) {
 		code: "INVALID_INPUT"
 	};
 }
-async function Ka(e, t = "", n = {}) {
+async function Wa(e, t = "", n = {}) {
 	let r = Ft(e, t);
 	return r ? Q(r, n) : {
 		ok: !1,
@@ -5291,7 +5280,7 @@ async function Ka(e, t = "", n = {}) {
 		code: "INVALID_INPUT"
 	};
 }
-async function qa({ workflow: e = null, name: t = "", category: n = "", overwrite: r = !1, filepath: i = "", task: a = "", model_family: o = "", provider: s = "", runs_on: c = "", notes: l = "" } = {}, u = {}) {
+async function Ga({ workflow: e = null, name: t = "", category: n = "", overwrite: r = !1, filepath: i = "", task: a = "", model_family: o = "", provider: s = "", runs_on: c = "", notes: l = "" } = {}, u = {}) {
 	return $(A.WORKFLOWS_SAVE, {
 		workflow: e,
 		name: t,
@@ -5305,32 +5294,32 @@ async function qa({ workflow: e = null, name: t = "", category: n = "", overwrit
 		notes: l
 	}, u);
 }
-async function Ja({ filepath: e = "", name: t = "" } = {}, n = {}) {
+async function Ka({ filepath: e = "", name: t = "" } = {}, n = {}) {
 	return $(A.WORKFLOWS_DUPLICATE, {
 		filepath: e,
 		name: t
 	}, n);
 }
-async function Ya({ filepath: e = "", name: t = "", category: n = "" } = {}, r = {}) {
+async function qa({ filepath: e = "", name: t = "", category: n = "" } = {}, r = {}) {
 	return $(A.WORKFLOWS_MOVE, {
 		filepath: e,
 		name: t,
 		category: n
 	}, r);
 }
-async function Xa({ filepath: e = "" } = {}, t = {}) {
+async function Ja({ filepath: e = "" } = {}, t = {}) {
 	return $(A.WORKFLOWS_DELETE, { filepath: e }, t);
 }
-async function Za({ filepath: e = "" } = {}, t = {}) {
+async function Ya({ filepath: e = "" } = {}, t = {}) {
 	return $(A.WORKFLOWS_MARK_LOADED, { filepath: e }, t);
 }
-async function Qa({ filepath: e = "", favorite: t = !1 } = {}, n = {}) {
+async function Xa({ filepath: e = "", favorite: t = !1 } = {}, n = {}) {
 	return $(A.WORKFLOWS_FAVORITE, {
 		filepath: e,
 		favorite: !!t
 	}, n);
 }
-async function $a({ filepath: e = "", task: t = "", model_family: n = "", provider: r = "", runs_on: i = "", notes: a = "" } = {}, o = {}) {
+async function Za({ filepath: e = "", task: t = "", model_family: n = "", provider: r = "", runs_on: i = "", notes: a = "" } = {}, o = {}) {
 	return $(A.WORKFLOWS_INFO, {
 		filepath: e,
 		task: t,
@@ -5340,31 +5329,31 @@ async function $a({ filepath: e = "", task: t = "", model_family: n = "", provid
 		notes: a
 	}, o);
 }
-async function eo({ filepath: e = "", limit: t = 12 } = {}, n = {}) {
+async function Qa({ filepath: e = "", limit: t = 12 } = {}, n = {}) {
 	let r = Math.max(1, Math.min(50, Number(t) || 12));
 	return Q(`${A.WORKFLOWS_THUMBNAIL_CANDIDATES}?filepath=${encodeURIComponent(String(e || "").trim())}&limit=${encodeURIComponent(String(r))}`, n);
 }
-async function to(e = {}) {
+async function $a(e = {}) {
 	return Q(A.WORKFLOWS_MODEL_FAMILIES, e);
 }
-async function no({ q: e = "*", limit: t = 100, offset: n = 0, sort: r = "mtime" } = {}, i = {}) {
+async function eo({ q: e = "*", limit: t = 100, offset: n = 0, sort: r = "mtime" } = {}, i = {}) {
 	let a = Math.max(1, Math.min(500, Number(t) || 100)), o = Math.max(0, Number(n) || 0);
 	return Q(`${A.LIST}?scope=workflow&q=${encodeURIComponent(String(e || "*"))}&limit=${encodeURIComponent(String(a))}&offset=${encodeURIComponent(String(o))}&sort=${encodeURIComponent(String(r || "mtime"))}`, i);
 }
-async function ro({ filepath: e = "", source_filepath: t = "" } = {}, n = {}) {
+async function to({ filepath: e = "", source_filepath: t = "" } = {}, n = {}) {
 	return $(A.WORKFLOWS_THUMBNAIL_SET, {
 		filepath: e,
 		source_filepath: t
 	}, n);
 }
-async function io(e) {
+async function no(e) {
 	let t = D(e);
 	return t ? Q(`/mjr/am/asset/${encodeURIComponent(t)}?hydrate=rating_tags`) : {
 		ok: !1,
 		error: "Missing assetId"
 	};
 }
-async function ao({ type: e = "output", filename: t = "", subfolder: n = "", root_id: r = "", rootId: i = "", filepath: a = "" } = {}, o = {}) {
+async function ro({ type: e = "output", filename: t = "", subfolder: n = "", root_id: r = "", rootId: i = "", filepath: a = "" } = {}, o = {}) {
 	let s = String(e || "output").trim().toLowerCase() || "output", c = String(t || "").trim(), l = String(n || "").trim(), u = String(r || i || "").trim(), d = String(a || "").trim();
 	if (!c) return {
 		ok: !1,
@@ -5375,7 +5364,7 @@ async function ao({ type: e = "output", filename: t = "", subfolder: n = "", roo
 	let f = `/mjr/am/metadata?type=${encodeURIComponent(s)}&filename=${encodeURIComponent(c)}`;
 	return d && (f += `&filepath=${encodeURIComponent(d)}`), l && (f += `&subfolder=${encodeURIComponent(l)}`), u && (f += `&root_id=${encodeURIComponent(u)}`), Q(f, o);
 }
-async function oo({ filepath: e = "", root_id: t = "", subfolder: n = "" } = {}, r = {}) {
+async function io({ filepath: e = "", root_id: t = "", subfolder: n = "" } = {}, r = {}) {
 	try {
 		if (globalThis.__mjrFolderInfoSupported === !1) return {
 			ok: !1,
@@ -5399,7 +5388,7 @@ async function oo({ filepath: e = "", root_id: t = "", subfolder: n = "" } = {},
 		console.debug?.(e);
 	}
 	let i = String(e || "").trim(), a = String(t || "").trim(), o = String(n || "").trim(), s = A.FOLDER_INFO, c = [];
-	i ? (c.push(`filepath=${encodeURIComponent(i)}`), c.push("browser_mode=1")) : (a && c.push(`root_id=${encodeURIComponent(a)}`), o && c.push(`subfolder=${encodeURIComponent(o)}`)), c.length && (s += `?${c.join("&")}`);
+	i ? c.push(`filepath=${encodeURIComponent(i)}`) : (a && c.push(`root_id=${encodeURIComponent(a)}`), o && c.push(`subfolder=${encodeURIComponent(o)}`)), c.length && (s += `?${c.join("&")}`);
 	let l = await Q(s, r);
 	try {
 		!l?.ok && Number(l?.status || 0) === 404 && (globalThis.__mjrFolderInfoSupported = !1);
@@ -5408,4 +5397,4 @@ async function oo({ filepath: e = "", root_id: t = "", subfolder: n = "" } = {},
 	}
 	return l;
 }
-export { ji as $, ve as $n, Ln as $t, xi as A, Se as An, _i as At, Bi as B, De as Bn, Qi as Bt, ro as C, k as Cn, pi as Ct, Ra as D, O as Dn, ai as Dt, Ia as E, D as En, bi as Et, Ui as F, qe as Fn, ra as Ft, ci as G, Ee as Gn, lr as Gt, Qr as H, me as Hn, la as Ht, Ji as I, ke as In, $i as It, ui as J, he as Jn, Hn as Jt, oi as K, Te as Kn, gr as Kt, Ni as L, tt as Ln, aa as Lt, Ci as M, Ge as Mn, Oi as Mt, qi as N, ot as Nn, qr as Nt, Wa as O, ct as On, Kr as Ot, Hi as P, nt as Pn, Ai as Pt, ii as Q, $e as Qn, nr as Qt, ei as R, Ue as Rn, ea as Rt, $a as S, Ot as Sn, Wr as St, La as T, pt as Tn, ri as Tt, mi as U, Fe as Un, Nr as Ut, Jr as V, Pe as Vn, na as Vt, di as W, pe as Wn, jr as Wt, Mi as X, Ze as Xn, tr as Xt, ni as Y, Xe as Yn, rr as Yt, yi as Z, Me as Zn, er as Zt, Za as _, St as _n, le as _r, $r as _t, Q as a, H as an, we as ar, Ki as at, qa as b, xt as bn, li as bt, za as c, j as cn, Qe as cr, Si as ct, Va as d, At as dn, ye as dr, Ti as dt, Rn as en, We as er, Gr as et, Ua as f, wt as fn, Oe as fr, Ii as ft, no as g, jt as gn, ue as gr, Yr as gt, Ga as h, kt as hn, d as hr, Zr as ht, Ja as i, In as in, Ce as ir, sa as it, wi as j, xe as jn, zi as jt, Yi as k, E as kn, Ei as kt, ao as l, Lt as ln, ge as lr, Xi as lt, eo as m, Ct as mn, f as mr, ti as mt, Xa as n, Fn as nn, et as nr, Di as nt, Ba as o, I as on, _e as or, Pi as ot, to as p, It as pn, p as pr, Fi as pt, Ur as q, He as qn, or as qt, Ka as r, V as rn, T as rr, gi as rt, Ha as s, N as sn, be as sr, Vi as st, ua as t, Pn as tn, je as tr, ki as tt, oo as u, A as un, fe as ur, Gi as ut, Ya as v, Dt as vn, hi as vt, Fa as w, ft as wn, Hr as wt, Qa as x, bt as xn, si as xt, $ as y, Et as yn, fi as yt, Zi as z, st as zn, ta as zt };
+export { ki as $, We as $n, Rn as $t, bi as A, xe as An, Li as At, Ri as B, Pe as Bn, ea as Bt, to as C, ft as Cn, Hr as Ct, Ia as D, ct as Dn, Kr as Dt, Pa as E, O as En, ai as Et, Vi as F, ke as Fn, Zi as Ft, ci as G, Te as Gn, gr as Gt, Qr as H, Fe as Hn, Nr as Ht, Ki as I, tt as In, ra as It, ui as J, Xe as Jn, rr as Jt, oi as K, He as Kn, or as Kt, ji as L, Ue as Ln, Qi as Lt, xi as M, ot as Mn, qr as Mt, Gi as N, nt as Nn, Oi as Nt, Ha as O, E as On, wi as Ot, Bi as P, qe as Pn, ta as Pt, ii as Q, ve as Qn, Ln as Qt, ei as R, st as Rn, $i as Rt, Za as S, k as Sn, pi as St, Fa as T, D as Tn, yi as Tt, mi as U, pe as Un, jr as Ut, Jr as V, me as Vn, sa as Vt, di as W, Ee as Wn, lr as Wt, Ai as X, Me as Xn, er as Xt, ni as Y, Ze as Yn, tr as Yt, vi as Z, $e as Zn, nr as Zt, Ya as _, Dt as _n, hi as _t, Q as a, I as an, _e as ar, Wi as at, Ga as b, bt as bn, si as bt, La as c, Lt as cn, ge as cr, Ji as ct, za as d, wt as dn, Oe as dr, Pi as dt, Pn as en, je as er, Gr as et, Va as f, It as fn, p as fr, Ni as ft, eo as g, St as gn, le as gr, $r as gt, Ua as h, jt as hn, ue as hr, Yr as ht, Ka as i, H as in, we as ir, aa as it, Si as j, Ge as jn, Ei as jt, qi as k, Se as kn, _i as kt, ro as l, A as ln, fe as lr, Ui as lt, Qa as m, kt as mn, d as mr, Zr as mt, Ja as n, V as nn, T as nr, Ti as nt, Ra as o, N as on, be as or, Mi as ot, $a as p, Ct as pn, f as pr, ti as pt, Ur as q, he as qn, Hn as qt, Wa as r, In as rn, Ce as rr, gi as rt, Ba as s, j as sn, Qe as sr, zi as st, ca as t, Fn as tn, et as tr, Di as tt, io as u, At as un, ye as ur, Ci as ut, qa as v, Et as vn, fi as vt, Na as w, pt as wn, ri as wt, Xa as x, Ot as xn, Wr as xt, $ as y, xt as yn, li as yt, Yi as z, De as zn, Xi as zt };

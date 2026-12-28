@@ -16,6 +16,16 @@
 [![Frontend Tests](https://img.shields.io/badge/Frontend%20Tests-Vitest-6e9f18)](https://vitest.dev/)
 [![Buy Me a White Monster Drink](https://img.shields.io/badge/Ko--fi-Buy_Me_a_White_Monster_Drink-ff5e5b?logo=ko-fi)](https://ko-fi.com/majoorwaldi)
 
+> [!IMPORTANT]
+> **Some features were removed in v2.6.1.** The Comfy Registry flagged versions 2.5.1 to 2.6.0 under its security policy (`arbitrary-file-launch`, `arbitrary-file-read`, `path-traversal`). To address this, these features are gone:
+>
+> - **Open in folder** and **Show in Explorer**, including the *Allow Open in Folder* setting. Use **Copy folder path** (`Ctrl+Shift+E`) and paste it in your file manager.
+> - **Browsing the whole computer** from the Custom tab. Add the folders you need, and browse inside them.
+> - **Adding a whole drive, a system folder or a complete home folder** as a library. Choose a folder inside it. Folders you added before still work.
+> - **Choosing folders from another computer.** On a headless, Docker or remote server, start ComfyUI with `MAJOOR_ALLOW_REMOTE_LIBRARY_ROOTS=1`.
+>
+> Your files, ratings, tags, collections and index are not affected. Details: [CHANGELOG](CHANGELOG.md).
+
 **A media library for ComfyUI outputs, with deep workflow inspection and reuse tools.**
 
 Majoor Assets Manager helps you **browse**, **inspect**, and **reuse** ComfyUI assets without leaving the ComfyUI UI. It is built for large output folders, metadata-heavy workflows, and day-to-day review of generated images, videos, audio, and 3D assets.
@@ -106,6 +116,10 @@ Move useful assets and workflow context back into ComfyUI:
 - **Studio viewer** is the only main viewer: tool rail (channels, exposure, scopes, guides, probe, loupe, A/B compare), a new video/audio player and an inspector; the floating viewer uses the same player.
 - **Fixed missing `adapters.tools` module on Registry installs**: an over-broad `.comfyignore` pattern was stripping the ExifTool/FFProbe adapters out of published packages, causing a startup `ModuleNotFoundError`.
 - Search by part of a file name, sidecar JSON metadata, workflow tab cleanup, duplicate-stack and asset-sync fixes.
+
+### v2.6.1 Highlights
+- Media access is limited to the input and output folders and the folders you add.
+- Some features were removed to comply with the Comfy Registry security policy. See the notice at the top of this page.
 
 ### v2.6.0 Highlights
 - Choose installed ComfyUI models for visual similarity, descriptions and suggested tags in **Majoor settings → Configure models**. [Native AI guide](docs/IA_NATIVE_COMFY.md)
@@ -296,7 +310,7 @@ If the Majoor nodes are **not** used, the asset manager falls back to its standa
 - **Add to Collection**: Save to existing or new collection
 - **Rename**: Change filename
 - **Delete**: Remove asset (with confirmation)
-- **Open in Folder** reveals library media in the local file manager. It is enabled by default for direct local connections and can be disabled under Security.
+- **Copy Folder Path**: Copy the containing folder, ready to paste in Explorer or Finder (`Ctrl+Shift+E`)
 - **Collect Files**: Bundle the asset, its workflow, traced prompt text, and all referenced media inputs into a ZIP created next to the file (see [`docs/COLLECT_FILES.md`](docs/COLLECT_FILES.md))
 - **Copy Path**: Copy full file path to clipboard
 - **Stage to Input**: Copy to ComfyUI input directory
@@ -793,4 +807,4 @@ Optional attribution request: See [`NOTICE`](NOTICE) file for details.
 ---
 
 *Last updated: December 27, 2026*
-*Version: 2.6.0*
+*Version: 2.6.1*

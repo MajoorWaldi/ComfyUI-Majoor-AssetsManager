@@ -13,6 +13,21 @@ let _loaded = false;
 let _messages: any[] = [];
 const BUILTIN_PANEL_MESSAGES = Object.freeze([
     {
+        id: "whats-new-2026-12-28-version-2-6-1-removed-features",
+        title: "New Version 2.6.1 - Some features were removed",
+        titleKey: "msg.whatsNew.title.version261",
+        emoji: "Info",
+        category: "Release",
+        categoryKey: "msg.category.release",
+        level: "warning",
+        createdAt: Date.parse("2026-12-28T09:00:00Z"),
+        body: "The Comfy Registry flagged earlier versions under its security policy, so version 2.6.1 removes some features. Removed: (1) Open in folder and Show in Explorer - use Copy folder path (Ctrl+Shift+E) instead; (2) browsing the whole computer from the Custom tab - add the folders you need; (3) adding a whole drive, a system folder or a complete home folder - choose a folder inside it; (4) choosing folders from another computer - on a remote server, set MAJOOR_ALLOW_REMOTE_LIBRARY_ROOTS=1. Folders you already added still work. Your files, ratings, tags and collections are not affected.",
+        bodyKey: "msg.whatsNew.body.version261",
+        actionLabel: "Changelog",
+        actionLabelKey: "label.changelog",
+        actionUrl: "CHANGELOG.md",
+    },
+    {
         id: "whats-new-2026-12-27-native-ai",
         title: "Use local ComfyUI models in Majoor",
         titleKey: "msg.whatsNew.title.nativeAI",

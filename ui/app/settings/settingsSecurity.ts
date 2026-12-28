@@ -20,7 +20,6 @@ const SECURITY_TOGGLE_DEFAULTS: Record<string, boolean> = {
     allowWrite: true,
     allowDelete: true,
     allowRename: true,
-    allowOpenInFolder: true,
     allowResetIndex: true,
 };
 
@@ -107,7 +106,6 @@ function buildBackendSecurityPayload(security: any) {
         allow_insecure_token_transport: _safeBool(sec.allowInsecureTokenTransport, false),
         allow_delete: _safeBool(sec.allowDelete, true),
         allow_rename: _safeBool(sec.allowRename, true),
-        allow_open_in_folder: _safeBool(sec.allowOpenInFolder, true),
         allow_reset_index: _safeBool(sec.allowResetIndex, true),
         ...(String(sec.apiToken || "").trim()
             ? { api_token: String(sec.apiToken || "").trim() }
@@ -213,7 +211,6 @@ export function registerSecuritySettings(safeAddSetting: (def: any) => void, set
     registerSecurityToggle("allowWrite", "setting.sec.write.name", "setting.sec.write.desc");
     registerSecurityToggle("allowDelete", "setting.sec.del.name", "setting.sec.del.desc");
     registerSecurityToggle("allowRename", "setting.sec.ren.name", "setting.sec.ren.desc");
-    registerSecurityToggle("allowOpenInFolder", "setting.sec.open.name", "setting.sec.open.desc");
     registerSecurityToggle("allowResetIndex", "setting.sec.reset.name", "setting.sec.reset.desc");
 
     // ----------------------------------------------

@@ -429,6 +429,23 @@ def _is_direct_local_request(request: web.Request) -> bool:
         return False
 
 
+def _require_library_admin(request: web.Request) -> Result[bool]:
+    """Guard for requests that choose which directories the server exposes.
+
+    Write access alone is not enough: choosing a library widens what every read
+    route can serve, so it needs a direct local connection. Headless servers can
+    opt in with MAJOOR_ALLOW_REMOTE_LIBRARY_ROOTS=1 (environment only, so a
+    remote client cannot enable it for itself).
+    """
+    if _is_direct_local_request(request) or _env_truthy("MAJOOR_ALLOW_REMOTE_LIBRARY_ROOTS"):
+        return Result.Ok(True)
+    return Result.Err(
+        "FORBIDDEN",
+        "Library folders can only be chosen from the machine running ComfyUI. "
+        "On a headless server, set MAJOOR_ALLOW_REMOTE_LIBRARY_ROOTS=1 before starting it.",
+    )
+
+
 def _request_transport_is_secure(
     *, peer_ip: str, headers: Mapping[str, str], request_scheme: str
 ) -> bool:

@@ -233,6 +233,7 @@ async def test_custom_roots_post_blocks_insecure_remote_valid_token(monkeypatch,
 @pytest.mark.asyncio
 async def test_custom_roots_post_accepts_remote_token_via_trusted_https_proxy(monkeypatch, tmp_path: Path) -> None:
     _clear_write_auth_env(monkeypatch)
+    monkeypatch.setenv("MAJOOR_ALLOW_REMOTE_LIBRARY_ROOTS", "1")
     monkeypatch.setenv("MAJOOR_API_TOKEN", "good-token-secret")
     app = _app(custom_roots_mod.register_custom_roots_routes)
     monkeypatch.setattr(custom_roots_mod, "add_custom_root", lambda path, label=None: Result.Ok({"id": "rid", "path": path, "label": label}))

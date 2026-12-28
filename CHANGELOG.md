@@ -4,6 +4,24 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+## [2.6.1] - 2026-12-28
+
+The Comfy Registry flagged versions 2.5.1 to 2.6.0. For 2.6.0 the reason was `policy-v0.10: arbitrary-file-launch, arbitrary-file-read, path-traversal`. This release removes the features that match those categories. Files, ratings, tags, collections and the index are not affected.
+
+### Removed
+- **Open in folder** and **Show in Explorer**, with the *Allow Open in Folder* setting, `MAJOOR_ALLOW_OPEN_IN_FOLDER` and the routes `/mjr/am/open-in-folder` and `/mjr/am/workflows/open-root`. Majoor no longer starts desktop programs. *Copy folder path* replaces them.
+- **Browsing the whole computer** from the Custom tab without adding a folder first.
+- **Adding a whole drive, a system folder, a complete home folder or a credential folder** as a library.
+- **Choosing folders from another computer**, unless the server sets `MAJOOR_ALLOW_REMOTE_LIBRARY_ROOTS=1`.
+
+### Security
+- **Media is served only from your libraries.** The custom browser listed and opened media anywhere on the disk for local requests (`browser_mode`). `/mjr/am/list`, `/mjr/am/custom-view` and `/mjr/am/folder-info` now refuse every path outside the input, output and registered folders, including through symbolic links.
+- **Folders that cannot be a library**: whole drives, system folders, complete home folders and credential folders are refused for custom, input, output, index and workflow folders. Folders added by an earlier version keep working.
+
+### Changed
+- **Copy folder path** replaces *Open in folder* and *Show in Explorer* in the menus and on `Ctrl+Shift+E`.
+- Without a selected folder, the custom browser shows the folders you added. Opening one selects it.
+
 ## [2.6.0] - 2026-12-27
 
 ### Added

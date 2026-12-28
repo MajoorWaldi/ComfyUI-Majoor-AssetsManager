@@ -32,7 +32,6 @@ _TRACKED_KEYS: tuple[str, ...] = (
     "allow_insecure_token_transport",
     "allow_delete",
     "allow_rename",
-    "allow_open_in_folder",
     "allow_reset_index",
 )
 

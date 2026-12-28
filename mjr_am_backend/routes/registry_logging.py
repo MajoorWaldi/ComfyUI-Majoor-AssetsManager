@@ -75,7 +75,6 @@ def _log_route_registration_summary(verbose: bool) -> None:
     logger.info("  POST /mjr/am/scan")
     logger.info("  POST /mjr/am/index-files")
     logger.info("  POST /mjr/am/stage-to-input")
-    logger.info("  POST /mjr/am/open-in-folder")
     logger.info("  GET /mjr/am/search?q=<query>")
     logger.info("  GET /mjr/am/asset/{asset_id}")
     logger.info("  POST /mjr/am/asset/rename")

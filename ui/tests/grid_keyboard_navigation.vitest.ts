@@ -12,7 +12,6 @@ vi.mock("../app/i18n.js", () => ({
 }));
 vi.mock("../app/dialogs.js", () => ({ comfyPrompt: vi.fn() }));
 vi.mock("../api/client.js", () => ({
-    openInFolder: vi.fn(),
     updateAssetRating: vi.fn(),
     deleteAsset: vi.fn(),
     renameAsset: vi.fn(),

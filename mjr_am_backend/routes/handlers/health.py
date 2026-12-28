@@ -22,6 +22,7 @@ from mjr_am_backend.config import (
     set_index_directory_override,
 )
 from mjr_am_backend.custom_roots import resolve_custom_root
+from mjr_am_backend.library_roots import library_root_problem
 from mjr_am_backend.runtime_activity import (
     get_runtime_activity_status,
     mark_generation_finished,
@@ -48,6 +49,7 @@ from ..core.security import (
     _is_direct_local_request,
     _refresh_trusted_proxy_cache,
     _request_transport_is_secure,
+    _require_library_admin,
     _safe_mode_enabled,
 )
 from .db_maintenance import is_db_maintenance_active
@@ -61,7 +63,6 @@ SECURITY_PREF_KEYS = {
     "allow_insecure_token_transport",
     "allow_delete",
     "allow_rename",
-    "allow_open_in_folder",
     "allow_reset_index",
     "api_token",
 }
@@ -785,10 +786,16 @@ def register_health_routes(routes: web.RouteTableDef) -> None:
             return _json_response(Result.Err("INVALID_INPUT", "input_directory must be a string"))
         value = (raw_value or "").strip()
         if value:
+            admin = _require_library_admin(request)
+            if not admin.ok:
+                return _json_response(admin)
             try:
                 normalized_path = Path(value).expanduser().resolve(strict=True)
                 if not normalized_path.is_dir():
                     return _json_response(Result.Err("INVALID_INPUT", "input_directory must be a directory"))
+                problem = library_root_problem(normalized_path)
+                if problem:
+                    return _json_response(Result.Err("FORBIDDEN", problem))
                 value = str(normalized_path)
             except (OSError, RuntimeError, ValueError):
                 return _json_response(Result.Err("INVALID_INPUT", "input_directory must be an existing directory"))
@@ -875,12 +882,18 @@ def register_health_routes(routes: web.RouteTableDef) -> None:
         raw_value = body.get("output_directory")
         value = "" if raw_value is None else str(raw_value).strip()
         if value:
+            admin = _require_library_admin(request)
+            if not admin.ok:
+                return _json_response(admin)
             try:
                 normalized_path = Path(value).expanduser().resolve(strict=True)
             except Exception:
                 return _json_response(Result.Err("INVALID_INPUT", "output_directory must be an existing directory"))
             if not normalized_path.is_dir():
                 return _json_response(Result.Err("INVALID_INPUT", "output_directory must be a directory"))
+            problem = library_root_problem(normalized_path)
+            if problem:
+                return _json_response(Result.Err("FORBIDDEN", problem))
             value = str(normalized_path)
         old_output_dir = get_runtime_output_root()
         result = await settings_service.set_output_directory(value)
@@ -958,10 +971,16 @@ def register_health_routes(routes: web.RouteTableDef) -> None:
         value = "" if raw_value is None else str(raw_value).strip()
 
         if value:
+            admin = _require_library_admin(request)
+            if not admin.ok:
+                return _json_response(admin)
             try:
                 normalized_path = Path(value).expanduser().resolve(strict=False)
             except Exception:
                 return _json_response(Result.Err("INVALID_INPUT", "index_directory path is invalid"))
+            problem = library_root_problem(normalized_path)
+            if problem:
+                return _json_response(Result.Err("FORBIDDEN", problem))
             if normalized_path.exists() and not normalized_path.is_dir():
                 return _json_response(Result.Err("INVALID_INPUT", "index_directory must be a directory, not a file"))
             if not normalized_path.exists():
@@ -1807,13 +1826,21 @@ def register_health_routes(routes: web.RouteTableDef) -> None:
             normalized_roots = settings_service._normalize_workflow_roots(roots_raw)
         except Exception:
             normalized_roots = []
+        if normalized_roots:
+            admin = _require_library_admin(request)
+            if not admin.ok:
+                return _json_response(admin)
         for root in normalized_roots:
             path = Path(root)
+            problem = library_root_problem(path)
+            if problem:
+                return _json_response(Result.Err("FORBIDDEN", problem))
             if path.exists() and not path.is_dir():
                 return _json_response(Result.Err("INVALID_INPUT", "workflow root must be a directory, not a file"))
             if not path.exists():
                 try:
-                    path.mkdir(parents=True, exist_ok=True)
+                    # One new folder at most, never a whole tree.
+                    path.mkdir(exist_ok=True)
                 except Exception:
                     return _json_response(Result.Err("INVALID_INPUT", f"Cannot create workflow root: {path}"))
         previous = await settings_service.get_workflow_roots()

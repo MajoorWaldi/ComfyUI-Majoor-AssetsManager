@@ -79,7 +79,6 @@ _SECURITY_PREFS_INFO: Mapping[str, dict[str, bool | str]] = {
     },
     "allow_delete": {"env": "MAJOOR_ALLOW_DELETE", "default": True},
     "allow_rename": {"env": "MAJOOR_ALLOW_RENAME", "default": True},
-    "allow_open_in_folder": {"env": "MAJOOR_ALLOW_OPEN_IN_FOLDER", "default": True},
     "allow_reset_index": {"env": "MAJOOR_ALLOW_RESET_INDEX", "default": True},
 }
 

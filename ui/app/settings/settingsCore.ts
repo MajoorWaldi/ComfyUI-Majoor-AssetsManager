@@ -201,7 +201,6 @@ export const DEFAULT_SETTINGS = {
         allowInsecureTokenTransport: false,
         allowDelete: true,
         allowRename: true,
-        allowOpenInFolder: true,
         allowResetIndex: true,
         apiToken: "",
         tokenConfigured: false,
@@ -663,10 +662,6 @@ export async function syncBackendSecuritySettings(): Promise<void> {
         settings.security.allowRename = _safeBool(
             prefs.allow_rename,
             settings.security.allowRename,
-        );
-        settings.security.allowOpenInFolder = _safeBool(
-            prefs.allow_open_in_folder,
-            settings.security.allowOpenInFolder,
         );
         settings.security.allowResetIndex = _safeBool(
             prefs.allow_reset_index,

@@ -1,6 +1,6 @@
-import { Gn as e, In as t, Kn as n, Pn as r, Vn as i, an as a, er as o, fr as s } from "./client-B2Gv39nl.mjs";
+import { $n as e, Bn as t, Fn as n, Gn as r, Nn as i, Wn as a, dr as o, in as s } from "./client-DIZA0ziw.mjs";
 import { a as c, n as l } from "./graphTraversal-DTdQWkn5.mjs";
-import { C as u, S as d, b as f, x as p, y as m } from "./generationSectionState-DvwMoX8z.mjs";
+import { C as u, S as d, b as f, x as p, y as m } from "./generationSectionState-vjPiuEYd.mjs";
 // ui/features/viewer/floatingViewerProgress.ts
 var h = "progress-update", g = "__MJR_MFV_PROGRESS_SERVICE__";
 function ee() {
@@ -12,7 +12,7 @@ function te(e, t) {
 	return n.detail = t, n;
 }
 var ne = class {
-	constructor(e, t = () => n()) {
+	constructor(e, t = () => r()) {
 		this.id = String(e || ""), this.promptApi = null, this.executedNodeIds = [], this.totalNodes = 0, this.currentlyExecuting = null, this.errorDetails = null, this._getApp = typeof t == "function" ? t : () => null;
 	}
 	setPrompt(e) {
@@ -61,8 +61,8 @@ var ne = class {
 		this.errorDetails = e || null;
 	}
 }, re = class extends EventTarget {
-	constructor({ getApi: t = (t) => e(t), getApp: r = () => n(), needsDetails: i = () => !0, waitForApi: a = (e) => s(e) } = {}) {
-		super(), this.needsDetails = i, this._getApi = t, this._getApp = r, this._waitForApi = a, this.promptsMap = /* @__PURE__ */ new Map(), this.currentExecution = null, this.lastQueueRemaining = 0, this._api = null, this._listenerEntries = [], this._initPromise = null, this._hydrations = /* @__PURE__ */ new Map();
+	constructor({ getApi: e = (e) => a(e), getApp: t = () => r(), needsDetails: n = () => !0, waitForApi: i = (e) => o(e) } = {}) {
+		super(), this.needsDetails = n, this._getApi = e, this._getApp = t, this._waitForApi = i, this.promptsMap = /* @__PURE__ */ new Map(), this.currentExecution = null, this.lastQueueRemaining = 0, this._api = null, this._listenerEntries = [], this._initPromise = null, this._hydrations = /* @__PURE__ */ new Map();
 	}
 	getSnapshot() {
 		return {
@@ -246,10 +246,10 @@ function x(e, t) {
 	}
 }
 function oe(e, t) {
-	let i = String(t || "").trim();
-	if (!i) return !1;
+	let n = String(t || "").trim();
+	if (!n) return !1;
 	try {
-		return r(i, n());
+		return i(n, r());
 	} catch (e) {
 		return console.debug?.(e), !1;
 	}
@@ -318,9 +318,9 @@ async function de(e) {
 // ui/features/viewer/workflowGraphMap/workflowGraphMapData.ts
 var C = /* @__PURE__ */ new Map(), w = null;
 async function fe(e) {
-	let n = Array.from(new Set(T(e).map((e) => O(e)).filter(Boolean)));
-	if (n.length && n.filter((e) => !C.has(e)).length) try {
-		w ||= t("/object_info").then((e) => e?.ok ? e.json() : null).then((e) => {
+	let t = Array.from(new Set(T(e).map((e) => O(e)).filter(Boolean)));
+	if (t.length && t.filter((e) => !C.has(e)).length) try {
+		w ||= n("/object_info").then((e) => e?.ok ? e.json() : null).then((e) => {
 			if (e && typeof e == "object") for (let [t, n] of Object.entries(e)) C.set(String(t), n);
 			return e;
 		}).catch(() => null), await w;
@@ -792,18 +792,18 @@ function ze(e, t, n = null) {
 		default: return Ge(e);
 	}
 }
-function W(e, t, n = null) {
-	if (!e) return !1;
-	let r = String(e.type || "").toLowerCase();
-	if (r === "number" || r === "int" || r === "float") {
-		let n = Number(t);
-		if (Number.isNaN(n)) return !1;
-		let i = e.options ?? {}, a = i.min ?? -Infinity, o = i.max ?? Infinity, s = Math.min(o, Math.max(a, n));
-		(r === "int" || i.precision === 0 || i.round === 1) && (s = Math.round(s)), e.value = s;
-	} else e.value = r === "toggle" || r === "boolean" ? !!t : t;
+function W(n, r, i = null) {
+	if (!n) return !1;
+	let a = String(n.type || "").toLowerCase();
+	if (a === "number" || a === "int" || a === "float") {
+		let e = Number(r);
+		if (Number.isNaN(e)) return !1;
+		let t = n.options ?? {}, i = t.min ?? -Infinity, o = t.max ?? Infinity, s = Math.min(o, Math.max(i, e));
+		(a === "int" || t.precision === 0 || t.round === 1) && (s = Math.round(s)), n.value = s;
+	} else n.value = a === "toggle" || a === "boolean" ? !!r : r;
 	try {
-		let t = i(), a = n ?? e?.parent ?? null, s = e.value;
-		e.callback?.(e.value, t, a, null, e), (r === "number" || r === "int" || r === "float") && (e.value = s), Be(e), o(a);
+		let r = t(), o = i ?? n?.parent ?? null, s = n.value;
+		n.callback?.(n.value, r, o, null, n), (a === "number" || a === "int" || a === "float") && (n.value = s), Be(n), e(o);
 	} catch (e) {
 		console.debug?.("[MFV] writeWidgetValue", e);
 	}
@@ -1222,18 +1222,18 @@ function et() {
 	let n = document.createElement("div");
 	n.className = "mjr-settings-head";
 	let r = document.createElement("div");
-	r.className = "mjr-settings-title", r.textContent = a("settings.majoor.title", "Majoor Assets Manager Settings");
+	r.className = "mjr-settings-title", r.textContent = s("settings.majoor.title", "Majoor Assets Manager Settings");
 	let i = document.createElement("button");
-	i.type = "button", i.className = "mjr-settings-close", i.textContent = "X", i.setAttribute("aria-label", a("btn.close", "Close")), i.addEventListener("click", Z), n.append(r, i);
-	let o = document.createElement("div");
-	o.className = "mjr-settings-tools";
-	let s = document.createElement("input");
-	s.type = "search", s.className = "mjr-settings-search", s.placeholder = a("placeholder.searchSettings", "Search settings"), o.appendChild(s);
+	i.type = "button", i.className = "mjr-settings-close", i.textContent = "X", i.setAttribute("aria-label", s("btn.close", "Close")), i.addEventListener("click", Z), n.append(r, i);
+	let a = document.createElement("div");
+	a.className = "mjr-settings-tools";
+	let o = document.createElement("input");
+	o.type = "search", o.className = "mjr-settings-search", o.placeholder = s("placeholder.searchSettings", "Search settings"), a.appendChild(o);
 	let c = document.createElement("div");
-	return c.className = "mjr-settings-body", t.append(n, o, c), e.appendChild(t), document.body.appendChild(e), {
+	return c.className = "mjr-settings-body", t.append(n, a, c), e.appendChild(t), document.body.appendChild(e), {
 		body: c,
 		root: e,
-		search: s
+		search: o
 	};
 }
 function Z() {
@@ -1246,11 +1246,11 @@ function Z() {
 		}
 	}
 }
-function tt(e = n()) {
+function tt(e = r()) {
 	if (typeof document > "u") return !1;
 	J?.root?.isConnected || (J = et());
-	let t = u(e), r = () => $e(J.body, t, String(J.search.value || "").trim().toLowerCase());
-	J.search.oninput = r, J.search.value = "", r(), J.root.hidden = !1;
+	let t = u(e), n = () => $e(J.body, t, String(J.search.value || "").trim().toLowerCase());
+	J.search.oninput = n, J.search.value = "", n(), J.root.hidden = !1;
 	try {
 		window.dispatchEvent(new CustomEvent(q, { detail: { open: !0 } }));
 	} catch (e) {
@@ -1259,7 +1259,7 @@ function tt(e = n()) {
 	return setTimeout(() => J?.search?.focus?.(), 0), !0;
 }
 // ui/app/openMajoorSettings.ts
-function Q(e = n()) {
+function Q(e = r()) {
 	return tt(e);
 }
 try {

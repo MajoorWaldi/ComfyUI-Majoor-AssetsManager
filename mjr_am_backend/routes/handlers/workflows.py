@@ -4,9 +4,6 @@ from __future__ import annotations
 
 import asyncio
 import os
-import shutil
-import subprocess
-import sys
 from email.utils import formatdate
 from pathlib import Path
 
@@ -19,7 +16,6 @@ from mjr_am_backend.features.workflows import (
     list_workflow_model_families,
     list_workflow_thumbnail_candidates,
     list_workflow_versions,
-    managed_workflow_root,
     mark_workflow_loaded,
     move_or_rename_workflow,
     read_workflow_content,
@@ -41,13 +37,10 @@ from ..core import (
     _guess_content_type_for_file,
     _json_response,
     _read_json,
-    _require_operation_enabled,
     _require_services,
     _require_write_access,
-    _resolve_security_prefs,
     audit_log_write,
 )
-from ..core.security import _is_direct_local_request
 
 _WORKFLOW_WRITE_RATE_LIMIT_MAX_REQUESTS = 30
 _WORKFLOW_WRITE_RATE_LIMIT_WINDOW_SECONDS = 60
@@ -135,37 +128,6 @@ def _check_workflow_write_rate_limit(request: web.Request, endpoint: str) -> Res
         "Rate limit exceeded. Please wait before retrying.",
         retry_after=retry_after,
     )
-
-
-def _open_folder_path(path: Path) -> Result[dict]:
-    try:
-        resolved = path.resolve(strict=True)
-    except Exception:
-        return Result.Err("NOT_FOUND", "Workflow root does not exist")
-    if not resolved.is_dir():
-        return Result.Err("INVALID_INPUT", "Workflow root is not a directory")
-
-    def _execute(command: list[str]) -> None:
-        if not shutil.which(command[0]):
-            raise FileNotFoundError(command[0])
-        subprocess.Popen(
-            command,
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
-            shell=False,
-        )
-
-    if sys.platform == "darwin":
-        command = ["open", str(resolved)]
-    elif os.name == "nt":
-        command = ["explorer.exe", str(resolved)]
-    else:
-        command = ["xdg-open", str(resolved)]
-    try:
-        _execute(command)
-    except Exception as exc:
-        return Result.Err("DEGRADED", f"Failed to open workflow root: {exc.__class__.__name__}")
-    return Result.Ok({"opened": True, "path": str(resolved)})
 
 
 async def _audit_workflow_write(
@@ -467,41 +429,6 @@ def register_workflow_routes(routes: web.RouteTableDef) -> None:
     @routes.get("/mjr/am/workflows/model-families")
     async def workflow_model_families(request: web.Request):
         return _json_response(list_workflow_model_families())
-
-    @routes.post("/mjr/am/workflows/open-root")
-    async def workflow_open_root(request: web.Request):
-        csrf = _csrf_error(request)
-        if csrf:
-            return _json_response(Result.Err("CSRF", csrf))
-        auth = _require_write_access(request)
-        if not auth.ok:
-            return _json_response(auth)
-        if not _is_direct_local_request(request):
-            return _json_response(Result.Err("FORBIDDEN", "Opening folders requires a direct local connection"))
-        services, error = await _require_services()
-        if error is not None:
-            return _json_response(error)
-        enabled = _require_operation_enabled("open_in_folder", prefs=await _resolve_security_prefs(services))
-        if not enabled.ok:
-            return _json_response(enabled)
-        rate = _check_workflow_write_rate_limit(request, "workflow_open_root")
-        if not rate.ok:
-            return _json_response(rate)
-        root = managed_workflow_root(create=True)
-        roots = workflow_roots()
-        target = root or (roots[0] if roots else None)
-        if target is None:
-            return _json_response(Result.Err("WORKFLOW_ROOT_UNAVAILABLE", "Workflow root is unavailable"))
-        if target not in roots:
-            return _json_response(Result.Err("FORBIDDEN", "Invalid workflow root"))
-        result = _open_folder_path(target)
-        await _audit_workflow_write(
-            request,
-            operation="workflow.open_root",
-            target=str(target),
-            result=result,
-        )
-        return _json_response(result)
 
     @routes.post("/mjr/am/workflows/thumbnail/set")
     async def workflow_set_thumbnail(request: web.Request):

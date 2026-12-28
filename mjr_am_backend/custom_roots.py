@@ -23,6 +23,7 @@ from uuid import uuid4
 from mjr_am_shared.runtime_env import get_env
 
 from .config import INDEX_DIR, OUTPUT_ROOT
+from .library_roots import library_root_problem
 from .shared import Result, get_logger
 
 logger = get_logger(__name__)
@@ -351,6 +352,9 @@ def _validate_new_root_path(normalized: Path | None) -> Result[dict[str, Any]] |
         return Result.Err("DIR_NOT_FOUND", f"Directory not found: {normalized}")
     if not normalized.is_dir():
         return Result.Err("NOT_A_DIRECTORY", f"Not a directory: {normalized}")
+    problem = library_root_problem(normalized)
+    if problem:
+        return Result.Err("FORBIDDEN", problem)
     return None
 
 

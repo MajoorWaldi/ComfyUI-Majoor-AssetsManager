@@ -289,7 +289,7 @@ async def _maybe_schedule_consistency_check(db) -> None:
 
 
 def register_scan_routes(routes: web.RouteTableDef) -> None:
-    """Register scan/index/stage/open-in-folder routes."""
+    """Register scan/index/stage routes."""
     @routes.post("/mjr/am/scan")
     async def scan_directory(request):
         """

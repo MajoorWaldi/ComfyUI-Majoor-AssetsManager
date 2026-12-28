@@ -73,7 +73,6 @@ export const ENDPOINTS = {
     WORKFLOW_QUICK: "/mjr/am/workflow-quick",
     RETRY_SERVICES: "/mjr/am/retry-services",
     STAGE_TO_INPUT: "/mjr/am/stage-to-input",
-    OPEN_IN_FOLDER: "/mjr/am/open-in-folder",
     COLLECT_FILES: "/mjr/am/collect-files",
     TOOLS_STATUS: "/mjr/am/tools/status",
     SETTINGS_OUTPUT_DIRECTORY: "/mjr/am/settings/output-directory",
@@ -187,7 +186,6 @@ export const ENDPOINTS = {
     WORKFLOWS_MODEL_FAMILIES: "/mjr/am/workflows/model-families",
     WORKFLOWS_TAGS: "/mjr/am/workflows/tags",
     WORKFLOWS_THUMBNAIL_SET: "/mjr/am/workflows/thumbnail/set",
-    WORKFLOWS_OPEN_ROOT: "/mjr/am/workflows/open-root",
 };
 
 export function appendAssetFilterQueryParams(url: string, filters: AssetFilterParams = {}): string {
@@ -332,7 +330,7 @@ export function buildListURL(params: ListURLParams = {}): string {
     if (customRootId) {
         url += `&custom_root_id=${encodeURIComponent(customRootId)}`;
     } else if (String(scope || "").toLowerCase() === "custom") {
-        // Browser scope without selected root uses absolute filesystem paths.
+        // Without a selected root the server lists the registered folders.
         url += "&browser_mode=1";
     }
     url = appendAssetFilterQueryParams(url, {
@@ -638,7 +636,7 @@ export function buildAssetViewURL(asset: Record<string, any> | null | undefined)
         if (rid) return withMtime(buildCustomViewURL(filename, subfolder, rid));
         if (rawPath) {
             return withMtime(
-                `${ENDPOINTS.CUSTOM_VIEW}?filepath=${encodeURIComponent(rawPath)}&browser_mode=1`,
+                `${ENDPOINTS.CUSTOM_VIEW}?filepath=${encodeURIComponent(rawPath)}`,
             );
         }
         // Fallback for malformed custom assets without root id.

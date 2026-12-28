@@ -42,7 +42,7 @@ from ..core import (
     _safe_rel_path,
     audit_log_write,
 )
-from ..core.security import _check_rate_limit, _is_direct_local_request
+from ..core.security import _check_rate_limit, _require_library_admin
 from .filesystem import _invalidate_fs_list_cache, _kickoff_background_scan
 
 # Import tkinter only when needed to avoid startup issues
@@ -469,6 +469,9 @@ def register_custom_roots_routes(routes: web.RouteTableDef) -> None:
         if not body_res.ok:
             return _json_response(body_res)
         body = body_res.data or {}
+        admin = _require_library_admin(request)
+        if not admin.ok:
+            return _json_response(admin)
 
         path, label = _parse_add_custom_root_body(body)
         result = add_custom_root(path, label=label)
@@ -538,20 +541,18 @@ def register_custom_roots_routes(routes: web.RouteTableDef) -> None:
           root_id: custom root id
           filename: file name
           subfolder: optional subfolder under the root
-          filepath: absolute file path (browser mode, no root_id required)
+          filepath: absolute path of a file inside a registered library
         """
         root_id = request.query.get("root_id", "").strip()
         filename = request.query.get("filename", "").strip()
         subfolder = request.query.get("subfolder", "").strip()
         filepath = request.query.get("filepath", "").strip()
-        browser_mode = str(request.query.get("browser_mode", "") or "").strip().lower() in {"1", "true", "yes", "on"}
 
         if filepath:
             candidate = _normalize_path(filepath)
             if not candidate:
                 return _json_response(Result.Err("INVALID_INPUT", "Invalid filepath"))
-            allow_browser_mode = browser_mode and _is_direct_local_request(request)
-            if not (_is_path_allowed(candidate, must_exist=True) or _is_path_allowed_custom(candidate) or allow_browser_mode):
+            if not (_is_path_allowed(candidate, must_exist=True) or _is_path_allowed_custom(candidate)):
                 return _json_response(Result.Err("FORBIDDEN", "Path is not within allowed roots"))
             root_dir = None
         else:
@@ -618,7 +619,7 @@ def register_custom_roots_routes(routes: web.RouteTableDef) -> None:
             if root_dir is not None and not _is_within_root(resolved_path, root_dir):
                 return _json_response(Result.Err("FORBIDDEN", "Path escapes root"))
             if root_dir is None and not (
-                allow_browser_mode or _is_path_allowed(resolved_path, must_exist=True) or _is_path_allowed_custom(resolved_path)
+                _is_path_allowed(resolved_path, must_exist=True) or _is_path_allowed_custom(resolved_path)
             ):
                 return _json_response(Result.Err("FORBIDDEN", "Path is not within allowed roots"))
             if not resolved_path.is_file():
@@ -676,13 +677,12 @@ def register_custom_roots_routes(routes: web.RouteTableDef) -> None:
         Return folder details for sidebar metadata panel.
 
         Query params:
-          - filepath: absolute folder path (browser mode)
+          - filepath: absolute path of a folder inside a registered library
           - root_id + subfolder: folder under a configured custom root
         """
         filepath = str(request.query.get("filepath", "") or "").strip()
         root_id = str(request.query.get("root_id", "") or "").strip()
         subfolder = str(request.query.get("subfolder", "") or "").strip()
-        browser_mode = str(request.query.get("browser_mode", "") or "").strip().lower() in {"1", "true", "yes", "on"}
 
         target = None
         base_root = None
@@ -692,10 +692,11 @@ def register_custom_roots_routes(routes: web.RouteTableDef) -> None:
                 normalized = _normalize_path(filepath)
                 if not normalized:
                     return _json_response(Result.Err("INVALID_INPUT", "Invalid filepath"))
-                allow_browser_mode = browser_mode and _is_direct_local_request(request)
-                if not (_is_path_allowed(normalized, must_exist=True) or _is_path_allowed_custom(normalized) or allow_browser_mode):
+                if not (_is_path_allowed(normalized, must_exist=True) or _is_path_allowed_custom(normalized)):
                     return _json_response(Result.Err("FORBIDDEN", "Path is not within allowed roots"))
                 target = normalized.resolve(strict=True)
+                if not (_is_path_allowed(target, must_exist=True) or _is_path_allowed_custom(target)):
+                    return _json_response(Result.Err("FORBIDDEN", "Path is not within allowed roots"))
             except Exception:
                 return _json_response(Result.Err("DIR_NOT_FOUND", "Directory not found"))
         else:

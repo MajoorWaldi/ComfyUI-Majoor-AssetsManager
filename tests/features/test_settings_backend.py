@@ -125,7 +125,6 @@ async def test_security_prefs_defaults_and_set(monkeypatch):
     db = _DB()
     s = AppSettings(db)
     monkeypatch.setenv("MAJOOR_ALLOW_DELETE", "0")
-    monkeypatch.delenv("MAJOOR_ALLOW_OPEN_IN_FOLDER", raising=False)
 
     prefs = await s.get_security_prefs()
     assert prefs["safe_mode"] is False
@@ -133,7 +132,7 @@ async def test_security_prefs_defaults_and_set(monkeypatch):
     assert isinstance(prefs["allow_delete"], bool)
     assert prefs["allow_delete"] is False
     assert prefs["allow_rename"] is True
-    assert prefs["allow_open_in_folder"] is True
+    assert "allow_open_in_folder" not in prefs
     assert prefs["allow_reset_index"] is True
 
     out = await s.set_security_prefs(
@@ -152,16 +151,6 @@ async def test_security_prefs_defaults_and_set(monkeypatch):
     assert os.environ.get("MAJOOR_ALLOW_INSECURE_TOKEN_TRANSPORT") == "1"
     assert db.store.get(_SECURITY_API_TOKEN_KEY) == "abc"
     assert db.store.get(_SECURITY_API_TOKEN_HASH_KEY)
-
-
-@pytest.mark.asyncio
-async def test_open_in_folder_respects_explicit_opt_out(monkeypatch):
-    db = _DB()
-    monkeypatch.setenv("MAJOOR_ALLOW_OPEN_IN_FOLDER", "0")
-    assert (await AppSettings(db).get_security_prefs())["allow_open_in_folder"] is False
-    monkeypatch.setenv("MAJOOR_ALLOW_OPEN_IN_FOLDER", "1")
-    db.store["allow_open_in_folder"] = "0"
-    assert (await AppSettings(db).get_security_prefs())["allow_open_in_folder"] is False
 
 
 @pytest.mark.asyncio
