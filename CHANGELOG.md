@@ -4,6 +4,11 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+### Security
+
+- Metadata can no longer be read from a file outside the registered folders by passing its path.
+- Moving a file to a folder now accepts library media only and follows the "allow rename" setting.
+
 ## [2.6.1] - 2026-12-28
 
 The Comfy Registry flagged versions 2.5.1 to 2.6.0. For 2.6.0 the reason was `policy-v0.10: arbitrary-file-launch, arbitrary-file-read, path-traversal`. This release removes the features that match those categories. Files, ratings, tags, collections and the index are not affected.
