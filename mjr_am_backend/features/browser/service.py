@@ -456,7 +456,7 @@ def list_browser_roots() -> Result[list[dict]]:
     registered = list_custom_roots()
     if not registered.ok:
         return Result.Err(registered.code or "LIST_FAILED", registered.error or "Failed to list folders")
-    roots = [
+    roots: list[dict] = [
         {
             "id": f"folder::root::{item['id']}",
             "filename": str(item.get("label") or item["path"]),

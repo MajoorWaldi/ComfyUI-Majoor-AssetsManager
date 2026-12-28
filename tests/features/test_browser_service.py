@@ -47,7 +47,7 @@ def test_list_visible_subfolders_rejects_traversal(tmp_path: Path) -> None:
 def test_browser_entries_without_path_list_registered_libraries_only(_registered_library: Path) -> None:
     res = list_filesystem_browser_entries("", "*", 100, 0)
     assert res.ok
-    assets = res.data["assets"]
+    assets = (res.data or {})["assets"]
     assert [(a["filename"], a["filepath"], a["root_id"], a["subfolder"]) for a in assets] == [
         ("My library", str(_registered_library), "rid", "")
     ]
