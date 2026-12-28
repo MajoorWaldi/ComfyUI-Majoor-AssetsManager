@@ -12,7 +12,7 @@ from mjr_am_backend import custom_roots as store
 from mjr_am_backend import library_roots
 from mjr_am_backend.library_roots import library_root_problem
 from mjr_am_backend.routes.core import paths, security, security_prefs_snapshot
-from mjr_am_backend.routes.handlers import assets_impl, custom_roots, health, workflows
+from mjr_am_backend.routes.handlers import assets_impl, custom_roots, health, metadata, workflows
 
 REPO = Path(__file__).resolve().parents[2]
 CSRF = {"X-Requested-With": "XMLHttpRequest"}
@@ -44,6 +44,7 @@ def _client() -> TestClient:
     app = web.Application()
     routes = web.RouteTableDef()
     custom_roots.register_custom_roots_routes(routes)
+    metadata.register_metadata_routes(routes)
     app.add_routes(routes)
     return TestClient(TestServer(app))
 
@@ -146,3 +147,59 @@ def test_no_desktop_launch_routes_or_commands_are_shipped():
     for package in ("mjr_am_backend", "mjr_am_shared"):
         for source in (REPO / package).rglob("*.py"):
             assert not launcher.search(source.read_text(encoding="utf-8")), source
+
+
+@pytest.mark.asyncio
+async def test_metadata_is_only_read_from_registered_libraries(libraries, monkeypatch):
+    read = []
+
+    class Meta:
+        async def get_metadata(self, path, **_):
+            read.append(Path(path))
+            return store.Result.Ok({})
+
+    monkeypatch.setattr(metadata, "_require_services", AsyncMock(return_value=({"metadata": Meta()}, None)))
+    monkeypatch.setattr(metadata, "_check_rate_limit", lambda *_, **__: (True, None))
+    inside, outside = libraries / "media" / "a.png", libraries / "outside" / "b.png"
+    link, script = libraries / "media" / "link.png", libraries / "media" / "a.py"
+    for file in (inside, outside, script):
+        file.write_bytes(PNG)
+    link.symlink_to(outside)
+    async with _client() as client:
+        assert (await _add(client, libraries / "media"))["ok"]
+
+        async def code(target):
+            query = {"type": "custom", "filename": "x.png", "filepath": str(target)}
+            return (await (await client.get("/mjr/am/metadata", params=query)).json())["code"]
+
+        assert await code(inside) == "OK"
+        missing = libraries / "outside" / "missing.png"
+        for target in (outside, missing, libraries / "media" / ".." / "outside" / "b.png", link, script):
+            assert await code(target) == "FORBIDDEN"
+    assert read == [inside]
+
+
+@pytest.mark.asyncio
+async def test_only_media_files_can_be_moved_between_folders(libraries, monkeypatch):
+    monkeypatch.setattr(custom_roots, "_check_rate_limit", lambda *_, **__: (True, None))
+    image, script = libraries / "output" / "a.png", libraries / "output" / "a.py"
+    image.write_bytes(PNG)
+    script.write_text("pass")
+    destination = libraries / "output" / "sub"
+    destination.mkdir()
+    async with _client() as client:
+
+        async def move(file):
+            body = {"op": "move_file", "path": str(file), "destination": str(destination)}
+            return (await (await client.post("/mjr/am/browser/folder-op", json=body, headers=CSRF)).json())["code"]
+
+        assert await move(script) == "UNSUPPORTED"
+        assert script.exists()
+        denied = store.Result.Err("FORBIDDEN", "disabled")
+        with monkeypatch.context() as patch:
+            patch.setattr(custom_roots, "_resolve_security_prefs", AsyncMock(return_value={"safe_mode": True}))
+            patch.setattr(custom_roots, "_require_operation_enabled", lambda *_, **__: denied)
+            assert await move(image) == "FORBIDDEN"
+            assert image.exists()
+        assert await move(image) == "OK"
+        assert (destination / "a.png").exists()

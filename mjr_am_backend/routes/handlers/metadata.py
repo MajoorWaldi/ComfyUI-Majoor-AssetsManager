@@ -12,7 +12,9 @@ from mjr_am_backend.shared import Result, sanitize_error_message
 
 from ..core import (
     _check_rate_limit,
+    _is_allowed_view_media_file,
     _is_path_allowed,
+    _is_path_allowed_custom,
     _is_within_root,
     _json_response,
     _normalize_path,
@@ -73,10 +75,18 @@ def register_metadata_routes(routes: web.RouteTableDef) -> None:
         if not safe_name or len(safe_name.parts) != 1:
             return _json_response(Result.Err("INVALID_INPUT", "Invalid filename"))
 
-        # Browser-mode custom can pass absolute filepath directly.
+        # Browser-mode custom identifies the file by its path inside a registered library.
         if file_type == "custom" and filepath and not root_id:
-            normalized = _normalize_path(filepath)
-            if not normalized or not normalized.exists():
+            # The scope is checked on the real target, before the file is looked up.
+            candidate_path = _normalize_path(filepath)
+            normalized = candidate_path.resolve(strict=False) if candidate_path else None
+            if (
+                normalized is None
+                or not (_is_path_allowed(normalized) or _is_path_allowed_custom(normalized))
+                or not _is_allowed_view_media_file(normalized)
+            ):
+                return _json_response(Result.Err("FORBIDDEN", "Path is not within allowed roots"))
+            if not normalized.is_file():
                 return _json_response(Result.Err("NOT_FOUND", "File not found"))
         else:
             safe_sub = _safe_rel_path(subfolder)
