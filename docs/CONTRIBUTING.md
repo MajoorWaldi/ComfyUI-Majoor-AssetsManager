@@ -103,8 +103,7 @@ majoor-assetsmanager/
 │   └── security/                  # Security tests
 ├── docs/                          # Documentation
 │   └── adr/                       # Architecture Decision Records
-├── scripts/                       # Development/CI scripts
-└── plugins/                       # Plugin system examples
+└── scripts/                       # Development/CI scripts
 ```
 
 ### Key Architecture Principles

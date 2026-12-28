@@ -117,6 +117,10 @@ Move useful assets and workflow context back into ComfyUI:
 - **Fixed missing `adapters.tools` module on Registry installs**: an over-broad `.comfyignore` pattern was stripping the ExifTool/FFProbe adapters out of published packages, causing a startup `ModuleNotFoundError`.
 - Search by part of a file name, sidecar JSON metadata, workflow tab cleanup, duplicate-stack and asset-sync fixes.
 
+### v2.6.2 Highlights
+- Metadata is only read from files inside the input and output folders and the folders you add.
+- The unused extractor plugin system was removed, because it could run Python files placed in the output folder.
+
 ### v2.6.1 Highlights
 - Media access is limited to the input and output folders and the folders you add.
 - Some features were removed to comply with the Comfy Registry security policy. See the notice at the top of this page.
@@ -807,4 +811,4 @@ Optional attribution request: See [`NOTICE`](NOTICE) file for details.
 ---
 
 *Last updated: December 27, 2026*
-*Version: 2.6.1*
+*Version: 2.6.2*

@@ -1000,34 +1000,6 @@ class Sqlite:
     async def _delete_reset_file_with_retries(self, path: Path, deleted_files: list[str]) -> tuple[bool, Exception | None]:
         return await life_runtime.delete_reset_file_with_retries(self, path, deleted_files)
 
-    @staticmethod
-    def _is_windows_sharing_violation(exc: Exception) -> bool:
-        return life_runtime.is_windows_sharing_violation(exc)
-
-    @staticmethod
-    def _lock_kill_enabled() -> bool:
-        return life_runtime.lock_kill_enabled()
-
-    @staticmethod
-    def _build_rm_ctypes_types(wintypes: Any) -> tuple[Any, Any, Any]:
-        return life_runtime.build_rm_ctypes_types(wintypes)
-
-    @staticmethod
-    def _configure_rm_dll(rm: Any, wintypes: Any, RM_PROCESS_INFO: Any) -> None:
-        return life_runtime.configure_rm_dll(rm, wintypes, RM_PROCESS_INFO)
-
-    @staticmethod
-    def _rm_query_pids(rm: Any, session: Any, path: Path, wintypes: Any, RM_PROCESS_INFO: Any) -> list[int]:
-        return life_runtime.rm_query_pids(rm, session, path, wintypes, RM_PROCESS_INFO)
-
-    @classmethod
-    def _find_locking_pids_windows(cls, path: Path) -> list[int]:
-        return life_runtime.find_locking_pids_windows(cls, path)
-
-    @classmethod
-    def _terminate_locking_processes_windows(cls, path: Path) -> list[int]:
-        return life_runtime.terminate_locking_processes_windows(cls, path)
-
     def _rename_or_schedule_delete(
         self,
         path: Path,

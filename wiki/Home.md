@@ -48,7 +48,6 @@ These topics are useful after you understand the core workflow:
 - [AI Features](AI-Features)
 - [Privacy and Offline](Privacy-and-Offline)
 - [Configuration and Security](Configuration-and-Security)
-- [Plugin System](Plugin-System)
 - [Maintenance and Testing](Maintenance-and-Testing)
 - [Development and Architecture](Development-and-Architecture)
 

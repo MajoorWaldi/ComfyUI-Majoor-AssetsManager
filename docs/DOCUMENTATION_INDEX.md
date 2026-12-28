@@ -8,7 +8,7 @@ Majoor is best understood as one workflow:
 2. **Inspect** prompts, metadata, workflows, and visual details.
 3. **Reuse** useful assets and workflow context back in ComfyUI.
 
-**Current Version**: 2.6.1
+**Current Version**: 2.6.2
 **Last Updated**: December 27, 2026
 
 ## Start Here
@@ -87,14 +87,6 @@ These are powerful capabilities, but they are not required for the basic Browse 
 | **[node-stream-reactivation.md](node-stream-reactivation.md)** | Node Stream reactivation notes |
 | **[WORKFLOW_SCOPE_IMPLEMENTATION_PLAN.md](WORKFLOW_SCOPE_IMPLEMENTATION_PLAN.md)** | Workflow scope implementation plan |
 | **[adr/](adr/)** | Architecture Decision Records |
-
-## Plugin System
-
-| Document | Description |
-| --- | --- |
-| **[PLUGIN_QUICK_REFERENCE.md](PLUGIN_QUICK_REFERENCE.md)** | Quick start for plugin development |
-| **[PLUGIN_SYSTEM_DESIGN.md](PLUGIN_SYSTEM_DESIGN.md)** | Full plugin architecture design |
-| **[PLUGIN_SYSTEM_IMPLEMENTATION_SUMMARY.md](PLUGIN_SYSTEM_IMPLEMENTATION_SUMMARY.md)** | Implementation status and details |
 
 ## Quality And Verification
 

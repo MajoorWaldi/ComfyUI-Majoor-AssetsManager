@@ -34,7 +34,6 @@ Cross-context communication goes through the public contract of the target conte
 | **search** | `mjr_am_backend/features/search/` | Full-text and vector search |
 | **collections** | `mjr_am_backend/features/collections/` | Ratings, tags, collections |
 | **security** | `mjr_am_backend/routes/core/security*.py` | Auth, CSRF, rate-limit policy |
-| **plugins** | `plugins/` | Third-party extension system |
 | **ui-integration** | `ui/features/runtime/` | ComfyUI host bridge, lifecycle |
 
 A context must **not** import from `routes/handlers/` of another context.

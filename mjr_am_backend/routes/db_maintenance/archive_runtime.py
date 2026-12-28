@@ -211,30 +211,6 @@ def is_windows_sharing_violation(exc: Exception) -> bool:
     )
 
 
-async def release_windows_db_lockers(path: Path, db: Any | None) -> list[int]:
-    if os.name != "nt" or db is None:
-        return []
-    terminator = getattr(db, "_terminate_locking_processes_windows", None)
-    if not callable(terminator):
-        return []
-    try:
-        killed = await asyncio.to_thread(terminator, path)
-    except Exception as exc:
-        logger.debug("Failed to terminate locking process(es) for %s: %s", path, exc)
-        return []
-    if not isinstance(killed, list):
-        return []
-    pids: list[int] = []
-    for pid in killed:
-        try:
-            n = int(pid)
-            if n > 0:
-                pids.append(n)
-        except Exception:
-            continue
-    return pids
-
-
 async def replace_db_from_backup(src: Path, dst: Path, *, remove_with_retry_fn: Any) -> None:
     for suffix in ("", "-wal", "-shm", "-journal"):
         await remove_with_retry_fn(Path(str(dst) + suffix))
