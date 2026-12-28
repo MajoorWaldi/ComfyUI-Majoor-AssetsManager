@@ -12,6 +12,9 @@ Follow-up to 2.6.1 for the Comfy Registry security policy. Files, ratings, tags,
 - Metadata can no longer be read from a file outside the registered folders by passing its path. Version 2.6.1 still allowed it.
 - Moving a file to a folder now accepts library media only and follows the *Allow Rename* setting.
 
+### Changed
+- The Registry package no longer contains `user_guide.html`. The *User Guide* button opens the online documentation when the file is not installed.
+
 ### Removed
 - **Extractor plugin system**, with the routes `/mjr/am/plugins/*` and its documentation. No released version loaded these plugins, but the code could run Python files placed in the output folder.
 - **Force-closing Windows programs that lock the database** (`MJR_AM_DB_FORCE_KILL_LOCKERS`, `MAJOOR_DB_FORCE_KILL_LOCKERS`). It was off by default. A locked file is still retried, then renamed or deleted at the next restart.

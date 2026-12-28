@@ -13,6 +13,7 @@ from mjr_am_backend.shared import sanitize_error_message as _safe_error_message
 from ..core import _json_response
 
 USER_GUIDE_FILE_NAME = "user_guide.html"
+ONLINE_DOCS_URL = "https://github.com/MajoorWaldi/ComfyUI-Majoor-AssetsManager/blob/main/docs/DOCUMENTATION_INDEX.md"
 _DOC_FILENAME_RE = re.compile(r"^[A-Za-z0-9_\-]+\.md$")
 
 _DOCS_HTML_TEMPLATE = """\
@@ -79,7 +80,7 @@ _ROUTES_INFO = (
     {"method": "POST", "path": "/mjr/am/asset/rename", "description": "Rename a single asset file"},
     {"method": "POST", "path": "/mjr/am/assets/rename", "description": "Alias: rename a single asset file"},
     {"method": "GET", "path": "/mjr/am/tags", "description": "Get all unique tags for autocomplete"},
-    {"method": "GET", "path": "/mjr/am/user-guide", "description": "Open local Assets Manager user guide"},
+    {"method": "GET", "path": "/mjr/am/user-guide", "description": "Open the local user guide, or the online documentation when it is not installed"},
     {"method": "GET", "path": "/mjr/am/docs/{filename}", "description": "Serve a markdown documentation file"},
     {"method": "POST", "path": "/mjr/am/retry-services", "description": "Retry service initialization"},
     {"method": "GET", "path": "/mjr/am/routes", "description": "List all available routes (this endpoint)"},
@@ -106,7 +107,8 @@ def register_asset_docs_routes(routes: web.RouteTableDef) -> None:
         guide_path = _resolve_local_user_guide_path()
         try:
             if not guide_path.is_file():
-                return web.Response(status=404, text="User guide not found")
+                # Registry packages leave the generated guide out.
+                return web.Response(status=302, headers={"Location": ONLINE_DOCS_URL})
             return web.FileResponse(path=str(guide_path))
         except Exception as exc:
             return _json_response(

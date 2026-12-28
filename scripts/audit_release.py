@@ -13,7 +13,6 @@ REQUIRED = {
     "pyproject.toml",
     "requirements.txt",
     "dist/entry.js",
-    "user_guide.html",
     "mjr_am_backend/features/index/native_ai.py",
     "mjr_am_backend/features/index/native_config.py",
     "mjr_am_backend/features/index/native_index.py",
