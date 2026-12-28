@@ -11,7 +11,7 @@ from aiohttp.test_utils import TestClient, TestServer
 from mjr_am_backend import custom_roots as store
 from mjr_am_backend import library_roots
 from mjr_am_backend.library_roots import library_root_problem
-from mjr_am_backend.routes.core import paths
+from mjr_am_backend.routes.core import paths, security, security_prefs_snapshot
 from mjr_am_backend.routes.handlers import assets_impl, custom_roots, health, workflows
 
 REPO = Path(__file__).resolve().parents[2]
@@ -24,6 +24,9 @@ def libraries(monkeypatch, tmp_path):
     """An empty store plus separate output and input folders."""
     monkeypatch.delenv("MAJOOR_ALLOW_REMOTE_LIBRARY_ROOTS", raising=False)
     monkeypatch.delenv("MAJOOR_REQUIRE_AUTH", raising=False)
+    # Preferences and rate limits are process-wide; do not inherit another test's.
+    security_prefs_snapshot.reset_snapshot_for_tests()
+    security._reset_security_state_for_tests()
     monkeypatch.setattr(library_roots, "_home_dir", lambda: tmp_path / "home")
     for name in ("output", "input", "home", "media", "outside"):
         (tmp_path / name).mkdir()
