@@ -698,6 +698,9 @@ const DICTIONARY: Record<string, Record<string, string>> = {
         "msg.shortcuts.section.mfv": "Floating Viewer",
         "msg.shortcuts.section.video": "Video Playback",
         "msg.category.release": "Release",
+        "msg.whatsNew.title.version261": "New Version 2.6.1 - Some features were removed",
+        "msg.whatsNew.body.version261":
+            "The Comfy Registry flagged earlier versions under its security policy, so version 2.6.1 removes some features. Removed: (1) Open in folder and Show in Explorer - use Copy folder path (Ctrl+Shift+E) instead; (2) browsing the whole computer from the Custom tab - add the folders you need; (3) adding a whole drive, a system folder or a complete home folder - choose a folder inside it; (4) choosing folders from another computer - on a remote server, set MAJOOR_ALLOW_REMOTE_LIBRARY_ROOTS=1. Folders you already added still work. Your files, ratings, tags and collections are not affected.",
         "msg.whatsNew.title.nativeAI": "Use local ComfyUI models in Majoor",
         "msg.whatsNew.body.nativeAI":
             "In Majoor settings, open Configure models to choose local ComfyUI models for visual similarity and captions. Save your choices, enable AI search, then test the models. Run backfill to process missing items. Switching back to a previous model reuses its index.",
@@ -1932,6 +1935,9 @@ const DICTIONARY: Record<string, Record<string, string>> = {
         "msg.shortcuts.section.mfv": "Floating Viewer",
         "msg.shortcuts.section.video": "Lecture video",
         "msg.category.release": "Version",
+        "msg.whatsNew.title.version261": "Nouvelle version 2.6.1 - certaines fonctions sont retirées",
+        "msg.whatsNew.body.version261":
+            "Le registre Comfy a signalé les versions précédentes au titre de sa politique de sécurité. La version 2.6.1 retire donc certaines fonctions. Retirées : (1) Ouvrir dans le dossier et Afficher dans l'explorateur - utilisez Copier le chemin du dossier (Ctrl+Maj+E) ; (2) la navigation dans tout l'ordinateur depuis l'onglet Custom - ajoutez les dossiers utiles ; (3) l'ajout d'un disque entier, d'un dossier système ou d'un dossier utilisateur complet - choisissez un dossier à l'intérieur ; (4) le choix de dossiers depuis un autre ordinateur - sur un serveur distant, définissez MAJOOR_ALLOW_REMOTE_LIBRARY_ROOTS=1. Les dossiers déjà ajoutés fonctionnent toujours. Vos fichiers, notes, tags et collections ne changent pas.",
         "msg.whatsNew.title.nativeAI": "Utiliser les modèles locaux de ComfyUI dans Majoor",
         "msg.whatsNew.body.nativeAI":
             "Dans les paramètres Majoor, ouvrez Configurer les modèles pour choisir les modèles locaux de ComfyUI pour la similarité visuelle et les descriptions. Enregistrez, activez la recherche IA, puis testez les modèles. Lancez le rattrapage pour traiter les éléments manquants. Si vous revenez à un modèle précédent, son index sera réutilisé.",

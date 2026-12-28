@@ -1,4 +1,4 @@
-import { $t as e, A as t, Bt as n, Ct as r, Dt as i, Et as a, G as o, Gn as s, H as c, Ht as l, J as u, K as d, Kt as f, Mt as p, Nt as m, On as h, Pt as g, Q as _, Qn as v, Qt as y, R as b, Rn as x, St as S, Tt as C, U as ee, Un as te, Ut as w, V as T, Vn as E, W as ne, Wt as D, X as O, Y as re, Z as ie, _t as ae, an as k, ar as oe, bn as A, bt as j, cr as se, en as ce, et as le, gt as ue, ht as de, in as M, jt as fe, kt as pe, mt as me, nn as he, nt as ge, pt as _e, q as ve, qn as ye, rn as be, rt as xe, tn as Se, tt as Ce, ur as we, vt as Te, wt as Ee, xt as De, yt as Oe } from "./client-DC0Ns4U9.mjs";
+import { $t as e, A as t, Bt as n, Ct as r, Dt as i, Et as a, G as o, Gn as s, H as c, Ht as l, J as u, K as d, Kt as f, Mt as p, Nt as m, On as h, Pt as g, Q as _, Qn as v, Qt as y, R as b, Rn as x, St as S, Tt as C, U as ee, Un as te, Ut as w, V as T, Vn as E, W as ne, Wt as D, X as O, Y as re, Z as ie, _t as ae, an as k, ar as oe, bn as A, bt as j, cr as se, en as ce, et as le, gt as ue, ht as de, in as M, jt as fe, kt as pe, mt as me, nn as he, nt as ge, pt as _e, q as ve, qn as ye, rn as be, rt as xe, tn as Se, tt as Ce, ur as we, vt as Te, wt as Ee, xt as De, yt as Oe } from "./client-DIZA0ziw.mjs";
 import { n as N, t as P } from "./config-BFDzOF1N.mjs";
 // ui/utils/events.ts
 function ke(e, t, { target: n = null, warnPrefix: r = "[Majoor]" } = {}) {
@@ -927,7 +927,7 @@ function gt(e) {
 	t.textContent = n ? "Configurer les modèles" : "Configure models", t.onclick = async (e) => {
 		e.stopPropagation(), t.disabled = !0;
 		try {
-			let { openNativeModels: e } = await import("./openNativeModels-CKk2TZwv.mjs");
+			let { openNativeModels: e } = await import("./openNativeModels-DXvwngp4.mjs");
 			t.isConnected && e(t, n);
 		} catch (e) {
 			console.error("[Majoor] AI settings", e), t.textContent = n ? "Réessayer" : "Retry";

@@ -1,10 +1,10 @@
-import { $ as e, An as t, At as n, B as r, Bt as i, C as a, Cn as o, D as s, E as c, En as l, F as u, Ft as d, Gn as f, Gt as p, I as m, Jt as h, Kt as g, L as _, M as v, Mt as y, N as b, Ot as x, P as S, Pt as C, Rt as w, S as T, Sn as E, St as D, Tn as O, Vt as k, Wn as A, Wt as j, Xt as M, Yn as N, Yt as ee, Zn as te, Zt as ne, _ as P, _n as re, _t as ie, a as ae, at as F, b as oe, bn as se, cn as ce, cr as le, ct as ue, dn as de, dt as fe, en as pe, f as me, fn as he, fr as ge, ft as _e, g as ve, gn as ye, gr as be, hn as xe, hr as Se, i as Ce, in as I, ir as we, it as Te, j as Ee, jt as De, k as Oe, kn as ke, kt as Ae, l as je, ln as L, lr as Me, lt as Ne, m as Pe, mn as Fe, mr as Ie, n as Le, nt as Re, o as ze, on as Be, or as Ve, ot as He, p as Ue, pn as We, pr as Ge, qt as Ke, rr as qe, s as Je, sr as Ye, st as Xe, u as Ze, un as Qe, ut as R, v as $e, vn as et, w as tt, wn as nt, x as rt, y as it, yn as at, z as ot, zt as st } from "./chunks/client-DC0Ns4U9.mjs";
+import { $ as e, An as t, At as n, B as r, Bt as i, C as a, Cn as o, D as s, E as c, En as l, F as u, Ft as d, Gn as f, Gt as p, I as m, Jt as h, Kt as g, L as _, M as v, Mt as y, N as b, Ot as x, P as S, Pt as C, Rt as w, S as T, Sn as E, St as D, Tn as O, Vt as k, Wn as A, Wt as j, Xt as M, Yn as N, Yt as ee, Zn as te, Zt as ne, _ as P, _n as re, _t as ie, a as ae, at as F, b as oe, bn as se, cn as ce, cr as le, ct as ue, dn as de, dt as fe, en as pe, f as me, fn as he, fr as ge, ft as _e, g as ve, gn as ye, gr as be, hn as xe, hr as Se, i as Ce, in as I, ir as we, it as Te, j as Ee, jt as De, k as Oe, kn as ke, kt as Ae, l as je, ln as L, lr as Me, lt as Ne, m as Pe, mn as Fe, mr as Ie, n as Le, nt as Re, o as ze, on as Be, or as Ve, ot as He, p as Ue, pn as We, pr as Ge, qt as Ke, rr as qe, s as Je, sr as Ye, st as Xe, u as Ze, un as Qe, ut as R, v as $e, vn as et, w as tt, wn as nt, x as rt, y as it, yn as at, z as ot, zt as st } from "./chunks/client-DIZA0ziw.mjs";
 import { t as z } from "./chunks/config-BFDzOF1N.mjs";
-import { _ as ct, c as lt, d as ut, f as dt, g as ft, h as pt, l as mt, m as ht, o as gt, p as _t, s as vt, u as yt } from "./chunks/floatingViewerManager-DJO8yV4C.mjs";
-import { A as bt, C as xt, D as St, E as Ct, M as wt, N as Tt, O as Et, T as Dt, _ as Ot, g as kt, h as At, j as jt, k as Mt, w as Nt } from "./chunks/generationSectionState-s-nt-d2t.mjs";
+import { _ as ct, c as lt, d as ut, f as dt, g as ft, h as pt, l as mt, m as ht, o as gt, p as _t, s as vt, u as yt } from "./chunks/floatingViewerManager-CmKW9CHA.mjs";
+import { A as bt, C as xt, D as St, E as Ct, M as wt, N as Tt, O as Et, T as Dt, _ as Ot, g as kt, h as At, j as jt, k as Mt, w as Nt } from "./chunks/generationSectionState-vjPiuEYd.mjs";
 import { n as Pt, r as B, t as Ft } from "./chunks/events-1iwo5blr.mjs";
-import { S as It, _ as Lt, h as Rt, i as zt, n as Bt, o as Vt, r as Ht, t as Ut, v as Wt } from "./chunks/tooltipShortcuts-1bCsoMpT.mjs";
-import { $ as Gt, A as Kt, B as qt, C as Jt, D as Yt, E as Xt, F as Zt, G as Qt, H as $t, I as en, J as tn, K as nn, L as rn, M as an, N as on, O as sn, P as cn, Q as ln, R as un, S as dn, T as fn, U as pn, V as mn, W as hn, X as gn, Y as _n, Z as vn, _ as yn, a as bn, b as xn, c as Sn, d as Cn, et as wn, f as Tn, g as En, h as Dn, i as On, j as kn, k as An, l as jn, m as Mn, n as Nn, o as Pn, p as Fn, q as In, r as Ln, s as Rn, t as zn, u as Bn, v as Vn, w as Hn, x as Un, y as Wn, z as Gn } from "./chunks/TagsEditor-g8It1ysg.mjs";
+import { S as It, _ as Lt, h as Rt, i as zt, n as Bt, o as Vt, r as Ht, t as Ut, v as Wt } from "./chunks/tooltipShortcuts-Dsc9nGWr.mjs";
+import { $ as Gt, A as Kt, B as qt, C as Jt, D as Yt, E as Xt, F as Zt, G as Qt, H as $t, I as en, J as tn, K as nn, L as rn, M as an, N as on, O as sn, P as cn, Q as ln, R as un, S as dn, T as fn, U as pn, V as mn, W as hn, X as gn, Y as _n, Z as vn, _ as yn, a as bn, b as xn, c as Sn, d as Cn, et as wn, f as Tn, g as En, h as Dn, i as On, j as kn, k as An, l as jn, m as Mn, n as Nn, o as Pn, p as Fn, q as In, r as Ln, s as Rn, t as zn, u as Bn, v as Vn, w as Hn, x as Un, y as Wn, z as Gn } from "./chunks/TagsEditor-BpP0ApK6.mjs";
 import { $ as Kn, B as qn, C as V, D as Jn, E as H, F as Yn, G as Xn, H as Zn, J as Qn, K as $n, M as U, N as er, O as W, P as tr, Q as G, R as nr, S as rr, T as K, U as ir, V as ar, W as q, X as or, Z as sr, at as cr, b as lr, ct as ur, ft as dr, gt as J, ht as fr, j as pr, k as Y, lt as mr, mt as X, ot as hr, pt as Z, q as gr, st as Q, ut as _r, v as vr, w as yr, x as br, y as xr } from "./chunks/mjr-primevue-DsQqTbK4.mjs";
 import { n as Sr, r as Cr, t as wr } from "./chunks/createVueApp-C3FdDUlD.mjs";
 import { a as Tr, i as Er, n as Dr, t as Or } from "./chunks/graphTraversal-DTdQWkn5.mjs";
@@ -1979,7 +1979,7 @@ function Oa() {
 	return Ea ||= import("./chunks/viewerOpenRequest-DXmC9c73.mjs").then((e) => e.n), Ea;
 }
 function ka() {
-	return Da ||= import("./chunks/floatingViewerManager-DJO8yV4C.mjs").then((e) => e.n), Da;
+	return Da ||= import("./chunks/floatingViewerManager-CmKW9CHA.mjs").then((e) => e.n), Da;
 }
 function Aa(e) {
 	let t = String(e || "").trim().toLowerCase();
@@ -8287,7 +8287,7 @@ var Pd = {
 			return h ||= import("./chunks/viewerOpenRequest-DXmC9c73.mjs").then((e) => e.n), h;
 		}
 		function v() {
-			return g ||= import("./chunks/floatingViewerManager-DJO8yV4C.mjs").then((e) => e.n), g;
+			return g ||= import("./chunks/floatingViewerManager-CmKW9CHA.mjs").then((e) => e.n), g;
 		}
 		function y(e) {
 			return (Array.isArray(e) ? e : []).slice().sort((e, t) => {
@@ -9554,7 +9554,7 @@ function ef() {
 	return Qd ||= import("./chunks/viewerOpenRequest-DXmC9c73.mjs").then((e) => e.n), Qd;
 }
 function tf() {
-	return $d ||= import("./chunks/floatingViewerManager-DJO8yV4C.mjs").then((e) => e.n), $d;
+	return $d ||= import("./chunks/floatingViewerManager-CmKW9CHA.mjs").then((e) => e.n), $d;
 }
 function nf(e) {
 	let t = document.createElement("button");
@@ -11762,7 +11762,7 @@ function km() {
 var Am = /* @__PURE__ */ tr({
 	__name: "GlobalRuntime",
 	setup(e) {
-		let t = er(() => import("./chunks/ViewerPortal-CWIhLk0q.mjs")), n = Q(!1), r = [
+		let t = er(() => import("./chunks/ViewerPortal-pyVacOhp.mjs")), n = Q(!1), r = [
 			B.OPEN_VIEWER,
 			B.MFV_OPEN,
 			B.MFV_TOGGLE,
@@ -11930,7 +11930,7 @@ async function Jm() {
 	if (qm) return qm;
 	let e = {};
 	try {
-		let t = await import("./chunks/client-DC0Ns4U9.mjs").then((e) => e.t), n = Object.keys(t);
+		let t = await import("./chunks/client-DIZA0ziw.mjs").then((e) => e.t), n = Object.keys(t);
 		for (let r of [
 			"getTrashStatus",
 			"emptyTrash",
@@ -13594,6 +13594,21 @@ var ug = "mjr_panel_messages_v1", dg = "mjr_panel_messages_last_read_v1", fg = "
 	"warning",
 	"error"
 ]), gg = "mjr:panel-messages-changed", _g = !1, vg = [], yg = Object.freeze([
+	{
+		id: "whats-new-2026-12-28-version-2-6-1-removed-features",
+		title: "New Version 2.6.1 - Some features were removed",
+		titleKey: "msg.whatsNew.title.version261",
+		emoji: "Info",
+		category: "Release",
+		categoryKey: "msg.category.release",
+		level: "warning",
+		createdAt: Date.parse("2026-12-28T09:00:00Z"),
+		body: "The Comfy Registry flagged earlier versions under its security policy, so version 2.6.1 removes some features. Removed: (1) Open in folder and Show in Explorer - use Copy folder path (Ctrl+Shift+E) instead; (2) browsing the whole computer from the Custom tab - add the folders you need; (3) adding a whole drive, a system folder or a complete home folder - choose a folder inside it; (4) choosing folders from another computer - on a remote server, set MAJOOR_ALLOW_REMOTE_LIBRARY_ROOTS=1. Folders you already added still work. Your files, ratings, tags and collections are not affected.",
+		bodyKey: "msg.whatsNew.body.version261",
+		actionLabel: "Changelog",
+		actionLabelKey: "label.changelog",
+		actionUrl: "CHANGELOG.md"
+	},
 	{
 		id: "whats-new-2026-12-27-native-ai",
 		title: "Use local ComfyUI models in Majoor",
@@ -24918,7 +24933,7 @@ async function kw(e) {
 	try {
 		let t = await Ew(e);
 		if (t.length) {
-			let { floatingViewerManager: e } = await import("./chunks/floatingViewerManager-DJO8yV4C.mjs").then((e) => e.n);
+			let { floatingViewerManager: e } = await import("./chunks/floatingViewerManager-CmKW9CHA.mjs").then((e) => e.n);
 			if (await e.openAssets({
 				assets: t,
 				index: 0
@@ -25378,7 +25393,7 @@ function tT({ cleanupEntryRuntimeFn: e = $w, teardownLiveStreamTracker: t, teard
 // ui/entry.ts
 var nT = null, rT = null, iT = null;
 function aT() {
-	return iT ||= import("./chunks/floatingViewerManager-DJO8yV4C.mjs").then((e) => e.n), iT;
+	return iT ||= import("./chunks/floatingViewerManager-CmKW9CHA.mjs").then((e) => e.n), iT;
 }
 function oT() {
 	iT && iT.then((e) => e?.teardownFloatingViewerManager?.()).catch((e) => console.debug?.("[Majoor] MFV teardown skipped", e));
@@ -25498,7 +25513,7 @@ function TT(e = 1200) {
 	}, Math.max(250, Number(e) || 0));
 }
 function ET(e) {
-	import("./chunks/LiveStreamTracker-CMICbXdw.mjs").then((t) => {
+	import("./chunks/LiveStreamTracker-BzIEYG9S.mjs").then((t) => {
 		nT = t;
 		try {
 			t.initLiveStreamTracker(e);
