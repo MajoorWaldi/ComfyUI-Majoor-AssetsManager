@@ -8,11 +8,11 @@ tests/
 scripts/
 /tools/
 wiki/
+/user_guide.html
 public/
 ui/
 js/
 js_dist/
-plugins/examples/
 .coderabbit.yaml
 .pre-commit-config.yaml
 .prettierignore

@@ -58,6 +58,7 @@ async def test_metadata_route_custom_filepath_and_custom_root_branches(monkeypat
     f.write_bytes(b"x")
     monkeypatch.setattr(m, "_normalize_path", lambda p: Path(p))
 
+    monkeypatch.setattr(m, "_is_path_allowed_custom", lambda p: p == f)
     req = make_mocked_request("GET", f"/mjr/am/metadata?type=custom&filename=a.png&filepath={f}", app=app)
     match = await app.router.resolve(req)
     resp = await match.handler(req)

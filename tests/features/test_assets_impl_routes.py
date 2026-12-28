@@ -2171,3 +2171,24 @@ async def test_asset_rating_and_tags_rate_limit_wiring_default(monkeypatch):
     assert res.ok
     assert captured["max_requests"] == 30
     assert captured["window_seconds"] == 60
+
+
+@pytest.mark.asyncio
+async def test_user_guide_falls_back_to_the_online_documentation(monkeypatch, tmp_path) -> None:
+    from mjr_am_backend.routes.handlers import asset_docs
+
+    guide = tmp_path / "user_guide.html"
+    monkeypatch.setattr(asset_docs, "_resolve_local_user_guide_path", lambda: guide)
+    app = web.Application()
+    routes = web.RouteTableDef()
+    register_asset_docs_routes(routes)
+    app.add_routes(routes)
+
+    async def fetch():
+        request = make_mocked_request("GET", "/mjr/am/user-guide", app=app)
+        return await (await app.router.resolve(request)).handler(request)
+
+    missing = await fetch()
+    assert (missing.status, missing.headers["Location"]) == (302, asset_docs.ONLINE_DOCS_URL)
+    guide.write_text("<html></html>")
+    assert isinstance(await fetch(), web.FileResponse)

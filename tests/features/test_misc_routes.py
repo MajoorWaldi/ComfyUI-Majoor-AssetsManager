@@ -7,7 +7,6 @@ from aiohttp import web
 from aiohttp.test_utils import make_mocked_request
 from mjr_am_backend.routes.handlers import calendar as cal_mod
 from mjr_am_backend.routes.handlers import metadata as meta_mod
-from mjr_am_backend.routes.handlers import plugins as plugins_mod
 from mjr_am_backend.routes.handlers import stacks as stacks_mod
 from mjr_am_backend.shared import Result
 
@@ -114,84 +113,6 @@ async def test_metadata_route_invalid_and_rate_limited(monkeypatch) -> None:
     resp2 = await match2.handler(req2)
     body2 = json.loads(resp2.text)
     assert body2.get("code") == "INVALID_INPUT"
-
-
-@pytest.mark.asyncio
-async def test_plugins_routes_success_and_errors(monkeypatch) -> None:
-    class _PluginManager:
-        def __init__(self) -> None:
-            self.enabled: list[str] = []
-
-        def list_plugins(self):
-            return [{"name": "demo", "enabled": False}]
-
-        def enable_plugin(self, name):
-            self.enabled.append(name)
-            return name == "demo"
-
-        async def reload(self):
-            return 3
-
-    class _Metadata:
-        plugin_manager = _PluginManager()
-
-    async def _require_services():
-        return {"metadata": _Metadata()}, None
-
-    monkeypatch.setattr(plugins_mod, "_require_services", _require_services)
-    monkeypatch.setattr(plugins_mod, "_csrf_error", lambda _request: None)
-    monkeypatch.setattr(plugins_mod, "_require_write_access", lambda _request: Result.Ok(True))
-    monkeypatch.setattr(plugins_mod, "_check_rate_limit", lambda *args, **kwargs: (True, None))
-
-    app = _app_with(plugins_mod.register_plugin_routes)
-
-    body, status = await _call(app, "GET", "/mjr/am/plugins/list")
-    assert status == 200
-    assert body["ok"] is True
-    assert body["data"][0]["name"] == "demo"
-
-    body, _status = await _call(app, "POST", "/mjr/am/plugins/demo/enable")
-    assert body["ok"] is True
-    assert body["data"] == {"enabled": True}
-
-    body, _status = await _call(app, "POST", "/mjr/am/plugins/missing/enable")
-    assert body["code"] == "NOT_FOUND"
-
-    body, _status = await _call(app, "POST", "/mjr/am/plugins/reload")
-    assert body["ok"] is True
-    assert body["data"] == {"reloaded": 3}
-
-
-@pytest.mark.asyncio
-async def test_plugins_mutations_require_csrf(monkeypatch) -> None:
-    async def _require_services():
-        raise AssertionError("services should not be loaded when CSRF fails")
-
-    monkeypatch.setattr(plugins_mod, "_require_services", _require_services)
-    monkeypatch.setattr(plugins_mod, "_csrf_error", lambda _request: "Missing anti-CSRF header")
-    monkeypatch.setattr(plugins_mod, "_require_write_access", lambda _request: Result.Ok(True))
-    monkeypatch.setattr(plugins_mod, "_check_rate_limit", lambda *args, **kwargs: (True, None))
-
-    app = _app_with(plugins_mod.register_plugin_routes)
-
-    body, _status = await _call(app, "POST", "/mjr/am/plugins/demo/enable")
-    assert body["code"] == "CSRF"
-
-    body, _status = await _call(app, "POST", "/mjr/am/plugins/reload")
-    assert body["code"] == "CSRF"
-
-
-@pytest.mark.asyncio
-async def test_plugins_routes_report_unavailable_manager(monkeypatch) -> None:
-    async def _require_services():
-        return {"metadata": object()}, None
-
-    monkeypatch.setattr(plugins_mod, "_require_services", _require_services)
-
-    app = _app_with(plugins_mod.register_plugin_routes)
-    body, _status = await _call(app, "GET", "/mjr/am/plugins/list")
-
-    assert body["code"] == "NOT_AVAILABLE"
 
 
 @pytest.mark.asyncio

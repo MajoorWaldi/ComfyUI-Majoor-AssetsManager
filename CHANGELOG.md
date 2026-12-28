@@ -4,6 +4,21 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+## [2.6.2] - 2026-12-28
+
+Follow-up to 2.6.1 for the Comfy Registry security policy. Files, ratings, tags, collections and the index are not affected.
+
+### Security
+- Metadata can no longer be read from a file outside the registered folders by passing its path. Version 2.6.1 still allowed it.
+- Moving a file to a folder now accepts library media only and follows the *Allow Rename* setting.
+
+### Changed
+- The Registry package no longer contains `user_guide.html`. The *User Guide* button opens the online documentation when the file is not installed.
+
+### Removed
+- **Extractor plugin system**, with the routes `/mjr/am/plugins/*` and its documentation. No released version loaded these plugins, but the code could run Python files placed in the output folder.
+- **Force-closing Windows programs that lock the database** (`MJR_AM_DB_FORCE_KILL_LOCKERS`, `MAJOOR_DB_FORCE_KILL_LOCKERS`). It was off by default. A locked file is still retried, then renamed or deleted at the next restart.
+
 ## [2.6.1] - 2026-12-28
 
 The Comfy Registry flagged versions 2.5.1 to 2.6.0. For 2.6.0 the reason was `policy-v0.10: arbitrary-file-launch, arbitrary-file-read, path-traversal`. This release removes the features that match those categories. Files, ratings, tags, collections and the index are not affected.

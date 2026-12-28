@@ -14,13 +14,6 @@
     "reason": "Python string replacements escape SQL LIKE wildcards and backslashes."
   },
   {
-    "file": "user_guide.html",
-    "source": "unprotect/network_evasion.yar",
-    "rule": "network_tcp_listen",
-    "sha256": "0fac49e2867df0cbe5d10fcdf16a6bf549ebae180df14ce6b0b9734c127dda2d",
-    "reason": "The HTML guide contains a Chocolatey example and unrelated prose about networking. No listener is created by the matched text."
-  },
-  {
     "file": "vendor/three/addons/libs/fflate.module.js",
     "source": "unprotect/findcrypt.yar",
     "rule": "Big_Numbers1",

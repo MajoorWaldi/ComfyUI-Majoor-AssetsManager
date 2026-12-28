@@ -755,7 +755,7 @@ def register_custom_roots_routes(routes: web.RouteTableDef) -> None:
         body = body_res.data or {}
 
         op = str(body.get("op") or "").strip().lower()
-        if op in {"delete", "rename", "move"}:
+        if op in {"delete", "rename", "move", "move_file"}:
             prefs = None
             try:
                 svc, _ = await _require_services()
@@ -814,6 +814,8 @@ def register_custom_roots_routes(routes: web.RouteTableDef) -> None:
                 return _json_response(Result.Err("INVALID_INPUT", "Source is not a file"))
             if not (_is_path_allowed(src_path) or _is_path_allowed_custom(src_path)):
                 return _json_response(Result.Err("FORBIDDEN", "Source is not within allowed roots"))
+            if not _is_allowed_view_media_file(src_path):
+                return _json_response(Result.Err("UNSUPPORTED", "Only library media files can be moved"))
             try:
                 target = dst_dir / src_path.name
                 if target.exists():

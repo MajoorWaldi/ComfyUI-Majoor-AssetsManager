@@ -3,11 +3,8 @@
 from __future__ import annotations
 
 import asyncio
-import ctypes
 import gc
-import os
 import sqlite3
-import subprocess
 import uuid
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -15,7 +12,6 @@ from queue import Empty
 from typing import Any
 
 import aiosqlite
-from mjr_am_shared.runtime_env import get_env
 
 from ...shared import ErrorCode, Result, get_logger
 from .transaction_manager import get_tx_state as tx_get_tx_state
@@ -347,7 +343,6 @@ async def delete_reset_file_with_retries(
     deleted_files: list[str],
 ) -> tuple[bool, Exception | None]:
     last_error: Exception | None = None
-    forced_release_attempted = False
     for attempt in range(5):
         try:
             path.unlink()
@@ -355,207 +350,9 @@ async def delete_reset_file_with_retries(
             return True, None
         except Exception as exc:
             last_error = exc
-            if not forced_release_attempted and self._is_windows_sharing_violation(exc):
-                forced_release_attempted = True
-                try:
-                    terminated = await asyncio.to_thread(self._terminate_locking_processes_windows, path)
-                    if terminated:
-                        logger.warning(
-                            "Terminated locking process(es) for %s: %s",
-                            path,
-                            ", ".join(str(pid) for pid in terminated),
-                        )
-                        await asyncio.sleep(0.6)
-                        gc.collect()
-                        continue
-                except Exception as kill_exc:
-                    logger.debug("Failed to terminate locking process(es) for %s: %s", path, kill_exc)
             await asyncio.sleep(0.5 + (attempt * 0.2))
             gc.collect()
     return False, last_error
-
-
-def is_windows_sharing_violation(exc: Exception) -> bool:
-    if os.name != "nt":
-        return False
-    try:
-        winerror = int(getattr(exc, "winerror", 0) or 0)
-        if winerror in (32, 33):
-            return True
-    except Exception:
-        logger.debug("is_windows_sharing_violation: suppressed exception", exc_info=True)
-    msg = str(exc).lower()
-    return (
-        "winerror 32" in msg
-        or "winerror 33" in msg
-        or "used by another process" in msg
-        or "cannot access the file" in msg
-    )
-
-
-def lock_kill_enabled() -> bool:
-    raw = get_env("MJR_AM_DB_FORCE_KILL_LOCKERS", get_env("MAJOOR_DB_FORCE_KILL_LOCKERS", "0"))
-    return str(raw or "").strip().lower() in {"1", "true", "yes", "on"}
-
-
-def build_rm_ctypes_types(wintypes: Any) -> tuple[Any, Any, Any]:
-    class FILETIME(ctypes.Structure):
-        _fields_ = [
-            ("dwLowDateTime", wintypes.DWORD),
-            ("dwHighDateTime", wintypes.DWORD),
-        ]
-
-    class RM_UNIQUE_PROCESS(ctypes.Structure):
-        _fields_ = [
-            ("dwProcessId", wintypes.DWORD),
-            ("ProcessStartTime", FILETIME),
-        ]
-
-    class RM_PROCESS_INFO(ctypes.Structure):
-        _fields_ = [
-            ("Process", RM_UNIQUE_PROCESS),
-            ("strAppName", wintypes.WCHAR * 256),
-            ("strServiceShortName", wintypes.WCHAR * 64),
-            ("ApplicationType", wintypes.DWORD),
-            ("AppStatus", wintypes.ULONG),
-            ("TSSessionId", wintypes.DWORD),
-            ("bRestartable", wintypes.BOOL),
-        ]
-
-    return FILETIME, RM_UNIQUE_PROCESS, RM_PROCESS_INFO
-
-
-def configure_rm_dll(rm: Any, wintypes: Any, RM_PROCESS_INFO: Any) -> None:
-    rm.RmStartSession.argtypes = [ctypes.POINTER(wintypes.DWORD), wintypes.DWORD, wintypes.LPWSTR]
-    rm.RmStartSession.restype = wintypes.DWORD
-    rm.RmRegisterResources.argtypes = [
-        wintypes.DWORD,
-        ctypes.c_uint,
-        ctypes.POINTER(wintypes.LPCWSTR),
-        ctypes.c_uint,
-        ctypes.c_void_p,
-        ctypes.c_uint,
-        ctypes.c_void_p,
-    ]
-    rm.RmRegisterResources.restype = wintypes.DWORD
-    rm.RmGetList.argtypes = [
-        wintypes.DWORD,
-        ctypes.POINTER(ctypes.c_uint),
-        ctypes.POINTER(ctypes.c_uint),
-        ctypes.POINTER(RM_PROCESS_INFO),
-        ctypes.POINTER(wintypes.DWORD),
-    ]
-    rm.RmGetList.restype = wintypes.DWORD
-    rm.RmEndSession.argtypes = [wintypes.DWORD]
-    rm.RmEndSession.restype = wintypes.DWORD
-
-
-def rm_query_pids(rm: Any, session: Any, path: Path, wintypes: Any, RM_PROCESS_INFO: Any) -> list[int]:
-    ERROR_MORE_DATA = 234
-    files = (wintypes.LPCWSTR * 1)(str(path))
-    reg_res = rm.RmRegisterResources(session, 1, files, 0, None, 0, None)
-    if int(reg_res) != 0:
-        return []
-
-    needed = ctypes.c_uint(0)
-    count = ctypes.c_uint(0)
-    reasons = wintypes.DWORD(0)
-    get_res = rm.RmGetList(session, ctypes.byref(needed), ctypes.byref(count), None, ctypes.byref(reasons))
-    if int(get_res) not in (0, ERROR_MORE_DATA):
-        return []
-    if int(needed.value) <= 0:
-        return []
-
-    infos = (RM_PROCESS_INFO * int(needed.value))()
-    count = ctypes.c_uint(int(needed.value))
-    get_res = rm.RmGetList(
-        session,
-        ctypes.byref(needed),
-        ctypes.byref(count),
-        infos,
-        ctypes.byref(reasons),
-    )
-    if int(get_res) != 0:
-        return []
-
-    pids: list[int] = []
-    for i in range(int(count.value)):
-        pid = int(getattr(infos[i].Process, "dwProcessId", 0) or 0)
-        if pid > 0:
-            pids.append(pid)
-    seen: set[int] = set()
-    out: list[int] = []
-    for pid in pids:
-        if pid in seen:
-            continue
-        seen.add(pid)
-        out.append(pid)
-    return out
-
-
-def find_locking_pids_windows(cls, path: Path) -> list[int]:
-    if os.name != "nt":
-        return []
-    try:
-        from ctypes import wintypes
-
-        CCH_RM_SESSION_KEY = 32
-        _FILETIME, _RM_UNIQUE_PROCESS, RM_PROCESS_INFO = build_rm_ctypes_types(wintypes)
-
-        win_dll = getattr(ctypes, "WinDLL", None)
-        if win_dll is None:
-            return []
-        rm = win_dll("Rstrtmgr")
-        configure_rm_dll(rm, wintypes, RM_PROCESS_INFO)
-
-        session = wintypes.DWORD(0)
-        session_key = ctypes.create_unicode_buffer(CCH_RM_SESSION_KEY + 1)
-        start_res = rm.RmStartSession(ctypes.byref(session), 0, session_key)
-        if int(start_res) != 0:
-            return []
-        try:
-            return rm_query_pids(rm, session, path, wintypes, RM_PROCESS_INFO)
-        finally:
-            try:
-                rm.RmEndSession(session)
-            except Exception:
-                logger.debug("find_locking_pids_windows: suppressed exception", exc_info=True)
-    except Exception:
-        return []
-
-
-def terminate_locking_processes_windows(self, path: Path) -> list[int]:
-    if os.name != "nt" or not lock_kill_enabled():
-        return []
-    pids = find_locking_pids_windows(self, path)
-    if not pids:
-        return []
-
-    current_pid = int(os.getpid())
-    terminated: list[int] = []
-    for pid in pids:
-        if pid <= 0 or pid == current_pid:
-            continue
-        try:
-            proc = subprocess.run(
-                ["taskkill", "/PID", str(pid), "/T", "/F"],
-                capture_output=True,
-                text=True,
-                timeout=8,
-            )
-            if int(proc.returncode) == 0:
-                terminated.append(pid)
-            else:
-                logger.debug(
-                    "taskkill failed for PID %s (path=%s): rc=%s stderr=%s",
-                    pid,
-                    path,
-                    proc.returncode,
-                    (proc.stderr or "").strip(),
-                )
-        except Exception as exc:
-            logger.debug("taskkill exception for PID %s (path=%s): %s", pid, path, exc)
-    return terminated
 
 
 def rename_or_schedule_delete(path: Path, renamed_files: list[dict[str, str]], last_error: Exception | None):

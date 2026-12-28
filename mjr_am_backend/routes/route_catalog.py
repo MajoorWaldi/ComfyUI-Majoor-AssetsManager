@@ -24,7 +24,6 @@ from .handlers import (
     register_integration_routes,
     register_metadata_catalog_routes,
     register_metadata_routes,
-    register_plugin_routes,
     register_scan_routes,
     register_search_routes,
     register_stacks_routes,
@@ -99,15 +98,6 @@ OPTIONAL_ROUTE_REGISTRATIONS: tuple[RouteRegistration, ...] = (
             "  POST /mjr/am/vector/index/{asset_id} (Added)",
             "  POST /mjr/am/vector/caption/{asset_id} (Added)",
             "  POST /mjr/am/vector/suggest-collections (Added)",
-        ),
-    ),
-    RouteRegistration(
-        "plugins",
-        register_plugin_routes,
-        (
-            "  GET /mjr/am/plugins/list (Added)",
-            "  POST /mjr/am/plugins/{name}/enable (Added)",
-            "  POST /mjr/am/plugins/reload (Added)",
         ),
     ),
     RouteRegistration(

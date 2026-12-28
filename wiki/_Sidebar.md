@@ -21,7 +21,6 @@
 - [AI Features](AI-Features)
 - [Privacy and Offline](Privacy-and-Offline)
 - [Configuration and Security](Configuration-and-Security)
-- [Plugin System](Plugin-System)
 - [Maintenance and Testing](Maintenance-and-Testing)
 - [Development and Architecture](Development-and-Architecture)
 - [Publishing This Wiki](Publishing-the-Wiki)
@@ -32,4 +31,3 @@
 - [Documentation Index](https://github.com/MajoorWaldi/ComfyUI-Majoor-AssetsManager/blob/main/docs/DOCUMENTATION_INDEX.md)
 - [Changelog](https://github.com/MajoorWaldi/ComfyUI-Majoor-AssetsManager/blob/main/CHANGELOG.md)
 - [Privacy and Offline Guide](https://github.com/MajoorWaldi/ComfyUI-Majoor-AssetsManager/blob/main/docs/PRIVACY_OFFLINE.md)
-- [Plugin Quick Reference](https://github.com/MajoorWaldi/ComfyUI-Majoor-AssetsManager/blob/main/docs/PLUGIN_QUICK_REFERENCE.md)

@@ -297,10 +297,6 @@ def _is_windows_sharing_violation(exc: Exception) -> bool:
     return archive_runtime.is_windows_sharing_violation(exc)
 
 
-async def _release_windows_db_lockers(path: Path, db: Any | None) -> list[int]:
-    return await archive_runtime.release_windows_db_lockers(path, db)
-
-
 async def _replace_db_from_backup(src: Path, dst: Path) -> None:
     return await archive_runtime.replace_db_from_backup(
         src,
@@ -725,7 +721,6 @@ def register_db_maintenance_routes(routes: web.RouteTableDef) -> None:
                 if not p.exists():
                     continue
                 removed = False
-                forced_release_attempted = False
                 for attempt in range(6):
                     try:
                         p.unlink()
@@ -733,21 +728,6 @@ def register_db_maintenance_routes(routes: web.RouteTableDef) -> None:
                         removed = True
                         break
                     except Exception as exc:
-                        if (
-                            not forced_release_attempted
-                            and _is_windows_sharing_violation(exc)
-                        ):
-                            forced_release_attempted = True
-                            killed = await _release_windows_db_lockers(p, db)
-                            if killed:
-                                logger.warning(
-                                    "Force-delete terminated locking process(es) for %s: %s",
-                                    p,
-                                    ", ".join(str(pid) for pid in killed),
-                                )
-                                gc.collect()
-                                await asyncio.sleep(0.5)
-                                continue
                         gc.collect()
                         if isinstance(exc, PermissionError) or _is_windows_sharing_violation(exc):
                             await asyncio.sleep(0.3 * (attempt + 1))
