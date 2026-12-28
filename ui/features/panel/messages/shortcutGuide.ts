@@ -29,7 +29,7 @@ const SHORTCUT_GUIDE_SECTIONS = Object.freeze([
             { keys: "T", description: "Edit tags" },
             { keys: "B / Shift+B", description: "Add or remove from collection" },
             { keys: "Ctrl+Shift+C / Cmd+Shift+C", description: "Copy selected asset path" },
-            { keys: "Ctrl+Shift+E / Cmd+Shift+E", description: "Open selected asset in Explorer/Finder" },
+            { keys: "Ctrl+Shift+E / Cmd+Shift+E", description: "Copy the folder path of the selected asset" },
             { keys: "Delete", description: "Delete selected file" },
             { keys: "F2", description: "Rename file" },
         ]),

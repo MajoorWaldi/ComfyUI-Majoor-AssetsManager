@@ -726,42 +726,6 @@ POST /mjr/am/assets/delete
 
 ---
 
-### Open in Folder
-```http
-POST /mjr/am/open-in-folder
-```
-
-**Request Body**:
-```json
-{
-  "asset_id": "asset_123"
-}
-```
-
-or:
-
-```json
-{
-  "filepath": "/absolute/path/to/file.png"
-}
-```
-
-**Response**:
-```json
-{
-  "ok": true,
-  "data": {
-    "asset_id": "asset_123",
-    "path": "/path/to/output",
-    "opened": true
-  }
-}
-```
-
-This action is on by default. To turn it off, clear **Allow Open in Folder** in Security. Only a direct local browser can reveal an existing media file inside an input, output or registered custom library.
-
----
-
 ### Collect Files
 ```http
 POST /mjr/am/collect-files
@@ -1417,10 +1381,9 @@ POST /mjr/am/workflows/thumbnail/set
 GET /mjr/am/workflows/thumbnail?filepath=...
 GET /mjr/am/workflows/graph-map-thumbnail?filepath=...
 GET /mjr/am/workflows/model-families
-POST /mjr/am/workflows/open-root
 ```
 
-**Purpose**: Support workflow thumbnails, generated Graph Map previews, workflow model-family filtering, and opening the saved workflow root in the OS file manager.
+**Purpose**: Support workflow thumbnails, generated Graph Map previews, and workflow model-family filtering.
 
 ```http
 GET /mjr/am/settings/workflow-roots
@@ -1452,7 +1415,7 @@ When ComfyUI auth is enabled:
 When Safe Mode is enabled (default):
 - Delete operations require `MAJOOR_ALLOW_DELETE=1`
 - Rename operations require `MAJOOR_ALLOW_RENAME=1`
-- Opening the media or workflow folder requires a direct local connection and write access. The **Allow Open in Folder** setting applies to both actions.
+- Choosing a custom, input, output, index or workflow folder requires a direct local connection, unless the server sets `MAJOOR_ALLOW_REMOTE_LIBRARY_ROOTS=1`
 
 ### Rate Limiting
 Expensive endpoints are rate-limited:

@@ -9,7 +9,8 @@ import stat
 from pathlib import Path
 from typing import Any
 
-from mjr_am_backend.routes.core import _is_within_root, _safe_rel_path
+from mjr_am_backend.custom_roots import list_custom_roots
+from mjr_am_backend.routes.core import _is_path_allowed_custom, _is_within_root, _safe_rel_path
 from mjr_am_backend.shared import Result, classify_file
 
 
@@ -451,62 +452,33 @@ def _list_browser_path_mode_entries(
 
 
 def list_browser_roots() -> Result[list[dict]]:
-    """
-    List top-level filesystem roots for browser-mode custom scope.
-    """
-    roots: list[dict] = []
-    if os.name == "nt":
-        for letter in "ABCDEFGHIJKLMNOPQRSTUVWXYZ":
-            p = Path(f"{letter}:\\")
-            try:
-                if not p.exists():
-                    continue
-                roots.append(
-                    {
-                        "id": f"folder::fs::{letter}:",
-                        "filename": f"{letter}:",
-                        "subfolder": str(p),
-                        "filepath": str(p),
-                        "kind": "folder",
-                        "type": "custom",
-                        "root_id": "",
-                        "mtime": 0,
-                        "size": None,
-                        "ext": "",
-                        "rating": 0,
-                        "tags": [],
-                        "has_workflow": None,
-                        "has_generation_data": None,
-                        "width": None,
-                        "height": None,
-                        "duration": None,
-                    }
-                )
-            except Exception:
-                continue
-    else:
-        p = Path("/")
-        roots.append(
-            {
-                "id": "folder::fs::/",
-                "filename": "/",
-                "subfolder": "/",
-                "filepath": "/",
-                "kind": "folder",
-                "type": "custom",
-                "root_id": "",
-                "mtime": 0,
-                "size": None,
-                "ext": "",
-                "rating": 0,
-                "tags": [],
-                "has_workflow": None,
-                "has_generation_data": None,
-                "width": None,
-                "height": None,
-                "duration": None,
-            }
-        )
+    """List the libraries the user registered, never the host's drives."""
+    registered = list_custom_roots()
+    if not registered.ok:
+        return Result.Err(registered.code or "LIST_FAILED", registered.error or "Failed to list folders")
+    roots = [
+        {
+            "id": f"folder::root::{item['id']}",
+            "filename": str(item.get("label") or item["path"]),
+            "subfolder": "",
+            "filepath": str(item["path"]),
+            "kind": "folder",
+            "type": "custom",
+            "root_id": str(item["id"]),
+            "mtime": 0,
+            "size": None,
+            "ext": "",
+            "rating": 0,
+            "tags": [],
+            "has_workflow": None,
+            "has_generation_data": None,
+            "width": None,
+            "height": None,
+            "duration": None,
+        }
+        for item in registered.data or []
+        if item.get("id") and item.get("path")
+    ]
     roots.sort(key=_folder_sort_key)
     return Result.Ok(roots)
 
@@ -526,8 +498,9 @@ def list_filesystem_browser_entries(
     max_height: int = 0,
 ) -> Result[dict]:
     """
-    Browser-mode listing for custom scope (no pre-selected root).
-    Returns folders + media files under absolute `path_value`, or roots when empty.
+    Listing for custom scope without a pre-selected root.
+    Returns the registered libraries when `path_value` is empty, else the folders
+    and media files of an absolute folder inside one of them.
     """
     opts = _normalize_browser_query_filters(
         query,
@@ -563,7 +536,10 @@ def list_filesystem_browser_entries(
     try:
         target = Path(path_value).resolve(strict=True)
     except OSError:
-        return Result.Err("DIR_NOT_FOUND", f"Directory not found: {path_value}")
+        return Result.Err("FORBIDDEN", "Path is not within a registered folder")
+    # Same answer for missing and outside paths, so this cannot probe the disk.
+    if not _is_path_allowed_custom(target):
+        return Result.Err("FORBIDDEN", "Path is not within a registered folder")
     if not target.is_dir():
         return Result.Err("INVALID_INPUT", "Path is not a directory")
 

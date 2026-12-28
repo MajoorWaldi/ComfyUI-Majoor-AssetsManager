@@ -92,7 +92,7 @@ describe("browserNavigationController", () => {
             expect.objectContaining({
                 visible: true,
                 items: expect.arrayContaining([
-                    expect.objectContaining({ label: "Computer" }),
+                    expect.objectContaining({ label: "Folders" }),
                     expect.objectContaining({ label: "animals" }),
                     expect.objectContaining({ label: "cats", current: true }),
                 ]),
@@ -100,5 +100,34 @@ describe("browserNavigationController", () => {
         );
 
         unbind();
+    });
+
+    it("selects a registered folder through the dropdown when its card is opened", () => {
+        globalThis.window = { addEventListener: vi.fn(), removeEventListener: vi.fn() } as any;
+        setActivePinia(createPinia());
+        const gridContainer = createNode();
+        const customSelect = createNode();
+        const changed = vi.fn();
+        const reloadGrid = vi.fn(async () => ({}));
+        customSelect.addEventListener("change", changed);
+
+        createBrowserNavigationController({
+            state: { scope: "custom", customRootId: "", currentFolderRelativePath: "" },
+            gridContainer,
+            folderBreadcrumb: createNode(),
+            folderBreadcrumbController: { setFolderBreadcrumb: vi.fn() },
+            customSelect,
+            reloadGrid,
+        }).bindGridFolderNavigation();
+        gridContainer.dispatchEvent({
+            type: "mjr:open-folder-asset",
+            detail: { asset: { kind: "folder", root_id: "rid", filepath: "/mnt/media" } },
+        });
+
+        // The dropdown owns the root change (state, label, reload).
+        expect(customSelect.value).toBe("rid");
+        expect(changed).toHaveBeenCalledTimes(1);
+        expect(reloadGrid).not.toHaveBeenCalled();
+        expect(usePanelStore().currentFolderRelativePath).toBe("");
     });
 });

@@ -1,6 +1,6 @@
 import { t as e } from "./createVueApp-C3FdDUlD.mjs";
 import { C as t, D as n, E as r, H as i, J as a, K as o, M as s, O as c, P as l, Q as u, T as d, U as f, W as p, gt as m, j as h, k as g, ot as _, st as v } from "./mjr-primevue-DsQqTbK4.mjs";
-import { a as y, un as b, y as x } from "./client-B2Gv39nl.mjs";
+import { a as y, ln as b, y as x } from "./client-DC0Ns4U9.mjs";
 // ui/vue/components/panel/NativeModels.vue?vue&type=script&setup=true&lang.ts
 var S = ["disabled"], C = { key: 0 }, w = { key: 0 }, T = { key: 1 }, E = { key: 1 }, D = { "aria-live": "polite" }, O = /* @__PURE__ */ l({
 	__name: "NativeModels",

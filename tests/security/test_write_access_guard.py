@@ -18,7 +18,6 @@ def _clear_auth_env(monkeypatch):
         "MAJOOR_ALLOW_WRITE",
         "MAJOOR_ALLOW_DELETE",
         "MAJOOR_ALLOW_RENAME",
-        "MAJOOR_ALLOW_OPEN_IN_FOLDER",
         "MAJOOR_REQUIRE_AUTH",
         "MAJOOR_ALLOW_REMOTE_WRITE",
     ):

@@ -158,10 +158,6 @@ export async function setWorkflowRootsSetting(workflowRoots: any, options: Recor
     return post(ENDPOINTS.SETTINGS_WORKFLOW_ROOTS, { workflow_roots: value }, options);
 }
 
-export async function openWorkflowRoot(options: Record<string, any> = {}) {
-    return post(ENDPOINTS.WORKFLOWS_OPEN_ROOT, {}, options);
-}
-
 export async function getSecuritySettings() {
     return get("/mjr/am/settings/security");
 }
@@ -183,19 +179,6 @@ export async function bootstrapSecurityToken() {
         }
     }
     return res;
-}
-
-export async function openInFolder(assetOrId: any) {
-    if (assetOrId && typeof assetOrId === "object") {
-        const fp = String(
-            assetOrId.filepath || assetOrId.path || assetOrId?.file_info?.filepath || "",
-        ).trim();
-        // Browser/custom-root assets can have synthetic or stale IDs. Their explicit
-        // absolute path is the authoritative value for this path-based operation.
-        if (fp) return post("/mjr/am/open-in-folder", { filepath: fp });
-        return post("/mjr/am/open-in-folder", { asset_id: normalizeAssetId(assetOrId.id) });
-    }
-    return post("/mjr/am/open-in-folder", { asset_id: normalizeAssetId(assetOrId) });
 }
 
 export async function collectFiles(assetOrPath: any) {

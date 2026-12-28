@@ -17,7 +17,7 @@
     "file": "user_guide.html",
     "source": "unprotect/network_evasion.yar",
     "rule": "network_tcp_listen",
-    "sha256": "2fa0fe8edcf7ff1d3f327c2468fae7b3addc564da5f5c504950b93fd00cdbb89",
+    "sha256": "0fac49e2867df0cbe5d10fcdf16a6bf549ebae180df14ce6b0b9734c127dda2d",
     "reason": "The HTML guide contains a Chocolatey example and unrelated prose about networking. No listener is created by the matched text."
   },
   {

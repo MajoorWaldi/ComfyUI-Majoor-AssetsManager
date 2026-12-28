@@ -18,7 +18,6 @@ vi.mock("../api/client.js", () => ({
     deleteWorkflow: vi.fn(),
     duplicateWorkflow: vi.fn(),
     moveWorkflow: vi.fn(),
-    openInFolder: vi.fn(),
     markWorkflowLoaded: vi.fn(),
     getWorkflowContent: vi.fn(),
     listWorkflowThumbnailCandidates: vi.fn(),

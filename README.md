@@ -107,6 +107,11 @@ Move useful assets and workflow context back into ComfyUI:
 - **Fixed missing `adapters.tools` module on Registry installs**: an over-broad `.comfyignore` pattern was stripping the ExifTool/FFProbe adapters out of published packages, causing a startup `ModuleNotFoundError`.
 - Search by part of a file name, sidecar JSON metadata, workflow tab cleanup, duplicate-stack and asset-sync fixes.
 
+### v2.6.1 Highlights
+- The custom browser stays inside the folders you add. It no longer lists the drives of the machine.
+- System folders, whole drives and home folders cannot be added as a library. Folders are chosen from the machine that runs ComfyUI.
+- **Open in folder** becomes **Copy folder path** (`Ctrl+Shift+E`): Majoor no longer starts desktop programs.
+
 ### v2.6.0 Highlights
 - Choose installed ComfyUI models for visual similarity, descriptions and suggested tags in **Majoor settings → Configure models**. [Native AI guide](docs/IA_NATIVE_COMFY.md)
 - Switch models without losing earlier indexes. Run backfill to process missing items.
@@ -296,7 +301,7 @@ If the Majoor nodes are **not** used, the asset manager falls back to its standa
 - **Add to Collection**: Save to existing or new collection
 - **Rename**: Change filename
 - **Delete**: Remove asset (with confirmation)
-- **Open in Folder** reveals library media in the local file manager. It is enabled by default for direct local connections and can be disabled under Security.
+- **Copy Folder Path**: Copy the containing folder, ready to paste in Explorer or Finder (`Ctrl+Shift+E`)
 - **Collect Files**: Bundle the asset, its workflow, traced prompt text, and all referenced media inputs into a ZIP created next to the file (see [`docs/COLLECT_FILES.md`](docs/COLLECT_FILES.md))
 - **Copy Path**: Copy full file path to clipboard
 - **Stage to Input**: Copy to ComfyUI input directory
@@ -793,4 +798,4 @@ Optional attribution request: See [`NOTICE`](NOTICE) file for details.
 ---
 
 *Last updated: December 27, 2026*
-*Version: 2.6.0*
+*Version: 2.6.1*

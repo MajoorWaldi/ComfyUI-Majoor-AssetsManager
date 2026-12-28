@@ -4,6 +4,18 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+## [2.6.1] - 2026-12-28
+
+### Security
+- **Media is served only from your libraries.** The custom browser listed and opened media anywhere on the disk for local requests (`browser_mode`). `/mjr/am/list`, `/mjr/am/custom-view` and `/mjr/am/folder-info` now refuse every path outside the input, output and registered folders, including through symbolic links.
+- **Folders that cannot be a library**: whole drives, system folders, complete home folders and credential folders are refused for custom, input, output, index and workflow folders. Folders added by an earlier version keep working.
+- **Folders are chosen locally.** Changing which folders Majoor exposes needs a browser on the machine that runs ComfyUI. On a headless, Docker or remote server, set `MAJOOR_ALLOW_REMOTE_LIBRARY_ROOTS=1`.
+- **No desktop programs are started.** The routes `/mjr/am/open-in-folder` and `/mjr/am/workflows/open-root`, the *Allow Open in Folder* setting and `MAJOOR_ALLOW_OPEN_IN_FOLDER` are removed.
+
+### Changed
+- **Copy folder path** replaces *Open in folder* and *Show in Explorer* in the menus and on `Ctrl+Shift+E`.
+- Without a selected folder, the custom browser shows the folders you added. Opening one selects it.
+
 ## [2.6.0] - 2026-12-27
 
 ### Added

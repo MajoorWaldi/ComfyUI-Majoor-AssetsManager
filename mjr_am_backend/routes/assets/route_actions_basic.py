@@ -2,17 +2,10 @@
 
 from __future__ import annotations
 
-import os
-import shutil
-import subprocess
-import sys
-from collections.abc import Awaitable, Callable, Mapping
-from pathlib import Path
+from collections.abc import Awaitable, Callable
 from typing import Any
 
 from aiohttp import web
-from mjr_am_backend.features.assets.request_context_service import PrepareAssetPathContext
-from mjr_am_backend.routes.core.paths import _is_allowed_view_media_file
 from mjr_am_backend.shared import Result
 from mjr_am_backend.shared import sanitize_error_message as _safe_error_message
 
@@ -124,114 +117,6 @@ async def handle_update_asset_tags(
         tag_count=len(sanitized_tags),
     )
     return json_response(result)
-
-
-async def handle_open_in_folder(
-    request: web.Request,
-    *,
-    prepare_asset_path_context: PrepareAssetPathContext,
-    is_resolved_path_allowed: Callable[[Path], bool],
-    resolve_body_filepath: Callable[[dict[str, Any] | None], Path | None],
-    load_asset_filepath_by_id: Callable[[dict[str, Any], int], Awaitable[Result[str]]],
-    normalize_path: Callable[[str], Path | None],
-    read_json: Callable[[web.Request], Awaitable[Any]],
-    require_services: Callable[[], Awaitable[tuple[dict[str, Any], Result[Any] | None]]],
-    resolve_security_prefs: Callable[[Mapping[str, Any] | None], Awaitable[Mapping[str, Any] | None]],
-    require_operation_enabled: Callable[..., Result[Any]],
-    require_write_access: Callable[[web.Request], Result[Any]],
-    check_rate_limit: Callable[..., tuple[bool, int | None]],
-    csrf_error: Callable[[web.Request], str | None],
-    json_response: Callable[[Any], web.Response],
-    logger: Any,
-) -> web.Response:
-    path_context_res = await prepare_asset_path_context(
-        request,
-        operation="open_in_folder",
-        rate_limit_endpoint="open_in_folder",
-        max_requests=1,
-        window_seconds=2,
-        require_services=require_services,
-        resolve_security_prefs=resolve_security_prefs,
-        require_operation_enabled=require_operation_enabled,
-        require_write_access=require_write_access,
-        check_rate_limit=check_rate_limit,
-        read_json=read_json,
-        csrf_error=csrf_error,
-        normalize_path=normalize_path,
-        resolve_body_filepath=resolve_body_filepath,
-        load_asset_filepath=load_asset_filepath_by_id,
-    )
-    if not path_context_res.ok:
-        return json_response(path_context_res)
-    path_context = path_context_res.data
-    candidate = path_context.candidate_path if path_context else None
-    if candidate is None:
-        return json_response(Result.Err("INVALID_INPUT", "Missing filepath or asset_id"))
-
-    try:
-        resolved = candidate.resolve(strict=True)
-    except Exception:
-        return json_response(Result.Err("NOT_FOUND", "File does not exist"))
-
-    if not is_resolved_path_allowed(resolved) or not _is_allowed_view_media_file(resolved):
-        return json_response(Result.Err("FORBIDDEN", "Choose a media file inside an allowed library"))
-    if not resolved.is_file() or not is_resolved_path_allowed(resolved.parent):
-        return json_response(Result.Err("FORBIDDEN", "Invalid media folder"))
-
-    def _execute_command(command: list[str]) -> None:
-        if not shutil.which(command[0]):
-            raise FileNotFoundError(command[0])
-        try:
-            subprocess.Popen(
-                command,
-                stdout=subprocess.DEVNULL,
-                stderr=subprocess.DEVNULL,
-                shell=False,
-            )
-        except OSError as exc:
-            raise RuntimeError(f"Failed to launch {command[0]}: {exc}") from exc
-
-    commands: list[list[str]] = []
-    fallback_command: list[str] | None = None
-
-    if sys.platform == "darwin":
-        commands.append(["open", "-R", str(resolved)])
-        fallback_command = ["open", str(resolved.parent)]
-        selected = True
-    elif os.name == "nt":
-        commands.append(["explorer.exe", f"/select,{str(resolved)}"])
-        fallback_command = ["explorer.exe", str(resolved.parent)]
-        selected = True
-    else:
-        commands.append(["xdg-open", str(resolved.parent)])
-        selected = False
-
-    last_exception: Exception | None = None
-
-    for cmd in commands:
-        try:
-            _execute_command(cmd)
-            payload: dict[str, Any] = {"opened": True, "selected": selected}
-            if cmd[0] == "xdg-open":
-                payload["fallback"] = "xdg-open"
-            return json_response(Result.Ok(payload))
-        except Exception as exc:
-            last_exception = exc
-
-    if fallback_command:
-        try:
-            _execute_command(fallback_command)
-            return json_response(Result.Ok({"opened": True, "selected": False, "fallback": "open"}))
-        except Exception as exc:
-            last_exception = exc
-
-    logger.debug("Open in folder fallback exhausted: %s", last_exception)
-    return json_response(
-        Result.Err(
-            "DEGRADED",
-            _safe_error_message(last_exception or ValueError("Failed to open folder"), "Failed to open folder"),
-        )
-    )
 
 
 async def handle_get_all_tags(

@@ -21,7 +21,7 @@ Quick reference for Majoor Assets Manager shortcuts. For full details including 
 | **F2** | Rename |
 | **Del** | Delete |
 | **Ctrl+Shift+C** | Copy Path |
-| **Ctrl+Shift+E** | Open in Explorer |
+| **Ctrl+Shift+E** | Copy Folder Path |
 | **Ctrl+F / Ctrl+K** | Focus Search |
 
 ## Quick Filter Buttons

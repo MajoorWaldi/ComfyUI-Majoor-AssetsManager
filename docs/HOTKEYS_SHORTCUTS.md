@@ -60,7 +60,7 @@ These shortcuts apply when the asset grid has focus.
 | **Ctrl+A** / **Cmd+A**         | Select All           |
 | **Ctrl+D** / **Cmd+D**         | Deselect All         |
 | **Ctrl+Shift+C** / **Cmd+Shift+C** | Copy selected asset path |
-| **Ctrl+Shift+E** / **Cmd+Shift+E** | Open selected asset in Explorer/Finder |
+| **Ctrl+Shift+E** / **Cmd+Shift+E** | Copy the folder path of the selected asset |
 | **Ctrl+Click** / **Cmd+Click** | Toggle Selection     |
 | **Shift+Click**                | Range Selection      |
 | **Home**                       | Go to first asset    |
@@ -86,7 +86,7 @@ These shortcuts apply when the asset grid has focus.
 | **Delete**                         | Delete File (with confirmation) |
 | **S**                              | Download File                   |
 | **Ctrl+Shift+C** / **Cmd+Shift+C** | Copy File Path                  |
-| **Ctrl+Shift+E** / **Cmd+Shift+E** | Open in Explorer/Finder         |
+| **Ctrl+Shift+E** / **Cmd+Shift+E** | Copy Folder Path                |
 
 ---
 

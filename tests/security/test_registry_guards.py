@@ -1,14 +1,12 @@
 """Regression checks using temporary media, mocked sessions and no desktop launches."""
-import json
-from unittest.mock import AsyncMock, Mock
+from unittest.mock import Mock
 
 import pytest
-from aiohttp import web
 from aiohttp.test_utils import make_mocked_request
 from mjr_am_backend.features.workflows import service
 from mjr_am_backend.routes.assets import path_guard
 from mjr_am_backend.routes.core.security import _is_direct_local_request
-from mjr_am_backend.routes.handlers import assets_impl, batch_zip, workflows
+from mjr_am_backend.routes.handlers import assets_impl, batch_zip
 from mjr_am_backend.shared import Result
 
 
@@ -24,34 +22,6 @@ def test_desktop_requires_direct_loopback(peer, headers, local):
     transport.get_extra_info.return_value = (peer, 1234)
     request = make_mocked_request("POST", "/", transport=transport, headers=headers)
     assert _is_direct_local_request(request) is local
-
-
-@pytest.mark.asyncio
-@pytest.mark.parametrize("local,enabled", [(False, True), (True, False), (True, True)])
-async def test_workflow_folder_respects_desktop_policy(monkeypatch, tmp_path, local, enabled):
-    app = web.Application()
-    routes = web.RouteTableDef()
-    workflows.register_workflow_routes(routes)
-    app.add_routes(routes)
-    monkeypatch.setattr(workflows, "_csrf_error", lambda _: None)
-    monkeypatch.setattr(workflows, "_require_write_access", lambda _: Result.Ok(True))
-    monkeypatch.setattr(workflows, "_is_direct_local_request", lambda _: local)
-    monkeypatch.setattr(workflows, "_require_services", AsyncMock(return_value=({}, None)))
-    monkeypatch.setattr(workflows, "_resolve_security_prefs", AsyncMock(return_value={"allow_open_in_folder": enabled}))
-    monkeypatch.setattr(workflows, "_check_workflow_write_rate_limit", lambda *_: Result.Ok(True))
-    monkeypatch.setattr(workflows, "_audit_workflow_write", AsyncMock())
-    monkeypatch.setattr(workflows, "managed_workflow_root", lambda **_: tmp_path)
-    monkeypatch.setattr(workflows, "workflow_roots", lambda: [tmp_path])
-    launch = Mock(return_value=Result.Ok({"opened": True}))
-    monkeypatch.setattr(workflows, "_open_folder_path", launch)
-    req = make_mocked_request("POST", "/mjr/am/workflows/open-root", app=app)
-    result = json.loads((await (await app.router.resolve(req)).handler(req)).text)
-    if local and enabled:
-        assert result["ok"]
-        launch.assert_called_once_with(tmp_path)
-    else:
-        assert result["code"] == "FORBIDDEN"
-        launch.assert_not_called()
 
 
 def test_media_policy_applies_to_download_preview_and_zip(monkeypatch, tmp_path):

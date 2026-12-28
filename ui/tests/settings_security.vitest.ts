@@ -36,10 +36,10 @@ describe("settingsSecurity recommended remote LAN preset", () => {
         vi.resetModules();
         vi.unstubAllGlobals();
         vi.clearAllMocks();
-        globalThis.location = ({
+        globalThis.location = {
             protocol: "http:",
             hostname: "192.168.1.10",
-        } as any);
+        } as any;
         vi.stubGlobal("crypto", {
             getRandomValues: vi.fn((buffer) => {
                 for (let index = 0; index < buffer.length; index += 1) {
@@ -180,9 +180,7 @@ describe("settingsSecurity recommended remote LAN preset", () => {
         expect(defs.find((def) => def.id === "Majoor.Safety.ConfirmDeletion")?.defaultValue).toBe(
             true,
         );
-        expect(defs.find((def) => def.id === "Majoor.Security.safeMode")?.defaultValue).toBe(
-            false,
-        );
+        expect(defs.find((def) => def.id === "Majoor.Security.safeMode")?.defaultValue).toBe(false);
         expect(defs.find((def) => def.id === "Majoor.Security.allowWrite")?.defaultValue).toBe(
             true,
         );
@@ -192,9 +190,7 @@ describe("settingsSecurity recommended remote LAN preset", () => {
         expect(defs.find((def) => def.id === "Majoor.Security.allowRename")?.defaultValue).toBe(
             true,
         );
-        expect(
-            defs.find((def) => def.id === "Majoor.Security.allowOpenInFolder")?.defaultValue,
-        ).toBe(true);
+        expect(defs.find((def) => def.id === "Majoor.Security.allowOpenInFolder")).toBeUndefined();
         expect(defs.find((def) => def.id === "Majoor.Security.allowResetIndex")?.defaultValue).toBe(
             true,
         );

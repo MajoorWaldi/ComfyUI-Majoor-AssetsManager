@@ -222,12 +222,13 @@ export function createBrowserNavigationController({
             await navigateFolder(parent);
         };
 
-        const buildItem = (label: any, target: any, isCurrent = false) => ({
+        const buildItem = (label: any, target: any, isCurrent = false, isHome = false) => ({
             label: String(label || ""),
             target: String(target || ""),
             current: !!isCurrent,
+            isHome,
             onClick: async () => {
-                if (label === "Computer" && String(read("customRootId", "") || "").trim()) {
+                if (isHome && String(read("customRootId", "") || "").trim()) {
                     await resetToBrowserRoot();
                     return;
                 }
@@ -235,7 +236,9 @@ export function createBrowserNavigationController({
             },
         });
 
-        const breadcrumbItems = [buildItem(t("label.computer", "Computer"), "", !rel)];
+        const breadcrumbItems = [
+            buildItem(t("label.computer", "Folders"), "", !rel && !selectedRootId, true),
+        ];
         if (selectedRootId) {
             breadcrumbItems.push(buildItem(selectedRootLabel || selectedRootId, "", !rel));
         }
@@ -292,7 +295,7 @@ export function createBrowserNavigationController({
         sep0.className = "mjr-folder-breadcrumb-separator";
         folderBreadcrumb.appendChild(sep0);
 
-        const mk = (label: any, target: any, isCurrent = false) => {
+        const mk = (label: any, target: any, isCurrent = false, isHome = false) => {
             const el = document.createElement("button");
             el.type = "button";
             el.textContent = label;
@@ -303,7 +306,7 @@ export function createBrowserNavigationController({
                 el.addEventListener(
                     "click",
                     async () => {
-                        if (label === "Computer" && String(read("customRootId", "") || "").trim()) {
+                        if (isHome && String(read("customRootId", "") || "").trim()) {
                             await resetToBrowserRoot();
                             return;
                         }
@@ -325,13 +328,24 @@ export function createBrowserNavigationController({
                 folderBreadcrumb.appendChild(sep);
             }
             const item = breadcrumbItems[i];
-            folderBreadcrumb.appendChild(mk(item.label, item.target, item.current));
+            folderBreadcrumb.appendChild(mk(item.label, item.target, item.current, item.isHome));
         }
     };
 
     const bindGridFolderNavigation = () => {
         const onOpenFolderAsset = async (e: any) => {
             const asset = e?.detail?.asset || null;
+            // Card of a registered folder: select it like the folder dropdown does,
+            // so everything below stays relative to that root.
+            const rootId = String(asset?.root_id || "").trim();
+            if (rootId && !String(read("customRootId", "") || "").trim() && customSelect) {
+                customSelect.value = rootId;
+                if (customSelect.value === rootId) {
+                    folderBackStack.length = 0;
+                    customSelect.dispatchEvent(new Event("change"));
+                    return;
+                }
+            }
             const target = resolveFolderTargetPath(asset || {});
             const prev = currentFolderPath();
             if (target !== prev) {

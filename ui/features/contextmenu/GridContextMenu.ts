@@ -18,7 +18,6 @@ import {
     listWorkflowThumbnailCandidates,
     markWorkflowLoaded,
     moveWorkflow,
-    openInFolder,
     post,
     removeFilepathsFromCollection,
     renameAsset,
@@ -28,6 +27,7 @@ import {
 import { ENDPOINTS, buildBatchZipDownloadURL, buildDownloadURL } from "../../api/endpoints.js";
 import { ASSET_RATING_CHANGED_EVENT } from "../../app/events.js";
 import { t } from "../../app/i18n.js";
+import { copyFolderPath } from "../../utils/copyFolderPath.js";
 import { loadMajoorSettings } from "../../app/settings/settingsCore.js";
 import { comfyConfirm, comfyPrompt } from "../../app/dialogs.js";
 import { comfyToast } from "../../app/toast.js";
@@ -815,21 +815,6 @@ async function _exportWorkflowAsset(asset: any) {
     }
 }
 
-async function _showWorkflowInExplorer(asset: any) {
-    const filepath = String(asset?.filepath || "").trim();
-    if (!filepath) {
-        comfyToast(t("toast.workflowMissingPath", "Workflow file path is missing."), "error");
-        return;
-    }
-    const result = await openInFolder({ filepath });
-    if (!result?.ok) {
-        comfyToast(result?.error || t("toast.openFolderFailed", "Failed to open folder."), "error");
-        return;
-    }
-    comfyToast(t("toast.openedInFolder", "Opened in folder"), "success", 1600);
-}
-
-
 async function _assignAssetAsWorkflowThumbnail(asset: any) {
     const sourceFilepath = getAssetFilepath(asset);
     if (!sourceFilepath) {
@@ -1295,10 +1280,10 @@ function _buildAssetItems({
                 () => _exportWorkflowAsset(asset),
             ),
             createItem(
-                t("ctx.showInExplorer", "Show in Explorer"),
-                "pi pi-folder-open",
+                t("ctx.copyFolderPath", "Copy folder path"),
+                "pi pi-folder",
                 null,
-                () => _showWorkflowInExplorer(asset),
+                () => copyFolderPath(asset?.filepath),
             ),
             createItem(
                 t("ctx.deleteWorkflow", "Delete workflow"),
@@ -1480,18 +1465,11 @@ function _buildAssetItems({
 
     items.push(
         createItem(
-            t("ctx.openInFolder", "Open in folder"),
-            "pi pi-folder-open",
-            getShortcutDisplay("OPEN_IN_FOLDER"),
-            async () => {
-                const res = await openInFolder(asset);
-                if (!res?.ok) {
-                    comfyToast(res?.error || t("toast.openFolderFailed"), "error");
-                } else {
-                    comfyToast(t("toast.openedInFolder"), "info", 2000);
-                }
-            },
-            { disabled: !(asset?.id || getAssetFilepath(asset)) },
+            t("ctx.copyFolderPath", "Copy folder path"),
+            "pi pi-folder",
+            getShortcutDisplay("COPY_FOLDER_PATH"),
+            () => copyFolderPath(getAssetFilepath(asset)),
+            { disabled: !getAssetFilepath(asset) },
         ),
         createItem(
             t("ctx.collectFiles", "Collect files"),

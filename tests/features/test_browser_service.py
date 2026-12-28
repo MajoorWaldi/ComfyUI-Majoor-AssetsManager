@@ -1,6 +1,21 @@
 from pathlib import Path
 
+import pytest
 from mjr_am_backend.features.browser import list_filesystem_browser_entries, list_visible_subfolders
+from mjr_am_backend.features.browser import service as browser_service
+from mjr_am_backend.routes.core import paths
+from mjr_am_backend.shared import Result
+
+
+@pytest.fixture(autouse=True)
+def _registered_library(monkeypatch, tmp_path: Path):
+    """Register ``tmp_path/library`` only; the listing may not leave it."""
+    library = tmp_path / "library"
+    library.mkdir()
+    roots = Result.Ok([{"id": "rid", "path": str(library), "label": "My library"}])
+    monkeypatch.setattr(browser_service, "list_custom_roots", lambda: roots)
+    monkeypatch.setattr(paths, "list_custom_roots", lambda: roots)
+    return library
 
 
 def test_list_visible_subfolders_filters_dot_hidden(tmp_path: Path) -> None:
@@ -29,25 +44,42 @@ def test_list_visible_subfolders_rejects_traversal(tmp_path: Path) -> None:
     assert res.code == "INVALID_INPUT"
 
 
-def test_browser_entries_roots_mode_ok() -> None:
+def test_browser_entries_without_path_list_registered_libraries_only(_registered_library: Path) -> None:
     res = list_filesystem_browser_entries("", "*", 100, 0)
     assert res.ok
-    data = res.data or {}
-    assert isinstance(data.get("assets"), list)
+    assets = res.data["assets"]
+    assert [(a["filename"], a["filepath"], a["root_id"], a["subfolder"]) for a in assets] == [
+        ("My library", str(_registered_library), "rid", "")
+    ]
 
 
-def test_browser_entries_deep_nested_directory(tmp_path: Path) -> None:
-    deep_dir = tmp_path / "a" / "b" / "c" / "d"
+def test_browser_entries_refuse_paths_outside_registered_libraries(tmp_path: Path, _registered_library: Path) -> None:
+    outside = tmp_path / "outside"
+    outside.mkdir()
+    (outside / "private.png").write_bytes(b"x")
+    candidates = ["/", str(tmp_path), str(outside), str(tmp_path / "missing"), str(_registered_library / ".." / "outside")]
+    try:
+        (_registered_library / "link").symlink_to(outside, target_is_directory=True)
+        candidates.append(str(_registered_library / "link"))
+    except OSError:
+        pass  # symlinks need a privilege on Windows
+    for candidate in candidates:
+        res = list_filesystem_browser_entries(candidate, "*", 100, 0)
+        assert (res.ok, res.code) == (False, "FORBIDDEN"), candidate
+
+
+def test_browser_entries_deep_nested_directory(_registered_library: Path) -> None:
+    deep_dir = _registered_library / "a" / "b" / "c" / "d"
     deep_dir.mkdir(parents=True)
     media = deep_dir / "image.png"
     media.write_bytes(b"\x89PNG\r\n\x1a\n")
 
-    root_res = list_filesystem_browser_entries(str(tmp_path), "*", 200, 0)
+    root_res = list_filesystem_browser_entries(str(_registered_library), "*", 200, 0)
     assert root_res.ok
     root_assets = (root_res.data.get("assets") or []) if isinstance(root_res.data, dict) else []
     assert any(str(item.get("filename")) == "a" and str(item.get("kind")) == "folder" for item in root_assets)
 
-    level2_res = list_filesystem_browser_entries(str(tmp_path / "a" / "b"), "*", 200, 0)
+    level2_res = list_filesystem_browser_entries(str(_registered_library / "a" / "b"), "*", 200, 0)
     assert level2_res.ok
     level2_assets = (level2_res.data.get("assets") or []) if isinstance(level2_res.data, dict) else []
     assert any(str(item.get("filename")) == "c" and str(item.get("kind")) == "folder" for item in level2_assets)
@@ -58,14 +90,14 @@ def test_browser_entries_deep_nested_directory(tmp_path: Path) -> None:
     assert any(str(item.get("filename")) == "image.png" for item in level4_assets)
 
 
-def test_browser_entries_size_filters_apply_in_browser_mode(tmp_path: Path) -> None:
-    small = tmp_path / "small.png"
-    big = tmp_path / "big.png"
+def test_browser_entries_size_filters_apply_in_browser_mode(_registered_library: Path) -> None:
+    small = _registered_library / "small.png"
+    big = _registered_library / "big.png"
     small.write_bytes(b"\x89PNG\r\n\x1a\n" + b"a" * 8)
     big.write_bytes(b"\x89PNG\r\n\x1a\n" + b"b" * 4096)
 
     res = list_filesystem_browser_entries(
-        str(tmp_path),
+        str(_registered_library),
         "*",
         200,
         0,
@@ -78,11 +110,11 @@ def test_browser_entries_size_filters_apply_in_browser_mode(tmp_path: Path) -> N
     assert "small.png" not in names
 
 
-def test_browser_entries_size_max_lt_min_is_normalized(tmp_path: Path) -> None:
-    f = tmp_path / "x.png"
+def test_browser_entries_size_max_lt_min_is_normalized(_registered_library: Path) -> None:
+    f = _registered_library / "x.png"
     f.write_bytes(b"\x89PNG\r\n\x1a\n" + b"x" * 2048)
     res = list_filesystem_browser_entries(
-        str(tmp_path),
+        str(_registered_library),
         "*",
         200,
         0,
@@ -92,12 +124,12 @@ def test_browser_entries_size_max_lt_min_is_normalized(tmp_path: Path) -> None:
     assert res.ok
 
 
-def test_browser_entries_dimension_filters_exclude_unknown_dimensions(tmp_path: Path) -> None:
-    f = tmp_path / "x.png"
+def test_browser_entries_dimension_filters_exclude_unknown_dimensions(_registered_library: Path) -> None:
+    f = _registered_library / "x.png"
     f.write_bytes(b"\x89PNG\r\n\x1a\n" + b"x" * 128)
 
     res = list_filesystem_browser_entries(
-        str(tmp_path),
+        str(_registered_library),
         "*",
         200,
         0,

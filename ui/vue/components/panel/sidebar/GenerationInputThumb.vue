@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { ref } from "vue";
 import { ENDPOINTS } from "../../../../api/endpoints.js";
-import { openInFolder, post } from "../../../../api/client.js";
+import { post } from "../../../../api/client.js";
+import { copyFolderPath } from "../../../../utils/copyFolderPath.js";
 import { t } from "../../../../app/i18n.js";
 import { comfyToast } from "../../../../app/toast.js";
 import { getRawHostApp } from "../../../../app/hostAdapter.js";
@@ -158,15 +159,6 @@ async function openInFloatingViewer() {
     }
 }
 
-async function openSourceFolder() {
-    const result = await openInFolder(asAsset());
-    if (!result?.ok) {
-        comfyToast(result?.error || t("toast.openFolderFailed", "Failed to open folder."), "error");
-        return;
-    }
-    comfyToast(t("toast.openedInFolder", "Opened in folder"), "info", 1600);
-}
-
 async function loadAssetToCanvas() {
     const asset = asAsset();
     const payload = {
@@ -227,7 +219,7 @@ function handleContextMenu(event: MouseEvent) {
             createMenuItem(t("ctx.openInFloatingViewer", "Open in Floating Viewer"), "pi pi-window-maximize", openInFloatingViewer, {
                 disabled: !canOpenPreview(),
             }),
-            createMenuItem(t("ctx.openInFolder", "Open in folder"), "pi pi-folder-open", openSourceFolder, {
+            createMenuItem(t("ctx.copyFolderPath", "Copy folder path"), "pi pi-folder", () => copyFolderPath(props.inputFile?.filepath), {
                 disabled: !props.inputFile?.filepath,
             }),
             createSeparator(),

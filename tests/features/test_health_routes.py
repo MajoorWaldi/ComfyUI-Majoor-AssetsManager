@@ -13,6 +13,12 @@ from mjr_am_backend.runtime_activity import mark_generation_finished
 from mjr_am_backend.shared import Result
 
 
+@pytest.fixture(autouse=True)
+def _allow_directory_settings(monkeypatch):
+    """Mocked requests have no peer; the local-only guard has its own tests."""
+    monkeypatch.setenv("MAJOOR_ALLOW_REMOTE_LIBRARY_ROOTS", "1")
+
+
 def _build_health_app() -> web.Application:
     app = web.Application()
     routes = web.RouteTableDef()

@@ -642,7 +642,6 @@ export async function getFolderInfo(
     const params = [];
     if (fp) {
         params.push(`filepath=${encodeURIComponent(fp)}`);
-        params.push("browser_mode=1");
     } else {
         if (rid) params.push(`root_id=${encodeURIComponent(rid)}`);
         if (sub) params.push(`subfolder=${encodeURIComponent(sub)}`);

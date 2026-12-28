@@ -64,6 +64,7 @@ async def test_custom_roots_post_success_with_watcher(monkeypatch, tmp_path: Pat
     monkeypatch.setattr(m, "_csrf_error", lambda _request: None)
     monkeypatch.setattr(m, "_require_write_access", lambda _request: Result.Ok({}))
     monkeypatch.setattr(m, "_read_json", _read_json)
+    monkeypatch.setattr(m, "_require_library_admin", lambda _request: Result.Ok(True))
     monkeypatch.setattr(m, "add_custom_root", lambda path, label=None: Result.Ok({"id": "rid", "path": path, "label": label}))
     monkeypatch.setattr(m, "_require_services", _require_services)
     monkeypatch.setattr(m, "_kickoff_background_scan", _scan)
