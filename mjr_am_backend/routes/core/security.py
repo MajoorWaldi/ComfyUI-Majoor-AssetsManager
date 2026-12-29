@@ -80,6 +80,7 @@ from .security_tokens import (
     _extract_mjr_token_header,
     _extract_write_token_from_cookie,
     _extract_write_token_from_headers,
+    _get_runtime_write_token_hash,
     _get_write_token,
     _get_write_token_hash,
     _hash_token,
@@ -339,7 +340,7 @@ def _check_write_access(
         writes, even when an (auto-generated) API token is configured.
     Persisted UI settings take precedence over env var fallbacks.
     """
-    configured_hash = _get_write_token_hash()
+    configured_hash = _get_write_token_hash() or _get_runtime_write_token_hash()
     require_auth = _resolve_security_flag("require_auth", "MAJOOR_REQUIRE_AUTH", default=False)
     allow_remote = _resolve_security_flag(
         "allow_remote_write", "MAJOOR_ALLOW_REMOTE_WRITE", default=False
@@ -482,8 +483,10 @@ def _push_request_user_context(request: web.Request | None) -> Any:
 
 def _reset_security_state_for_tests() -> None:
     from .security_rate_limit import _reset_rate_limit_state_for_tests
+    from .security_tokens import _set_runtime_write_token_hash
 
     _reset_rate_limit_state_for_tests()
+    _set_runtime_write_token_hash("")
     try:
         _is_trusted_proxy.cache_clear()
     except Exception:
