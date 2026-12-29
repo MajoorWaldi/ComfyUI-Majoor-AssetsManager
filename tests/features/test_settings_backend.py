@@ -1,9 +1,14 @@
 import os
 import sys
 from pathlib import Path
+from unittest.mock import Mock
 
 import pytest
+from aiohttp import web
+from aiohttp.test_utils import make_mocked_request
 from mjr_am_backend.routes.core import security as sec
+from mjr_am_backend.routes.core import security_tokens
+from mjr_am_backend.routes.handlers import health
 from mjr_am_backend.settings import (
     _AI_VERBOSE_LOGS_KEY,
     _INPUT_DIRECTORY_KEY,
@@ -176,6 +181,96 @@ async def test_rotate_and_bootstrap_token():
 
     boot = await s.bootstrap_api_token()
     assert boot.ok and boot.data.get("api_token")
+
+
+@pytest.mark.asyncio
+async def test_session_bootstrap_token_authorizes_remote_writes_without_persistence(monkeypatch):
+    monkeypatch.setattr(security_tokens, "_runtime_write_token_hash", "")
+    monkeypatch.setattr(sec, "_resolve_security_flag", lambda *args, **kwargs: False)
+    db = _DB()
+    settings = AppSettings(db)
+    await settings.ensure_security_bootstrap()
+    boot = await settings.bootstrap_api_token()
+    token = boot.data["api_token"]
+
+    assert _SECURITY_API_TOKEN_KEY not in db.store
+    assert _SECURITY_API_TOKEN_HASH_KEY not in db.store
+    assert os.environ.get("MAJOOR_API_TOKEN_HASH") is None
+    assert not sec._has_configured_write_token()
+
+    headers = {"Cookie": f"mjr_write_token={token}"}
+    allowed = sec._check_write_access(peer_ip="203.0.113.10", headers=headers, request_scheme="https")
+    assert allowed.ok and allowed.meta["auth"] == "token"
+    assert sec._check_write_access(peer_ip="127.0.0.1", headers={}).ok
+    for rejected_headers in ({}, {"Cookie": "mjr_write_token=invalid"}):
+        rejected = sec._check_write_access(
+            peer_ip="203.0.113.10", headers=rejected_headers, request_scheme="https"
+        )
+        assert not rejected.ok and rejected.code == "AUTH_REQUIRED"
+    insecure = sec._check_write_access(peer_ip="203.0.113.10", headers=headers, request_scheme="http")
+    assert not insecure.ok and insecure.code == "FORBIDDEN"
+
+    monkeypatch.setattr(sec, "_resolve_security_flag", lambda key, *args, **kwargs: key == "require_auth")
+    assert not sec._check_write_access(peer_ip="127.0.0.1", headers={}).ok
+    assert sec._check_write_access(peer_ip="127.0.0.1", headers=headers).ok
+    monkeypatch.setattr(sec, "_resolve_security_flag", lambda *args, **kwargs: False)
+
+    monkeypatch.setenv("MAJOOR_API_TOKEN_HASH", settings._hash_api_token("configured-token"))
+    assert not sec._check_write_access(
+        peer_ip="203.0.113.10", headers=headers, request_scheme="https"
+    ).ok
+    monkeypatch.delenv("MAJOOR_API_TOKEN_HASH")
+
+    rotated = await settings.rotate_api_token()
+    assert rotated.ok
+    assert not sec._check_write_access(
+        peer_ip="203.0.113.10", headers=headers, request_scheme="https"
+    ).ok
+    new_headers = {"Cookie": f"mjr_write_token={rotated.data['api_token']}"}
+    assert sec._check_write_access(
+        peer_ip="203.0.113.10", headers=new_headers, request_scheme="https"
+    ).ok
+
+
+@pytest.mark.asyncio
+async def test_remote_bootstrap_cookie_works_with_real_settings_and_guard(monkeypatch):
+    monkeypatch.setattr(security_tokens, "_runtime_write_token_hash", "")
+    monkeypatch.setattr(sec, "_resolve_security_flag", lambda *args, **kwargs: False)
+    settings = AppSettings(_DB())
+
+    async def services():
+        return {"settings": settings}, None
+
+    monkeypatch.setattr(health, "_require_services", services)
+    monkeypatch.setattr(health, "_csrf_error", lambda request: None)
+    monkeypatch.setattr(health, "_settings_rate_limit_response", lambda *args, **kwargs: None)
+    monkeypatch.setattr(health, "_bootstrap_enabled", lambda: False)
+    monkeypatch.setattr(
+        health, "_require_authenticated_user", lambda request: Result.Ok("user-1", auth_mode="comfy_user")
+    )
+    app = web.Application()
+    routes = web.RouteTableDef()
+    health.register_health_routes(routes)
+    app.add_routes(routes)
+    transport = Mock()
+    transport.get_extra_info.side_effect = lambda name, default=None: (
+        ("203.0.113.10", 12345) if name == "peername" else default
+    )
+    request = make_mocked_request(
+        "POST", "/api/mjr/am/settings/security/bootstrap-token", app=app,
+        transport=transport, headers={"Comfy-User": "user-1"}, sslcontext=object(),
+    )
+    route_request = make_mocked_request("POST", "/mjr/am/settings/security/bootstrap-token", app=app)
+    response = await (await app.router.resolve(route_request)).handler(request)
+    assert response.status == 200
+    cookie = response.cookies["mjr_write_token"]
+    assert cookie["secure"] and cookie["httponly"] and cookie["path"] == "/api/mjr/am/"
+    access = sec._check_write_access(
+        peer_ip="203.0.113.10",
+        headers={"Cookie": f"mjr_write_token={cookie.value}", "Comfy-User": "user-1"},
+        request_scheme="https",
+    )
+    assert access.ok and access.meta["auth"] == "token"
 
 
 @pytest.mark.asyncio

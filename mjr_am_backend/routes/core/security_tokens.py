@@ -14,6 +14,16 @@ from .security_policy import _validate_token_format
 logger = get_logger(__name__)
 
 _PBKDF2_TOKEN_PEPPER_FALLBACK = "mjr_api_token_pepper_fallback"
+_runtime_write_token_hash = ""
+
+
+def _set_runtime_write_token_hash(token_hash: str) -> None:
+    global _runtime_write_token_hash
+    _runtime_write_token_hash = token_hash
+
+
+def _get_runtime_write_token_hash() -> str:
+    return _runtime_write_token_hash
 
 
 def _get_write_token() -> str:

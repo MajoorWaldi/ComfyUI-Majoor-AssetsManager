@@ -318,11 +318,10 @@ class AppSettings:
         # Auto-generate a session token.
         # Not persisted to DB, not injected into env — this keeps loopback connections
         # accessible without any token by default (no user action required).
-        # The token is held in memory only and delivered to the frontend via the
-        # bootstrap endpoint on loopback, which caches it in sessionStorage.
+        # The token is held in memory only and delivered via the bootstrap endpoint.
         token = self._generate_api_token()
         token_hash = self._hash_api_token(token)
-        self._set_runtime_api_token(token, token_hash)
+        self._set_runtime_api_token(token, token_hash, session_only=True)
         return token
 
     def _env_api_token(self) -> str:
@@ -441,7 +440,7 @@ class AppSettings:
             logger.warning("%s: %s", warning_message, write_res.error)
         return token_hash
 
-    def _set_runtime_api_token(self, token: str, token_hash: str) -> None:
+    def _set_runtime_api_token(self, token: str, token_hash: str, *, session_only: bool = False) -> None:
         try:
             self._runtime_api_token = str(token or "").strip()
         except Exception:
@@ -450,6 +449,9 @@ class AppSettings:
             self._runtime_api_token_hash = str(token_hash or "").strip().lower()
         except Exception:
             self._runtime_api_token_hash = ""
+        from .routes.core.security_tokens import _set_runtime_write_token_hash
+
+        _set_runtime_write_token_hash(self._runtime_api_token_hash if session_only else "")
 
     @staticmethod
     def _set_api_token_env(token: str, token_hash: str, *, include_plain: bool) -> None:
